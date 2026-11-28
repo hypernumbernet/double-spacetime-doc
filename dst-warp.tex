@@ -1,22 +1,14 @@
-\documentclass[dvipdfmx,a4paper]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,amsfonts}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{enumitem}
-\usepackage[dvipdfmx]{hyperref}
-\usepackage[nameinlink,noabbrev]{cleveref}
-\usepackage{xcolor}
-\usepackage{siunitx}
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{hyperref}
 
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{remark}[theorem]{Remark}
+\geometry{margin=25mm}
 
-\title{Resonance Warp in PGA--DST:\\
-Layer-Hopping vs On-Demand Phase Entry}
+\title{A Phase Velocity above the Null Speed:\\
+Absent from the Admissible Cone}
+
 \author{https://github.com/hypernumbernet}
 \date{\today}
 
@@ -25,456 +17,229 @@ Layer-Hopping vs On-Demand Phase Entry}
 \maketitle
 
 \begin{abstract}
-We develop a hypothetical interstellar propulsion framework within the projective geometric algebra (PGA) extension of dual spacetime theory (DST). Gravity and inertia emerge from torsional mismatch between particle-intrinsic usual and dual spacetimes, lifted into $G(3,1,1)$ with a ten-dimensional bivector generator space (hyperbolic, cyclic, and null sectors). The extended motor $M=\exp(\Omega_{\mathrm{biv}}^{(5)})=RT$ is unitary ($M\widetilde{M}=1$), preserving causal propagation on the light cone $\eta_{\mu\nu}\lambda^\mu\lambda^\nu=0$. The torsion scalar $J$ changes sign at odd multiples of $\pi$ in the dual rotor angle $\theta_a$, yielding repulsive layers ($J<0$) that enable \emph{effective} superluminal coasting without local causality violation.
+Warp, in double spacetime theory, is a phase velocity of a massive configuration. On a short interval that velocity would exceed the null speed, while every signal stayed on a null line. The statement excludes a horizon, a causal shortcut, and a continuum bubble. The parent theory names this possibility in one sentence: sufficiently high-frequency fields coupling to the dual spacetime could make a massive object behave as effectively massless over a short time, and a transient phase velocity could then exceed the null speed, with information remaining luminal~\cite{dst-main}. That sentence is the aim of the present note. It is not a theorem. The library contains no definition of a phase velocity.
 
-Unlike Alcubierre-type metric engineering, warp in PGA--DST is not about bending a spacetime fabric with exotic matter; it is about coherently tuning collective dual-rotor resonance and entering $J<0$ layers via circularly polarised THz driving. We quantitatively compare two operational regimes: (1)~\textit{layer-hopping}, exploiting slow cosmic phase drift of background dual rotors, and (2)~\textit{on-demand entry}, applying active phase driving. For million-tonne-class vessels at $0.1$--$0.5c$, layer-hopping reduces entry energy by 4--7 orders of magnitude, into the \si{kWh}--low \si{MWh} range. All derivations respect the $G(3,1,1)$ algebra, teleparallel equivalence with general relativity, and unitary motor causality. We connect repulsive $J<0$ layers, helicity-controlled gravity engineering, layer stability, and an experimental roadmap. This paper is explicitly \emph{hypothetical}: macroscopic dual-phase coherence remains unverified.
+What is proved is the room in which the velocity would have to sit. On the admissible cone the signed mismatch and the unsigned mass are
+\[
+J=\tfrac12\sum_{a=1}^{3}(\alpha_a^2-\beta_a^2),
+\qquad
+M=\tfrac12\sum_{a=1}^{3}(\alpha_a^2+\beta_a^2),
+\]
+and their image is the three-lobed envelope recorded in the parent theory. Dual-only motion conserves \(J+M\) and cannot raise \(J\). Gravitational neutrality, \(J=0\), is a cancellation of the signed scalar. Apart from the origin it carries positive unsigned mass, and a neutral configuration weighs at most \(5\pi^2/16\). Full repulsion reaches the mass ceiling \(3\pi^2/8\). A neutral state heavier than the free-sitting mass \(3\pi^2/16\) has to be held, and the cheapest hold is \(2m\) times the excess, attained on the wall.
+
+The stiffness of the written action is a third quantity. Vanishing stiffness removes the acceleration of the common rapidity and forces neither \(J\) nor \(M\) nor the relative rotor to the vacuum. A null rotation \(1+t(iI+J)\), with \(J\) here the spatial bivector, fixes the null line \(e_0-e_3\) and carries a transverse displacement along that line. The displacement is lightlike, the Minkowski product is preserved, and a lightlike vector remains lightlike. No position operator is claimed.
+
+A circular electromagnetic wave does not supply the missing velocity. It is null at every phase. The four-phase mean of each Faraday coefficient vanishes, and the only helicity-odd constant in the classical quadratic span is the Poynting component. Read as the substitution \(\theta_a\mapsto\theta_a+eA_a\), a circular potential lowers the mean of \(J\) by a helicity-even ponderomotive, at most \(\pi^2/32\) on a cycle that stays in the cone. The phase-lock that would tie \(\dot\theta\) to the helicity is a model. It is not the dual force of the written action, and that force is not identified with a laboratory field.
+
+The aim therefore waits on a definition that does not yet exist: a forced trajectory, in the companion library, that changes \(J\) and stays admissible on a positive interval. On that trajectory the cancellation of \(J\) is not a reduction of \(M\), and a neutral state past unsigned mass \(3\pi^2/16\) has to be held. The phase velocity is a second definition, read on that trajectory. Neither proposition is in the library. A constant truth is not a substitute for either.
 \end{abstract}
 
 \section{Introduction}
-\label{sec:intro}
+\label{sec:introduction}
 
-Conventional warp-drive proposals, beginning with Alcubierre's metric bubble~\cite{alcubierre1994}, require exotic negative energy density and violate the null energy condition (NEC)~\cite{ford2000}. Engineering such configurations at macroscopic scales appears prohibitive under known physics.
+Alcubierre's warp drive is a hole in a continuum metric: a bubble whose wall must violate the null energy condition, and whose interior is arranged so that a coordinate displacement outruns light~\cite{alcubierre1994}. Double spacetime theory refuses the continuum as a primitive. Each massive particle carries a pair of Minkowski frames, the usual frame in which we measure and a dual frame, time-reversed relative to the first, with the same interval. Gravity is the torsion of that pair~\cite{dst-main}. There is no background metric to stretch, and there is no bubble to install in one.
 
-Dual spacetime theory (DST) offers a fundamentally different ontology~\cite{dual2025}. There is no autonomous spacetime continuum; instead, \emph{space emerges as collective resonance} among dual rotors carried by individual particles. Gravity is torsional mismatch between the usual and dual sectors, reformulated as teleparallel gravity (TEGR)~\cite{tegr} with vanishing curvature and non-zero torsion. The PGA extension~\cite{pga2025} embeds this structure in projective geometric algebra $G(3,1,1)$, adjoining a null vector $e_4$ so that translations, light propagation, and torsion are unified in a single ten-dimensional bivector object propagated by a unitary motor.
+The parent theory nevertheless records a prediction. Sufficiently high-frequency fields coupling to the dual spacetime could, on its reading, make a massive object behave as effectively massless over a short time, and a phase velocity of that object could then exceed the null speed, while information remained luminal. The present note takes that sentence as the meaning of warp. A phase velocity above the null speed, carried by a massive configuration, with every signal still on the null line: no horizon, no causal shortcut, and no continuum bubble. The sentence is not a theorem. No definition in the companion library names the velocity, and the kinematic facts already proved do not discharge it.
 
-In this framework, \textbf{warp propulsion} is not metric engineering but \emph{resonance tuning}: shifting the collective dual-rotor phase to enter repulsive torsional layers ($J<0$) where effective displacement exceeds the local light-speed bound, while information remains constrained to the light channel. This paper is a \emph{hypothetical} extension of PGA--DST to interstellar propulsion. We preserve the quantitative energy estimates of the earlier DST warp analysis while grounding them in the PGA algebraic structure, local generation of repulsive $J<0$ layers, and gravity-engineering mechanisms from the PGA textbook programme.
+The note follows the order in which those facts constrain the aim. Section~\ref{sec:cone} fixes the image of the admissible cone, the meaning of gravitational neutrality, and the price of holding a neutral state. Section~\ref{sec:stiffness} separates the stiffness of the written action from \(J\) and from \(M\), so that a vanishing stiffness is not the vacuum the prediction might be read as entering. Section~\ref{sec:nullline} records the null rotation, which is the proved carrier of a lightlike displacement. Section~\ref{sec:drive} states what a circular wave does to \(J\), and what it does not. Section~\ref{sec:open} writes the two definitions that are still missing, in the order the second waits on the first. Section~\ref{sec:conclusions} returns to the sentence in the parent theory.
 
-\section{PGA--DST Foundations}
-\label{sec:foundations}
+The identities below are the ones already proved. They are machine-checked in the Lean~4 companion \texttt{DoubleSpacetime}. The motor that joins a torsional rotor to a null translator, and the light cone of that translator, are the subject of the projective companion~\cite{dst-pga} and are not rebuilt here.
 
-\subsection{Three-sector structure in G(3,1,1)}
+\section{The admissible cone}
+\label{sec:cone}
 
-Each massive particle carries paired compactified Minkowski structures encoded in $\mathrm{Cl}(3,1)\cong\mathbb{H}\otimes\mathbb{H}$. The PGA lift adjoins $e_4$ with $e_4^2=0$ and $\{e_4,e_\mu\}=0$, extending the algebra to $G(3,1,1)$ (32 real dimensions). Vector generators are
+The six rapidities of a particle are three usual rapidities \(\alpha_a\) and three dual angles \(\beta_a\). The admissible cone is the set
 \[
-e_0=j,\quad e_1=kI,\quad e_2=kJ,\quad e_3=kK,
+\alpha_a\ge 0,
+\qquad
+\beta_a\ge 0,
+\qquad
+\alpha_a+\beta_a\le\frac\pi2.
 \]
-with signature $(-,+,+,+)$. The bivector space has dimension ten and decomposes into three sectors~\cite{pga2025}:
+The signed mismatch and the unsigned mass are the two quadratic forms
+\begin{equation}
+\label{eq:JM}
+J=\tfrac12\sum_{a=1}^{3}(\alpha_a^2-\beta_a^2),
+\qquad
+M=\tfrac12\sum_{a=1}^{3}(\alpha_a^2+\beta_a^2).
+\end{equation}
+They are not independent of the budgets of the two sectors. Identically,
+\begin{equation}
+\label{eq:budgets}
+J+M=\sum_{a=1}^{3}\alpha_a^2,
+\qquad
+M-J=\sum_{a=1}^{3}\beta_a^2.
+\end{equation}
+Dual-only motion holds the usual rapidities fixed, so it travels on a level of \(J+M\). Every drop in \(J\) is paid for, one for one, by unsigned mass. Increasing the dual angles along such a motion cannot raise \(J\). The vacuum \(J=M=0\) lies on no dual-only orbit except the origin. Mixed control, which unwinds the usual rotor as well, reaches that origin from every seed. Cancelling \(J\) by dual excitation is therefore not a reduction of \(M\).
 
-\begin{table}[ht]
-\centering
-\caption{Ten-dimensional generator structure in PGA--DST}
-\label{tab:generators}
-\begin{tabular}{@{}clcl@{}}
-\toprule
-Sector & Generators & Square & Role \\
-\midrule
-Hyperbolic & $iI,\, iJ,\, iK$ & $+1$ & Usual-spacetime boosts \\
-Cyclic & $I,\, J,\, K$ & $-1$ & Dual-spacetime rotations \\
-Null & $N_\mu=e_4\wedge e_\mu$ & $0$ & Translations \\
-\bottomrule
-\end{tabular}
-\end{table}
+A configuration is gravitationally neutral when the signed scalar vanishes,
+\begin{equation}
+\label{eq:neutral}
+J=0,
+\qquad\text{equivalently}\qquad
+\sum_{a=1}^{3}\alpha_a^2=\sum_{a=1}^{3}\beta_a^2.
+\end{equation}
+The two sectors then hold equal rapidity budgets. Neutrality is a statement about that scalar. It is not the vacuum: apart from the origin a neutral configuration carries the positive unsigned mass \(M=\sum_a\alpha_a^2\), and a heavier usual sector consumes a larger dual budget. It is not the coincidence of the two rotors. The relative rotor \(\Omega\) is the identity if and only if the two rotors agree, and \(J\) can vanish while \(\Omega\) stays away from the identity. It is not the absence of the layered interference of the parent theory. Where the two rotors share a common scale, \(J\) vanishes and the interference continues to alternate. A neutral particle is one whose signed gravitational signature has been cancelled. The rest of its state remains.
 
-The null sector realises the Poincar\'{e} translation ideal: $N_\mu N_\nu=0$ for all $\mu,\nu$, and the Lie algebra closes as $\mathfrak{iso}(3,1)=\mathfrak{so}(3,1)\oplus\mathfrak{so}(3,1)\ltimes\mathbb{R}^{3,1}$.
+The cone has a dual wall \(\beta_a=\pi/2-\alpha_a\). Dual-only \(J\) cannot fall below the value of \(J\) on that wall. Reaching \(J=0\) by dual excitation alone is possible precisely when the wall is nonpositive, equivalently when \(\sum_a\alpha_a\le 3\pi/4\). Repulsion, \(J<0\), requires a strictly negative wall. The budget is global, so a dual rapidity parked on a silent axis cancels a usual rapidity on a boosted axis. An isotropic target \(\beta_a=\alpha_a\) lies in the cone precisely when \(\alpha_a\le\pi/4\) on every axis, and dual-only neutrality does not require that point. Three axes at \(\pi/3\) exhaust the linear bound: no dual-only configuration of that seed is neutral, while a single axis at the same rapidity still is. From a pure usual seed the neutral configuration, when it exists, weighs \(M=\sum_a\alpha_a^2\), twice the seed.
 
-\subsection{Rotors, motors, and the duality map}
+The cone limits the pair \((J,M)\) before any trajectory is chosen. Set \(k=\pi/2\) and \(j=J/k^2\). On the whole cone
+\begin{equation}
+\label{eq:envelope}
+\frac{M}{k^2}
+\le
+\frac54+\min\bigl(j^2,(j-1)^2,(j+1)^2\bigr).
+\end{equation}
+The minimum is the square of the distance from \(j\) to the nearest of the centres \(\{-1,0,1\}\). Every pair with \(|J|\le M\) beneath the bound is realised by an admissible configuration, and no pair above it is. This region is the kinematic domain of gravitational control.
 
-The usual and dual rotors are
+The centre \(j=0\) is neutrality. There the envelope is the parabola \(M/k^2\le 5/4+j^2\), sharp on the band \(|j|\le 1/2\), which is the only band in which a neutral configuration can sit. A neutral particle weighs at most \(5k^2/4=5\pi^2/16\), five sixths of the cone's mass ceiling \(3k^2/2=3\pi^2/8\). The remaining sixth is closed to neutrality, whatever trajectory is taken and whatever force drives the dual channel. Equality at \(j=0\) is the configuration with one axis purely usual, one axis purely dual, and the third split evenly, all three on the wall. An isotropic neutral configuration is confined to \(M\le 3k^2/4\), lighter than that optimum by the factor \(5/3\).
+
+The same bound inverts the expectation that repulsion should be the expensive state. The value of~\eqref{eq:envelope} at \(j=0\) is a ceiling on neutrality. Full repulsion carries the mass ceiling: the pure dual configuration \(\alpha_a=0\), \(\beta_a=k\) has \(M=3k^2/2\) and \(j=-3/2\), and its attractive mirror does the same. Attraction and repulsion are available at the ceiling. What is obstructed is the crossing between them. A configuration that attains the ceiling has every axis purely usual or purely dual, so \(|j|\ge 1/2\). The heaviest configurations the cone admits are not gravitationally neutral, and nothing makes them neutral without first making them lighter.
+
+Neutrality has a second price, paid when the configuration is asked to sit still. Write
+\begin{equation}
+\label{eq:potential}
+V=\frac m2\sum_{a=1}^{3}(\alpha_a-\beta_a)^2
+\end{equation}
+for the potential of the written action, and \(L=\sum_a(\alpha_a-\beta_a)^2\) for the lag, so that \(V=(m/2)L\). Both angular accelerations vanish, for nonzero stiffness, exactly when the rapidities agree axis by axis. Every such configuration is neutral, the potential is zero, and on the cone its unsigned mass is at most \(3k^2/4=3\pi^2/16\). A neutral configuration whose rapidities disagree has to be held. On the cone \(L\ge 4M-3k^2\), with equality precisely when every axis lies on the wall, and therefore
+\begin{equation}
+\label{eq:hold}
+V\ge 2m\Bigl(M-\frac{3\pi^2}{16}\Bigr),
+\end{equation}
+for positive stiffness, with equality on the wall. The price vanishes at the isotropic wall \(M=3\pi^2/16\). The heaviest neutral configuration has lag \(2k^2\) and potential \(mk^2\). Past the free-sitting mass, the cheapest neutral hold is \(2m\) times the excess unsigned mass. While the rotors sit at rest a matched hold exchanges no power.
+
+The unforced written flow does not provide a trajectory that changes \(J\) and remains admissible. On that flow \(J\) is the product of the lag and the common rapidity. For positive stiffness the product is constant only when the lag vanishes, and then \(J=0\). Any other lag sends \(J\) to \(-\infty\) at both ends of the time axis. The flow stays inside the cone for every time only at a resting aligned rapidity in \([0,\pi/2]\). There \(J\) does not change. A trajectory that changes \(J\) and stays admissible on a positive interval has to be forced. That force is the subject of Section~\ref{sec:open}. The cone itself, and the envelope~\eqref{eq:envelope}, are already theorems~\cite{dst-main}.
+
+\section{Stiffness is a third quantity}
+\label{sec:stiffness}
+
+What the particle action calls rest mass is the stiffness \(m\) in~\eqref{eq:potential}. It is not the unsigned mass \(M\), and it is not the Killing scalar \(J\). Free fall remains the coincidence of the two rotors, \(\Omega=1\). A particle is in free fall when the rotors agree. It is not in free fall merely because \(J\) vanishes, and it is not in free fall merely because \(m\) vanishes.
+
+On one axis the separation is algebraic. The potential equals \(mJ\) precisely when the two rapidities agree or the dual angle vanishes. A cross-axis state, with a usual rapidity \(\alpha\) on one axis and the same dual rapidity on another, has \(J=0\), unsigned mass \(\alpha^2\), and lag \(2\alpha^2\). For positive stiffness and \(\alpha\neq 0\) the potential is the positive number \(m\alpha^2\). Gravitational neutrality does not extinguish the stiffness. Where the rapidities agree on every axis, both \(J\) and the potential vanish, the written action assigns no acceleration, and the unsigned mass equals \(\sum_a\phi_a^2\). The relative rotor of a balanced state of nonzero rapidity is still not the identity. Alignment cancels the force. It does not empty the particle.
+
+Vanishing stiffness removes the potential and, with it, the acceleration of the common rapidity. Both angular accelerations are zero whatever the angles are. The rotors are not thereby forced to coincide, and neither \(J\) nor \(M\) is forced to vanish. A pure boost of rapidity \(1\), with every dual angle zero, satisfies the written equation at stiffness zero, carries \(J=M=\tfrac12\), and has a relative rotor distinct from the identity. A photon, read as a particle of vanishing stiffness, pays no acceleration of the common rapidity. Resonance, the vanishing of \(J\), and free fall are further conditions. The constancy of the speed of light is the statement that a change of frame costs no stiffness. It is not the statement that every configuration of vanishing stiffness is the vacuum.
+
+The parent's sentence asks for a massive object made effectively massless over a short time. Setting \(m=0\) does not perform that making. The pure boost just named is a solution of the equation at vanishing stiffness and remains a state of positive unsigned mass, positive mismatch, and nontrivial torsion. No definition in the library identifies vanishing stiffness with a phase velocity, nor with a passage above the null speed. The null structure that the same family of exponentials does prove is the subject of the next section. It concerns the displacement of a vector, not the extinction of \(M\).
+
+\section{The null line}
+\label{sec:nullline}
+
+Position is a separate question from stiffness. Among the exponentials of the Lorentz span, one generator is parabolic. Off a common axis the balanced sum of a boost and a rotation squares to zero, lies in the Lorentz span, and meets the translational null ideal only at zero. Its exponential therefore truncates. In the notation of the projective companion the generator is \(B^{+}_{1}+B^{-}_{2}\), which is the biquaternion \(iI+J\), and the rotor is
+\begin{equation}
+\label{eq:parabolic}
+R(t)=1+t(B^{+}_{1}+B^{-}_{2})=1+t(iI+J).
+\end{equation}
+The symbol \(J\) on the right is the spatial bivector \(e_2e_1\). It is not the scalar~\eqref{eq:JM}. Because the generator squares to zero, the truncations multiply by adding the parameter, \(R(t)R(s)=R(t+s)\), and the opposite parameter is the reverse, hence the inverse. The rotor is a one-parameter group of Minkowski isometries~\cite{dst-pga}.
+
+The group fixes a null line and shears the frame along it. In Minkowski coordinates \((x_0,x_1,x_2,x_3)\), of signature \((-,+,+,+)\),
 \begin{align}
-R_{\mathrm{usual}} &= \exp\!\Bigl(\sum_{a=1}^3 \frac{\phi_a}{2}\, i\Gamma_a\Bigr),
-&
-R_{\mathrm{dual}} &= \exp\!\Bigl(\sum_{a=1}^3 \frac{\theta_a}{2}\, \Gamma_a\Bigr),
+\label{eq:shear}
+x_0'&=x_0+2tx_1+2t^2(x_0+x_3),\\
+x_1'&=x_1+2t(x_0+x_3),\nonumber\\
+x_2'&=x_2,\nonumber\\
+x_3'&=x_3-2tx_1-2t^2(x_0+x_3).\nonumber
 \end{align}
-where $\Gamma_a\in\{I,J,K\}$. The relative mismatch rotor is
-\begin{equation}
-\Omega = R_{\mathrm{usual}}^\dagger R_{\mathrm{dual}},
-\qquad
-\Omega_{\mathrm{biv}} = \log\Omega.
-\label{eq:omega}
-\end{equation}
-The duality map $X\mapsto Xi$ (with $i=e_0e_1e_2e_3$) interchanges hyperbolic and cyclic sectors while leaving the null sector closed, since $e_4$ commutes with $i$.
+The null line \(e_0-e_3\) is fixed pointwise, and so is the transverse axis \(e_2\). For a nonzero parameter the vectors left fixed are exactly the span of those two, and the two directions are orthogonal. The first spatial axis is carried along the null line,
+\[
+e_1\mapsto e_1+2t(e_0-e_3),
+\]
+and the opposite null direction is sheared by a lightlike increment,
+\[
+e_0+e_3\mapsto(e_0+e_3)+4t\,e_1+4t^2(e_0-e_3).
+\]
+The displacement added to \(e_1\) is lightlike. A flat transverse chart, which reads \(e_2\), records no movement. The movement lies on the null line, and it does not remain as a point of that chart. Off the ray the transverse reading itself moves, while the lightlike coordinate along \(e_0-e_3\) is invariant under the same shear.
 
-The extended mismatch bivector and motor are
-\begin{equation}
-\Omega_{\mathrm{biv}}^{(5)}
-= \underbrace{\sum_{a=1}^3 \Bigl(\tfrac{\alpha_a}{2}B_a^{+} + \tfrac{\beta_a}{2}B_a^{-}\Bigr)}_{\Omega_{\mathrm{torsion}}}
-+ \underbrace{\sum_{\mu=0}^{3}\tfrac{\lambda^\mu}{2}N_\mu}_{\Omega_{\mathrm{trans}}},
-\label{eq:omega5}
-\end{equation}
-\begin{equation}
-M = \exp(\Omega_{\mathrm{biv}}^{(5)}) = R\,T,
-\qquad
-T = 1 + \sum_{\mu=0}^{3}\tfrac{\lambda^\mu}{2}N_\mu,
-\label{eq:motor}
-\end{equation}
-where the null exponential truncates at first order because $N_\mu N_\nu=0$.
+The shear preserves the Minkowski product. In particular it preserves the quadratic form, so a lightlike vector remains lightlike. Since the null generator \(e_4\) of the projective algebra commutes with the Lorentz span, a translation is sent to the translation with the sheared coefficients, and a lightlike translation remains lightlike~\cite{dst-pga}. The rotor~\eqref{eq:parabolic} is not itself a translator. A translator \(1+sN_1\) of the same truncated shape sends \(e_1\) to \(e_1+se_4\), out of the Minkowski hyperplane. The luminal displacement proved here is a shear of the frame, not a shift along \(e_4\).
 
-\begin{theorem}[Motor unitarity]
-\label{thm:unitarity}
-Every bivector generator is reversal-odd ($\widetilde{B}=-B$). Consequently $R\widetilde{R}=1$, $T\widetilde{T}=1$, and $M\widetilde{M}=1$. The sandwich product $X'=MX\widetilde{M}$ preserves the degenerate $G(3,1,1)$ metric and causal structure.
-\end{theorem}
+The same rotor is the flat limit of an elliptic family in the plane of \(iI\) and \(J\). For \(\varepsilon\neq 0\) the generator \(J_\varepsilon=iI+\sqrt{1+\varepsilon^2}\,J\) squares to \(-\varepsilon^2\), and its exponential equals \(-1\) at a finite parameter \(\pi/\varepsilon\). As \(\varepsilon\) tends to zero through positive values that parameter tends to infinity, and at each fixed \(t\) the exponential tends to~\eqref{eq:parabolic}. The commutator of \(J_\varepsilon\) with the null line vanishes if and only if \(\varepsilon=0\). At finite curvature the exponential chart loses its direction at a finite parameter, and the rotor there is the single element \(-1\). After the contraction the chart coefficient no longer vanishes at a finite distance, and the displacement a transverse reading does not keep lies on the null line. The compact three-sphere and the light cone are these two readings of one exponential~\cite{dst-main}.
 
-\subsection{Torsion scalar and gravitational action}
+No position operator is claimed. The equidistant chart on the dual three-sphere writes the pole and the antipode at one origin; the rotor \(-1\) separates them, and the null rotation keeps, on the null line, the displacement that chart does not retain. Neither fact produces an operator whose commutator with a momentum is \(i\), and neither fact names a phase velocity. What the null rotation does supply is the proved half of the parent's clause that information remain luminal. A signal carried by this shear stays on the null line. The aim in Section~\ref{sec:open} asks that every signal of a massive configuration be of that kind while a phase velocity, still undefined, exceeds the null speed on a short interval. The identification of those signals with~\eqref{eq:shear} is part of the missing definition. It is not a corollary of the isometry alone.
 
-The torsion scalar is defined via the Cartan--Killing form on the six-dimensional torsion sector:
-\begin{equation}
-J = \tfrac{1}{16}\,B_{\mathrm{Killing}}(\Omega_{\mathrm{biv}},\Omega_{\mathrm{biv}})
-= \tfrac{1}{2}\sum_{a=1}^{3}(\alpha_a^2 - \beta_a^2).
-\label{eq:J}
-\end{equation}
-The hyperbolic generators contribute $B(B_a^{+})=+8$ and the cyclic generators $B(B_a^{-})=-8$, so $J$ changes sign when dual-sector rotation dominates. In the small-angle regime, with $\alpha_a\sim\sinh(\phi_a/2)$ and $\beta_a\sim\sin(\theta_a/2)$, \eqref{eq:J} reduces to the finite-angle form
-\begin{equation}
-J \approx \sum_{a=1}^{3}\Bigl[\sinh^2\!\Bigl(\tfrac{\phi_a}{2}\Bigr) - \sin^2\!\Bigl(\tfrac{\theta_a}{2}\Bigr)\Bigr],
-\label{eq:J-finite}
-\end{equation}
-used in the operational estimates below.
-
-The PGA extended invariant couples torsion to translation:
-\begin{equation}
-J^{(5)} = J + \tfrac{1}{2}\eta_{\mu\nu}\lambda^\mu\lambda^\nu,
-\label{eq:J5}
-\end{equation}
-where $\eta_{\mu\nu}=\mathrm{diag}(-1,+1,+1,+1)$. The translational term vanishes on the light cone $\eta_{\mu\nu}\lambda^\mu\lambda^\nu=0$, embedding null propagation algebraically.
-
-Gravity follows from the action
-\begin{equation}
-S = \frac{c^4}{16\pi G}\int J\,\sqrt{-g}\,d^4x,
-\label{eq:action}
-\end{equation}
-which is equivalent to the Einstein--Hilbert and TEGR actions: all GR solutions, including Schwarzschild, are recovered from tetrads generated by unitary motors, without invoking curvature~\cite{pga2025,tegr}. Interpretation changes; equations of motion do not.
-
-\section{What Warp Means in PGA--DST}
-\label{sec:warp-ontology}
-
-\subsection{Space as collective resonance}
-
-In PGA--DST, macroscopic space is not a pre-existing manifold but the statistical alignment of particle-intrinsic rotors across $\sim 10^{32}$ baryons per tonne of matter. The scalar $J$ measures misalignment. When neighbouring dual rotors are aligned ($\theta_a\approx 2n\pi$), $J>0$ and we experience attractive gravity. When driven to repulsive points ($\theta_a\approx(2n+1)\pi$), collective resonance shifts and effective geometry changes.
-
-Warp propulsion takes two distinct operational meanings:
-
-\begin{enumerate}[leftmargin=2em]
-  \item \textbf{Resonance-shifting warp (layer-hopping).}
-  The vessel remains within the collective resonance manifold but shifts local dual-rotor phase to enter a repulsive layer ($J<0$). The spacecraft rides a different harmonic of the same resonant structure. This is the primary mechanism analysed below.
-
-  \item \textbf{Subspace-transition warp (dual-sector immersion).}
-  The vessel actively decouples from ambient collective resonance and immerses primarily in the dual sector. Re-emergence requires precise re-synchronisation with the target region's phase. This is energetically far costlier than layer-hopping because it breaks macroscopic coherence entirely.
-\end{enumerate}
-
-Thus warp is \emph{changing the tuning of cosmic resonance}, not bending or tearing a fabric. The engineering challenge shifts from exotic negative energy to coherent dual-phase control at macroscopic scales.
-
-\subsection{Comparison with Alcubierre warp drives}
-
-\begin{table}[ht]
-\centering
-\caption{Alcubierre metric engineering vs.\ PGA--DST resonance warp (hypothetical)}
-\label{tab:alcubierre}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
-\toprule
-Aspect & Alcubierre~\cite{alcubierre1994} & PGA--DST (this work) \\
-\midrule
-Mechanism &
-Contracting/expanding spacetime bubble via $g_{\mu\nu}$ &
-Collective dual-rotor phase tuning; $J<0$ layers \\
-Exotic matter &
-Required; violates NEC~\cite{ford2000} &
-Not required; $J$ sign from Killing-form asymmetry \\
-Causality &
-Local $c$ exceeded inside bubble &
-Effective superluminal \emph{coast}; local $c$ preserved via $M\widetilde{M}=1$ \\
-Information &
-Can outrun light within bubble &
-Bound to light cone; $\eta_{\mu\nu}\lambda^\mu\lambda^\nu=0$ \\
-GR equivalence &
-Modified Einstein equations &
-TEGR/EH recovered; same weak-field limits \\
-Engineering &
-Negative energy density at bubble wall &
-THz circularly polarised driving of $\theta_a$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The contrast is ontological as well as operational. Alcubierre engineering deforms a background metric. PGA--DST has no background continuum; it modulates the torsion scalar $J$ and, during coast, the translational component of $J^{(5)}$ on approximately light-like worldlines.
-
-\section{Repulsive Layers}
-\label{sec:repulsive}
-
-\subsection{Sign structure of J}
-
-\begin{table}[ht]
-\centering
-\caption{Torsion scalar sign and physical interpretation}
-\label{tab:J-signs}
-\begin{tabular}{@{}cll@{}}
-\toprule
-Condition & Sign of $J$ & Effect \\
-\midrule
-$\alpha_a \gg \beta_a$ (aligned) & $J > 0$ & Attractive gravity \\
-$\alpha_a \approx \beta_a$ & $J \approx 0$ & Vacuum / shielding / inertia reduction \\
-$\beta_a > \alpha_a$ (repulsive point) & $J < 0$ & Repulsive gravity \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Repulsive layers occur near $\theta_a=(2n+1)\pi$. In strong-field astrophysical contexts, the same sign oscillation produces stratified ``onion'' structures (twist stars) rather than event horizons and singularities~\cite{dual2025}: an infinite stack of alternating $J>0$ and $J<0$ shells provides the cosmological backdrop for layer-hopping.
-
-In any region $\mathcal{R}$ with $J(x)<0$, dual-sector rotation dominates, yielding effective repulsion. Such repulsive layers are engineerable in principle via coherent excitation of $\theta_a$. For warp entry, a $J<0$ shell is not merely a barrier but the \emph{operational medium}: the vessel transitions into a locally generated or cosmically encountered repulsive layer, coasts with reduced gravitational coupling, and exits at a scheduled phase boundary. Stability under perturbation follows from self-reinforcing mismatch dynamics: intrusion of external matter increases $|\beta_a|$, driving $J$ more negative.
-
-\section{Drive Mechanism: THz Helicity and Dual-Rotor Coupling}
+\section{What a circular wave does not drive}
 \label{sec:drive}
 
-\subsection{Electromagnetic splitting}
+An electromagnetic coupling, a resonance frequency, and a laboratory protocol are not forced by the envelope~\eqref{eq:envelope}. Once a laboratory reading of a dual-only increment is chosen, the kinematics of \(J\) are forced, and they are not a helicity switch.
 
-The electromagnetic field splits across DST sectors:
+The electromagnetic field occupies the six-dimensional space of boosts and rotations, electric coefficients on the boosts and magnetic coefficients on the rotations~\cite{dst-main}. A purely magnetic increment holds the usual rapidities fixed. It is dual-only, conserves \(J+M\), and cannot raise \(J\) when the existing dual angles and the increment are nonnegative. A purely electric increment is usual-only. A circular wave is mixed. It is null at every phase, and every linear Faraday coefficient has vanishing four-phase mean, so the mean usual field and the mean dual field both vanish. There is no mean dual field proportional to the helicity times \(E_0^2\). Superposition of the wave onto a background torsion does not shift the mean of \(J\).
+
+What is helicity-odd and constant, inside the classical quadratic span, is the Poynting component along the beam, \((E\times B)_z=\sigma E_0^2\). Linear polarisation carries a nonnegative Poynting component and no helicity sign. The Faraday mix does not create \(J\) from the wave. A first-order rest sandwich of the dual summand vanishes for every Faraday field, circular waves included. The rest sandwich of the wave itself is an oscillating electric kick, whose four-phase mean vanishes. A velocity along the beam produces a transverse kick and no longitudinal component. Axis projectors likewise fail to extract the helicity. A helicity-dependent drive of the particle mismatch is therefore not a local scalar of the field, nor a linear superposition, nor a rest sandwich, nor an axis-chirality projection, nor the beam-direction kick.
+
+The other dual-only reading is the substitution \(\theta_a\mapsto\theta_a+eA_a\) in the dual rotor. It equals magnetic superposition of \(eA\), and the two readings part under a constant shift of \(A\): the substitution is not Maxwell-gauge invariant. Instantaneously
 \begin{equation}
-F = F_{\mathrm{usual}} + F_{\mathrm{dual}},
+\label{eq:ponderomotive}
+J=J_0-e\,\beta\cdot A-\tfrac12 e^2 A^2.
+\end{equation}
+For a Coulomb-gauge circular potential of helicity \(\sigma^2=1\), the square \(A^2=(E_0/\omega)^2\) is constant and independent of \(\sigma\). The four-phase mean of \(J\) therefore drops by the helicity-even ponderomotive \(\tfrac12 e^2(E_0/\omega)^2\). A linearly polarised potential of the same amplitude drops the mean by half that amount. The cycle average of \(\dot J\) vanishes. The shift is a displacement of the mean, not a secular drift.
+
+The cycle does not automatically stay in the cone. From a vanishing dual seed a zero-mean circular potential makes a dual angle negative. Write \(\rho=|eE_0/\omega|\) for the amplitude of the dual-angle oscillation. A full cycle remains admissible if and only if the seed is admissible and each axis transverse to the beam has dual bias at least \(\rho\) and slack to the wall at least \(\rho\). The amplitude is therefore at most \(k/2\), and the mean drop of \(J\) is at most \(k^2/8=\pi^2/32\). Both bounds are attained when those two axes are purely dual, at angle \(k/2\). The increment conserves \(J+M\), so the mean unsigned mass rises by the same drop. The heaviest neutral configuration lies on the wall along every axis and admits no such cycle. An isotropic wall, and any configuration that already meets the wall on an axis transverse to the beam, admits only \(\rho=0\). The factor \(1/\omega^2\) is why this channel prefers a slow magnetic increment to a high-frequency wave.
+
+When the electromagnetic label vanishes, the substitution is the identity for every potential, and a circular wave drops no ponderomotive mean. What remains is magnetic superposition of an increment not tied to the charge. If the existing dual angles and the increment are nonnegative and the increment is not zero, \(J\) falls and the unsigned mass rises by the same amount. On a balanced seed the fall lands in repulsion. Where every axis already lies on the wall, no nontrivial nonnegative magnetic increment remains admissible. A charge-silent body parked on that wall keeps its mismatch. Leaving the wall requires the usual rotor.
+
+Neither reading is helicity-odd in \(J\). The model in which the Poynting component sources a dual-phase drive, right-handed polarisation reinforcing \(J>0\) and left-handed polarisation opposing it, remains a model. Its phase-lock
+\begin{equation}
+\label{eq:phaselock}
+\dot\theta=\kappa\sigma E_0^2\sin(\omega t-\theta+\delta_\sigma)
+\end{equation}
+is not a consequence of the cone and not an identity of the written Euler--Lagrange system.
+
+The written system, with a usual force \(v\) and a dual force \(u\), is
+\begin{equation}
+\label{eq:el}
+\ddot\varphi=-m(\varphi-\theta)+v,
 \qquad
-F_{\mathrm{usual}} = \mathbf{E}\cdot(iI,iJ,iK),
-\qquad
-F_{\mathrm{dual}} = \mathbf{B}\cdot(I,J,K).
-\label{eq:F-split}
+\ddot\theta=-m(\varphi-\theta)+u.
 \end{equation}
-Electric fields couple to hyperbolic (usual) generators; magnetic fields couple exclusively to cyclic (dual) generators. This algebraic separation is the geometric origin of the distinct transformation properties under time reversal ($\mathbf{E}\to\mathbf{E}$, $\mathbf{B}\to-\mathbf{B}$).
-
-\subsection{Circular polarisation as a chiral switch}
-
-For a circularly polarised wave with helicity $\sigma=\pm 1$ propagating along $\hat{z}$,
+The mismatch \(\delta=\varphi-\theta\) then obeys \(\ddot\delta=v-u\). Setting the usual force to zero leaves a double integrator \(\ddot\delta=-u\), with no restoring frequency. Holding the usual acceleration at zero is a constraint on the other force: \(\ddot\varphi=0\) fixes
 \begin{equation}
-\langle F_{\mathrm{dual}}\rangle \propto \sigma\,E_0^2\,K.
-\label{eq:Fdual-avg}
+\label{eq:constraint}
+v=m(\varphi-\theta).
 \end{equation}
-Helicity directly controls $J$:
-\begin{itemize}[leftmargin=2em]
-  \item $\sigma=+1$ (right-handed): enhances attractive torsion ($J>0$).
-  \item $\sigma=-1$ (left-handed): reduces $J$; sufficient intensity can invert to $J<0$.
-\end{itemize}
-The resonance driving equation is
-\begin{equation}
-\dot{\theta} = \kappa\,\sigma\,E_0^2\sin(\omega t - \theta + \delta_\sigma),
-\label{eq:theta-dot}
-\end{equation}
-where $\kappa$ is a matter-dependent coupling constant. Synchronising $\theta$ with $\phi$ drives $J\to 0$ (shielding, inertia reduction); driving $\theta$ past $\phi$ yields $J<0$ (repulsion, warp entry).
+A dual-only trajectory \(\theta=\theta_0+eA\), with the usual acceleration held at zero, further requires
+\[
+u=e\ddot A+m(\varphi-\theta).
+\]
+The coupling \(e\ddot A\) is the Euler--Lagrange dual source only when the lag already vanishes. The neighbouring oscillator in which both kinetic signs are positive restores the lag, \(\ddot\delta+2m\delta=-u\). That oscillator is not the written action. Resonance remains extra structure.
 
-\subsection{THz collective resonance}
+No definition identifies \(u\) with a laboratory field. In particular~\eqref{eq:phaselock} is not that force, and a high-frequency circular wave is the wrong regime for the ponderomotive drop that the substitution does prove. A cycle inside the cone lowers the mean of \(J\) by at most \(\pi^2/32\), helicity-evenly, and a wall transverse to the beam admits none. Success of a chiral protocol would be evidence for the extra model. It would not be a confirmation of the dual-only increment, and it would not be a phase velocity.
 
-Single-particle dual resonance lies at Planckian frequencies ($\sim 10^{43}\,\mathrm{Hz}$). Macroscopic coherence over $N\sim 10^{26}$--$10^{32}$ particles redshifts the effective resonance to the THz band:
-\begin{equation}
-\omega_{\mathrm{eff}} \sim \frac{\omega_{\mathrm{Planck}}}{\sqrt{N}} \sim 10^{12}\text{--}10^{15}\,\mathrm{Hz}.
-\label{eq:freq-redshift}
-\end{equation}
-Superconducting phase locking and high-$Q$ cavities further enhance coupling. This is the same mechanism proposed for table-top tests of $\Delta m/m\gtrsim 10^{-6}$ with helicity-reversal signatures~\cite{dual2025}. Warp engineering is the macroscopic extrapolation of that laboratory programme.
+\section{The two missing definitions}
+\label{sec:open}
 
-\section{Operational Regimes: On-Demand Entry vs Layer-Hopping}
-\label{sec:operational}
+The kinematic domain is closed. The envelope~\eqref{eq:envelope}, the hold~\eqref{eq:hold}, the separation of stiffness from \(J\) and \(M\), the null rotation~\eqref{eq:shear}, and the refusal of a helicity-odd drive are theorems. Warp is not among them. Two definitions are missing, and the second waits on the first. Neither is a proposition in the companion library. A constant truth is not a substitute for either, and neither aim is entered as an unfinished proof.
 
-\subsection{Cosmic phase drift}
+The first definition is a forced trajectory, stated in \texttt{DoubleSpacetime}, that changes \(J\) and stays admissible on a positive interval. The dual force on that trajectory is not the phase-lock~\eqref{eq:phaselock}. Cancelling \(J\) along the trajectory is not a reduction of \(M\): dual-only motion pays for the drop one for one in unsigned mass, by~\eqref{eq:budgets}. A neutral state whose unsigned mass exceeds the free-sitting value \(3\pi^2/16\) has to be held, at a potential no smaller than~\eqref{eq:hold}. The unforced written flow does not meet the definition. It changes \(J\) only by leaving the cone, or it stays in the cone by sitting at a resting aligned rapidity, where \(J\) is constant. The constraint~\eqref{eq:constraint} says what holding the usual acceleration at zero costs. It does not exhibit a solution that moves \(J\) and remains admissible.
 
-Large-scale structure induces slow background drift of dual-rotor phases:
-\begin{equation}
-\left|\frac{d\theta_a}{dl}\right| \simeq 1.1\times 10^{-26}~\mathrm{rad\cdot m^{-1}},
-\qquad
-\frac{d\theta_a}{dt} \simeq 3.3\times 10^{-10}\,(v/c)~\mathrm{rad\cdot s^{-1}}.
-\label{eq:drift}
-\end{equation}
-This continuously sweeps the infinite stack of repulsive layers past an observer moving at velocity $v$.
+The second definition is a phase velocity of a massive configuration under that force. On a short interval the velocity exceeds the null speed. Every signal stays on the null line. The statement excludes a horizon, a causal shortcut, and a continuum bubble. The null rotation of Section~\ref{sec:nullline} is the proved sense in which a displacement can stay on the null line, and the projective companion is the proved sense in which a lightlike translation stays lightlike. Neither is the velocity. A massive configuration is part of the missing definition: vanishing stiffness does not produce it, and the pure boost of Section~\ref{sec:stiffness} remains torsioned at \(m=0\). No horizon is removed by the present note, because none is constructed. The exclusion is a clause the definition has to carry.
 
-\subsection{Effective Hamiltonian and entry energy}
+An earlier reading of the same aim treated warp as an operational protocol. A helicity was to switch the sign of \(J\), a slow cosmic drift of the dual phase was to bring a repulsive layer past the vessel, and an energy budget was to price the entry. None of those quantities follows from the cone, from the stiffness, or from the null rotation. The circular wave does not switch \(J\) with its helicity. The written action has no restoring well about a repulsive layer. No drift rate, no collective redshift of a Planck frequency, and no energy of entry is a theorem. They are not restated here. Until the forced trajectory exists as a definition, a phase velocity above the null speed is not a statement the theory can prove or refute.
 
-Near a repulsive layer, with $\theta=\theta_a-(2n+1)\pi$,
-\begin{equation}
-H = \frac{p^2}{2m_{\mathrm{eff}}} + V(\theta),
-\qquad
-V(\theta) \approx \tfrac{1}{2}k\theta^2 - \tfrac{\hbar\omega_0}{2}\cos(\theta),
-\label{eq:hamiltonian}
-\end{equation}
-where $m_{\mathrm{eff}}$ is the collective dual excitation inertia and $\omega_0\sim 10^{14}$--$10^{15}\,\mathrm{Hz}$ for THz collective modes. The semiclassical energy to reach phase offset $\Delta\phi$ is
-\begin{equation}
-E(\Delta\phi) \approx N_b\,\hbar\omega_{\mathrm{res}}\,\Bigl|\sin\!\Bigl(\tfrac{\Delta\phi}{2}\Bigr)\Bigr|,
-\label{eq:energy}
-\end{equation}
-with $N_b\approx 6\times 10^{32}$ baryons in a $10^6\,\mathrm{kg}$ vessel. Small $\Delta\phi$ gives quadratic scaling; near $\pi$ the cost saturates, explaining the extreme sensitivity of on-demand entry.
-
-During entry, the motor \eqref{eq:motor} is driven primarily through $\Omega_{\mathrm{torsion}}$ toward $J<0$. During coast in a repulsive layer, translational mismatch $\lambda^\mu$ is tuned to lie near the light cone so that the $J^{(5)}$ translational term is suppressed and displacement proceeds via phase-layer sliding rather than acausal local boosts.
-
-\subsection{On-demand entry energy}
-
-Worst-case on-demand entry ($\Delta\phi_{\max}\approx\pi$) for a $10^6\,\mathrm{kg}$ vessel:
-
-\begin{table}[ht]
-\centering
-\caption{On-demand subspace entry (worst-case $\Delta\phi\simeq\pi$)}
-\label{tab:ondemand}
-\begin{tabular}{@{}lcr@{}}
-\toprule
-Cruise velocity & $\gamma$ & Energy required ($10^6$ kg vessel) \\
-\midrule
-$0.10c$ & 1.005 & $\sim 8\times 10^{11}\,\mathrm{J}\approx\qty{220}{GWh}$ \\
-$0.30c$ & 1.048 & $\sim 7.5\times 10^{11}\,\mathrm{J}\approx\qty{210}{GWh}$ \\
-$0.50c$ & 1.155 & $\sim 6.9\times 10^{11}\,\mathrm{J}\approx\qty{190}{GWh}$ \\
-$0.99c$ & $\sim 7$ & $\sim 3\times 10^{11}\,\mathrm{J}\approx\qty{80}{GWh}$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-These values approach projected compact fusion or antimatter-catalysed limits, making pure on-demand entry technologically challenging.
-
-\subsection{Layer-hopping performance}
-
-Waiting time for phase deficit below threshold $\Delta\phi_{\mathrm{threshold}}$:
-\begin{equation}
-\tau \simeq \frac{\Delta\phi_{\mathrm{threshold}}}{|d\theta/dt|}
-= 3\times 10^9\,\Delta\phi_{\mathrm{threshold}}\,\Bigl(\frac{c}{v}\Bigr)~\mathrm{s}.
-\label{eq:wait}
-\end{equation}
-
-\begin{table}[ht]
-\centering
-\caption{Layer-hopping performance at $v=0.3c$ for a $10^6$ kg vessel}
-\label{tab:layerhop}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Threshold $\Delta\phi$ & Typical wait & Energy required & Power (10-min pulse) & Gain \\
-\midrule
-$\pi$ (on-demand) & 0 & \qty{750}{GWh} & --- & $1\times$ \\
-$10^{-1}$ & $\sim$1 yr & \qty{75}{GWh} & \qty{450}{MW} & $\sim 10^4\times$ \\
-$10^{-2}$ & $\sim$40 days & \qty{7.5}{GWh} & \qty{45}{MW} & $\sim 10^5\times$ \\
-$10^{-3}$ & $\sim$4 days & \qty{750}{MWh} & \qty{4.5}{MW} & $\sim 10^6\times$ \\
-$10^{-4}$ & $\sim$10 hrs & \qty{75}{MWh} & \qty{450}{kW} & $\sim 10^7\times$ \\
-$10^{-5}$ & $\sim$1 hr & \qty{7.5}{MWh} & \qty{45}{kW} & $\sim 10^8\times$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-A threshold $\Delta\phi\approx 10^{-3}$ offers a practical compromise between waiting time and power. For a 10 light-year mission, total energy expenditure drops to 10--100 MWh under the hybrid protocol.
-
-\section{Causality, Horizons, and Effective Superluminal Coasting}
-\label{sec:causality}
-
-\subsection{Unitary motors and local causality}
-
-Theorem~\ref{thm:unitarity} guarantees that every physical transformation is implemented by a unitary motor $M\widetilde{M}=1$. No sandwich product can produce acausal local propagation: the light cone $\eta_{\mu\nu}\lambda^\mu\lambda^\nu=0$ is built into $J^{(5)}$ \eqref{eq:J5}. Photons correspond to full anti-synchronisation ($\phi=\theta$, $\Omega=1$) with vanishing translational contribution in $J^{(5)}$.
-
-\subsection{Effective superluminal displacement}
-
-``Effective superluminal coasting'' means that the \emph{phase-layer displacement rate} of the vessel exceeds $c$ as measured against the ambient $J>0$ reference frame, while:
-\begin{enumerate}[leftmargin=2em]
-  \item local signal velocity remains $\le c$ in the vessel's instantaneous frame;
-  \item information about the hop is carried only on the light channel;
-  \item no closed timelike curves are generated because hops are finite-duration transitions between globally hyperbolic TEGR patches.
-\end{enumerate}
-
-This is analogous to a refractive index change in a medium: phase velocity can exceed $c$ without violating relativity, provided group velocity and information velocity do not.
-
-\subsection{Horizons and quasi-horizons}
-
-PGA--DST excludes true event horizons and central singularities in favour of stratified twist-star interiors~\cite{dual2025}. However, \emph{quasi-horizons}---regions where $\int J\,dr$ rises steeply---can impede exit without supplying sufficient torsion energy. Warp navigation must map local phase gradients to avoid trapping in quasi-horizon shells. This is consistent with the layer-stability analysis below.
-
-\section{Mission Protocol, Stability, and Navigation}
-\label{sec:mission}
-
-\subsection{Hybrid interstellar protocol}
-
-\begin{enumerate}[leftmargin=2em]
-  \item Cruise at $0.2$--$0.5c$ using nuclear or beamed propulsion.
-  \item Monitor local dual phase via a compact THz resonant cavity coupled to dual degrees of freedom.
-  \item When $\Delta\phi<10^{-3}\,\mathrm{rad}$ (every few days to weeks at $0.3c$), apply a low-power, left-handed circularly polarised THz pulse to complete the transition into $J<0$.
-  \item Coast in the repulsive layer for weeks to decades, achieving effective superluminal displacement.
-  \item Exit via complementary pulse (helicity reversal or phase realignment) and repeat, scheduling hops from phase-gradient maps.
-\end{enumerate}
-
-\subsection{Layer stability}
-
-Inside a repulsive layer, small deviations $\delta\theta$ experience restoring forces from $V(\theta)$ in \eqref{eq:hamiltonian}. Characteristic oscillation frequency:
-\begin{equation}
-\omega_{\mathrm{stab}} \approx \sqrt{\frac{k}{m_{\mathrm{eff}}}}.
-\end{equation}
-Active feedback via the same THz cavity damps unwanted excitations. Self-reinforcing mismatch dynamics in $J<0$ regions provide additional stability against external perturbation.
-
-\subsection{Navigation in torsional phase space}
-
-Navigation requires control of entry/exit points and hop direction. We propose auxiliary low-mass probes to map local $\theta_a$ gradients, enabling predictive scheduling analogous to gravitational slingshots but in torsional phase space. Motor factorisation $M=RT$ separates rotational mismatch (layer selection via $R$) from translational coast (via light-like $T$).
-
-\section{Experimental Roadmap and Open Questions}
-\label{sec:roadmap}
-
-\subsection{Near-term laboratory tests}
-
-Before any warp application, the foundational hypothesis---macroscopic dual-phase coherence coupled to EM fields---must be tested:
-\begin{enumerate}[leftmargin=2em]
-  \item \textbf{Table-top gravity engineering.} Superconducting test masses in high-$Q$ THz cavities; monitor $\Delta m/m\gtrsim 10^{-6}$ with helicity-reversal sign change~\cite{dual2025}.
-  \item \textbf{Repulsive-layer generation.} High-intensity circularly polarised THz ($10^{12}$--$10^{15}\,\mathrm{Hz}$) to drive $J<0$ locally; measure repulsive deflection or weight reduction.
-  \item \textbf{Resonance spectroscopy.} Systematic frequency/helicity scans to constrain $\kappa$ and compactification scale $r_{\mathrm{comp}}$.
-\end{enumerate}
-
-\subsection{Astronomical and space-based tests}
-
-\begin{enumerate}[leftmargin=2em]
-  \item Precision torsion balances or atom interferometers to detect cosmic phase drift \eqref{eq:drift}.
-  \item Satellite baselines to measure large-scale dual-phase gradients across the solar system.
-  \item Correlation of repulsive-layer signatures with galactic-scale $J<0$ boundaries in rotation-curve data~\cite{dual2025}.
-\end{enumerate}
-
-\subsection{Key open questions}
-
-\begin{itemize}[leftmargin=2em]
-  \item What is the precise coupling $\kappa$ between EM fields and dual rotors?
-  \item What is the decoherence time for macroscopic dual-phase coherence?
-  \item Can collective $N\sim 10^{32}$ baryon locking be maintained during a hop pulse?
-  \item How do quasi-horizon shells interact with repeated layer transitions?
-\end{itemize}
-
-\section{Discussion and Conclusions}
+\section{Conclusions}
 \label{sec:conclusions}
 
-We have upgraded the dual spacetime warp propulsion hypothesis to the PGA--DST framework. The central claims are:
+The parent's sentence on a transient superluminal phase velocity remains the aim, and it remains unproved. What the theory has settled is the room around it. The admissible cone has a known image in the \((J,M)\)-plane, three-lobed, with neutrality capped at five sixths of the mass ceiling and with repulsion available at the ceiling itself. Cancelling \(J\) by dual excitation purchases unsigned mass rather than removing it, and a neutral state past \(3\pi^2/16\) has to be held. Vanishing stiffness is not the vacuum and not free fall. The null rotation keeps a lightlike displacement on the null line \(e_0-e_3\), as an isometry, with no position operator and no phase velocity. A circular wave lowers the mean of \(J\) by at most \(\pi^2/32\), independently of helicity, on a cycle that remains in the cone.
 
-\begin{enumerate}[leftmargin=2em]
-  \item Warp is resonance tuning of collective dual rotors, not Alcubierre metric engineering.
-  \item Repulsive layers ($J<0$) provide the operational medium for effective superluminal coasting.
-  \item THz circularly polarised driving with helicity $\sigma=-1$ is the proposed entry mechanism.
-  \item Layer-hopping exploits cosmic phase drift to reduce entry energy by 4--7 orders of magnitude relative to on-demand entry.
-  \item Motor unitarity $M\widetilde{M}=1$ and the light-cone structure of $J^{(5)}$ preserve local causality.
-\end{enumerate}
+Warp, if it becomes a theorem, will be a forced trajectory that changes \(J\) and stays admissible, and then a phase velocity of a massive configuration on that trajectory, above the null speed on a short interval, with every signal still on the null line. No horizon, no causal shortcut, and no continuum bubble. Those two definitions are not yet written. The sentence in the parent theory points at them. It does not discharge them.
 
-All quantitative estimates inherit the semiclassical model \eqref{eq:energy} and remain \emph{hypothetical} until macroscopic dual-phase coherence is experimentally confirmed. Failure of table-top tests would constrain $\kappa$ and $r_{\mathrm{comp}}$ without falsifying the algebraic PGA--DST structure, which independently recovers GR via TEGR. Success at laboratory scales would open a path toward engineering repulsive layers and, in principle, interstellar layer-hopping.
+\begin{thebibliography}{9}
 
-\begin{thebibliography}{99}
+\bibitem{dst-main}
+Anonymous,
+``Double Spacetime Theory: Gravity as Torsion between Usual and Dual Spacetime'' (2025).
+\href{https://github.com/hypernumbernet/double-spacetime-doc/blob/main/double-spacetime-theory.pdf}{%
+\nolinkurl{https://github.com/hypernumbernet/double-spacetime-doc/blob/main/}\\%
+\nolinkurl{double-spacetime-theory.pdf}}.
+
+\bibitem{dst-pga}
+Anonymous,
+``Double Spacetime in Projective Geometric Algebra: Duality, Null Translations, and Motors'' (2026).
+\href{https://github.com/hypernumbernet/double-spacetime-doc/blob/main/dst-pga.pdf}{%
+\nolinkurl{https://github.com/hypernumbernet/double-spacetime-doc/blob/main/}\\%
+\nolinkurl{dst-pga.pdf}}.
 
 \bibitem{alcubierre1994}
 M.~Alcubierre,
 ``The warp drive: hyper-fast travel within general relativity,''
-\emph{Classical and Quantum Gravity} \textbf{11}, L73 (1994).
-
-\bibitem{ford2000}
-L.~H.~Ford and T.~A.~Roman,
-``Negative energy, wormholes and warp drive,''
-\emph{Scientific American} \textbf{281}, 46 (1999);
-see also arXiv:gr-qc/0001073.
-
-\bibitem{dual2025}
-Anonymous,
-``Gravity as Torsion between Dual Spacetime: A Biquaternionic Reformulation of General Relativity,''
-December 2025 (in preparation).
-
-\bibitem{pga2025}
-Anonymous,
-``\(G(3,1,1)\) Extension of Double Spacetime Torsional Mismatch: 10-Dimensional Generator Structure and Plane-Based Bracket Products,''
-2025.
-
-\bibitem{tegr}
-S.~Bahamonde \emph{et al.},
-``Teleparallel Gravity: A Review,''
-arXiv:2106.13757 (2021).
-
-\bibitem{Gunn2017}
-C.~Gunn,
-``Geometric Algebra for Computer Graphics,''
-Springer (2017).
-
-\bibitem{Lengyel2024}
-V.~Lengyel,
-``Projective Geometric Algebra,''
-BCS (2024).
-
-\bibitem{Selig2005}
-J.~M.~Selig,
-``Geometric Fundamentals of Robotics,''
-2nd ed., Springer (2005).
-
-\bibitem{DoranLasenby2003}
-C.~Doran and A.~Lasenby,
-``Geometric Algebra for Physicists,''
-Cambridge University Press (2003).
+\textit{Classical and Quantum Gravity} \textbf{11}, L73 (1994).
 
 \end{thebibliography}
 
