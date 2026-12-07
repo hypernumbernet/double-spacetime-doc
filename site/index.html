@@ -31,7 +31,6 @@
       <a href="layers.html#electron"><span class="en">Layers</span><span class="ja">層</span></a>
       <a href="quantum-gravity.html"><span class="en">QG</span><span class="ja">量子重力</span></a>
       <a href="renormalization.html#renormalization"><span class="en">Renorm.</span><span class="ja">繰り込み</span></a>
-      <a href="numbers.html"><span class="en">Numbers</span><span class="ja">数論</span></a>
       <a href="lean.html"><span class="en">Lean</span><span class="ja">Lean</span></a>
     </nav>
     <button id="lang" class="toggle" type="button" aria-label="Switch language / 言語切替">
@@ -214,7 +213,7 @@
 
     <section class="toc-section" id="contents">
       <h2><span class="en">Table of contents</span><span class="ja">目次</span></h2>
-      <p class="lead path-lead"><span class="en"><b>How to read.</b> New here? Start with chapters&nbsp;1 and&nbsp;2 for the core idea, then chapters&nbsp;3 and&nbsp;4. If atoms and quantum physics interest you, jump to chapters&nbsp;5, 9, and&nbsp;10; for mathematics and verification, chapters&nbsp;11–13. You may begin anywhere. Each entry below has a one-line description.</span><span class="ja"><b>読み方の目安。</b>はじめての方は、第&nbsp;1&nbsp;章と第&nbsp;2&nbsp;章で二重時空理論の骨組みをつかみ、第&nbsp;3&nbsp;章・第&nbsp;4&nbsp;章へ進むのがおすすめです。原子や量子に関心があれば第&nbsp;5&nbsp;章・第&nbsp;9&nbsp;章・第&nbsp;10&nbsp;章へ、数学や検証に関心があれば第&nbsp;11〜13&nbsp;章へ、途中から読んでもかまいません。各章の内容は、一覧の短い説明をご覧ください。</span></p>
+      <p class="lead path-lead"><span class="en"><b>How to read.</b> New here? Start with chapters&nbsp;1 and&nbsp;2 for the core idea, then chapters&nbsp;3 and&nbsp;4. If atoms and quantum physics interest you, jump to chapters&nbsp;5, 9, and&nbsp;10; for the machine-checked formalisation, chapter&nbsp;11. You may begin anywhere. Each entry below has a one-line description.</span><span class="ja"><b>読み方の目安。</b>はじめての方は、第&nbsp;1&nbsp;章と第&nbsp;2&nbsp;章で二重時空理論の骨組みをつかみ、第&nbsp;3&nbsp;章・第&nbsp;4&nbsp;章へ進むのがおすすめです。原子や量子に関心があれば第&nbsp;5&nbsp;章・第&nbsp;9&nbsp;章・第&nbsp;10&nbsp;章へ、機械検証に関心があれば第&nbsp;11&nbsp;章へ、途中から読んでもかまいません。各章の内容は、一覧の短い説明をご覧ください。</span></p>
 
       <h3 class="toc-part"><span class="en">Motivation and geometry</span><span class="ja">動機と幾何の土台</span></h3>
       <ol class="toc-list" start="1">
@@ -269,16 +268,10 @@
         </li>
       </ol>
 
-      <h3 class="toc-part"><span class="en">Number theory, cone logic, and verification</span><span class="ja">数論、錐上の論理、検証</span></h3>
+      <h3 class="toc-part"><span class="en">Verification</span><span class="ja">検証</span></h3>
       <ol class="toc-list" start="11">
-        <li><a href="numbers.html#numbers"><span class="en"><span class="ch-num">11.</span> Number theory: equations as geometry</span><span class="ja"><span class="ch-num">11.</span> 数論：方程式を幾何に変える</span></a>
-          <p class="toc-desc"><span class="en">Prime gaps and Collatz in the same cone picture; classical problems remain open.</span><span class="ja">素数ギャップやコラッツを同じ錐の見取り図に；古典問題は未解決。</span></p>
-        </li>
-        <li><a href="logic.html#logic"><span class="en"><span class="ch-num">12.</span> Four-valued logic (D4L)</span><span class="ja"><span class="ch-num">12.</span> 4値論理（D4L）</span></a>
-          <p class="toc-desc"><span class="en">Cone readout J_norm; walls; non-explosion of contradiction.</span><span class="ja">J_norm の読み取り；壁；矛盾の非爆発。</span></p>
-        </li>
-        <li><a href="lean.html#lean"><span class="en"><span class="ch-num">13.</span> Checked by a machine</span><span class="ja"><span class="ch-num">13.</span> 機械による検証</span></a>
-          <p class="toc-desc"><span class="en">Proof assistant; programme layers; residuals; further reading in the repository.</span><span class="ja">証明支援；取り組みの層；残差；リポジトリの「さらに読む」。</span></p>
+        <li><a href="lean.html#lean"><span class="en"><span class="ch-num">11.</span> Checked by a machine</span><span class="ja"><span class="ch-num">11.</span> 機械による検証</span></a>
+          <p class="toc-desc"><span class="en">Proof assistant for the algebra, signed time, torsion stars, channels, and the quantum sector; further reading in the repository.</span><span class="ja">代数、符号付き時間、ねじれ星、チャンネル、量子セクターの証明支援；リポジトリの「さらに読む」。</span></p>
         </li>
       </ol>
     </section>
@@ -296,11 +289,11 @@
       var map = {
         top: 'index.html', why: 'index.html', two: 'overview.html', 'shared-terms': 'overview.html', gravity: 'gravity.html', 'schwarzschild-exterior': 'gravity.html', 'lean-coords': 'gravity.html', 'teleparallel-vs-mismatch': 'gravity.html', 'invisible-frame-turns': 'gravity.html', 'interior-clocks': 'gravity.html', 'perihelion-advance': 'gravity.html', 'weak-field': 'gravity.html',
         ceiling: 'admissible.html', superposition: 'admissible.html', 'surrounding-matter': 'admissible.html', 'ceiling-overflow': 'admissible.html', 'resting-heavy': 'admissible.html', 'mass-ratio': 'admissible.html', 'cone-regimes': 'admissible.html', electron: 'layers.html', strong: 'layers.html',
-        'two-lengths': 'layers.html', rutherford: 'layers.html', neutron: 'layers.html', shells: 'layers.html', 'standing-atom-size': 'layers.html', 'two-electrons-three-sphere': 'layers.html', 'shell-radius': 'layers.html', 'three-returns': 'layers.html', 'collision-glow': 'layers.html', 'h-alpha': 'layers.html', 'spectral-lines': 'layers.html', coldfusion: 'layers.html',
+        'two-lengths': 'layers.html', rutherford: 'layers.html', neutron: 'layers.html', shells: 'layers.html', 'standing-atom-size': 'layers.html', 'two-electrons-three-sphere': 'layers.html', 'shell-radius': 'layers.html', 'three-returns': 'layers.html', 'collision-glow': 'layers.html', 'h-alpha': 'layers.html', 'spectral-lines': 'layers.html',
         antiparticle: 'antiparticle.html', mirror: 'antiparticle.html', physics: 'transport.html', transport: 'transport.html', 'gravity-direction': 'transport.html', 'relational-position': 'transport.html', 'map-far-point-and-light': 'transport.html', 'moving-twist': 'transport.html', 'static-twist-heights': 'transport.html', 'mirror-parallel': 'transport.html', control: 'control.html',
         'shield-ceiling': 'control.html', 'holding-shield': 'control.html', 'hold-price': 'control.html',
         'circular-hold': 'control.html', 'one-scale': 'control.html', 'field-control': 'control.html', 'mismatch-split': 'control.html', 'thermal-blackbody': 'control.html',
-        rotation: 'rotation.html', 'flat-map-twist': 'rotation.html', renormalization: 'renormalization.html', 'why-infinities': 'renormalization.html', 'traditional-renormalization': 'renormalization.html', 'wilson-rg': 'renormalization.html', 'renormalization-comparison': 'renormalization.html', 'dst-discreteness': 'renormalization.html', 'step-tames-wall': 'renormalization.html', numbers: 'numbers.html', 'quantum-gravity': 'quantum-gravity.html', 'graviton-step': 'quantum-gravity.html', logic: 'logic.html', 'light-cone-filter': 'quantum-gravity.html', 'chiral-dirac-current': 'quantum-gravity.html', 'turn-then-move': 'quantum-gravity.html',
+        rotation: 'rotation.html', 'flat-map-twist': 'rotation.html', renormalization: 'renormalization.html', 'why-infinities': 'renormalization.html', 'traditional-renormalization': 'renormalization.html', 'wilson-rg': 'renormalization.html', 'renormalization-comparison': 'renormalization.html', 'dst-discreteness': 'renormalization.html', 'step-tames-wall': 'renormalization.html', 'quantum-gravity': 'quantum-gravity.html', 'graviton-step': 'quantum-gravity.html', 'light-cone-filter': 'quantum-gravity.html', 'chiral-dirac-current': 'quantum-gravity.html', 'turn-then-move': 'quantum-gravity.html',
         lean: 'lean.html', read: 'lean.html#read'
       };
       var h = (location.hash || '').replace(/^#/, '');
