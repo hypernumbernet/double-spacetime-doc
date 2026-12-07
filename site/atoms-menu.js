@@ -1,6 +1,5 @@
 (function () {
   var items = [
-    { file: 'index.html', en: 'Series', ja: 'シリーズ' },
     { file: 'hydrogen.html', z: 'H', en: 'Hydrogen', ja: '水素' },
     { file: 'helium.html', z: 'He', en: 'Helium', ja: 'ヘリウム' },
     { file: 'lithium.html', z: 'Li', en: 'Lithium', ja: 'リチウム' },
@@ -28,19 +27,18 @@
   var inside = inAtomsDir();
   var prefix = inside ? '' : 'atoms/';
   var here = currentFile();
-  var pinned = false;
   var hoverTimer = 0;
   var hoverable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  var btn = document.createElement('button');
-  btn.type = 'button';
+  var btn = document.createElement('a');
   btn.className = 'atom-toggle';
   btn.id = 'atom-toggle';
+  btn.href = prefix + 'index.html';
   btn.setAttribute('aria-expanded', 'false');
   btn.setAttribute('aria-haspopup', 'true');
   btn.setAttribute('aria-controls', 'atom-panel');
   btn.innerHTML = '<span class="en">Atoms</span><span class="ja">原子</span>';
-  if (inside) btn.setAttribute('aria-current', 'page');
+  if (inside) btn.setAttribute('aria-current', here === 'index.html' ? 'page' : 'true');
 
   var panel = document.createElement('div');
   panel.className = 'atom-panel';
@@ -102,21 +100,9 @@
     btn.setAttribute('aria-expanded', 'false');
   }
 
-  btn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    if (panel.classList.contains('is-open') && pinned) {
-      pinned = false;
-      close();
-      return;
-    }
-    pinned = true;
-    open(false);
-  });
-
   btn.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      pinned = true;
       open(true);
     }
   });
@@ -142,14 +128,12 @@
 
   document.addEventListener('click', function (e) {
     if (menu.contains(e.target) || panel.contains(e.target)) return;
-    pinned = false;
     close();
   });
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (!panel.classList.contains('is-open')) return;
-    pinned = false;
     close();
     btn.focus();
   });
@@ -161,9 +145,7 @@
     });
     menu.addEventListener('mouseleave', function () {
       clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(function () {
-        if (!pinned) close();
-      }, 220);
+      hoverTimer = setTimeout(close, 220);
     });
     panel.addEventListener('mouseenter', function () {
       clearTimeout(hoverTimer);
@@ -171,9 +153,7 @@
     });
     panel.addEventListener('mouseleave', function () {
       clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(function () {
-        if (!pinned) close();
-      }, 220);
+      hoverTimer = setTimeout(close, 220);
     });
   }
 
