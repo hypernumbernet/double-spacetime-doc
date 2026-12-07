@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lean verification · DST · Lean 検証 · DST</title>
-<meta name="description" content="A plain-language introduction to Double Spacetime Theory (DST) and its Lean 4 formalisation. 二重時空理論（DST）とその Lean 4 による形式化を一般向けに紹介します。">
+<meta name="description" content="The Lean 4 formalisation of Double Spacetime Theory, and where to read the papers. 二重時空理論の Lean 4 形式化と、論文の所在。">
 <meta name="theme-color" content="#0b0d14">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Double Spacetime Theory · 二重時空理論">
-<meta property="og:description" content="Gravity as the twist between two spacetimes carried by each particle. 重力は、粒子が運ぶ二つの時空の間のねじれ。">
+<meta property="og:description" content="Machine-checked algebra, signed time, and the quantum sector. 機械が検査した代数、符号付き時間、量子セクター。">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary">
@@ -22,42 +22,64 @@
     <a href="index.html"><span class="en">Contents</span><span class="ja">目次</span></a>
     <a href="overview.html#two"><span class="en">Overview</span><span class="ja">概観</span></a>
     <a href="gravity.html#gravity"><span class="en">Gravity</span><span class="ja">重力</span></a>
-    <a href="admissible.html#ceiling"><span class="en">Cone</span><span class="ja">錐</span></a>
+    <a href="layers.html#nuclear"><span class="en">Nucleus</span><span class="ja">核</span></a>
+    <a href="electron.html#shells"><span class="en">Shells</span><span class="ja">電子殻</span></a>
+    <a href="galactic.html#galactic"><span class="en">Galaxies</span><span class="ja">銀河</span></a>
+    <a href="cosmos.html#cosmos"><span class="en">Cosmos</span><span class="ja">宇宙</span></a>
     <a href="transport.html#transport"><span class="en">S³</span><span class="ja">三次元球面</span></a>
-    <a href="layers.html#electron"><span class="en">Layers</span><span class="ja">層</span></a>
-    <a href="quantum-gravity.html#quantum-gravity"><span class="en">QG</span><span class="ja">量子重力</span></a>
-    <a href="renormalization.html#renormalization"><span class="en">Renorm</span><span class="ja">繰り込み</span></a>
-    <a href="lean.html#lean"><span class="en">Lean</span><span class="ja">Lean</span></a>
+    <a href="quantum-gravity.html#quantum"><span class="en">Quantum</span><span class="ja">量子</span></a>
+    <a href="lean.html#lean" aria-current="page"><span class="en">Lean</span><span class="ja">Lean</span></a>
   </nav>
   <button id="lang" class="toggle" type="button" aria-label="Switch language / 言語切替">
     <span class="opt" data-v="en">EN</span><span class="opt" data-v="ja">日本語</span>
   </button>
 </header>
 <nav class="pager" aria-label="Page navigation / ページ移動">
-<a class="prev" href="renormalization.html"><span class="en">← Previous</span><span class="ja">← 前へ</span></a>
+<a class="prev" href="quantum-gravity.html"><span class="en">← Previous</span><span class="ja">← 前へ</span></a>
 <a class="contents" href="index.html"><span class="en">Contents</span><span class="ja">目次</span></a>
-</nav><main id="top">
+</nav>
+<main id="top">
 <section id="lean">
-  <h2><span class="en">11. Checked by a machine</span><span class="ja">11. 機械による検証</span></h2>
-  <p><span class="en">The mathematics is written in <b>Lean 4</b>, a proof assistant that checks every step. The formalisation covers the biquaternion algebra and the dual map, signed time and the hyperbolic constitutive law, torsion stars, the nuclear and electric channels, the compact dual three-sphere, the Faraday bivector, and the quantum sector: dual spinors, entanglement, and the Dirac equation.</span><span class="ja">数学は、すべての推論を検査する証明支援系 <b>Lean 4</b> で書かれています。形式化が覆うのは、双四元数代数と双対写像、符号付き時間と双曲構成則、ねじれ星、核と電気のチャンネル、コンパクトな双対三次元球面、ファラデー・バイベクトル、そして量子セクター（双対スピノル、もつれ、ディラック方程式）です。</span></p>
-  <p><span class="en">Constants such as Newton's <i>G</i>, the fine-structure constant, and the galactic acceleration scale <i>a</i><sub>0</sub> are observational inputs. The formalisation records them as inputs; it does not derive them from the algebra. Where a paper and the Lean code differ, the Lean code is the reference.</span><span class="ja">ニュートンの <i>G</i>、微細構造定数、銀河の加速度スケール <i>a</i><sub>0</sub> などは、観測から与える入力です。形式化はこれらを入力として記録し、代数から導き出すことはしません。論文と Lean のコードが異なる場合は、Lean のコードが基準です。</span></p>
+  <h2><span class="en">9. Checked by a machine</span><span class="ja">9. 機械による検証</span></h2>
+  <p><span class="en">The mathematics is written in <b>Lean 4</b>, a proof assistant that checks every step. Where a paper and the Lean code differ, the Lean code is the reference. Constants such as Newton’s <i>G</i>, the fine-structure constant, a nuclear reversal length, and the galactic acceleration <i>a</i><sub>0</sub> are recorded as inputs. The formalisation does not derive their laboratory values.</span><span class="ja">数学は、すべての推論を検査する証明支援系 <b>Lean 4</b> で書かれています。論文と Lean のコードが異なる場合は、Lean のコードが基準です。ニュートンの <i>G</i>、微細構造定数、核の反転尺度、銀河の加速度 <i>a</i><sub>0</sub> は入力として記録されます。形式化は、実験室でのそれらの数値を導きません。</span></p>
+  <div class="cards">
+    <div class="card"><h3><span class="en">Algebra</span><span class="ja">代数</span></h3><p><span class="en">Biquaternions, the isomorphism with Cl(3,1), the dual map, and the null extension G(3,1,1).</span><span class="ja">双四元数、Cl(3,1) との同型、双対写像、ヌル方向を足した G(3,1,1)。</span></p></div>
+    <div class="card"><h3><span class="en">Kinematics</span><span class="ja">運動学</span></h3><p><span class="en">Rotors, the sandwich product, the effective Lorentz factor, and the three-sphere log map with the intermediate-axis flip.</span><span class="ja">ローター、サンドイッチ積、有効ローレンツ因子、中間軸反転を含む三次元球面の対数図。</span></p></div>
+    <div class="card"><h3><span class="en">Gravity</span><span class="ja">重力</span></h3><p><span class="en">The signed rest-frame factor, the rejection of a conformal reading, the mass shell, the constitutive law, light bending and delay, clocks, negative-time layers, torsion stars, nuclear and electric channels, the galactic curve, and the ledger of what a scalar angle does not fix.</span><span class="ja">符号付きの静止場因子、共形な読みの拒否、質量殻、構成則、光の屈曲と遅延、時計、負の時間の層、ねじれ星、核と電気のチャンネル、銀河の曲線、スカラー角が定めないものの台帳。</span></p></div>
+    <div class="card"><h3><span class="en">Electromagnetism and quantum</span><span class="ja">電磁気と量子</span></h3><p><span class="en">The Faraday bivector and the circular-wave boundary; SU(2) spinors, the future-cone filter, entanglement and Bell correlations, the Dirac factorization.</span><span class="ja">ファラデー・バイベクトルと円偏光の境界、SU(2) スピノル、未来円錐のフィルタ、もつれとベル相関、ディラックの因数分解。</span></p></div>
+    <div class="card"><h3><span class="en">Discrete dual angle</span><span class="ja">離散な双対角</span></h3><p><span class="en">A Dirichlet kernel, a finite Fourier transform, and the lattice that skips every null tick.</span><span class="ja">ディリクレ核、有限フーリエ変換、ヌルな刻みをすべて飛ばす格子。</span></p></div>
+  </div>
 </section>
 <section id="read">
   <h2><span class="en">Read further</span><span class="ja">さらに読む</span></h2>
+  <p><span class="en">The repository holds the English and Japanese papers. The pages of this site are a guide. The PDFs are the statements.</span><span class="ja">リポジトリには英語と日本語の論文があります。このサイトの各ページは案内です。陳述は PDF にあります。</span></p>
   <ul class="links">
     <li><a href="https://github.com/hypernumbernet/double-spacetime-theory"><span class="en">Repository and README</span><span class="ja">リポジトリと README</span></a></li>
-    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf"><span class="en">Main paper: Double Spacetime Theory — Gravity as Torsion between Usual and Dual Spacetime (PDF)</span><span class="ja">主論文：二重時空理論 — 通常時空と双対時空の間のねじれとしての重力（英語PDF）</span></a></li>
-    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/double-spacetime-theory-ja.pdf"><span class="en">Japanese edition of the main paper (PDF)</span><span class="ja">主論文 日本語版（PDF）</span></a></li>
-    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf"><span class="en">Quantum gravity paper (Dirac equation and antiparticles) (PDF)</span><span class="ja">量子重力の論文（ディラック方程式と反粒子）（英語PDF）</span></a></li>
-    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-quantum-gravity-ja.pdf"><span class="en">Japanese edition of the quantum gravity paper (PDF)</span><span class="ja">量子重力の論文 日本語版（PDF）</span></a></li>
-    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/tree/main/papers"><span class="en">All papers (English and Japanese)</span><span class="ja">全論文（英語・日本語）</span></a></li>
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf"><span class="en">Main paper (English PDF)</span><span class="ja">主論文（英語 PDF）</span></a> · <a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/double-spacetime-theory-ja.pdf"><span class="en">Japanese</span><span class="ja">日本語</span></a></li>
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf"><span class="en">Electron shells (English PDF)</span><span class="ja">電子殻（英語 PDF）</span></a> · <a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-electron-shell-ja.pdf"><span class="en">Japanese</span><span class="ja">日本語</span></a></li>
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-galactic-rotation.pdf"><span class="en">Galactic rotation (English PDF)</span><span class="ja">銀河回転（英語 PDF）</span></a> · <a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-galactic-rotation-ja.pdf"><span class="en">Japanese</span><span class="ja">日本語</span></a></li>
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-cosmological-repulsion.pdf"><span class="en">Cosmological repulsion (English PDF)</span><span class="ja">宇宙論的斥力（英語 PDF）</span></a> · <a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-cosmological-repulsion-ja.pdf"><span class="en">Japanese</span><span class="ja">日本語</span></a></li>
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf"><span class="en">Quantum sector (English PDF)</span><span class="ja">量子セクター（英語 PDF）</span></a> · <a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/japanese/dst-quantum-gravity-ja.pdf"><span class="en">Japanese</span><span class="ja">日本語</span></a></li>
+  </ul>
+  <h3 class="sub"><span class="en">Elements, hydrogen through oxygen</span><span class="ja">元素、水素から酸素まで</span></h3>
+  <p><span class="en">These papers apply the electric channel element by element. This site does not summarize each one. Oxygen has an English PDF only.</span><span class="ja">これらの論文は、電気チャンネルを元素ごとに適用します。このサイトは一つずつを要約しません。酸素は英語の PDF だけです。</span></p>
+  <ul class="links">
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-001hydrogen.pdf"><span class="en">Hydrogen</span><span class="ja">水素</span></a> · <a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/japanese/dst-001hydrogen-ja.pdf"><span class="en">Japanese</span><span class="ja">日本語</span></a></li>
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-002helium.pdf"><span class="en">Helium</span><span class="ja">ヘリウム</span></a> · <a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/japanese/dst-002helium-ja.pdf"><span class="en">Japanese</span><span class="ja">日本語</span></a></li>
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-003lithium.pdf"><span class="en">Lithium</span><span class="ja">リチウム</span></a> · <a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/japanese/dst-003lithium-ja.pdf"><span class="en">Japanese</span><span class="ja">日本語</span></a></li>
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-004beryllium.pdf"><span class="en">Beryllium</span><span class="ja">ベリリウム</span></a> · <a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/japanese/dst-004beryllium-ja.pdf"><span class="en">Japanese</span><span class="ja">日本語</span></a></li>
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-005boron.pdf"><span class="en">Boron</span><span class="ja">ホウ素</span></a> · <a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/japanese/dst-005boron-ja.pdf"><span class="en">Japanese</span><span class="ja">日本語</span></a></li>
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-006carbon.pdf"><span class="en">Carbon</span><span class="ja">炭素</span></a> · <a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/japanese/dst-006carbon-ja.pdf"><span class="en">Japanese</span><span class="ja">日本語</span></a></li>
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-007nitrogen.pdf"><span class="en">Nitrogen</span><span class="ja">窒素</span></a> · <a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/japanese/dst-007nitrogen-ja.pdf"><span class="en">Japanese</span><span class="ja">日本語</span></a></li>
+    <li><a href="https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/atoms/dst-008oxygen.pdf"><span class="en">Oxygen (English PDF)</span><span class="ja">酸素（英語 PDF）</span></a></li>
   </ul>
 </section>
 </main>
 <nav class="pager" aria-label="Page navigation / ページ移動">
-<a class="prev" href="renormalization.html"><span class="en">← Previous</span><span class="ja">← 前へ</span></a>
+<a class="prev" href="quantum-gravity.html"><span class="en">← Previous</span><span class="ja">← 前へ</span></a>
 <a class="contents" href="index.html"><span class="en">Contents</span><span class="ja">目次</span></a>
-</nav><footer><span class="en">An introduction for general readers. The papers and Lean sources are authoritative.</span><span class="ja">一般読者向けの紹介ページです。正確な内容は論文と Lean のソースを参照してください。</span></footer>
+</nav>
+<footer><span class="en">An introduction for general readers. The papers and Lean sources are authoritative.</span><span class="ja">一般読者向けの紹介ページです。正確な内容は論文と Lean のソースを参照してください。</span></footer>
 <script src="lang.js"></script>
 </body>
 </html>
