@@ -1,5 +1,6 @@
 (function () {
   var items = [
+    { file: 'charge-length.html', z: 'ℓ', en: 'Charge length', ja: '電荷時空長', feature: true },
     { file: 'hydrogen.html', z: 'H', en: 'Hydrogen', ja: '水素' },
     { file: 'helium.html', z: 'He', en: 'Helium', ja: 'ヘリウム' },
     { file: 'lithium.html', z: 'Li', en: 'Lithium', ja: 'リチウム' },
@@ -62,6 +63,7 @@
     ja.textContent = item.ja;
     a.appendChild(en);
     a.appendChild(ja);
+    if (item.feature) a.classList.add('feature');
     if (inside && here === item.file) a.setAttribute('aria-current', 'page');
     panel.appendChild(a);
   });
