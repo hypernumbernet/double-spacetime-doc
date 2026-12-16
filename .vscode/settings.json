@@ -7,7 +7,8 @@
     "**/*.fls": true,
     "**/*.fdb_latexmk": true,
     "**/*.synctex.gz": true,
-    "**/*.synctex(busy)": true
+    "**/*.synctex(busy)": true,
+    "japanese-papers/work": true
   },
   "latex-workshop.latex.recipe.default": "latexmk (latexmkrc)"
 }
