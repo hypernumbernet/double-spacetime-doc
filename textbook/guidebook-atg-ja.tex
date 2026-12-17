@@ -1,0 +1,527 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm, top=2.4cm, bottom=2.4cm, headheight=23pt]{geometry}
+\usepackage{fontspec}
+\usepackage[japanese, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{japanese}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont[japanese]{rm}[AutoFakeSlant=0.2]{Noto Sans CJK JP}
+
+\usepackage[table]{xcolor}
+\definecolor{primary}{RGB}{24, 68, 102}
+\definecolor{accent}{RGB}{38, 118, 134}
+\definecolor{tint}{RGB}{242, 247, 250}
+\definecolor{warmtint}{RGB}{253, 249, 241}
+\definecolor{warmborder}{RGB}{194, 142, 68}
+\definecolor{ink}{RGB}{38, 45, 54}
+\definecolor{subtle}{RGB}{100, 114, 128}
+\definecolor{rowalt}{RGB}{247, 250, 252}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true, linkcolor=accent, urlcolor=accent]{hyperref}
+
+% パンフレット風の余裕のある行間と段落間隔
+\setstretch{1.38}
+\setlength{\parskip}{0.75em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.35}
+
+% 箇条書きのスタイル
+\setlist[itemize]{label=\textcolor{accent}{\textbullet}, leftmargin=1.6em, itemsep=0.45em, topsep=0.4em}
+\setlist[enumerate]{label=\textcolor{primary}{\textbf{\arabic*.}}, leftmargin=1.8em, itemsep=0.45em, topsep=0.4em}
+
+% 見出しの装飾
+\titleformat{\section}
+  {\Large\bfseries\color{primary}}
+  {\colorbox{primary}{\textcolor{white}{\,\thesection\,}}\hspace{0.5em}}
+  {0pt}
+  {}
+  [\vspace{3pt}\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{1.6em}{0.9em}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{accent}}
+  {\thesubsection\hspace{0.5em}}
+  {0pt}
+  {}
+\titlespacing*{\subsection}{0pt}{1.2em}{0.5em}
+
+% ヘッダー・フッター
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{subtle}数論的テンソル幾何学（算術テンソル幾何学）のやさしい解説}
+\fancyfoot[C]{\small\color{subtle}--- \thepage\ ---}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent!40}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+
+% パンフレット風タイトルバナー
+\begin{tcolorbox}[
+  colback=primary,
+  colframe=primary,
+  arc=5pt,
+  boxrule=1pt,
+  left=16pt,
+  right=16pt,
+  top=16pt,
+  bottom=16pt
+]
+  {\LARGE\bfseries\color{white} 数論的テンソル幾何学（算術テンソル幾何学）のやさしい解説}\\[0.6em]
+  {\large\color{tint} --- 漸近スペクトルから平面スペクトル汎関数、そして数論への飛躍 ---}
+\end{tcolorbox}
+
+\vspace{0.5em}
+
+\section{はじめに：全体の見取り図}
+
+\textbf{数論的テンソル幾何学（算術テンソル幾何学 / Arithmetic Tensor Geometry）}は、2026年11月〜12月にOpenAIが公開した一連のプレプリント（中核論文『\textit{Euclidean geometry in the asymptotic spectrum of tensors}』および『\textit{Arithmetic tensor geometry}』）で提案された新しい数学の枠組みです。一言でいうと、\textbf{\color{primary}「多次元のデータ（テンソル）の複雑さを『図形の長さ』で測る物差しを作り、それを整数や素数の難問（数論）を解く武器へと発展させた理論」}といえます。なお、2026年12月時点では査読前のプレプリントであり、拡張リーマン予想やabc予想、シャヌエル予想などへの応用が本当に成り立つかは数学界で検証が進められています。
+
+この理論は、大学1年生で学ぶ線形代数や微分積分の考え方を自然に押し広げたものです。まずは、見慣れた「行列の世界」と、これから見ていく「数論的テンソル幾何学の世界」がどう対応しているのかを確認しておきましょう。
+
+\begin{tcolorbox}[
+  colback=white,
+  colframe=accent!60,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=6pt,
+  right=6pt,
+  top=6pt,
+  bottom=6pt
+]
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\rowcolor{primary}
+\textcolor{white}{\textbf{大学1年の線形代数（2次元・行列の世界）}} & \textcolor{white}{\textbf{数論的テンソル幾何学（3次元以上・テンソルの世界）}} \\
+\textbf{行列のランク（$\mathrm{rank}$）}：行列の複雑さを測る唯一の物差し & \textbf{スペクトル点 $\varphi$}：テンソルの大きさを測る理想的な物差し（複数存在） \\
+\rowcolor{rowalt}
+\textbf{ランクの対数 $\log_2(\mathrm{rank})$}：ランクを情報量（ビット）に換算したもの & \textbf{平面スペクトル汎関数 $H, P$}：図形の距離と結びつけた「情報コスト」 \\
+\textbf{行列式 $\det Z \not\equiv 0 \pmod{2^q}$}：少し崩してもランクが落ちない保証 & \textbf{定理 1.1 における $P(Z)$ の下界}：2種類の誤差を混ぜてもコストが壊れない保証 \\
+\rowcolor{rowalt}
+\textbf{通常の絶対値（フロベニウスノルム）}：普通の意味での大きさ・ズレ & \textbf{アルキメデス的誤差 $L$ ＋ 非アルキメデス的誤差 $G$}：2つの意味の「小ささ」 \\
+\end{tabularx}
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+  colback=tint,
+  colframe=accent,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=12pt,
+  right=12pt,
+  top=8pt,
+  bottom=8pt
+]
+ここからは、\textbf{\color{primary}①テンソルの物差し（漸近スペクトル）$\to$ ②図形を使った具体的なコスト計算（平面スペクトル汎関数）$\to$ ③なぜ $\log_2$ を使うのか $\to$ ④数論への応用}という4つのステップに分けて、仕組みを丁寧に紐解いていきます。
+\end{tcolorbox}
+
+\section{第1ステップ：テンソルの大きさを測る「理想の物差し」（漸近スペクトル）}
+
+行列は「縦・横」の2方向に数字が並んだ表ですが、\textbf{テンソル}はそれを「縦・横・奥行き…」と3方向以上（一般には有限集合 $S$ の各方向 $v \in S$ に割り当てた有限次元ベクトル空間 $V_v$ のテンソル積 $T \in \bigotimes_{v \in S} V_v$）に広げた「数字の箱」のことです。
+
+行列であれば「ランク（階数）」という1つの数字を見れば本質的な大きさや複雑さが分かりました。しかし、3方向以上あるテンソルはとても複雑なため、たった1つの物差しでは大きさを比べきれません。そこで1988年にフォルカー・シュトラッセンが考えたのが、\textbf{\color{primary}「良い性質を持つ理想的な物差しを全部集めてカタログにしよう」}という発想であり、そのカタログのことを\textbf{漸近スペクトル}と呼びます。
+
+\subsection{テンソルの世界にある「3つの基本操作」}
+
+物差しを作る前提として、テンソルの世界に算数のような「足し算・掛け算・大小関係」を用意します。これら3つのルールを備えたテンソルの集まりを、数学では\textbf{前順序半環}と呼びます。
+
+\begin{tcolorbox}[
+  colback=tint,
+  colframe=accent!70,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt
+]
+\begin{enumerate}
+  \item \textbf{足し算（直和 $X \oplus Y$）}：
+  2つのテンソルを互いに混ざらないように斜め（ブロック対角）に並べる操作です。「2つの別々の作業を、お互いに干渉させずにそのまま並べて同時に持つこと」をイメージすると分かりやすいです。
+  \item \textbf{掛け算（テンソル積 $X \otimes Y$）}：
+  2つのテンソルのすべての成分を総当たりで掛け合わせ、より大きな箱を作る操作です。「2つの仕組みを独立に組み合わせて、規模を掛け算で拡大すること」にあたります。
+  \item \textbf{大小関係（制限 $X \le Y$）}：
+  大きな箱 $Y$ の各方向 $v \in S$ に対して、それぞれ独立した線形変換 $A_v: V_v \to W_v$ をかけて加工した結果、別の箱 $X$ が作れるとき（$X = (\bigotimes_{v \in S} A_v)(Y)$）、\textbf{$X \le Y$} と書きます。線形変換は情報を圧縮したり削ったりはできても、無から新しい情報を生み出すことはできません。そのため、$X \le Y$ は「$X$ は $Y$ を材料にして作れるので、$Y$ より単純（情報量が少ない）」という意味になります。
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{「理想的な物差し（スペクトル点 \texorpdfstring{$\varphi$}{φ}）」が満たすべき3条件}
+
+テンソル $X$ と $Y$ の間に $X \le Y$ が成り立つかを直接調べるのは非常に困難です。そこで、テンソル $X$ を入れると0以上の実数 $\varphi(X)$ を返してくれる「物差し」を考えます。なお、数字の $1$ だけが入った最小の箱を測ったときは値が $1$ になるように基準を揃えておきます。理想的な物差し（\textbf{スペクトル点}）には、次の3つの自然なルールを求めます。
+
+\begin{tcolorbox}[
+  colback=white,
+  colframe=primary!60,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=10pt,
+  right=10pt,
+  top=6pt,
+  bottom=6pt
+]
+\begin{itemize}
+  \item \textbf{単調性（大小を裏切らない）}：$X \le Y$ ならば、必ず $\varphi(X) \le \varphi(Y)$ になること。
+  \item \textbf{直和加法性（足し算を保つ）}：並べたものは単純な足し算 $\varphi(X \oplus Y) = \varphi(X) + \varphi(Y)$ になること。
+  \item \textbf{テンソル積乗法性（掛け算を保つ）}：掛け合わせたものは単純な掛け算 $\varphi(X \otimes Y) = \varphi(X)\,\varphi(Y)$ になること。
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{なぜ「漸近（ぜんきん）」という言葉がつくのか？}
+
+実は、テンソルを1個だけ持ってきて $X \le Y$ かどうかを比べようとしても、箱の形や端数が微妙に合わず、どちらが大きいとも言えないケースが頻繁に起こります。
+
+そこで、同じテンソルを $n$ 個掛け合わせた\textbf{大量生産バージョン（$X^{\otimes n}$ と $Y^{\otimes n}$）}を作り、$n$ をどんどん大きくしていきます。すると、細かい形のズレや端数の影響が薄れ、純粋な「規模の成長スピードの差」だけが見えてきます。$n$ が十分に大きいとき、ほんの少しのおまけを許せば $X^{\otimes n}$ が $Y^{\otimes n}$ 以下に収まる状態を\textbf{漸近的制限}といい、$X \lesssim Y$ と書きます。
+
+ここで威力を発揮するのが\textbf{シュトラッセンの双対定理}です。
+
+\begin{tcolorbox}[
+  colback=warmtint,
+  colframe=warmborder,
+  arc=3pt,
+  boxrule=1pt,
+  left=12pt,
+  right=12pt,
+  top=8pt,
+  bottom=8pt
+]
+\[
+  X \lesssim Y \quad \Longleftrightarrow \quad \text{すべてのスペクトル点 } \varphi \text{ について } \varphi(X) \le \varphi(Y)
+\]
+\end{tcolorbox}
+
+これは、「大量生産したときに $X$ が $Y$ に収まるかどうかは、カタログ（漸近スペクトル）に載っている\textbf{すべての理想的な物差し $\varphi$ で測って、どれを使っても $X$ の方が小さくなるかどうか}と完全に一致する」という強力な定理です。
+
+行列（2階テンソル）の世界では、このカタログに載っている物差しは「ランク」たった1つだけですが、3階以上のテンソルの世界では無数の物差しが存在し、豊かな広がりを持った空間になります。
+
+\section{第2ステップ：図形の長さで作る具体的な物差し（平面スペクトル汎関数 \texorpdfstring{$H$}{H} と上限汎関数 \texorpdfstring{$P$}{P}）}
+
+第1ステップで「無数の物差し $\varphi$ がある」ことは分かりましたが、抽象的なままでは具体的な計算に使いにくいという課題が残ります。そこで登場するのが、\textbf{\color{primary}「テンソルの各方向を平面上の『点』として配置し、図形の長さ（距離）を使って具体的なコストの物差しを作る」}というアイデアです。
+
+\subsection{1. テンソルを「平面の地図」に置き、半周長でコストを決める}
+
+テンソルの方向を表す添字集合 $S$ の各要素を、ただの番号ではなく\textbf{ユークリッド平面（一般には実ヒルベルト空間）上の点}として配置します。たとえば3階テンソルなら、紙の上に置いた三角形の3つの頂点に見立てます。
+
+ここで、いくつかの頂点のグループ $I \subseteq S$ に属するすべての点で、同じ番号 $j \in \{1, \dots, d\}$（つまり $\log_2 d$ ビットの情報）を共有している基本的なテンソル（対角テンソル）を考えます。
+\[
+  D_I(d) = \sum_{j=1}^{d} \bigotimes_{v \in I} e_j
+\]
+このとき、グループ $I$ の点たちを輪ゴムでぐるっと囲んだ図形（凸包 $\mathrm{conv}(I)$）を作り、その\textbf{輪ゴムの長さの半分（半周長）}を $\Delta(I)$ と呼びます。そして、$D_I(d)$ を作るための幾何学的コスト $w$ を次のように定義します。
+
+\begin{tcolorbox}[
+  colback=warmtint,
+  colframe=warmborder,
+  arc=3pt,
+  boxrule=1pt,
+  left=12pt,
+  right=12pt,
+  top=6pt,
+  bottom=6pt
+]
+\[
+  w\bigl(D_I(d)\bigr) = \Delta(I)\log_2 d
+\]
+\end{tcolorbox}
+
+「なぜ輪ゴムの長さの半分なの？」と感じるかもしれませんが、具体的な図形で計算してみると見事な意味が見えてきます。
+
+\begin{itemize}
+  \item \textbf{2点間をつなぐ場合（行列に相当）}：
+  距離 $1$ だけ離れた2つの点を輪ゴムで囲むと、行って戻ってくるので周長は $2$ になります。したがって半周長は $\Delta(I) = 1$（つまり2点間の距離そのもの）となり、コストは $w = \log_2 d$（行列のランクの対数）にぴったり一致します。
+  \item \textbf{3点で情報を共有する場合（1辺が $1$ の正三角形）}：
+  1辺の長さが $1$ の正三角形の3頂点で1ビット（$d=2$）の情報を共有するとします。輪ゴムの周長は $1+1+1 = 3$ なので、半周長は $\Delta = 3/2 = 1.5$ です。すると、$n$ ビットの情報を3点で共有するために必要なワイヤー容量の下界は、漸近的に $\frac{3}{2}n - o(n)$ となります。これは、2本の辺を使って素朴につなぐコスト（$2n$）よりは安く済みますが、どの2点間を切り離すカット（$n$）よりも確実に大きくなります。この「$1$ より大きく $2$ より小さい $1.5$」という値に、行列にはなかった3階テンソルならではの幾何学的なギャップが表れています。
+\end{itemize}
+
+\subsection{2. 対数スケールへの変換（\texorpdfstring{$\varphi \to H$}{φ → H}）と4つのきれいなルール}
+
+情報量やコストというものは、2つのシステムを組み合わせた（テンソル積 $\otimes$ をとった）ときに、掛け算ではなく\textbf{足し算}になってほしいものです。そこで、配置全体 $S$ の半周長を $\delta = \Delta(S)$ とおき、元の物差し $\varphi$ に対数をかぶせた\textbf{平面スペクトル汎関数 $H$} を次のように定義します。
+\[
+  H(T) = \delta \log_2 \varphi(T)
+\]
+このように変換すると、$H$ は次の4つの非常に扱いやすい性質を満たします。
+
+\begin{tcolorbox}[
+  colback=tint,
+  colframe=accent!70,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt
+]
+\begin{enumerate}
+  \item \textbf{テンソル積の加法性}：$H(T \otimes U) = H(T) + H(U)$。掛け合わせだったものが、きれいなコストの足し算に変わります。
+  \item \textbf{直和の log-sum-exp 則}：
+  \[
+    H(T \oplus U) = \delta \log_2\bigl(2^{H(T)/\delta} + 2^{H(U)/\delta}\bigr)
+  \]
+  見た目は少し複雑ですが、「$2^{H/\delta}$ でいったん元の $\varphi$ に戻して足し合わせ、もう一度 $\delta \log_2$ でコストに戻しているだけ」です。値としては「大きい方の値よりほんの少しだけ大きくなる（滑らかな最大値）」のように振る舞い、通常の足し算 $T+U$ に対する上界を与えます。
+  \item \textbf{斉次性（拡大・縮小への素直さ）}：平面上の点の配置 $S$ をそのまま $t > 0$ 倍に拡大すると、半周長 $\delta$ もコスト $H(T)$ も素直に $t$ 倍になります。
+  \item \textbf{基本パーツでの一致}：対角テンソルを組み合わせた基本パーツ $Y$ に対しては、先ほど図形の長さで決めたコスト $w(Y)$ とぴったり一致します（$H(Y) = w(Y)$）。
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{3. 上限汎関数 \texorpdfstring{$P(T)$}{P(T)} の誕生}
+
+上記の4つのルールを満たす平面スペクトル汎関数 $H$ は1つとは限らず、複数存在することがあります。そこで、条件を満たすすべての $H$ の中で一番大きい値（上限）をとったものを\textbf{上限汎関数 $P(T)$} と定義します。
+
+\begin{tcolorbox}[
+  colback=warmtint,
+  colframe=warmborder,
+  arc=3pt,
+  boxrule=1pt,
+  left=12pt,
+  right=12pt,
+  top=6pt,
+  bottom=6pt
+]
+\[
+  P(T) = \sup_{H} H(T)
+\]
+\end{tcolorbox}
+
+いろいろな角度の物差しで測ったなかで最も厳しい評価を採用することで、「平面上の配置から見て、テンソル $T$ には最低でもこれだけの情報コストが詰まっている」という中心的な指標が完成します。
+
+\section{第3ステップ：なぜ自然対数 \texorpdfstring{$\ln$}{ln} ではなく底が2の対数 \texorpdfstring{$\log_2$}{log₂} なのか？}
+
+高校や大学の解析学では自然対数 $\ln$ を使うのが一般的ですが、この理論ではあえて底が2の対数 $\log_2$ が選ばれています。底の変換公式（$\log_2 x = \ln x / \ln 2$）があるため、数学的な定理の正誤や大小関係といった本質自体はどちらを使っても変わりません。それでも $\log_2$ を採用しているのには、次の3つの合理的な設計意図があります。
+
+\begin{tcolorbox}[
+  colback=tint,
+  colframe=accent!70,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt
+]
+\begin{enumerate}
+  \item \textbf{1ビット（$d=2$）のコストがちょうど「1」に揃うため}：
+  意味のある最小の選択肢は「0か1か（2通り、$d=2$）」です。$\log_2 2 = 1$ なので、1ビットの情報を共有するコストが半周長 $\Delta(I)$ そのものになり、「図形の長さ＝そのまま情報容量」と直感的に読み替えられます。
+  \item \textbf{数論で使う2進誤差（$2^{-b}$ や $2^q$）と単位がそのまま噛み合うため}：
+  後の章で $2^q$（とても大きい2のべき乗）や $2^{-b}$（とても細かい2進小数）といった誤差を扱います。$\log_2(2^q) = q$、$\log_2(2^{-b}) = -b$ のように、余計な変換係数 $\ln 2$ を挟まずに桁数（ビット数）がそのまま取り出せるため、数論の誤差と幾何学コスト $H(T)$ を同じ土俵で直接比較できます。
+  \item \textbf{元の物差し $\varphi$ への復元 $\varphi(T) = 2^{H(T)/\delta}$ が自然になるため}：
+  1ビットのパーツを $n$ 個掛け合わせると $2^n$ 通りの状態になります（$D_I(2)^{\otimes n} = D_I(2^n)$）。こうした情報理論や計算量理論の離散的な構造と相性が抜群です。
+\end{enumerate}
+\end{tcolorbox}
+
+ただし、ごくわずかな誤差を微分やテイラー展開（$\ln(1+\varepsilon) \approx \varepsilon$）で評価する場面では自然対数 $\ln$ の方が計算しやすいため、証明の途中計算の裏側では $\log_2(1+x) \le x / \ln 2$ のように $\ln$ の解析的な性質がしっかり使われています。
+
+\section{第4ステップ：数論への飛躍（二誤差分解・体のトレース・積公式）}
+
+いよいよ、図形の半周長から作ったコストの物差し $P(T)$ が、どのようにして数論の武器へと変貌するのかを見ていきます。この飛躍の核心は、\textbf{\color{primary}「本物のテンソルに『普通の意味で小さいノイズ』と『$2^q$ の倍数という巨大なノイズ』の2種類を同時に混ぜても、コスト $P$ は簡単には壊れない」という頑丈さ（剛性）を証明し、それを代数体のトレースと結びつけたこと}にあります。
+
+\subsection{準備：「小ささ」の2つの顔と、二誤差分解の登場人物}
+
+数論の世界では、「$0$ に近い（小さい）」という感覚に2つのまったく異なる顔があります。
+
+\begin{tcolorbox}[
+  colback=white,
+  colframe=accent!60,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=6pt,
+  right=6pt,
+  top=6pt,
+  bottom=6pt
+]
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\rowcolor{primary}
+\textcolor{white}{\textbf{誤差の種類}} & \textcolor{white}{\textbf{数論での呼び方}} & \textcolor{white}{\textbf{直感的なイメージ}} \\
+通常の大きさ（$\Vert L \Vert_F$）が小さい & \textbf{アルキメデス的誤差} & 小数点以下の細かいノイズ（例：$0.0001$） \\
+\rowcolor{rowalt}
+$2^q$ で割り切れる整数（$G \in 2^q\mathbb{Z}$） & \textbf{非アルキメデス的誤差} & 普通の大きさは巨大でも、「$2^q$ で割った余りの世界」では完全に $0$（例：$-2^{1000}$） \\
+\end{tabularx}
+\end{tcolorbox}
+
+論文『\textit{Arithmetic tensor geometry}』の心臓部である\textbf{定理 1.1（二誤差評価）}は、守りたい本物のテンソル $Y$ を、次の3つのパーツの足し算に分解する状況を扱います。
+\[
+  Y = Z + G + L
+\]
+それぞれの登場人物の役割は以下の通りです。
+
+\begin{tcolorbox}[
+  colback=white,
+  colframe=accent!60,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=6pt,
+  right=6pt,
+  top=6pt,
+  bottom=6pt
+]
+\begin{tabularx}{\linewidth}{@{}cl>{\raggedright\arraybackslash}X@{}}
+\rowcolor{primary}
+\textcolor{white}{\textbf{記号}} & \textcolor{white}{\textbf{数学的な条件}} & \textcolor{white}{\textbf{この分解における役割}} \\
+\textbf{$Y$} & 目標となる基本テンソル & 守りたい「本物」（コスト $P(Y)$ を持つ） \\
+\rowcolor{rowalt}
+\textbf{$Z$} & $Z \in 2^{-b}\mathbb{Z}$（分母が $2^b$、$b \ge 0$） & 2進分数で表された「近似テンソル」 \\
+\textbf{$G$} & $G \in 2^q\mathbb{Z}$（$2^q$ の倍数、$q \ge 1$） & \textbf{非アルキメデス的誤差}（$2^q$ の世界では消えてなくなる） \\
+\rowcolor{rowalt}
+\textbf{$L$} & $\Vert L \Vert_F$ が小さい実・複素テンソル & \textbf{アルキメデス的誤差}（普通の意味で小さいノイズ） \\
+\end{tabularx}
+\end{tcolorbox}
+
+\subsection{段階1：定理 1.1 の直感を \texorpdfstring{$2 \times 2$}{2×2} 行列で実験してみる}
+
+なぜ「近似の細かさ $b$ が、割り切れ具合 $q$ に比べて十分に小さく、かつノイズ $L$ も小さい」ときに、近似テンソル $Z$ のコストが壊れない（小さくならない）のでしょうか？ 距離 $1$ の2点に対応する $2 \times 2$ の単位行列 $Y = I_2$（ランクは2、コストは $P(I_2) = 1$）を使って、壊れるケースと壊れないケースの境界線を実験してみます。
+
+\begin{itemize}
+  \item \textbf{失敗例①（$q = 0$ のとき：$2^q$ で割り切れる縛りがない）}：
+  \[
+    I_2 = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} + \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix} + O
+  \]
+  $G$ がどんな整数でもよい（$q=0$）とすると、ノイズ $L$ が完全にゼロのままでも、$Z$ をランク1の単純な行列にすり替えられてしまいます。
+  \item \textbf{失敗例②（$b = q$ のとき：分母 $2^b$ が $2^q$ と同じくらい細かい）}：
+  \[
+    I_2 = \begin{pmatrix} 1 & 2^q \\ 2^{-q} & 1 \end{pmatrix} + \begin{pmatrix} 0 & -2^q \\ 0 & 0 \end{pmatrix} + \begin{pmatrix} 0 & 0 \\ -2^{-q} & 0 \end{pmatrix}
+  \]
+  $Z$ の中に「$G$ を打ち消す巨大な $2^q$」と「$L$ でごまかせる極小の $2^{-q}$」の両方が入ってしまうと、行列式を計算したときに $2^q \times 2^{-q} = 1$ と相殺されて $\det Z = 1 - 1 = 0$ になり、見事にランクが1に崩壊してしまいます。
+  \item \textbf{成功例（$b = 0, q \ge 1, \Vert L \Vert_F < 1$ のとき）}：
+  $Z$ も $G$ も整数行列なので、$L = I_2 - Z - G$ も整数行列になるしかありません。ところが $\Vert L \Vert_F < 1$ なので、$L$ はゼロ行列 $O$ に確定します。すると $Z$ は「$2^q$ で割った余りの世界」で $I_2$ と同じ（$Z \equiv I_2 \pmod{2^q}$）になるため、行列式も $\det Z \equiv 1 \pmod{2^q}$ となり絶対に $0$ になりません。つまり、ランク2が完全に守られます。
+\end{itemize}
+
+行列（2階）では今のように「行列式 $\det$」を使えば頑丈さを証明できましたが、\textbf{3階以上のテンソルには行列式が存在しません}。そこで、行列式の代わりに第2ステップで作った\textbf{上限汎関数 $P$} を使って同じ頑丈さを証明したのが\textbf{定理 1.1} です。
+
+具体的には、ノイズの大きさを表す $\alpha = \log_2(1 + 3\Vert L \Vert_F / \Vert Y \Vert_F)$ と、$b$ と $q$ の比率に依存するパラメータ $\beta$ について $\alpha + \beta < 1$ が成り立つとき、次の不等式が保証されます。
+
+\begin{tcolorbox}[
+  colback=warmtint,
+  colframe=warmborder,
+  arc=3pt,
+  boxrule=1pt,
+  left=12pt,
+  right=12pt,
+  top=8pt,
+  bottom=8pt
+]
+\[
+  (1 - \alpha - \beta)\,P(Y) - P(Z) \le (\alpha + \beta)\,\mathrm{diam}(S)\log_2 D_Y + \Delta(S)\log_2 3
+\]
+\end{tcolorbox}
+
+（ここで $D_Y$ は $Y$ の全成分数です。）さらに、テンソルを $n$ 乗した大量生産バージョン $Y^{\otimes n} = Z_n + G_n + L_n$ を作って両辺を $n$ で割り、$b_n/q_n \to 0$（$Z_n$ の分母の細かさが $G_n$ の割り切れ方に比べて十分小さい）かつ $\Vert L_n \Vert_F / \Vert Y \Vert_F^n \to 0$（微小ノイズが相対的に消えていく）という条件のもとで極限をとると、次の揺るぎない下界が得られます。
+
+\begin{tcolorbox}[
+  colback=warmtint,
+  colframe=warmborder,
+  arc=3pt,
+  boxrule=1pt,
+  left=12pt,
+  right=12pt,
+  top=6pt,
+  bottom=6pt
+]
+\[
+  \liminf_{n \to \infty} \frac{P(Z_n)}{n} \ge w(Y)
+\]
+\end{tcolorbox}
+
+これは、「どれだけ工夫して $Z_n$ を作っても、その1個あたりの幾何学コストは絶対に本物のコスト $w(Y)$ より小さくできない」という強力な防波堤になります。
+
+\subsection{段階2：代数体の「トレース（field trace）」とつなぐ}
+
+ここで、数論の代表的な手法である「ディオファントス近似（無理数などを分数でどれくらい正確に近似できるか調べる分野）」とこの防波堤を合体させます。
+
+従来の「ただの数字（スカラー）」を使った手法では、ある代数的数（方程式の解になる数）$x$ とその仲間たち（共役）をすべて足し合わせる\textbf{トレース}をとることで、$2^q$ で割り切れる整数 $G \in 2^q\mathbb{Z}$ を作り出し、「もし $G$ がゼロでなければ、大きさは最低でも $|G| \ge 2^q$ になるはずだ」という単純な大小比較で矛盾を導いていました。数論的テンソル幾何学は、この手法をそのままテンソルへ持ち上げます。
+
+\begin{tcolorbox}[
+  colback=tint,
+  colframe=accent!70,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=10pt,
+  right=10pt,
+  top=8pt,
+  bottom=8pt
+]
+\begin{enumerate}
+  \item 代数体 $K$ 上のテンソル $T$ にうまい乗数 $\xi \in K$ を掛けて、成分ごとのトレース（すべての共役 $\sigma$ にわたる和）をとった結果 $G = \mathrm{Tr}_{K/\mathbb{Q}}(\xi T) = \sum_\sigma \sigma(\xi)\sigma(T)$ が、ちょうど $2^q$ の倍数の整数テンソル（$2^q\mathbb{Z}$）になるように仕掛けます。
+  \item たくさんの共役項のうち、ある特定の埋め込み $\iota: K \hookrightarrow \mathbb{C}$ での項が目標テンソル $Y$ にとても近く、残りの共役項を全部まとめた和が「2進分数の近似テンソル $A$ ＋ 小さな残りの誤差 $R$」と書けたとします。すると式は $G = Y + A + R$ になります。
+  \item これを移項すると、
+  \[
+    Y = (-A) + G + (-R)
+  \]
+  となり、$Z = -A$、$L = -R$ とみなせば、\textbf{先ほどの定理 1.1 の形（$Y = Z + G + L$）にそのまま当てはまります}。
+\end{enumerate}
+\end{tcolorbox}
+
+この仕組みの画期的な点は、\textbf{\color{primary}「残りの共役項 $A$ の成分の数字がどれほど天文学的に巨大であっても、テンソルとしての幾何学コスト $P(A)$ さえ本物の $w(Y)$ より小さければ（構造が単純なら）、定理 1.1 の防波堤にぶつかって矛盾を突ける」}というところにあります。従来の「数字の絶対値」だけでは太刀打ちできなかった巨大な数に対して、「テンソルの構造の単純さ」という新しい切り口で挑める道が開かれたのです。
+
+\subsection{段階3：素数「2」から「すべての素数 \texorpdfstring{$p$}{p}」へ（積公式による統合）}
+
+ここまでは分かりやすく素数「$2$」のべき乗（$2^q$ や $2^{-b}$）だけで話をしてきましたが、数論では $2, 3, 5, 7, \dots$ とすべての素数 $p$ を平等に扱うのが王道です。
+
+0ではない有理数 $r$ には、普通の絶対値 $|r|_\infty$ と、すべての素数 $p$ に対する「$p$ で何回割り切れるか」を表す $p$ 進絶対値 $|r|_p = p^{-v_p(r)}$ をすべて掛け合わせると必ず $1$ になるという美しい法則（\textbf{積公式}）があります。対数で書けば $\log_2 |r|_\infty = \sum_p v_p(r)\log_2 p$ となり、「普通の大きさ」と「すべての素数での割り切れ方の合計」が完全に釣り合っていることを意味します。
+
+数論的テンソル幾何学では、それぞれの素数 $p$（有限素点）の世界において、行列を整数範囲で対角化する\textbf{スミス標準形（単因子）}の $p$ 進付値を使って、各素数 $p$ ごとの局所的なスペクトル汎関数 $L_p$ を定義します。そして、積公式をテンソルに拡張した「アデール的比較不等式」によって、\textbf{\color{primary}「すべての素数 $p$ における局所的な割り切れ方」と「無限遠（通常の世界）での幾何学コスト」をたった1つの不等式に統合}します。
+
+こうして、紙の上に点を打って輪ゴムの半周長 $\Delta$ を測ることから始まった幾何学の物差しが、ディオファントス近似や数論の深い未解決問題へとつながっていく構造になっています。
+
+\appendix
+\section{登場する数学者と用語のミニ辞典}
+
+最後に、この解説に登場した人名由来の用語を整理しておきます。歴史上の多くの数学者のアイデアが、この理論の中で1つに結びついています。
+
+\begin{tcolorbox}[
+  colback=white,
+  colframe=accent!60,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=6pt,
+  right=6pt,
+  top=6pt,
+  bottom=6pt
+]
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\rowcolor{primary}
+\textcolor{white}{\textbf{カタカナ}} & \textcolor{white}{\textbf{原綴（フルネーム）}} & \textcolor{white}{\textbf{関連する法則・用語}} \\
+シュトラッセン & Volker Strassen & 漸近スペクトル、双対定理 \\
+\rowcolor{rowalt}
+ユークリッド & Euclid & ユークリッド幾何学、ユークリッド平面、距離 \\
+ヒルベルト & David Hilbert & 実ヒルベルト空間 \\
+\rowcolor{rowalt}
+アルキメデス & Archimedes & アルキメデス的誤差、非アルキメデス的誤差 \\
+フロベニウス & Ferdinand Georg Frobenius & フロベニウスノルム \\
+\rowcolor{rowalt}
+ディオファントス & Diophantus & ディオファントス近似 \\
+スミス & Henry John Stephen Smith & スミス標準形 \\
+\rowcolor{rowalt}
+リーマン & Bernhard Riemann & 拡張リーマン予想 \\
+シャヌエル & Stephen Schanuel & シャヌエル予想 \\
+\rowcolor{rowalt}
+ヴェイユ & Andr\'{e} Weil & ヴェイユの高さ \\
+アラケロフ & Suren Arakelov & アラケロフ幾何 \\
+\rowcolor{rowalt}
+テイラー & Brook Taylor & テイラー展開 \\
+\end{tabularx}
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+  colback=tint,
+  colframe=accent!70,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=10pt,
+  right=10pt,
+  top=6pt,
+  bottom=6pt
+]
+\begin{itemize}
+  \item \textbf{アデール（adele）}は人名ではなく、「加法的イデール（\textit{additive id\`{e}le}）」という言葉を組み合わせて作られた造語です。
+  \item \textbf{ヴェイユ（Andr\'{e} Weil）}は、「ワイルの不等式」などで知られるヘルマン・ワイル（Hermann Weyl）とは別の数学者ですので混同しないようご注意ください。
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}
