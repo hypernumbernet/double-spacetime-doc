@@ -32,7 +32,7 @@ latexmk -r latexmkrc double-spacetime-theory-ja.tex
 | `dst-galactic-rotation-ja.tex` | 暗黒物質なしの回転曲線、$S^3$ 対数図トルク、不規則銀河と逆転銀河 |
 | `dst-cosmological-repulsion-ja.tex` | 正時間の枠角勾配、宇宙論的時間反転溝、コンパクト $S^3$ 中和 |
 | `dst-electron-shell-ja.tex` | 符号付き静電力による球面溝、共有結合、金属結合、結晶 |
-| `dst-arithmetic-tensor-geometry-ja.tex` | 算術テンソル幾何学とDSTの関係的距離・非加法的射影・局所大域構造 |
+| `dst-arithmetic-tensor-geometry-ja.tex` | 数論的テンソル幾何学とDSTの関係的距離・非加法的射影・局所大域構造 |
 
 ### 元素別
 

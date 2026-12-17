@@ -12,7 +12,7 @@
 \emergencystretch=3em
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
-\title{算術テンソル幾何学と二重時空理論の双対ヒルベルト空間統合：\\
+\title{数論的テンソル幾何学と二重時空理論の双対ヒルベルト空間統合：\\
 巡回畳み込みテンソル、有限ワイル対、および素数別スペクトル幾何の徹底検証}
 
 \author{https://github.com/hypernumbernet}
@@ -22,20 +22,20 @@
 \maketitle
 
 \begin{abstract}
-OpenAIが2026年11〜12月に公開した\textbf{算術テンソル幾何学（Arithmetic Tensor Geometry）}と、\textbf{二重時空理論（Double Spacetime Theory; DST）}の数理構造を統合的に検証する。本稿では、通常時空上の多粒子系へ外からテンソル幾何学を適用する従来の視点を反転させ、DSTのコンパクト双対セクターに固有の正定値ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$（ただし $\mathcal{H}_N = \ell^2(\mathbb{Z}/N\mathbb{Z})$）の内部幾何として算術テンソル幾何学をネイティブ統合する数式モデルを構築する。具体的には、(1) 巡回畳み込み3階構造テンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ の有限フーリエ対角化と中国剰余定理による素数積公式、ならびに有理数体・有限体上での非自明な算術スペクトル、(2) 有限ワイル対 $(S_s, M_r)$ が生成するねじれ群環テンソル $T_{\mathrm{Weyl}, N}$ と $N \times N$ 行列積テンソル $\langle N, N, N \rangle$ の厳密同型、(3) ディリクレ核 $D_N(\theta)$ と離散不確定性下界（$AB \ge N$ および素数 $p$ での $A+B \ge p+1$）の幾何学的意味、(4) 素体 $\mathbb{F}_p$（$p \equiv 3 \pmod 4$）上の楕円曲線 $E_g(\mathbb{F}_p)$ とヴェイユ対 $e_m$、および射影極限 $\widehat{\mathbb{Z}}$ への昇格、(5) 離散双対スピノル・ステップと未来光円錐フィルター $m(u)$ を介した通常チャート射影の境界を厳密に精査する。
+OpenAIが2026年11〜12月に公開した\textbf{数論的テンソル幾何学（Arithmetic Tensor Geometry）}と、\textbf{二重時空理論（Double Spacetime Theory; DST）}の数理構造を統合的に検証する。本稿では、通常時空上の多粒子系へ外からテンソル幾何学を適用する従来の視点を反転させ、DSTのコンパクト双対セクターに固有の正定値ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$（ただし $\mathcal{H}_N = \ell^2(\mathbb{Z}/N\mathbb{Z})$）の内部幾何として数論的テンソル幾何学をネイティブ統合する数式モデルを構築する。具体的には、(1) 巡回畳み込み3階構造テンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ の有限フーリエ対角化と中国剰余定理による素数積公式、ならびに有理数体・有限体上での非自明な算術スペクトル、(2) 有限ワイル対 $(S_s, M_r)$ が生成するねじれ群環テンソル $T_{\mathrm{Weyl}, N}$ と $N \times N$ 行列積テンソル $\langle N, N, N \rangle$ の厳密同型、(3) ディリクレ核 $D_N(\theta)$ と離散不確定性下界（$AB \ge N$ および素数 $p$ での $A+B \ge p+1$）の幾何学的意味、(4) 素体 $\mathbb{F}_p$（$p \equiv 3 \pmod 4$）上の楕円曲線 $E_g(\mathbb{F}_p)$ とヴェイユ対 $e_m$、および射影極限 $\widehat{\mathbb{Z}}$ への昇格、(5) 離散双対スピノル・ステップと未来光円錐フィルター $m(u)$ を介した通常チャート射影の境界を厳密に精査する。
 \end{abstract}
 
 \section{背景と構造的対比の要約}
 \label{sec:atg-background}
 
-算術テンソル幾何学と二重時空理論（DST）は、「背景となる滑らかな多様体を先験的に仮定せず、純粋な代数・テンソル構造からユークリッド幾何学と関係的距離を立ち上げる」という根底のパラダイムを共有する。
+数論的テンソル幾何学と二重時空理論（DST）は、「背景となる滑らかな多様体を先験的に仮定せず、純粋な代数・テンソル構造からユークリッド幾何学と関係的距離を立ち上げる」という根底のパラダイムを共有する。
 
 \begin{itemize}
-\item \textbf{算術テンソル幾何学（OpenAI）}：テンソル半環 $\mathcal{T}$ 上のストラッセン漸近スペクトル $\Delta(\mathcal{T})$ に対し、各スペクトル点 $\phi \in \Delta(\mathcal{T})$ がテンソルの添字頂点を実ヒルベルト空間 $\mathcal{H}$ の点配置 $x_\phi(v)$ へ写し、共有エンタングルメントの対数コストをユークリッド距離 $\log_2 \phi(\mathrm{EPR}_{ab}) = \|x_\phi(a) - x_\phi(b)\|_{\mathcal{H}}$、多点結合を凸包の平均幅（3点では三角形半周長）として評価する。さらに有理数体 $\mathbb{Q}$ の各素点 $v \in M_{\mathbb{Q}}$ における局所テンソル汎関数 $\phi_v$ と積公式へ持ち上げることで、計算複雑性（行列積指数 $\omega$ や有限フーリエ変換の下界）と数論的難問（abc予想・シャヌエル予想・拡張リーマン予想）を統一的に扱う。
+\item \textbf{数論的テンソル幾何学（OpenAI）}：テンソル半環 $\mathcal{T}$ 上のストラッセン漸近スペクトル $\Delta(\mathcal{T})$ に対し、各スペクトル点 $\phi \in \Delta(\mathcal{T})$ がテンソルの添字頂点を実ヒルベルト空間 $\mathcal{H}$ の点配置 $x_\phi(v)$ へ写し、共有エンタングルメントの対数コストをユークリッド距離 $\log_2 \phi(\mathrm{EPR}_{ab}) = \|x_\phi(a) - x_\phi(b)\|_{\mathcal{H}}$、多点結合を凸包の平均幅（3点では三角形半周長）として評価する。さらに有理数体 $\mathbb{Q}$ の各素点 $v \in M_{\mathbb{Q}}$ における局所テンソル汎関数 $\phi_v$ と積公式へ持ち上げることで、計算複雑性（行列積指数 $\omega$ や有限フーリエ変換の下界）と数論的難問（abc予想・シャヌエル予想・拡張リーマン予想）を統一的に扱う。
 \item \textbf{二重時空理論（DST）}：16次元実双四元数代数 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$ の内部で、非コンパクトな双曲的通常セクター（ブースト生成子 $(B_a^+)^2 = +1$）とコンパクトな楕円的双対セクター（回転生成子 $(B_a^-)^2 = -1$、$S^3 \cong \mathrm{SU}(2)$）を併置し、擬スカラー $i = e_0 e_1 e_2 e_3$ による時間反転双対写像 $X \mapsto Xi$ で結ぶ。曲がった背景多様体を先験的に置かず、巨視的事象と二粒子間の関係的距離 $d_{\mathrm{rel}}(a,b) = \|\mathbf{x}_b - \mathbf{x}_a\|$ は平坦なユークリッド通常図の記帳ルール上で直接記録され、相互作用層は符号付き時間因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1]$（$\sinh^2(\beta/\sqrt{2}) = U$）によって支配される。
 \end{itemize}
 
-両者を通常時空上の多粒子系 $|\Psi\rangle \in (\mathbb{C}^2)^{\otimes k}$ で直接突き合わせると、(i) 漸近極限（$T^{\otimes n}, n \to \infty$）と物理的単一コピー（$n=1$）のギャップ、(ii) 正定値ユークリッド計量と符号付き時間 $\Omega = \cos\beta$ の衝突、(iii) $k \ge 3$ での多体もつれ軌道（GHZ/W型）の分岐と平坦通常図上の二粒子関係的距離 $d_{\mathrm{rel}}(a,b) = \|\mathbf{x}_b - \mathbf{x}_a\|$ との不一致、という3つの摩擦が生じる。しかし視点を反転させ、\textbf{算術テンソル幾何学を「通常時空」ではなく「双対時空のヒルベルト空間そのものの内部幾何」として直接統合する}と、これらの摩擦は劇的に解消される。以下、その数式モデルを徹底検証する。
+両者を通常時空上の多粒子系 $|\Psi\rangle \in (\mathbb{C}^2)^{\otimes k}$ で直接突き合わせると、(i) 漸近極限（$T^{\otimes n}, n \to \infty$）と物理的単一コピー（$n=1$）のギャップ、(ii) 正定値ユークリッド計量と符号付き時間 $\Omega = \cos\beta$ の衝突、(iii) $k \ge 3$ での多体もつれ軌道（GHZ/W型）の分岐と平坦通常図上の二粒子関係的距離 $d_{\mathrm{rel}}(a,b) = \|\mathbf{x}_b - \mathbf{x}_a\|$ との不一致、という3つの摩擦が生じる。しかし視点を反転させ、\textbf{数論的テンソル幾何学を「通常時空」ではなく「双対時空のヒルベルト空間そのものの内部幾何」として直接統合する}と、これらの摩擦は劇的に解消される。以下、その数式モデルを徹底検証する。
 
 \section{双対ヒルベルト空間 \texorpdfstring{$\mathcal{H}_{\mathrm{dual}}(N)$}{H\_dual(N)} の正定値性と構造分離}
 
@@ -47,9 +47,9 @@ DSTの認識論的アーキテクチャにおいて、符号付き時間因子 $
 \begin{equation}
 \langle f, g \rangle_N = \sum_{j \in \mathbb{Z}/N\mathbb{Z}} f(j)^* g(j), \qquad \sum_{k=0}^{N-1} |\hat{f}(k)|^2 = N \sum_{j=0}^{N-1} |f(j)|^2, \qquad \|\mathbf{r}(u)\|_{\mathbb{R}^3}^2 = \|u\|_{\mathbb{C}^2}^4.
 \end{equation}
-ここにブロッホ恒等式 $\|\mathbf{r}(u)\| = \|u\|^2$ は、未来光円錐条件 $Q(m(u)) = 0$ の空間成分そのものであり、3軸双対トーラス上ではプランシュレル因子が $N^3$ へ持ち上がる。この空間上では、算術テンソル幾何学が要求する「実ヒルベルト空間の正定値ユークリッド距離と凸幾何（CAT(0)空間）」が通常時空の不定値ミンコフスキー計量と一切競合せず、最初から完全に整合している。
+ここにブロッホ恒等式 $\|\mathbf{r}(u)\| = \|u\|^2$ は、未来光円錐条件 $Q(m(u)) = 0$ の空間成分そのものであり、3軸双対トーラス上ではプランシュレル因子が $N^3$ へ持ち上がる。この空間上では、数論的テンソル幾何学が要求する「実ヒルベルト空間の正定値ユークリッド距離と凸幾何（CAT(0)空間）」が通常時空の不定値ミンコフスキー計量と一切競合せず、最初から完全に整合している。
 
-さらに、ウィントナーのトレース障害により、任意の有限次元 $n \times n$ 行列 $A, B$ に対して $\operatorname{Tr}(AB - BA) = 0 \neq n i = \operatorname{Tr}(i I_n)$ であり、同じ障害は双対円の全行列環 $\mathrm{End}(\mathcal{H}_N) \cong M_N(\mathbb{C})$ 上でも成り立つ。したがって正準交換関係 $[X^\nu, P_\mu] = i\delta^\nu_\mu$ は有限次元の双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)$ には住めず、通常チャート上の微分可能場へ厳密に割り当てられる。この役割分担によって、通常チャートの連続ローレンツ対称性 $\mathrm{SO}^+(3,1)$ を一切壊すことなく、$\mathcal{H}_{\mathrm{dual}}(N)$ 内部に離散調和解析と算術テンソル幾何学を完全に閉じ込めることができる。
+さらに、ウィントナーのトレース障害により、任意の有限次元 $n \times n$ 行列 $A, B$ に対して $\operatorname{Tr}(AB - BA) = 0 \neq n i = \operatorname{Tr}(i I_n)$ であり、同じ障害は双対円の全行列環 $\mathrm{End}(\mathcal{H}_N) \cong M_N(\mathbb{C})$ 上でも成り立つ。したがって正準交換関係 $[X^\nu, P_\mu] = i\delta^\nu_\mu$ は有限次元の双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)$ には住めず、通常チャート上の微分可能場へ厳密に割り当てられる。この役割分担によって、通常チャートの連続ローレンツ対称性 $\mathrm{SO}^+(3,1)$ を一切壊すことなく、$\mathcal{H}_{\mathrm{dual}}(N)$ 内部に離散調和解析と数論的テンソル幾何学を完全に閉じ込めることができる。
 
 \section{巡回畳み込み3階構造テンソル \texorpdfstring{$T_{\mathbb{Z}/N\mathbb{Z}}$}{T\_Z/NZ} のスペクトル検証}
 
@@ -115,7 +115,7 @@ $W(r, s)$ がすでに $M_N(\mathbb{C})$ の基底を与えるため、有限ワ
 T_{\mathrm{Weyl}, N} \cong \langle N, N, N \rangle \in (\mathbb{C}^{N^2})^{\otimes 3}.
 \end{equation}
 
-この厳密同型は、DSTと算術テンソル幾何学を直結する決定的な数理的架橋である。
+この厳密同型は、DSTと数論的テンソル幾何学を直結する決定的な数理的架橋である。
 \begin{enumerate}
 \item \textbf{行列積指数 $\omega$ とワイル・ユークリッド距離}：任意のスペクトル点 $\phi \in \Delta(\mathcal{T}_3)$ に対し、$\phi(T_{\mathrm{Weyl}, N}) = \phi(\langle N, N, N \rangle) = N^{\omega_\phi}$ が成り立つ（ここで $\omega = \inf\{\alpha : \forall \phi, \, \phi(\langle N, N, N \rangle) \le N^\alpha\}$ は行列積指数であり、OpenAIのテンソル・ユークリッド幾何学では三角形半周長と共有エンタングルメント距離から $\omega$ の幾何学的構造が解析される）。すなわち、DSTの双対位相空間 $(\mathbb{Z}/N\mathbb{Z})^2$ 上の非可換ワイル演算子積の複雑性そのものが、ユークリッド空間上の3点配置の幾何学に支配される。
 \item \textbf{中国剰余定理によるワイル代数の素数別分解}：$N = \prod_{i=1}^m p_i^{e_i}$ に対し、$\mathcal{A}_N \cong \bigotimes_{i=1}^m \mathcal{A}_{p_i^{e_i}} \cong \bigotimes_{i=1}^m M_{p_i^{e_i}}(\mathbb{C})$ より、ワイル構造テンソルも厳密に素数分解される：
@@ -179,7 +179,7 @@ T_{\mathrm{Weil}, m}(E_g) = \sum_{P, Q \in E_g[m]} e_m(P, Q)^{1/2}\, |P\rangle \
 \begin{equation}
 \widehat{\mathbb{Z}} = \varprojlim_{N} \mathbb{Z}/N\mathbb{Z} \cong \prod_{p \text{ prime}} \mathbb{Z}_p
 \end{equation}
-が得られる。各有限レベル $N$ での巡回畳み込みテンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ およびワイル・テンソル $T_{\mathrm{Weyl}, N}$ の族は、中国剰余定理による素数分解を通じて各 $p$-進整数環 $\mathbb{Z}_p$ 上の局所テンソル汎関数 $\phi_p$ の積へと自然に統合される。これは算術テンソル幾何学における「すべての素点 $v \in M_{\mathbb{Q}}$ にわたる局所汎関数と積公式」の枠組みと構造的に完全に並行している。
+が得られる。各有限レベル $N$ での巡回畳み込みテンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ およびワイル・テンソル $T_{\mathrm{Weyl}, N}$ の族は、中国剰余定理による素数分解を通じて各 $p$-進整数環 $\mathbb{Z}_p$ 上の局所テンソル汎関数 $\phi_p$ の積へと自然に統合される。これは数論的テンソル幾何学における「すべての素点 $v \in M_{\mathbb{Q}}$ にわたる局所汎関数と積公式」の枠組みと構造的に完全に並行している。
 
 \section{スピノル・位相結合空間と未来光円錐フィルターによる通常チャート射影}
 
@@ -196,7 +196,7 @@ p_\perp(1) = \sin^2\!\left(\frac{\pi}{N}\right), \qquad p_\perp(x, y) = p_\perp(
 \subsection{未来光円錐フィルター \texorpdfstring{$m(u)$}{m(u)} と未解決の射影同定問題}
 \label{sec:projection}
 
-双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)$ の内部で算術テンソル幾何学が定める正定値な情報幾何（スペクトル点 $\phi$、ユークリッド距離 $d_\phi$、凸包平均幅 $\mathcal{W}_\phi$）は、通常ミンコフスキー・チャートへ直接現れるのではなく、\textbf{未来光円錐フィルター}
+双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)$ の内部で数論的テンソル幾何学が定める正定値な情報幾何（スペクトル点 $\phi$、ユークリッド距離 $d_\phi$、凸包平均幅 $\mathcal{W}_\phi$）は、通常ミンコフスキー・チャートへ直接現れるのではなく、\textbf{未来光円錐フィルター}
 \begin{equation}
 m(u) = \big(\|u\|^2, \, \mathbf{r}(u)\big) \in \mathbb{R}^{1,3}, \qquad Q(m(u)) = 0, \qquad m(u+v) + m(u-v) = 2\big(m(u) + m(v)\big)
 \end{equation}
@@ -207,11 +207,11 @@ m(u) = \big(\|u\|^2, \, \mathbf{r}(u)\big) \in \mathbb{R}^{1,3}, \qquad Q(m(u)) 
 \section{結論と認識論的総括台帳}
 \label{sec:atg-conclusion}
 
-算術テンソル幾何学を「通常時空上の多粒子系」ではなく「DSTの双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$ の内部幾何」として統合することで、計量の正定値性、中国剰余定理による素数別積公式、および有限ワイル対と行列積テンソル $\langle N, N, N \rangle$ の厳密同型という3つの強力な数理的共鳴が明らかになった。本稿の検証結果と境界条件を表\ref{tab:ledger}の認識論的総括台帳に記録する。
+数論的テンソル幾何学を「通常時空上の多粒子系」ではなく「DSTの双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$ の内部幾何」として統合することで、計量の正定値性、中国剰余定理による素数別積公式、および有限ワイル対と行列積テンソル $\langle N, N, N \rangle$ の厳密同型という3つの強力な数理的共鳴が明らかになった。本稿の検証結果と境界条件を表\ref{tab:ledger}の認識論的総括台帳に記録する。
 
 \begin{table}[htbp]
 \centering
-\caption{双対ヒルベルト空間への算術テンソル幾何学統合における認識論的総括台帳}
+\caption{双対ヒルベルト空間への数論的テンソル幾何学統合における認識論的総括台帳}
 \label{tab:ledger}
 \begin{tabularx}{\textwidth}{@{}lX@{}}
 \toprule
