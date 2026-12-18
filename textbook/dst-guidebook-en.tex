@@ -1,0 +1,694 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\babelfont{rm}{Noto Sans}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+
+% Color palette (roles kept consistent)
+% - Navy (primary / bgblue):     guidance, basic definitions, structure
+% - Orange (warmaccent / bgwarm): key points, questions, problems
+% - Teal (tealaccent / bgteal):  conclusions, answers and commentary
+\definecolor{primary}{RGB}{22, 62, 110}
+\definecolor{tealaccent}{RGB}{0, 115, 130}
+\definecolor{warmaccent}{RGB}{185, 95, 25}
+\definecolor{bgblue}{RGB}{240, 246, 252}
+\definecolor{bgteal}{RGB}{238, 248, 249}
+\definecolor{bgwarm}{RGB}{254, 248, 238}
+\definecolor{subtext}{RGB}{85, 95, 110}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=tealaccent,
+  pdftitle={An Introductory Guide to Double Spacetime Theory (DST)}
+}
+\emergencystretch=2em
+
+\begin{document}
+
+% Pamphlet-style title header
+\begin{tcolorbox}[colback=primary, colframe=primary, arc=3mm, boxrule=1pt, top=6mm, bottom=6mm, left=6mm, right=6mm]
+  {\color{white}\Large\textbf{An Introductory Guide to Double Spacetime Theory (DST)}}\\[6pt]
+  {\color{bgblue}\normalsize Mathematical foundations and Taylor-expansion checks for first-year university students}\\[8pt]
+  {\color{bgteal}\small Study notes on Double Spacetime Theory}
+\end{tcolorbox}
+
+\vspace{0.5em}
+
+\begin{tcolorbox}[colback=bgblue, colframe=primary, title={About this guidebook}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+This guidebook is an introduction to the basic mathematical structure of \textbf{Double Spacetime Theory (DST)}. It is written so that the theory can be understood with only the calculus learned in the first year of university (Taylor expansion and the chain rule) and the elements of analytical mechanics.
+
+Without using a curved spacetime manifold, it explains carefully how the angular difference $\beta$ between two frames, on flat space, produces the reversal of attraction and repulsion, and a unified description of gravity, the nuclear force, the electrostatic force, galactic dynamics, and cosmology. Chapter~3 is a checking exercise that fixes the constant in the hyperbolic constitutive law, the keystone of the theory, by three methods. Chapters~5 through~9 take up each physical phenomenon in turn. Chapter~10, at the end, collects applied problems and commentary to deepen understanding.
+
+\par\vspace{0.5em}{\color{primary!30}\hrule}\vspace{0.5em}
+{\small\color{subtext}
+\textbf{How to read the box colors:}\quad
+\textcolor{primary}{\rule{1.2ex}{1.2ex}} \textbf{navy} = guidance and basic definitions \quad
+\textcolor{warmaccent}{\rule{1.2ex}{1.2ex}} \textbf{orange} = key points and problems \quad
+\textcolor{tealaccent}{\rule{1.2ex}{1.2ex}} \textbf{teal} = conclusions, answers, and commentary}
+\end{tcolorbox}
+
+\vspace{0.5em}
+\tableofcontents
+\vspace{1em}
+
+\section{\texorpdfstring{\textcolor{primary}{Introduction: physics without curved spacetime}}{Introduction: physics without curved spacetime}}
+
+In Einstein's general relativity, gravity is described as the curvature of spacetime (Riemannian geometry). Double Spacetime Theory (DST) does not assume a curved background spacetime manifold independent of matter. Every phenomenon is recorded directly on the \textbf{flat usual chart (Euclidean/Minkowski space)} that we already use.
+
+The algebraic foundation of DST is the sixteen-dimensional biquaternion algebra (the real Clifford algebra $\mathrm{Cl}(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}$). Inside this algebra, each massive particle carries a pair of frames of different character.
+
+% Basic definitions = navy (primary / bgblue)
+\begin{tcolorbox}[colback=bgblue, colframe=primary, title={Basic definition: the two frames a particle carries internally}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{itemize}
+  \item \textbf{Usual frame:} the extended (non-compact) frame of the usual sector, on which we measure the spatial distance $d_{\mathrm{rel}}(a,b) = |\mathbf{x}_b - \mathbf{x}_a|$.
+  \item \textbf{Dual frame:} an internal frame of the compact dual sector, with a closed (compact) structure such as the three-sphere $S^3 \cong \mathrm{SU}(2)$, whose arrow of time is reversed.
+\end{itemize}
+\end{tcolorbox}
+
+When sources such as mass or charge are present nearby, an angular difference arises between these two frames. This difference is called the \textbf{unwrapped frame-angle difference}, or \textbf{frame angle $\beta$}. In DST, gravity, the nuclear force, and the electrostatic force are all derived uniformly from the spatial variation of this single quantity $\beta$.
+
+\section{\texorpdfstring{\textcolor{primary}{The core mechanism: the signed time factor and negative time}}{The core mechanism: the signed time factor and negative time}}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{The signed time factor $\Omega = \cos\beta$}}{The signed time factor}}
+
+Once the frame angle $\beta$ is fixed, the most important physical quantity in DST, the \textbf{signed time factor}, is defined.
+\begin{equation}
+  \Omega = \cos\beta \in [-1, 1]
+\end{equation}
+What is decisive is the axiom that one does not take the absolute value $|\cos\beta|$: \textbf{the minus sign is kept as it stands}. The proper time $d\tau$ ticked by a clock at rest is written, using the coordinate time $dt$ on the usual chart, as
+\begin{equation}
+  d\tau = \Omega\,dt = \cos\beta\,dt
+\end{equation}
+When the field is weak ($\beta \approx 0$), one has $\Omega \approx 1$ and time runs in the usual way. When the field becomes very strong and the frame angle reaches $\beta > \pi/2$, one has $\Omega < 0$, and proper time runs backwards ($d\tau/dt < 0$): this is \textbf{negative proper time}. That region is called the \textbf{negative-time} region.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Three basic laws from the Hamiltonian}}{Three basic laws from the Hamiltonian}}
+
+The energy (mass-shell Hamiltonian) of a particle of mass $m$ and momentum $\mathbf{p}$, moving on the flat usual chart, is
+\begin{equation}
+  H(\mathbf{x}, \mathbf{p}) = \Omega \sqrt{\Omega^2 c^2 p^2 + m^2 c^4}
+\end{equation}
+Here $c$ is the speed of light in vacuum, $p = |\mathbf{p}|$, and $\Omega = \Omega(\mathbf{x})$ is a function of the spatial coordinates. Hamilton's canonical equations, learned in the first or second year of university,
+\begin{equation}
+  \dot{x}_i = \frac{\partial H}{\partial p_i}, \qquad \dot{p}_i = -\frac{\partial H}{\partial x_i}
+\end{equation}
+applied to this $H$, immediately yield the three basic laws that characterize DST.
+
+\begin{enumerate}
+  \item \textbf{A local speed limit (coordinate light speed)}\\
+  Differentiating the position with respect to time gives
+  \begin{equation}
+    \dot{\mathbf{x}} = \frac{\partial H}{\partial \mathbf{p}} = \frac{\Omega^3 c^2 \mathbf{p}}{\sqrt{\Omega^2 c^2 p^2 + m^2 c^4}}
+  \end{equation}
+  Taking the limit $p \to \infty$ shows that the particle's speed is bounded by $|\dot{\mathbf{x}}| \le c\Omega^2$.
+
+  \item \textbf{The universal release law (the acceleration formula)}\\
+  The change in momentum at the instant a particle at rest ($\mathbf{p} = \mathbf{0}$) is gently released is
+  \begin{equation}
+    \dot{p}_i \Big|_{p=0} = -\frac{\partial}{\partial x_i}\left(m c^2 \Omega\right) = -m c^2 \partial_i \Omega
+  \end{equation}
+  For small $p$, the velocity is $\dot{x}_i \approx \frac{\Omega^3}{m} p_i$. Differentiating both sides with respect to time and then setting $p=0$ gives the acceleration $a_i = \ddot{x}_i$ just after release.
+  \begin{equation}
+    a_i = \frac{\Omega^3}{m} \dot{p}_i = -\Omega^3 c^2 \partial_i \Omega
+  \end{equation}
+
+  \item \textbf{A bounded effective potential}\\
+  The acceleration formula can be integrated into the form $a_i = -\partial_i \Phi_{\mathrm{eff}}$. Noting that $\frac{d}{d\Omega}\left(\frac{1}{4}\Omega^4\right) = \Omega^3$, and choosing the constant of integration so that the potential vanishes at infinity ($\beta = 0, \Omega = 1$), one obtains
+  \begin{equation}
+    \Phi_{\mathrm{eff}} = -\frac{c^2}{4}\left(1 - \Omega^4\right) = -\frac{c^2}{4}\left(1 - \cos^4\beta\right)
+  \end{equation}
+  Unlike the Newtonian gravitational potential $-GM/r$, this expression does not diverge even as $r \to 0$, and it always lies in the range $-c^2/4 \le \Phi_{\mathrm{eff}} \le 0$.
+\end{enumerate}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Why attraction reverses into repulsion}}{Why attraction reverses into repulsion}}
+
+% Key point = orange (warmaccent / bgwarm)
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={Point: the odd power $\Omega^3$ reverses the force}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+Look at the \textbf{odd power $\Omega^3$} in the acceleration formula $a_i = -\Omega^3 c^2 \partial_i \Omega$.
+\begin{itemize}
+  \item \textbf{Positive-time region ($0 < \beta < \pi/2$):} $\Omega > 0$ and $\Omega^3 > 0$, and the particle is drawn toward the stronger field (toward smaller $\Omega$). This is \textbf{attraction}.
+  \item \textbf{Negative-time region ($\pi/2 < \beta < \pi$):} $\Omega < 0$, and the sign of $\Omega^3$ reverses. Even for the same interaction field, the direction of the acceleration reverses, and the force acts as \textbf{repulsion}.
+\end{itemize}
+The surface $\beta = \pi/2$ ($\Omega = 0$) at which this switch occurs is called the \textbf{time-reversal barrier}.
+\end{tcolorbox}
+
+\section{\texorpdfstring{\textcolor{primary}{A hands-on exercise: check the constant in the hyperbolic constitutive law by Taylor expansion}}{A hands-on exercise: check the constant in the hyperbolic constitutive law by Taylor expansion}}
+
+The relation that ties the frame angle $\beta$ to the dimensionless potential $U = \ell / r$ ($\ell$ is the characteristic length of each interaction) is called the \textbf{hyperbolic constitutive law}. Here we practice a checking technique by which, when a reference has been misread or a memory has grown fuzzy, \textbf{your own calculation alone identifies the correct formula}.
+
+% Question / exercise = orange (warmaccent / bgwarm)
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={Checking theme: is the denominator $k$ equal to $2$, or to $\sqrt{2}$?}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+Write the general form of the hyperbolic constitutive law, with an unknown constant $k > 0$, as
+\begin{equation}
+  \sinh^2\left(\frac{\beta}{k}\right) = U = \frac{\ell}{r}
+\end{equation}
+Determine the correct constant $k$ from the three independent checks below.
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Check 1: determination from the Newtonian (weak-field) limit}}{Check 1: determination from the Newtonian (weak-field) limit}}
+
+In a very weak field ($\beta \ll 1, U \ll 1$), the DST effective potential $\Phi_{\mathrm{eff}}$ must agree with the ordinary Newtonian potential $\Phi_N = -c^2 U$.
+
+First write the Maclaurin expansion of $\cos\beta$ (the Taylor expansion about $\beta = 0$) through the $\beta^4$ term.
+\begin{equation}
+  \cos\beta = 1 - \frac{\beta^2}{2} + \frac{\beta^4}{24} + O(\beta^6)
+\end{equation}
+Raising both sides to the fourth power with the binomial theorem $(1 + x)^4 = 1 + 4x + 6x^2 + \cdots$ gives
+\begin{align}
+  \cos^4\beta &= 1 + 4\left(-\frac{\beta^2}{2} + \frac{\beta^4}{24}\right) + 6\left(-\frac{\beta^2}{2}\right)^2 + O(\beta^6) \nonumber \\
+  &= 1 - 2\beta^2 + \left(\frac{1}{6} + \frac{3}{2}\right)\beta^4 + O(\beta^6) \nonumber \\
+  &= 1 - 2\beta^2 + \frac{5}{3}\beta^4 + O(\beta^6)
+\end{align}
+Substituting into the effective potential $\Phi_{\mathrm{eff}} = -\frac{c^2}{4}(1 - \cos^4\beta)$ yields
+\begin{equation}
+  \Phi_{\mathrm{eff}} = -\frac{c^2}{4}\left(2\beta^2 - \frac{5}{3}\beta^4 + O(\beta^6)\right) = -\frac{c^2}{2}\beta^2 + \frac{5}{12}c^2\beta^4 + O(\beta^6)
+\end{equation}
+On the other side, squaring $\sinh z = z + \frac{z^3}{6} + O(z^5)$ and setting $z = \beta/k$ gives the weak-field expansion of the hyperbolic constitutive law:
+\begin{equation}
+  U = \sinh^2\left(\frac{\beta}{k}\right) = \frac{\beta^2}{k^2} + \frac{\beta^4}{3k^4} + O(\beta^6)
+\end{equation}
+For the Newtonian limit $\Phi_{\mathrm{eff}} \approx -c^2 U$ to hold, the leading coefficients must agree: $-\frac{c^2}{2}\beta^2 = -c^2 \frac{\beta^2}{k^2}$. Therefore
+\begin{equation}
+  k^2 = 2 \implies k = \sqrt{2}
+\end{equation}
+is uniquely fixed. If one mistakenly sets $k = 2$, then $\beta^2 \approx 4U$ and $\Phi_{\mathrm{eff}} \approx -2c^2 U = 2\Phi_N$, off by a factor of two from Newtonian gravity.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Check 2: the first-order post-Newtonian (1PN) coefficient}}{Check 2: the first-order post-Newtonian (1PN) coefficient}}
+
+Next, check the first-order post-Newtonian (1PN) approximation, the condition a gravitational theory must meet in order to pass the Solar-System experiments (the perihelion advance of Mercury, and the deflection of light).
+
+Solve $U = \frac{\beta^2}{2} + \frac{\beta^4}{12} + O(\beta^6)$, the result of substituting $k = \sqrt{2}$, back for $\beta^2$. The leading order is $\beta^2 \approx 2U$. Substituting this into the $\beta^4$ term (successive approximation) gives
+\begin{equation}
+  \frac{\beta^2}{2} = U - \frac{(2U)^2}{12} + O(U^3) = U - \frac{1}{3}U^2 + O(U^3)
+\end{equation}
+and therefore
+\begin{equation}
+  \beta^2 = 2U - \frac{2}{3}U^2 + O(U^3)
+\end{equation}
+Substitute this into $\Omega = \cos\beta = 1 - \frac{\beta^2}{2} + \frac{\beta^4}{24} + O(\beta^6)$.
+\begin{align}
+  \Omega &= 1 - \left(U - \frac{1}{3}U^2\right) + \frac{(2U)^2}{24} + O(U^3) \nonumber \\
+  &= 1 - U + \left(\frac{1}{3} + \frac{1}{6}\right)U^2 + O(U^3) \nonumber \\
+  &= 1 - U + \frac{1}{2}U^2 + O(U^3)
+\end{align}
+Squaring both sides then yields
+\begin{equation}
+  \Omega^2 = 1 - 2U + 2U^2 + O(U^3)
+\end{equation}
+Compare this with the time component of the isotropic-coordinate Schwarzschild metric in general relativity, $-g_{00} = 1 - 2U + 2\beta_{\mathrm{PPN}} U^2 + O(U^3)$, and with the coordinate light speed $c\Omega^2 = c(1 - (1+\gamma)U + O(U^2))$. The post-Newtonian parameters are exactly
+\begin{equation}
+  \gamma = 1, \qquad \beta_{\mathrm{PPN}} = 1
+\end{equation}
+and agree completely with the 1PN predictions of general relativity.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Check 3: a numerical check of the outermost time-reversal barrier}}{Check 3: a numerical check of the outermost time-reversal barrier}}
+
+Finally, check the strong-field region with a concrete number. The position of the outermost time-reversal barrier ($\beta = \pi/2$) in the charge channel is known to be $r_{E,0}^{\mathrm{null}} \approx 0.5458\,\ell_E$. From the constitutive law $U = \ell_E / r = \sinh^2(\beta/k)$,
+\begin{equation}
+  \frac{r_{E,0}^{\mathrm{null}}}{\ell_E} = \frac{1}{\sinh^2\left(\frac{\pi}{2k}\right)}
+\end{equation}
+compare the two candidates.
+\begin{itemize}
+  \item \textbf{For $k = \sqrt{2}$:} $\frac{\pi}{2\sqrt{2}} \approx 1.11072$, $\sinh(1.11072) \approx 1.35361$, and $\sinh^2(1.11072) \approx 1.83227$, so
+  \begin{equation}
+    \frac{r_{E,0}^{\mathrm{null}}}{\ell_E} = \frac{1}{1.83227} \approx \mathbf{0.5458}
+  \end{equation}
+  \item \textbf{For $k = 2$:} $\frac{\pi}{4} \approx 0.78540$ and $\sinh^2(\pi/4) \approx 0.75459$, so $r/\ell_E \approx 1.325$, which does not agree.
+\end{itemize}
+
+% Conclusion = teal (tealaccent / bgteal)
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={Conclusion of the checks, and a study tip}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+The three independent checks confirm that the correct hyperbolic constitutive law is
+\begin{equation}
+  \sinh^2\left(\frac{\beta}{\sqrt{2}}\right) = U = \frac{\ell}{r}
+\end{equation}
+When handling a formula in physics, the habit of asking \textbf{whether it returns to a known law in the weak-field limit, whether the coefficients of the higher-order expansion match, and whether a concrete number agrees} is a powerful tool in learning any theoretical physics.
+\end{tcolorbox}
+
+\section{\texorpdfstring{\textcolor{primary}{Physical phenomena joined by one mathematical structure}}{Physical phenomena joined by one mathematical structure}}
+
+With the correct hyperbolic constitutive law $\sinh^2(\beta/\sqrt{2}) = \ell / r$, every interaction channel carries the same bounded potential
+\begin{equation}
+  V(r) = \frac{k_{\mathrm{pair}}}{4\ell}\left(1 - \cos^4\beta(r)\right)
+\end{equation}
+The phenomena at each scale are organized uniformly as in Table~\ref{tab:channels}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{A uniform description of the physical channels in DST}
+  \label{tab:channels}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \rowcolor{primary}
+    \color{white}\textbf{Channel} & \color{white}\textbf{Constitutive law and basic formula} & \color{white}\textbf{Main physical consequences} \\
+    \midrule
+    \rowcolor{bgblue}
+    Gravity (stars) &
+      $\sinh^2(\beta/\sqrt{2}) = \ell_G / r$ &
+      In the weak field, DST agrees with the first-order post-Newtonian (1PN) tests of general relativity. In the strong field, positive-time (attractive) and negative-time (repulsive) layers stack alternately, forming a stellar structure with neither an event horizon nor a singularity (a horizonless multilayer torsion star). \\
+    Nuclear force (nuclei) &
+      $\sinh^2(\beta/\sqrt{2}) = \ell_{\mathrm{nuc}} / r$ &
+      The interior of the outermost time-reversal barrier is a negative-time (repulsive) region, so a strong repulsion acts at very short distance (a negative-time repulsive hard core). This prevents the nucleus from collapsing and maintains nuclear density saturation. \\
+    \rowcolor{bgblue}
+    Electrostatic force (atoms) &
+      $F_E = \kappa(\beta_E)\,\dfrac{k q_1 q_2}{r^2}$ \par\vspace{3pt}
+      {\footnotesize $\kappa(\beta) = \cos^2\beta\,\dfrac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}$} &
+      Across the time-reversal barrier the force reverses from attraction to repulsion, and the classical electrostatic potential develops a spherical-shell minimum whose bottom is flat like a quartic (a quartic spherical groove). The actual bound states of electrons in atoms are derived from the stationary Bohm--Schr\"odinger balance. \\
+    Galactic dynamics &
+      $v^2(r) = v_{\mathrm{bar}}^2(r)\, x\coth x$ \par\vspace{3pt}
+      {\footnotesize ($x = r/R = \sqrt{a_0/g_N}$)} &
+      Compactness of the dual space $S^3$ yields, without assuming dark matter, a flat rotation curve at large distance and the baryonic Tully--Fisher relation (BTFR) linking a galaxy's mass to its rotation speed. \\
+    \rowcolor{bgblue}
+    Cosmology &
+      $\nabla^2\sinh^2(\beta/\sqrt{2})$ \par\vspace{2pt}
+      $\quad = -\dfrac{4\pi G}{c^2}\rho + \dfrac{3}{L_U^2}$ &
+      A gradient in which the frame angle increases gently with distance inside the positive-time region ($0 < \beta < \pi/2$) produces a weak outward repulsion corresponding to the effective cosmological constant $\Lambda_{\mathrm{eff}} = 3/L_U^2$. Beyond the cosmological time-reversal groove at about $8\text{--}10\,\mathrm{Gpc}$, the force turns into an inward attraction. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The five phenomena in Table~\ref{tab:channels} span more than forty orders of magnitude, from the femtometer world of the nucleus ($10^{-15}\,\mathrm{m}$) to the gigaparsec scale of the cosmos ($10^{25}\,\mathrm{m}$). In Chapters~5 through~9 we look, one channel at a time, at how the formulas behave and what they mean physically.
+
+% ============================================================
+% Chapter 5: Gravity (stars)
+% ============================================================
+\section{\texorpdfstring{\textcolor{primary}{Gravity (stars): weak-field agreement\\ and horizonless multilayer torsion stars}}{Gravity (stars): weak-field agreement and horizonless multilayer torsion stars}}
+
+We begin with gravity, the most familiar long-range force. In the gravitational field of a body of mass $M$, the characteristic length is the \textbf{gravitational length} $\ell_G = GM/c^2$ (exactly half the Schwarzschild radius $r_s = 2GM/c^2$), and the hyperbolic constitutive law is
+\begin{equation}
+  \sinh^2\left(\frac{\beta}{\sqrt{2}}\right) = U = \frac{\ell_G}{r} = \frac{GM}{c^2 r}
+\end{equation}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{The weak field: complete agreement with Solar-System (1PN) tests}}{The weak field: complete agreement with Solar-System tests}}
+
+In the weak field far from the body ($r \gg \ell_G$, that is $U \ll 1$), the check in Chapter~3 gives $\Omega^2 = 1 - 2U + 2U^2 + O(U^3)$, and the post-Newtonian parameters are exactly $\gamma = 1, \beta_{\mathrm{PPN}} = 1$. This agrees with every classical test of general relativity carried out inside the Solar System.
+\begin{itemize}
+  \item \textbf{Light deflection:} a light ray grazing the Sun is bent by $\Delta\theta = \dfrac{4GM}{c^2 b}$ ($b$ is the impact parameter).
+  \item \textbf{The Shapiro delay:} a radio signal passing through a strong gravitational field arrives late (a consequence of the coordinate light speed $c\Omega^2 < c$).
+  \item \textbf{The perihelion advance of Mercury:} the orientation of the elliptical orbit advances slightly with each revolution.
+\end{itemize}
+Thus, even on the flat usual chart, with no curved spacetime manifold assumed, gravitational phenomena in the weak field are reproduced to the same accuracy as in general relativity.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{The strong field: layers of positive time and negative time stacked alternately}}{The strong field: layers of positive time and negative time}}
+
+Toward the center of an extremely dense body, of the kind that would correspond to a black hole ($r \to 0$), a picture radically different from general relativity appears.
+
+As $r \to 0$, the dimensionless potential $U = \ell_G / r$ grows without bound, so the frame angle $\beta$ satisfying the hyperbolic constitutive law $\sinh^2(\beta/\sqrt{2}) = \ell_G / r$ also grows without an upper limit. The signed time factor $\Omega = \cos\beta$ then oscillates many times between $+1$ and $-1$, and \textbf{positive-time layers (attraction) and negative-time layers (repulsion) stack alternately toward the center, like the skins of an onion}. The positions of the time-reversal barriers are $\beta = \left(n + \frac{1}{2}\right)\pi$ ($n = 0, 1, 2, \dots$).
+\begin{equation}
+  r_{G,n}^{\mathrm{null}} = \frac{\ell_G}{\sinh^2\left(\dfrac{(n + 1/2)\pi}{\sqrt{2}}\right)} \qquad (n = 0, 1, 2, \dots)
+\end{equation}
+The outermost barrier ($n = 0$) lies at $r_{G,0}^{\mathrm{null}} \approx 0.5458\,\ell_G \approx 0.2729\,r_s$, the same number as in the check of Chapter~3.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Why neither an event horizon nor a singularity arises}}{Why neither an event horizon nor a singularity arises}}
+
+% Key point = orange (warmaccent / bgwarm)
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={Point: how the discrete dual lattice prevents a ``horizon'' and a ``singularity''}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+If one regards $\beta$ as a continuous real number, then at the time-reversal barrier $\beta = \pi/2$ one has $\Omega = \cos\beta = 0$, and the coordinate light speed $c\Omega^2$ appears to stick at zero. In DST, however, the internal dual space has the structure of a \textbf{discrete dual lattice} $\beta \in \frac{2\pi}{N}\mathbb{Z}\ (N > 4)$, and the null sites at which $\cos\beta = 0$ are excluded.
+\begin{itemize}
+  \item \textbf{No event horizon:} if $\delta_N$ is the smallest discrete angular offset, then $|\Omega| \ge \sin\delta_N > 0$ always holds, and the coordinate light speed $|d\mathbf{x}/dt| = c\Omega^2 \ge c\sin^2\delta_N > 0$ never reaches zero. Particles and light can therefore hop back and forth between positive-time and negative-time layers, and a one-way ``event horizon'' never forms.
+  \item \textbf{No singularity:} the effective potential is bounded, $\Phi_{\mathrm{eff}} \ge -c^2/4$, and inside the barrier the negative-time repulsion acts, so matter is prevented from collapsing to a single point of infinite density (a singularity).
+\end{itemize}
+\end{tcolorbox}
+
+% Conclusion = teal (tealaccent / bgteal)
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={Chapter 5 summary: the multilayer torsion star and its observable features}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+A strong-field body in DST is, in place of a black hole, a \textbf{horizonless multilayer torsion star}, with neither an event horizon nor a singularity. Outside the body an \textbf{exterior photon sphere} $r_{\mathrm{ph}} \approx 1.083\,r_s$ forms, on which light can orbit. Its critical impact parameter (corresponding to the apparent radius of the shadow) is $b_{\mathrm{crit}} \approx 5.593\,GM/c^2$, about $7.6\%$ larger than the Schwarzschild value ($3\sqrt{3}\,GM/c^2 \approx 5.196\,GM/c^2$). A ray captured into the interior can also turn around in an interior repulsive layer and return outward again in finite time.
+\end{tcolorbox}
+
+% ============================================================
+% Chapter 6: The nuclear force (nuclei)
+% ============================================================
+\section{\texorpdfstring{\textcolor{primary}{The nuclear force (nuclei): a negative-time repulsive hard core and the stability of nuclear density}}{The nuclear force (nuclei): a negative-time repulsive hard core and the stability of nuclear density}}
+
+We now jump from the world of stars to the microscopic world of the atomic nucleus ($1\,\mathrm{fm} = 10^{-15}\,\mathrm{m}$). Inside a nucleus, protons, which carry positive charge, bind strongly enough to overcome their electrostatic repulsion. The force that supports this binding is the \textbf{nuclear force (the residual force of the strong interaction)}.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{The primordial torsion star: one view joining stars and nuclei}}{The primordial torsion star: one view joining stars and nuclei}}
+
+A central feature of DST is that the nuclear force is given \textbf{exactly the same hyperbolic constitutive law and bounded potential} as gravity. With $\ell_{\mathrm{nuc}}$ the characteristic length on the nuclear scale,
+\begin{equation}
+  \sinh^2\left(\frac{\beta}{\sqrt{2}}\right) = \frac{\ell_{\mathrm{nuc}}}{r}, \qquad V_{\mathrm{nuc}}(r) = -\frac{V_0}{4}\left(1 - \cos^4\beta(r)\right)
+\end{equation}
+($V_0 = -k_{\mathrm{pair}}/\ell_{\mathrm{nuc}} > 0$ is a positive constant that fixes the depth of the nuclear binding energy).
+
+What differs from the gravitational channel is only the scale of the characteristic length $\ell$. The ratios of the layer structure, measured in the dimensionless distance $r/\ell$, agree exactly between stars and nuclei. DST therefore describes the atomic nucleus uniformly as a \textbf{primordial torsion star}, carrying the same mathematical structure as a star.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{The repulsive hard core and the mechanism of nuclear density saturation}}{The repulsive hard core and nuclear density saturation}}
+
+Experiment has long established two important properties of the nuclear force.
+\begin{enumerate}
+  \item \textbf{Strong attraction at intermediate distance, and an intense repulsion at very short distance (a repulsive hard core):} nucleons (protons and neutrons) attract strongly at about $1\text{--}2\,\mathrm{fm}$, but closer than $0.5\text{--}1\,\mathrm{fm}$ a very strong repulsion acts and they cannot overlap.
+  \item \textbf{Nuclear density saturation:} whether a nucleus is light or heavy, the nucleon density inside it stays nearly constant, and the nucleus as a whole does not collapse to a point.
+\end{enumerate}
+
+Ordinary nuclear physics often represents the attraction and the short-range repulsion as a sum of separate potential terms (a superposition of Yukawa potentials, for example). In DST, \textbf{both appear automatically from the sign reversal at the time-reversal barrier alone}.
+
+% Basic definition = navy (primary / bgblue)
+\begin{tcolorbox}[colback=bgblue, colframe=primary, title={Structure: how the force switches with the internucleon distance}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{itemize}
+  \item \textbf{Outside ($r > r_{\mathrm{nuc},0}^{\mathrm{null}}$, positive-time region $0 < \beta < \pi/2$):} $\Omega > 0$, and a strong \textbf{attraction} binds the nucleons.
+  \item \textbf{Boundary ($r = r_{\mathrm{nuc},0}^{\mathrm{null}} \approx 0.5458\,\ell_{\mathrm{nuc}}$):} the outermost time-reversal barrier, where the potential $V_{\mathrm{nuc}}(r)$ takes its minimum (the most stable equilibrium distance).
+  \item \textbf{Inside ($r < r_{\mathrm{nuc},0}^{\mathrm{null}}$, negative-time region $\pi/2 < \beta < \pi$):} $\Omega$ reverses to $\Omega < 0$, and the force switches to a \textbf{strong repulsion (a negative-time repulsive hard core)}.
+\end{itemize}
+\end{tcolorbox}
+
+On the nuclear scale, the outermost time-reversal barrier lies in the range $0.5\,\mathrm{fm} < r_{\mathrm{nuc},0}^{\mathrm{null}} < 1\,\mathrm{fm}$. For example, the head-on turning distance in the historical Rutherford scattering of $7.69\,\mathrm{MeV}$ $\alpha$ particles on a gold nucleus is about $29\text{--}30\,\mathrm{fm}$, so this barrier lies well inside that distance and is consistent with the scattering experiment.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Stability of the nuclear density, and magic numbers}}{Stability of the nuclear density, and magic numbers}}
+
+Because of the repulsive hard core inside the barrier, nucleons cannot approach closer than a fixed distance no matter how many are added. Collapse of the nucleus is prevented, and \textbf{nuclear density saturation} is realized naturally. The proton and neutron numbers at which nuclei are especially stable (the empirical \textbf{nuclear magic numbers}: $2, 8, 20, 28, 50, 82, 126$) have also been organized and checked, within the DST framework, as the closed-shell count of the three-dimensional harmonic oscillator
+\begin{equation}
+  C(N) = \frac{1}{3}(N+1)(N+2)(N+3) \qquad (N = 0, 1, 2, \dots)
+\end{equation}
+together with the seat count $2(N+2)$ of the high-angular-momentum (high-$j$) \textbf{intruder orbitals} brought down by the strong spin--orbit coupling.
+
+% Conclusion = teal (tealaccent / bgteal)
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={Chapter 6 summary: a unified reading of the nuclear force}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+The ``intermediate-range attraction'' and the ``short-range repulsive hard core'' of the nuclear force are one force. They are the \textbf{sign reversal, across a time-reversal barrier, of a single hyperbolic constitutive law}. The mechanism that keeps a star from collapsing to a singularity under gravity, and the mechanism that keeps a nucleus from collapsing to a point under the nuclear force, are mathematically the same.
+\end{tcolorbox}
+
+% ============================================================
+% Chapter 7: The electrostatic force (atoms)
+% ============================================================
+\section{\texorpdfstring{\textcolor{primary}{The electrostatic force (atoms): the modulation factor,\\ the quartic spherical groove, and quantum electron binding}}{The electrostatic force (atoms): the modulation factor, the quartic spherical groove, and quantum electron binding}}
+
+Next we look at the \textbf{electrostatic force (the charge channel)}. It shapes atoms, molecules, and the matter around us. The electrostatic potential between charges $q_1, q_2$ is likewise given by the common bounded potential, with characteristic length $\ell_E$.
+\begin{equation}
+  V_E(r) = \frac{k q_1 q_2}{4\ell_E}\left(1 - \cos^4\beta_E(r)\right), \qquad \sinh^2\left(\frac{\beta_E}{\sqrt{2}}\right) = \frac{\ell_E}{r}
+\end{equation}
+Here $k = 1/(4\pi\varepsilon_0)$ is Coulomb's constant. In the weak field ($\beta_E \ll 1$), the expansion of Chapter~3 gives $1 - \cos^4\beta_E \approx 2\beta_E^2 \approx 4\ell_E/r$, so the ordinary Coulomb potential $V_E(r) \approx k q_1 q_2 / r$ is indeed recovered.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{The modulation factor $\kappa(\beta_E)$ of the electrostatic force, derived by calculus}}{The modulation factor of the electrostatic force, derived by calculus}}
+
+The electrostatic formula $F_E(r) = \kappa(\beta_E)\,\frac{k q_1 q_2}{r^2}$ in Table~\ref{tab:channels} can be derived directly from $V_E(r)$ by the \textbf{chain rule} alone, as learned in the first year of university. Let us check this by hand.
+
+The radial force is $F_E(r) = -\dfrac{dV_E}{dr} = -\dfrac{dV_E}{d\beta_E}\dfrac{d\beta_E}{dr}$. First differentiate $V_E$ with respect to $\beta_E$, using the double-angle formula $2\sin\beta_E\cos\beta_E = \sin(2\beta_E)$.
+\begin{equation}
+  \frac{dV_E}{d\beta_E} = \frac{k q_1 q_2}{4\ell_E}\left(4\cos^3\beta_E \sin\beta_E\right) = \frac{k q_1 q_2}{2\ell_E}\cos^2\beta_E \sin(2\beta_E)
+\end{equation}
+Next differentiate both sides of the hyperbolic constitutive law $\sinh^2(\beta_E/\sqrt{2}) = \ell_E/r$ with respect to $r$. The hyperbolic double-angle formula $2\sinh z\cosh z = \sinh(2z)$ puts the result in a clean form.
+\begin{align}
+  2\sinh\left(\frac{\beta_E}{\sqrt{2}}\right)\cosh\left(\frac{\beta_E}{\sqrt{2}}\right)\cdot \frac{1}{\sqrt{2}}\frac{d\beta_E}{dr} &= -\frac{\ell_E}{r^2} \nonumber \\
+  \frac{1}{\sqrt{2}}\sinh(\sqrt{2}\beta_E)\frac{d\beta_E}{dr} &= -\frac{\ell_E}{r^2} \implies \frac{d\beta_E}{dr} = -\frac{\sqrt{2}\ell_E}{r^2\sinh(\sqrt{2}\beta_E)}
+\end{align}
+Multiplying these two derivatives and attaching a minus sign cancels $\ell_E$. Since $\frac{\sqrt{2}}{2} = \frac{1}{\sqrt{2}}$, one obtains
+\begin{equation}
+  F_E(r) = -\frac{dV_E}{d\beta_E}\frac{d\beta_E}{dr} = \underbrace{\cos^2\beta_E\,\frac{\sin(2\beta_E)}{\sqrt{2}\sinh(\sqrt{2}\beta_E)}}_{\kappa(\beta_E)}\,\frac{k q_1 q_2}{r^2}
+\end{equation}
+Look at this \textbf{modulation factor} $\kappa(\beta_E)$. Since $\cos^2\beta_E \ge 0$ and $\sinh(\sqrt{2}\beta_E) > 0$, the sign of $\sin(2\beta_E)$ in the numerator decides the direction of the force. For $0 < \beta_E < \pi/2$ one has $\sin(2\beta_E) > 0$ (the same direction as the ordinary Coulomb force). Once the time-reversal barrier $\beta_E = \pi/2$ is crossed and one enters $\pi/2 < \beta_E < \pi$, one has $\sin(2\beta_E) < 0$: \textbf{the attraction of unlike charges reverses into repulsion, and the repulsion of like charges reverses into attraction}.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{What the ``quartic spherical groove'' of the classical limit means}}{What the quartic spherical groove of the classical limit means}}
+
+For an unlike charge pair (a nucleus of charge $+Ze$ and an electron of charge $-e$, for example), $q_1 q_2 = -Ze^2 < 0$, and the electrostatic potential $V_E(r)$ takes a minimum of depth $-Zke^2/(4\ell_E)$ at the outermost time-reversal barrier $r_{E,0}^{\mathrm{null}} \approx 0.5458\,\ell_E$ ($\beta_E = \pi/2$).
+
+Expanding near this minimum with $\beta_E = \frac{\pi}{2} + \delta\beta$, one has $\cos\left(\frac{\pi}{2} + \delta\beta\right) = -\sin(\delta\beta) \approx -\delta\beta$, so
+\begin{equation}
+  V_E(\beta_E) = -\frac{Z k e^2}{4\ell_E}\left(1 - \cos^4\beta_E\right) \approx -\frac{Z k e^2}{4\ell_E} + \frac{Z k e^2}{4\ell_E}(\delta\beta)^4
+\end{equation}
+An ordinary potential minimum (a harmonic oscillator, for example) is a parabola in $(\Delta r)^2$. Here the first term to appear is the fourth power $(\delta\beta)^4 \propto (\Delta r)^4$, so the well is a \textbf{spherical-shell potential well whose bottom is flat like a quartic}. This is the ``quartic spherical groove'' of Table~\ref{tab:channels}: a quartic depression on a sphere in three-dimensional space. The four-sphere $S^4$ is a different geometric object.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{The size of the electromagnetic characteristic length $\ell_E$, and quantum electron binding}}{The electromagnetic characteristic length and quantum electron binding}}
+
+% Key point = orange (warmaccent / bgwarm)
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={An important caution: the classical spherical groove and the actual electronic states of an atom are different}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+It is tempting to imagine that ``an atom is an electron sitting at rest in this quartic spherical groove.'' That picture is incorrect. A distinction of great importance lies here.
+\begin{itemize}
+  \item \textbf{How small the electromagnetic characteristic length $\ell_E$ is:} precision spectroscopy of the hydrogen atom (the $2s\text{--}2p$ Lamb shift) imposes a very strict upper bound on $\ell_E$ ($\ell_E < 0.0256\,\mathrm{fm}$ from the total Lamb shift, and $\ell_E < 2.5 \times 10^{-7}\,\mathrm{fm}$ at a $10\,\mathrm{kHz}$ residual). The reduced Compton wavelength and the classical electron radius are therefore ruled out as candidates for $\ell_E$. DST's parameter-free charge spacetime length is the Reissner--Nordstr\"om length $\ell_Q = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}$ ($\alpha$ is the fine-structure constant and $\ell_P$ is the Planck length).
+  \item \textbf{Quantum theory excludes binding in the groove:} confining an electron to such a minute region $\ell_E$ makes the relativistic kinetic energy from the uncertainty principle far exceed the depth of the groove. A rigorous spectral analysis in DST shows that an isolated spherical-groove well supports no quantum bound state.
+\end{itemize}
+\end{tcolorbox}
+
+The quartic spherical groove is therefore only a critical structure of the classical limit $\hbar \to 0$. The actual bound states of electrons in atoms (the Bohr radius of hydrogen $a_H \approx 52.947\,\mathrm{pm}$, the Rydberg series, and further covalent bonds and crystal structure) are derived from the \textbf{stationary Bohm--Schr\"odinger balance}
+\begin{equation}
+  Q + V_E = E
+\end{equation}
+on the flat usual chart, without assuming Bohr's circular-orbit condition or a centrifugal term ($Q$ is the quantum-potential / kinetic-energy contribution coming from the spatial spread of the wave function). The principal-shell capacities $2, 8, 18, 32$ learned in chemistry (the general formula $2n^2$) are counted by pairing the directional modes $(2l+1)$ of angular-momentum degrees $l = 0, 1, 2, 3$ with the two orthogonal dual-spinor rays on the dual space $\mathrm{SU}(2)$.
+
+% Conclusion = teal (tealaccent / bgteal)
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={Chapter 7 summary: the two faces of the charge channel}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+In the charge channel, the bounded potential $V_E(r)$ yields the modulation factor $\kappa(\beta_E)$ and the quartic spherical groove as a clear classical structure. In the real world of atoms and molecules, $\ell_E$ is extremely small, so electron shells and chemical bonds are governed by the stationary Bohm--Schr\"odinger balance $Q + V_E = E$ on flat space, together with the $\mathrm{SU}(2)$ dual-spinor structure, while the groove remains a structure of the classical limit.
+\end{tcolorbox}
+
+% ============================================================
+% Chapter 8: Galactic dynamics
+% ============================================================
+\section{\texorpdfstring{\textcolor{primary}{Galactic dynamics: compactness of the dual space $S^3$, and rotation curves without dark matter}}{Galactic dynamics: compactness of the dual space, and rotation curves without dark matter}}
+
+We turn again to large cosmic scales and treat the \textbf{rotational motion of a galaxy}, a gathering of hundreds of billions of stars. In Chapters~5 through~7 the local variation of the frame angle $\beta$ (the hyperbolic constitutive law) was the main actor. On galactic scales the main actor is the geometric property, introduced in Chapter~1, that \textbf{the dual frame is a closed three-sphere $S^3 \cong \mathrm{SU}(2)$} (compactness).
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{The observational puzzle: why stars keep moving fast even at a galaxy's outer edge}}{The observational puzzle: why stars keep moving fast at a galaxy's outer edge}}
+
+Planets in the Solar System move more slowly the farther they are from the Sun. The balance of Newton's gravitation and the centrifugal force, $\frac{v^2}{r} = \frac{GM}{r^2}$, gives
+\begin{equation}
+  v(r) = \sqrt{\frac{GM}{r}} \propto \frac{1}{\sqrt{r}}
+\end{equation}
+(Keplerian rotation). Observations of real spiral galaxies show that the rotation speed of stars does not fall even far out at the outer edge: they keep circling at a nearly constant speed $v_\infty$ (a \textbf{flat rotation curve}).
+
+Standard astronomy explains this by assuming a huge invisible sphere (a halo) of ``dark matter'' around the galaxy. DST assumes no dark matter, and derives the phenomenon from the topology of the dual space $S^3$.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Compactness of $S^3$ and the rotation curve from periodic images}}{Compactness and the rotation curve from periodic images}}
+
+In a closed (compact) space such as the sphere $S^3$, continuing in one direction brings you back to where you started. An endlessly extended infinite space (a non-compact space) does not do this.
+
+Define the \textbf{patch radius} $R$ as the characteristic radius at which the Newtonian gravitational acceleration $g_N(r) = GM/r^2$ produced by a galactic mass $M$ equals a certain universal tiny acceleration scale $a_0$.
+\begin{equation}
+  R = \sqrt{\frac{GM}{a_0}}
+\end{equation}
+With the dimensionless radius $x = \dfrac{r}{R} = \sqrt{\dfrac{a_0}{g_N}}$, the closure of the dual space $S^3$ lines up \textbf{periodic images along the compact dual direction}. Their overlap enhances the rotation speed $v_{\mathrm{bar}}(r)$ built from the visible ordinary matter (baryons) alone:
+\begin{equation}
+  v^2(r) = v_{\mathrm{bar}}^2(r)\, x \coth x \qquad \left(\coth x = \frac{\cosh x}{\sinh x} = \frac{e^x + e^{-x}}{e^x - e^{-x}}\right)
+\end{equation}
+
+% Basic definition = navy (primary / bgblue)
+\begin{tcolorbox}[colback=bgblue, colframe=primary, title={Structure: the two regions joined by the function $x\coth x$}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+$x\coth x$ is a smooth increasing function that is always at least $1$, and it joins the inner and outer galaxy without a seam (the detailed limiting calculation is practiced in Problem~3 of Chapter~10).
+\begin{itemize}
+  \item \textbf{Near the galactic center ($r \ll R$, that is $x \ll 1$):} $x\coth x \approx 1 + \frac{x^2}{3} \approx 1$, agreeing with ordinary Newtonian gravity (Keplerian rotation $v^2 \approx v_{\mathrm{bar}}^2$) in the Solar System and in the inner galaxy.
+  \item \textbf{Far out in the galaxy ($r \gtrsim 3R$, that is $x \gg 1$):} $\coth x \to 1$, so $x\coth x \approx x = r/R$. The $r$ in the denominator cancels the $r$ in the numerator, and the rotation speed converges to a constant.
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{The baryonic Tully--Fisher relation and observable predictions}}{The baryonic Tully--Fisher relation and observable predictions}}
+
+In the far limit ($x \gg 1$), substituting $v_{\mathrm{bar}}^2(r) = GM_b/r$ ($M_b$ is the galaxy's total baryonic mass) gives
+\begin{equation}
+  v_\infty^2 = \frac{GM_b}{r} \cdot \frac{r}{R} = \frac{GM_b}{\sqrt{GM_b / a_0}} = \sqrt{GM_b a_0} \implies v_\infty^4 = G M_b a_0
+\end{equation}
+This is precisely the \textbf{baryonic Tully--Fisher relation (BTFR)}, an empirically well-established law: a galaxy's baryonic mass is strictly proportional to the fourth power of its flat rotation speed.
+
+The formula is a mathematical statement that can be tested and falsified, and it carries the following properties.
+\begin{itemize}
+  \item \textbf{A concrete enhancement at the transition:} exactly at the switch $g_N = a_0$ ($x = 1$), the enhancement $v^2/v_{\mathrm{bar}}^2 = \coth 1$ takes a definite value $1.31 < \coth 1 < 1.32$.
+  \item \textbf{An upper bound on the anomalous acceleration, and orbital stability:} the excess over the Newtonian acceleration, $g - g_N$, always lies in $0 < g - g_N < a_0/3$, and the apparent halo density is always positive. A circular orbit also returns after a slight disturbance (Rayleigh stability).
+  \item \textbf{Reach into diverse astrophysical phenomena:} the same compact geometry of $S^3$ treats, from one point of view, the asymmetries and tumbling seen in irregular galaxies (a reversal akin to the Dzhanibekov (intermediate-axis) reversal), counter-rotating galaxies whose sense of rotation reverses, and the tiny constant sunward acceleration observed in the outer Solar System (the Pioneer anomaly).
+\end{itemize}
+
+% Conclusion = teal (tealaccent / bgteal)
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={Chapter 8 summary: the invisible spatial structure that envelops a galaxy}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+In DST, a galaxy's flat rotation curve is a geometric effect, appearing on galactic scales, of the \textbf{compactness of the dual space $S^3$} that a particle carries internally. The curve is accounted for without invisible unknown matter (dark matter).
+\end{tcolorbox}
+
+% ============================================================
+% Chapter 9: Cosmology
+% ============================================================
+\section{\texorpdfstring{\textcolor{primary}{Cosmology: the frame-angle gradient in positive time, and the cosmological time-reversal groove at extreme distance}}{Cosmology: the frame-angle gradient in positive time, and the cosmological time-reversal groove}}
+
+Finally we look at physics on the ultra-long-distance scale spanning the whole observable universe (gigaparsecs: $1\,\mathrm{Gpc} \approx 3.26$ billion light-years). Modern cosmology has established that the universe is expanding with an acceleration, and general relativity describes this by a cosmological constant $\Lambda$ (or by dark energy). How does this cosmological repulsion arise in DST?
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Why ``repulsion'' can arise even inside the positive-time region}}{Why repulsion can arise even inside the positive-time region}}
+
+Chapter~2 showed that entering the negative-time region ($\Omega < 0$) reverses attraction into repulsion. There is another way to produce repulsion \textbf{even inside the positive-time region ($0 < \beta < \pi/2$)}. Substitute $\Omega = \cos\beta$ into the universal release law of Chapter~2, $a_i = -\Omega^3 c^2 \partial_i \Omega$, and rewrite it by the chain rule.
+\begin{equation}
+  \partial_r \Omega = \frac{\partial (\cos\beta)}{\partial r} = -\sin\beta\,\frac{\partial\beta}{\partial r}
+\end{equation}
+Substituting into the radial acceleration formula, the two minuses cancel:
+\begin{equation}
+  a_r = -\Omega^3 c^2 \partial_r \Omega = +c^2 \cos^3\beta \sin\beta\,\frac{\partial\beta}{\partial r}
+\end{equation}
+
+% Key point = orange (warmaccent / bgwarm)
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={Point: the sign of the frame-angle gradient $\partial_r\beta$ separates attraction from repulsion}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+In the positive-time region ($0 < \beta < \pi/2$), $\cos^3\beta \sin\beta > 0$. The direction of the acceleration $a_r$ is therefore decided by the \textbf{sign of the spatial gradient $\partial_r\beta$ of the frame angle}.
+\begin{itemize}
+  \item \textbf{Local gravity of a body ($\partial_r \beta < 0$):} the field weakens, and $\beta$ decreases, as one moves away from the body, so $a_r < 0$ (an \textbf{attraction} toward the center).
+  \item \textbf{The global background of the universe ($\partial_r \beta > 0$):} a global gradient in which the frame angle $\beta$ \textbf{increases} gently with distance $r$ produces $a_r > 0$ (a \textbf{weak outward repulsion}) while one remains in the positive-time region.
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Superposition in the field equation, and the effective cosmological constant $\Lambda_{\mathrm{eff}}$}}{Superposition in the field equation, and the effective cosmological constant}}
+
+When the local gravity of a body and the global background of the whole universe are handled in one formula, naively adding the frame angles ($\beta = \beta_{\mathrm{loc}} + \beta_{\mathrm{global}}$) leaks extra cross terms that contradict observations of Solar-System and galactic orbits. DST therefore superposes on the potential variable on the right-hand side of the hyperbolic constitutive law.
+\begin{equation}
+  \sinh^2\left(\frac{\beta}{\sqrt{2}}\right) = U_{\mathrm{loc}} + U_{\mathrm{global}}
+\end{equation}
+This superposition cancels the unwanted cross terms through first-order post-Newtonian (1PN) order, and gives the field equation containing the mass density $\rho$ as a natural extension of Poisson's equation.
+\begin{equation}
+  \nabla^2 \sinh^2\left(\frac{\beta}{\sqrt{2}}\right) = -\frac{4\pi G}{c^2}\rho + \frac{3}{L_U^2}
+\end{equation}
+Here $L_U$ is the cosmological characteristic scale length. For the matter-free global background ($\rho = 0$), the spherically symmetric equation $\frac{1}{r^2}\frac{d}{dr}\left(r^2 \frac{dU_{\mathrm{global}}}{dr}\right) = \frac{3}{L_U^2}$ integrates, by the calculus of the first year of university, to
+\begin{equation}
+  U_{\mathrm{global}}(r) = \frac{r^2}{2 L_U^2}
+\end{equation}
+Where the distance is much smaller than $L_U$ ($r \ll L_U$), the weak-field approximation $\Phi_{\mathrm{eff}} \approx -c^2 U_{\mathrm{global}} = -\frac{c^2}{2L_U^2}r^2$ holds, so the outward acceleration is proportional to the distance $r$.
+\begin{equation}
+  \mathbf{a}_{\mathrm{rep}}(\mathbf{r}) = -\nabla \Phi_{\mathrm{eff}} = +\frac{c^2}{L_U^2}\mathbf{r} = +\frac{\Lambda_{\mathrm{eff}} c^2}{3}\mathbf{r}, \qquad \Lambda_{\mathrm{eff}} = \frac{3}{L_U^2}
+\end{equation}
+This agrees, down to the coefficient, with the repulsive acceleration due to the cosmological constant $\Lambda$ in general relativity. From the observed values of the present accelerated expansion (the Hubble constant $H_0$ and the dark-energy density parameter $\Omega_\Lambda$), the scale length is fixed at
+\begin{equation}
+  L_U = \frac{c}{\sqrt{\Omega_\Lambda}\,H_0} \approx 5.12\,\mathrm{Gpc}
+\end{equation}
+On the scale of the Solar System or a galactic disk, $(r/L_U)^2$ is extremely small, so this repulsion can be ignored completely and does not disturb the local dynamics. Far beyond a galaxy, this global repulsion also cuts off the logarithmic galactic potential of Chapter~8 smoothly at a \textbf{zero-gravity (turnaround) radius} ($r_{\mathrm{ZG}}^{\mathrm{DST}} \propto M_b^{1/4}$).
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{The nonlinear regime at extreme distance,\\ and the cosmological time-reversal groove}}{The nonlinear regime at extreme distance, and the cosmological time-reversal groove}}
+
+The repulsion due to the cosmological constant $\Lambda$ in general relativity keeps growing, in proportion to the distance $r$, without an upper limit. In DST, $\Omega = \cos\beta$ is bounded, so a characteristic nonlinear effect appears at extreme distance.
+\begin{enumerate}
+  \item \textbf{A finite maximum:} as the distance grows and $\beta$ increases, $\cos^3\beta$ begins to decrease, so the outward repulsion reaches a finite maximum near $r_{\mathrm{max}} \approx 2.6\,\mathrm{Gpc}$ and thereafter gradually weakens.
+  \item \textbf{The cosmological time-reversal groove:} at the further position where the distance has grown until $\beta = \pi/2$, one has $U_{\mathrm{global}} = \frac{(r_0^{\mathrm{null}})^2}{2L_U^2} = \sinh^2\left(\frac{\pi}{2\sqrt{2}}\right) \approx 1.832$. Estimating from this places a \textbf{cosmological time-reversal groove} at $r_0^{\mathrm{null}} \approx 1.91\,L_U \approx 9.8\,\mathrm{Gpc}$ (about $8\text{--}10\,\mathrm{Gpc}$ once general cosmological-model conditions are included), where the outward repulsion goes smoothly to zero.
+  \item \textbf{Reversal into attraction at extreme distance:} beyond this groove, in $\pi/2 < \beta < \pi$ (the negative-time region), the sign of $\cos^3\beta$ reverses to $\cos^3\beta < 0$, so $a_r < 0$. The outward repulsion that had been driving the accelerated expansion turns into an \textbf{inward restoring force (an attraction)}.
+\end{enumerate}
+
+This gigaparsec-scale boundary is a non-additive structure. For every observer it appears as the relational distance between two points, and it carries no absolute wall fixed about one particular center of the universe.
+
+% Conclusion = teal (tealaccent / bgteal)
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={Chapter 9 summary: from cosmic acceleration to restoration at extreme distance}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+In the cosmology of DST, a gentle global frame-angle gradient ($\partial_r \beta > 0$) in the positive-time region produces an accelerated expansion corresponding to the effective cosmological constant $\Lambda_{\mathrm{eff}} = 3/L_U^2$. That repulsion reaches a maximum at about $2.6\,\mathrm{Gpc}$ and, beyond the cosmological time-reversal groove at about $8\text{--}10\,\mathrm{Gpc}$, turns into an inward attraction. This is a prediction peculiar to a bounded signed-time theory.
+\end{tcolorbox}
+
+% ============================================================
+% Chapter 10: Applied exercises
+% ============================================================
+\section{\texorpdfstring{\textcolor{primary}{Applied exercises to deepen understanding}}{Applied exercises to deepen understanding}}
+
+Finally, let us use the calculus learned in this guidebook to check three important mathematical properties of DST. First solve the \textcolor{warmaccent}{\textbf{problems (orange boxes)}} yourself, and then check the \textcolor{tealaccent}{\textbf{answers and commentary (teal boxes)}}.
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Topic 1: the weak-field limit of the electrostatic modulation factor}}{Topic 1: the weak-field limit of the electrostatic modulation factor}}
+
+% Problem = orange (warmaccent / bgwarm)
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={Problem 1: Check that Coulomb's law is recovered in the weak-field limit}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+The modulation factor in the electrostatic force of the charge channel, derived in Chapter~7, is
+\[
+  \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}
+\]
+\begin{enumerate}
+  \item Show that in the weak-field limit ($\beta \to 0$) one has $\lim_{\beta \to 0} \kappa(\beta) = 1$, so that the ordinary Coulomb law is recovered.
+  \item Find also the value of the weak-field limit if the $\sqrt{2}$ in the denominator is mistakenly changed to $2$, giving $\tilde{\kappa}(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{2\sinh(2\beta)}$.
+\end{enumerate}
+\end{tcolorbox}
+
+% Answer and commentary = teal (tealaccent / bgteal)
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={Answer and commentary 1: the weak-field limit of the electrostatic modulation factor}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\textbf{[Answer]}\quad
+(1) $\displaystyle\lim_{\beta \to 0} \kappa(\beta) = 1$ \qquad
+(2) $\displaystyle\lim_{\beta \to 0} \tilde{\kappa}(\beta) = \frac{1}{2}$
+
+\par\vspace{0.5em}{\color{tealaccent!40}\hrule}\vspace{0.6em}
+
+\textbf{[Commentary]}\\
+(1) For $\beta \ll 1$, each function may be approximated as follows.
+\begin{equation}
+  \cos^2\beta \approx 1, \qquad \sin(2\beta) \approx 2\beta, \qquad \sinh(\sqrt{2}\beta) \approx \sqrt{2}\beta
+\end{equation}
+Substituting these into the modulation factor, the numerator and the denominator cancel cleanly.
+\begin{equation}
+  \lim_{\beta \to 0} \kappa(\beta) = 1 \cdot \lim_{\beta \to 0} \frac{2\beta}{\sqrt{2} \cdot (\sqrt{2}\beta)} = \frac{2\beta}{2\beta} = 1
+\end{equation}
+In the weak field, the ordinary Coulomb law is recovered exactly.
+
+(2) If the $\sqrt{2}$ in the denominator is mistakenly changed to $2$, then $\sinh(2\beta) \approx 2\beta$ in $\tilde{\kappa}(\beta)$, so
+\begin{equation}
+  \lim_{\beta \to 0} \tilde{\kappa}(\beta) = \lim_{\beta \to 0} \frac{2\beta}{2 \cdot (2\beta)} = \frac{1}{2}
+\end{equation}
+The result is off by exactly a factor of one half from Coulomb's law. The $\sqrt{2}$ in the denominator is indispensable.
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Topic 2: the minimum of the effective potential, and the time-reversal barrier}}{Topic 2: the minimum of the effective potential, and the time-reversal barrier}}
+
+% Problem = orange (warmaccent / bgwarm)
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={Problem 2: Find the position and the value at which the effective potential is minimized}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+Find the frame angle $\beta$ at which DST's effective potential
+\[
+  \Phi_{\mathrm{eff}}(\beta) = -\frac{c^2}{4}\left(1 - \cos^4\beta\right)
+\]
+takes its minimum, and find that minimum value. Consider also what kind of boundary that position corresponds to physically.
+\end{tcolorbox}
+
+% Answer and commentary = teal (tealaccent / bgteal)
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={Answer and commentary 2: the minimum of the effective potential, and the time-reversal barrier}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\textbf{[Answer]}\quad
+When the frame angle is $\beta = \dfrac{\pi}{2} + n\pi$ ($n$ an integer), the potential takes the minimum $\Phi_{\mathrm{eff}} = -\dfrac{c^2}{4}$ (the position of a time-reversal barrier).
+
+\par\vspace{0.5em}{\color{tealaccent!40}\hrule}\vspace{0.6em}
+
+\textbf{[Commentary]}\\
+Differentiating $\Phi_{\mathrm{eff}}(\beta)$ with respect to $\beta$, the chain rule gives
+\begin{equation}
+  \frac{d\Phi_{\mathrm{eff}}}{d\beta} = -\frac{c^2}{4}\left(-4\cos^3\beta \cdot (-\sin\beta)\right) = -c^2 \cos^3\beta \sin\beta
+\end{equation}
+The extremum condition $\frac{d\Phi_{\mathrm{eff}}}{d\beta} = 0$ holds when $\cos\beta = 0$ or $\sin\beta = 0$. Since $0 \le \cos^4\beta \le 1$ always, $\Phi_{\mathrm{eff}}(\beta)$ takes its minimum when $1 - \cos^4\beta$ takes its maximum value $1$.
+
+That is, when $\cos\beta = 0$, specifically
+\begin{equation}
+  \beta = \frac{\pi}{2} + n\pi \qquad (n \text{ an integer})
+\end{equation}
+the potential is minimized, and the minimum value is
+\begin{equation}
+  \Phi_{\mathrm{eff}}\left(\frac{\pi}{2}\right) = -\frac{c^2}{4}(1 - 0) = -\frac{c^2}{4}
+\end{equation}
+This is exactly the position of a time-reversal barrier. Because attraction reverses into repulsion inside the barrier, the potential forms a smooth bottom (a minimum) and does not fall without limit.
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{Topic 3: the asymptotic behavior of galactic rotation curves}}{Topic 3: the asymptotic behavior of galactic rotation curves}}
+
+% Problem = orange (warmaccent / bgwarm)
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={Problem 3: Examine the rotation speed near a galaxy's center and far away}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+The DST galactic rotation curve introduced in Chapter~8 is
+\[
+  v^2(r) = \frac{GM}{r}\, x\coth x \qquad \left(x = \frac{r}{R},\quad R = \sqrt{\frac{GM}{a_0}}\right)
+\]
+where $\coth x = \frac{\cosh x}{\sinh x} = \frac{e^x + e^{-x}}{e^x - e^{-x}}$. Find the behavior of the rotation speed in the following two limits.
+\begin{enumerate}
+  \item The approximate formula for $v^2(r)$ near the center ($x \ll 1$)
+  \item The value to which the rotation speed $v_\infty$ converges far away ($x \gg 1$)
+\end{enumerate}
+\end{tcolorbox}
+
+% Answer and commentary = teal (tealaccent / bgteal)
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={Answer and commentary 3: the asymptotic behavior of galactic rotation curves}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\textbf{[Answer]}\quad
+(1) Near the center: $v^2(r) \approx \dfrac{GM}{r}$ (Keplerian rotation) \qquad
+(2) Far away: $v_\infty = (GMa_0)^{1/4}$ (a constant independent of distance)
+
+\par\vspace{0.5em}{\color{tealaccent!40}\hrule}\vspace{0.6em}
+
+\textbf{[Commentary]}
+\begin{enumerate}
+  \item \textbf{Behavior near the center ($x \ll 1$)}\\
+  When $x$ is very small, $\cosh x \approx 1$ and $\sinh x \approx x$, so $\coth x \approx \frac{1}{x}$. Thus $x\coth x \approx 1$, and
+  \begin{equation}
+    v^2(r) \approx \frac{GM}{r}
+  \end{equation}
+  in agreement with the ordinary law of Keplerian rotation.
+
+  \item \textbf{Behavior far away ($x \gg 1$)}\\
+  When $x$ is very large, $e^{-x} \to 0$, so $\coth x = \frac{e^x + e^{-x}}{e^x - e^{-x}} \to 1$. Thus $x\coth x \approx x = \frac{r}{R}$, and the distance $r$ cancels.
+  \begin{equation}
+    v^2(r) \approx \frac{GM}{r} \cdot \frac{r}{R} = \frac{GM}{R} = \frac{GM}{\sqrt{GM/a_0}} = \sqrt{GMa_0}
+  \end{equation}
+  Taking the square root of both sides, the rotation speed converges to a constant independent of the distance $r$,
+  \begin{equation}
+    v_\infty = (GMa_0)^{1/4}
+  \end{equation}
+  The observed flat galactic rotation curves and the baryonic Tully--Fisher relation are thereby explained without assuming dark matter.
+\end{enumerate}
+\end{tcolorbox}
+
+\end{document}
