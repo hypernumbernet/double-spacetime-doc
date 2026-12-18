@@ -14,6 +14,10 @@
 \usepackage{tcolorbox}
 \usepackage{hyperref}
 
+% カラーパレット（役割別に意味を統一）
+% - ネイビー（primary / bgblue）   ：案内・基本定義・構造の整理
+% - オレンジ（warmaccent / bgwarm）：重要ポイント・問い・問題
+% - ティール（tealaccent / bgteal）：結論・答えと解説
 \definecolor{primary}{RGB}{22, 62, 110}
 \definecolor{tealaccent}{RGB}{0, 115, 130}
 \definecolor{warmaccent}{RGB}{185, 95, 25}
@@ -43,7 +47,14 @@
 \begin{tcolorbox}[colback=bgblue, colframe=primary, title={本ガイドブックについて}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 本ガイドブックは、\textbf{二重時空理論（Double Spacetime Theory, DST）}の数学的な基本構造を、大学1年生で学ぶ微分積分学（テイラー展開）と解析力学の基礎知識だけで理解できるようにまとめた入門書です。
 
-曲がった時空多様体を用いずに、平坦な空間上の「二つの枠の角度差 $\beta$」から引力・斥力の反転や、重力・電磁気・核力の統一的な記述を導く仕組みを丁寧に解説します。さらに、理論の要である双曲構成則の定数を「ニュートン極限」「一次ポストニュートン展開」「数値検算」の3つの手法で検証する実践演習と、理解を深めるための応用解説を収録しています。
+曲がった時空多様体を用いずに、平坦な空間上の「二つの枠の角度差 $\beta$」から引力・斥力の反転や、重力・電磁気・核力の統一的な記述を導く仕組みを丁寧に解説します。さらに、理論の要である双曲構成則の定数を「ニュートン極限」「一次ポストニュートン展開」「数値検算」の3つの手法で検証する実践演習と、理解を深めるための応用問題・解説を収録しています。
+
+\par\vspace{0.5em}{\color{primary!30}\hrule}\vspace{0.5em}
+{\small\color{subtext}
+\textbf{本書の枠線カラーの見方：}\quad
+\textcolor{primary}{\rule{1.2ex}{1.2ex}} \textbf{紺色}＝案内・基本定義 \quad
+\textcolor{warmaccent}{\rule{1.2ex}{1.2ex}} \textbf{橙色}＝重要ポイント・問題 \quad
+\textcolor{tealaccent}{\rule{1.2ex}{1.2ex}} \textbf{青緑}＝結論・答えと解説}
 \end{tcolorbox}
 
 \vspace{0.5em}
@@ -56,7 +67,8 @@
 
 DSTの代数的な土台は、16次元の双四元数代数（実クリフォード代数 $\mathrm{Cl}(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}$）です。各質量粒子はこの代数の内部に、性質の異なる2つの枠（フレーム）の対を持っています。
 
-\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={粒子が内部に持つ2つの枠（フレーム）}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+% 基本定義＝ネイビー（primary / bgblue）
+\begin{tcolorbox}[colback=bgblue, colframe=primary, title={基本定義：粒子が内部に持つ2つの枠（フレーム）}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 \begin{itemize}
   \item \textbf{通常時空の枠}：私たちが空間的な距離 $d_{\mathrm{rel}}(a,b) = |\mathbf{x}_b - \mathbf{x}_a|$ を測る、広がりのある（非コンパクトな）枠です。
   \item \textbf{双対時空の枠}：3次元球面 $S^3 \cong \mathrm{SU}(2)$ のように閉じた（コンパクトな）構造を持ち、時間の矢が反転した内部の枠です。
@@ -119,6 +131,7 @@ DSTの代数的な土台は、16次元の双四元数代数（実クリフォー
 
 \subsection{\texorpdfstring{\textcolor{tealaccent}{なぜ引力から斥力へ反転するのか}}{なぜ引力から斥力へ反転するのか}}
 
+% 重要ポイント＝オレンジ（warmaccent / bgwarm）
 \begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={ポイント：奇数乗因子 $\Omega^3$ が生み出す力の反転}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 加速度式 $a_i = -\Omega^3 c^2 \partial_i \Omega$ に現れる\textbf{奇数乗因子 $\Omega^3$} に注目してみましょう。
 \begin{itemize}
@@ -132,7 +145,8 @@ DSTの代数的な土台は、16次元の双四元数代数（実クリフォー
 
 枠角 $\beta$ と無次元ポテンシャル $U = \ell / r$（$\ell$ は各相互作用の特性長）を結びつける式を\textbf{双曲構成則}と呼びます。ここでは、文献を読み違えたり記憶が曖昧になったりしたときに、\textbf{ご自身の計算だけで正しい式を見抜く検算テクニック}を実践してみましょう。
 
-\begin{tcolorbox}[colback=bgblue, colframe=primary, title={検算テーマ：分母 $k$ は $2$ か、それとも $\sqrt{2}$ か？}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+% 問い・課題＝オレンジ（warmaccent / bgwarm）
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={検算テーマ：分母 $k$ は $2$ か、それとも $\sqrt{2}$ か？}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 双曲構成則の一般形を、未知の定数 $k > 0$ を用いて次のように書きます。
 \begin{equation}
   \sinh^2\left(\frac{\beta}{k}\right) = U = \frac{\ell}{r}
@@ -211,6 +225,7 @@ $k = \sqrt{2}$ を代入した $U = \frac{\beta^2}{2} + \frac{\beta^4}{12} + O(\
   \item \textbf{$k = 2$ の場合}：$\frac{\pi}{4} \approx 0.78540$、$\sinh^2(\pi/4) \approx 0.75459$ より、$r/\ell_E \approx 1.325$ となり一致しません。
 \end{itemize}
 
+% 結論・まとめ＝ティール（tealaccent / bgteal）
 \begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={検算の結論と学習のコツ}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 以上3つの独立した検算により、双曲構成則の正しい形は
 \begin{equation}
@@ -262,14 +277,34 @@ $k = \sqrt{2}$ を代入した $U = \frac{\beta^2}{2} + \frac{\beta^4}{12} + O(\
   \end{tabularx}
 \end{table}
 
-\section{\texorpdfstring{\textcolor{primary}{理解を深める応用トピック解説}}{理解を深める応用トピック解説}}
+\section{\texorpdfstring{\textcolor{primary}{理解を深める応用トピック演習}}{理解を深める応用トピック演習}}
 
-最後に、本ガイドブックで学んだ微積分の手法を使って、DSTにおける3つの重要な数理的性質を詳しく確認していきましょう。
+最後に、本ガイドブックで学んだ微積分の手法を使って、DSTにおける3つの重要な数理的性質を確かめる演習に挑戦してみましょう。まずは\textcolor{warmaccent}{\textbf{問題（橙枠）}}をご自身で解き、その後に\textcolor{tealaccent}{\textbf{答えと解説（青緑枠）}}を確認してみてください。
 
-\begin{tcolorbox}[colback=bgblue, colframe=primary, title={解説1：静電力の変調因子の弱場極限}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
-電荷チャンネルの変調因子 $\kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}$ が、弱場極限（$\beta \to 0$）で通常のクーロンの法則（$\kappa \to 1$）に収束することを確かめます。
+\subsection{\texorpdfstring{\textcolor{tealaccent}{トピック1：静電力の変調因子の弱場極限}}{トピック1：静電力の変調因子の弱場極限}}
 
-$\beta \ll 1$ のとき、それぞれの関数は次のように近似できます。
+% 問題＝オレンジ（warmaccent / bgwarm）
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題1：弱場極限でクーロンの法則が回復することを確かめる}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+電荷チャンネルの静電力に現れる変調因子は、次式で与えられます。
+\[
+  \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}
+\]
+\begin{enumerate}
+  \item 弱場極限（$\beta \to 0$）において $\lim_{\beta \to 0} \kappa(\beta) = 1$ となり、通常のクーロンの法則が回復することを示してください。
+  \item もし分母の $\sqrt{2}$ を誤って $2$ に変えて $\tilde{\kappa}(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{2\sinh(2\beta)}$ とした場合、弱場極限の値がいくつになるかも求めてください。
+\end{enumerate}
+\end{tcolorbox}
+
+% 答えと解説＝ティール（tealaccent / bgteal）
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説1：静電力の変調因子の弱場極限}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\textbf{【答え】}\quad
+(1) $\displaystyle\lim_{\beta \to 0} \kappa(\beta) = 1$ \qquad
+(2) $\displaystyle\lim_{\beta \to 0} \tilde{\kappa}(\beta) = \frac{1}{2}$
+
+\par\vspace{0.5em}{\color{tealaccent!40}\hrule}\vspace{0.6em}
+
+\textbf{【解説】}\\
+(1) $\beta \ll 1$ のとき、それぞれの関数は次のように近似できます。
 \begin{equation}
   \cos^2\beta \approx 1, \qquad \sin(2\beta) \approx 2\beta, \qquad \sinh(\sqrt{2}\beta) \approx \sqrt{2}\beta
 \end{equation}
@@ -279,18 +314,32 @@ $\beta \ll 1$ のとき、それぞれの関数は次のように近似できま
 \end{equation}
 このように、弱場では厳密に通常のクーロンの法則が回復します。
 
-一方で、もし分母の $\sqrt{2}$ を誤って $2$ に変えて $\frac{\sin(2\beta)}{2\sinh(2\beta)}$ としてしまうと、$\sinh(2\beta) \approx 2\beta$ となるため、
+(2) 一方で、分母の $\sqrt{2}$ を誤って $2$ に変えた $\tilde{\kappa}(\beta)$ では $\sinh(2\beta) \approx 2\beta$ となるため、
 \begin{equation}
-  \lim_{\beta \to 0} \frac{2\beta}{2 \cdot (2\beta)} = \frac{1}{2}
+  \lim_{\beta \to 0} \tilde{\kappa}(\beta) = \lim_{\beta \to 0} \frac{2\beta}{2 \cdot (2\beta)} = \frac{1}{2}
 \end{equation}
-となってしまい、クーロンの法則のちょうど半分にずれてしまいます。このことからも、分母の $\sqrt{2}$ が不可欠であることがわかります。
+となり、クーロンの法則のちょうど半分にずれてしまいます。このことからも、分母の $\sqrt{2}$ が不可欠であることがわかります。
 \end{tcolorbox}
 
-\vspace{0.5em}
+\subsection{\texorpdfstring{\textcolor{tealaccent}{トピック2：有効ポテンシャルの極小値と時間反転障壁}}{トピック2：有効ポテンシャルの極小値と時間反転障壁}}
 
-\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={解説2：有効ポテンシャルの極小値と時間反転障壁}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
-有効ポテンシャル $\Phi_{\mathrm{eff}}(\beta) = -\frac{c^2}{4}(1 - \cos^4\beta)$ が極小値をとる枠角 $\beta$ と、そのときの値を求めてみましょう。
+% 問題＝オレンジ（warmaccent / bgwarm）
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題2：有効ポテンシャルが極小となる位置と値を求める}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+DSTの有効ポテンシャル
+\[
+  \Phi_{\mathrm{eff}}(\beta) = -\frac{c^2}{4}\left(1 - \cos^4\beta\right)
+\]
+が極小値をとる枠角 $\beta$ と、そのときの極小値を求めてください。また、その位置が物理的にどのような境界面に対応するかも考えてみましょう。
+\end{tcolorbox}
 
+% 答えと解説＝ティール（tealaccent / bgteal）
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説2：有効ポテンシャルの極小値と時間反転障壁}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\textbf{【答え】}\quad
+枠角 $\beta = \dfrac{\pi}{2} + n\pi$（$n$ は整数）のとき、極小値 $\Phi_{\mathrm{eff}} = -\dfrac{c^2}{4}$ をとります（時間反転障壁の位置）。
+
+\par\vspace{0.5em}{\color{tealaccent!40}\hrule}\vspace{0.6em}
+
+\textbf{【解説】}\\
 $\Phi_{\mathrm{eff}}(\beta)$ を $\beta$ で微分すると、合成関数の微分より次式が得られます。
 \begin{equation}
   \frac{d\Phi_{\mathrm{eff}}}{d\beta} = -\frac{c^2}{4}\left(-4\cos^3\beta \cdot (-\sin\beta)\right) = -c^2 \cos^3\beta \sin\beta
@@ -308,11 +357,30 @@ $\Phi_{\mathrm{eff}}(\beta)$ を $\beta$ で微分すると、合成関数の微
 となります。これはちょうど「時間反転障壁」の位置にあたります。障壁の内側で引力が斥力へ反転するため、ポテンシャルが無限に落ち込むことなく、滑らかな底（極小値）を形成するのです。
 \end{tcolorbox}
 
-\vspace{0.5em}
+\subsection{\texorpdfstring{\textcolor{tealaccent}{トピック3：銀河回転曲線の漸近挙動}}{トピック3：銀河回転曲線の漸近挙動}}
 
-\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={解説3：銀河回転曲線の漸近挙動}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
-銀河回転曲線 $v^2(r) = \frac{GM}{r}\, x\coth x$（ただし $x = r/R,\; R = \sqrt{GM/a_0}$）の振る舞いを、中心付近と遠方の2つの極限で調べてみましょう。ここで $\coth x = \frac{\cosh x}{\sinh x} = \frac{e^x + e^{-x}}{e^x - e^{-x}}$ です。
+% 問題＝オレンジ（warmaccent / bgwarm）
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題3：銀河の中心付近と遠方での回転速度を調べる}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+DSTで導かれる銀河回転曲線は、次式で表されます。
+\[
+  v^2(r) = \frac{GM}{r}\, x\coth x \qquad \left(x = \frac{r}{R},\quad R = \sqrt{\frac{GM}{a_0}}\right)
+\]
+ここで $\coth x = \frac{\cosh x}{\sinh x} = \frac{e^x + e^{-x}}{e^x - e^{-x}}$ です。次の2つの極限における回転速度の振る舞いを求めてください。
+\begin{enumerate}
+  \item 中心付近（$x \ll 1$）における $v^2(r)$ の近似式
+  \item 遠方（$x \gg 1$）における回転速度 $v_\infty$ の収束値
+\end{enumerate}
+\end{tcolorbox}
 
+% 答えと解説＝ティール（tealaccent / bgteal）
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説3：銀河回転曲線の漸近挙動}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\textbf{【答え】}\quad
+(1) 中心付近：$v^2(r) \approx \dfrac{GM}{r}$（ケプラー回転） \qquad
+(2) 遠方：$v_\infty = (GMa_0)^{1/4}$（距離によらない一定値）
+
+\par\vspace{0.5em}{\color{tealaccent!40}\hrule}\vspace{0.6em}
+
+\textbf{【解説】}
 \begin{enumerate}
   \item \textbf{中心付近（$x \ll 1$）の挙動}\\
   $x$ が非常に小さいとき、$\cosh x \approx 1$、$\sinh x \approx x$ ですので、$\coth x \approx \frac{1}{x}$ となります。したがって $x\coth x \approx 1$ となり、
