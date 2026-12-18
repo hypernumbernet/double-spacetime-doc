@@ -1,0 +1,337 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[japanese, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont[japanese]{rm}{Noto Sans CJK JP}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{22, 62, 110}
+\definecolor{tealaccent}{RGB}{0, 115, 130}
+\definecolor{warmaccent}{RGB}{185, 95, 25}
+\definecolor{bgblue}{RGB}{240, 246, 252}
+\definecolor{bgteal}{RGB}{238, 248, 249}
+\definecolor{bgwarm}{RGB}{254, 248, 238}
+\definecolor{subtext}{RGB}{85, 95, 110}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=tealaccent,
+  pdftitle={二重時空理論（DST）入門ガイドブック}
+}
+
+\begin{document}
+
+% パンフレット風タイトルヘッダー
+\begin{tcolorbox}[colback=primary, colframe=primary, arc=3mm, boxrule=1pt, top=6mm, bottom=6mm, left=6mm, right=6mm]
+  {\color{white}\Large\textbf{二重時空理論（DST）入門ガイドブック}}\\[6pt]
+  {\color{bgblue}\normalsize 大学1年生のための数理基礎とテイラー展開による検算演習}\\[8pt]
+  {\color{bgteal}\small 二重時空理論 学習ノート}
+\end{tcolorbox}
+
+\vspace{0.5em}
+
+\begin{tcolorbox}[colback=bgblue, colframe=primary, title={本ガイドブックについて}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+本ガイドブックは、\textbf{二重時空理論（Double Spacetime Theory, DST）}の数学的な基本構造を、大学1年生で学ぶ微分積分学（テイラー展開）と解析力学の基礎知識だけで理解できるようにまとめた入門書です。
+
+曲がった時空多様体を用いずに、平坦な空間上の「二つの枠の角度差 $\beta$」から引力・斥力の反転や、重力・電磁気・核力の統一的な記述を導く仕組みを丁寧に解説します。さらに、理論の要である双曲構成則の定数を「ニュートン極限」「一次ポストニュートン展開」「数値検算」の3つの手法で検証する実践演習と、理解を深めるための応用解説を収録しています。
+\end{tcolorbox}
+
+\vspace{0.5em}
+\tableofcontents
+\vspace{1em}
+
+\section{\texorpdfstring{\textcolor{primary}{はじめに：曲がった時空を使わない物理}}{はじめに：曲がった時空を使わない物理}}
+
+アインシュタインの一般相対性理論では、重力は「時空の曲がり（リーマン幾何学）」として記述されます。これに対し、二重時空理論（DST）では、物質から独立した曲がった背景時空多様体を仮定しません。代わりに、すべての現象を私たちが普段親しんでいる\textbf{平坦な通常図（ユークリッド／ミンコフスキー空間）}の上で直接記帳します。
+
+DSTの代数的な土台は、16次元の双四元数代数（実クリフォード代数 $\mathrm{Cl}(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}$）です。各質量粒子はこの代数の内部に、性質の異なる2つの枠（フレーム）の対を持っています。
+
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={粒子が内部に持つ2つの枠（フレーム）}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{itemize}
+  \item \textbf{通常時空の枠}：私たちが空間的な距離 $d_{\mathrm{rel}}(a,b) = |\mathbf{x}_b - \mathbf{x}_a|$ を測る、広がりのある（非コンパクトな）枠です。
+  \item \textbf{双対時空の枠}：3次元球面 $S^3 \cong \mathrm{SU}(2)$ のように閉じた（コンパクトな）構造を持ち、時間の矢が反転した内部の枠です。
+\end{itemize}
+\end{tcolorbox}
+
+周囲に質量や電荷などの源が存在すると、この2つの枠の間に角度差が生じます。この角度差を\textbf{枠角（frame angle）$\beta$}と呼びます。DSTでは、重力も核力も静電力も、このたった一つの量 $\beta$ の空間的な変化から統一的に導かれます。
+
+\section{\texorpdfstring{\textcolor{primary}{核心メカニズム：符号付き時間因子と負時間}}{核心メカニズム：符号付き時間因子と負時間}}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{符号付き時間因子 $\Omega = \cos\beta$}}{符号付き時間因子}}
+
+枠角 $\beta$ が定まると、DSTにおける最も重要な物理量である\textbf{符号付き時間因子（signed time factor）}が定義されます。
+\begin{equation}
+  \Omega = \cos\beta \in [-1, 1]
+\end{equation}
+ここで決定的なのは、$\Omega$ に対して絶対値 $|\cos\beta|$ を取らず、\textbf{マイナス符号をそのまま残す}という公理です。静止した時計が刻む固有時 $d\tau$ は、通常図の座標時間 $dt$ を用いて次のように表されます。
+\begin{equation}
+  d\tau = \Omega\,dt = \cos\beta\,dt
+\end{equation}
+場が弱いとき（$\beta \approx 0$）は $\Omega \approx 1$ であり、時間は通常どおり進みます。しかし、場が非常に強くなり枠角が $\beta > \pi/2$ に達すると、$\Omega < 0$ となり、固有時の進行方向が反転します（$d\tau/dt < 0$）。この領域を\textbf{負時間（negative time）}領域と呼びます。
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{ハミルトニアンから導く3つの基本則}}{ハミルトニアンから導く3つの基本則}}
+
+平坦な通常図上を運動する質量 $m$、運動量 $\mathbf{p}$ の粒子のエネルギー（質量殻ハミルトニアン）は、次式で与えられます。
+\begin{equation}
+  H(\mathbf{x}, \mathbf{p}) = \Omega \sqrt{\Omega^2 c^2 p^2 + m^2 c^4}
+\end{equation}
+ここで $c$ は真空中の光速、$p = |\mathbf{p}|$ であり、$\Omega = \Omega(\mathbf{x})$ は空間座標の関数です。大学1〜2年で学ぶハミルトンの正準方程式
+\begin{equation}
+  \dot{x}_i = \frac{\partial H}{\partial p_i}, \qquad \dot{p}_i = -\frac{\partial H}{\partial x_i}
+\end{equation}
+をこの $H$ に適用すると、DSTを特徴づける3つの基本則が直ちに導かれます。
+
+\begin{enumerate}
+  \item \textbf{局所的な速度上限（座標光速）}\\
+  位置の時間微分を計算すると、次のようになります。
+  \begin{equation}
+    \dot{\mathbf{x}} = \frac{\partial H}{\partial \mathbf{p}} = \frac{\Omega^3 c^2 \mathbf{p}}{\sqrt{\Omega^2 c^2 p^2 + m^2 c^4}}
+  \end{equation}
+  $p \to \infty$ の極限をとると、粒子の速さは $|\dot{\mathbf{x}}| \le c\Omega^2$ に抑えられることがわかります。
+
+  \item \textbf{普遍的放出法則（加速度式）}\\
+  静止状態（$\mathbf{p} = \mathbf{0}$）にある粒子をそっと放した瞬間の運動量変化は、
+  \begin{equation}
+    \dot{p}_i \Big|_{p=0} = -\frac{\partial}{\partial x_i}\left(m c^2 \Omega\right) = -m c^2 \partial_i \Omega
+  \end{equation}
+  となります。一方、$p$ が小さいときの速度は $\dot{x}_i \approx \frac{\Omega^3}{m} p_i$ ですので、両辺を時間で微分して $p=0$ と置くと、放出直後の加速度 $a_i = \ddot{x}_i$ が得られます。
+  \begin{equation}
+    a_i = \frac{\Omega^3}{m} \dot{p}_i = -\Omega^3 c^2 \partial_i \Omega
+  \end{equation}
+
+  \item \textbf{有界な有効ポテンシャル}\\
+  加速度式は $a_i = -\partial_i \Phi_{\mathrm{eff}}$ の形に積分できます。$\frac{d}{d\Omega}\left(\frac{1}{4}\Omega^4\right) = \Omega^3$ に注意し、無限遠（$\beta = 0, \Omega = 1$）でゼロになるように積分定数を選ぶと、次式が得られます。
+  \begin{equation}
+    \Phi_{\mathrm{eff}} = -\frac{c^2}{4}\left(1 - \Omega^4\right) = -\frac{c^2}{4}\left(1 - \cos^4\beta\right)
+  \end{equation}
+  ニュートン重力ポテンシャル $-GM/r$ とは異なり、$r \to 0$ でも発散せず、常に $-c^2/4 \le \Phi_{\mathrm{eff}} \le 0$ の範囲に収まります。
+\end{enumerate}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{なぜ引力から斥力へ反転するのか}}{なぜ引力から斥力へ反転するのか}}
+
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={ポイント：奇数乗因子 $\Omega^3$ が生み出す力の反転}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+加速度式 $a_i = -\Omega^3 c^2 \partial_i \Omega$ に現れる\textbf{奇数乗因子 $\Omega^3$} に注目してみましょう。
+\begin{itemize}
+  \item \textbf{正時間領域（$0 < \beta < \pi/2$）}：$\Omega > 0$ かつ $\Omega^3 > 0$ であり、粒子は場が強い方（$\Omega$ が小さい方）へ引かれます（\textbf{引力}）。
+  \item \textbf{負時間領域（$\pi/2 < \beta < \pi$）}：$\Omega < 0$ となり、$\Omega^3 < 0$ に符号が逆転します。その結果、同じ相互作用場であっても加速度の向きが反転し、\textbf{斥力}として働きます。
+\end{itemize}
+この切り替わりが生じる $\beta = \pi/2$（$\Omega = 0$）の境界面を\textbf{時間反転障壁}と呼びます。
+\end{tcolorbox}
+
+\section{\texorpdfstring{\textcolor{primary}{実践演習：テイラー展開で双曲構成則の定数を検算しましょう}}{実践演習：テイラー展開で双曲構成則の定数を検算しましょう}}
+
+枠角 $\beta$ と無次元ポテンシャル $U = \ell / r$（$\ell$ は各相互作用の特性長）を結びつける式を\textbf{双曲構成則}と呼びます。ここでは、文献を読み違えたり記憶が曖昧になったりしたときに、\textbf{ご自身の計算だけで正しい式を見抜く検算テクニック}を実践してみましょう。
+
+\begin{tcolorbox}[colback=bgblue, colframe=primary, title={検算テーマ：分母 $k$ は $2$ か、それとも $\sqrt{2}$ か？}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+双曲構成則の一般形を、未知の定数 $k > 0$ を用いて次のように書きます。
+\begin{equation}
+  \sinh^2\left(\frac{\beta}{k}\right) = U = \frac{\ell}{r}
+\end{equation}
+以下の3つの独立したチェックから、正しい定数 $k$ を決定してみましょう。
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{チェック1：ニュートン極限（弱場）からの決定}}{チェック1：ニュートン極限（弱場）からの決定}}
+
+場が非常に弱い領域（$\beta \ll 1, U \ll 1$）では、DSTの有効ポテンシャル $\Phi_{\mathrm{eff}}$ は通常のニュートンポテンシャル $\Phi_N = -c^2 U$ に一致しなければなりません。
+
+まず、$\cos\beta$ のマクローリン展開（$\beta = 0$ まわりのテイラー展開）を $\beta^4$ の項まで書き出します。
+\begin{equation}
+  \cos\beta = 1 - \frac{\beta^2}{2} + \frac{\beta^4}{24} + O(\beta^6)
+\end{equation}
+二項定理 $(1 + x)^4 = 1 + 4x + 6x^2 + \cdots$ を使って両辺を4乗すると、次のようになります。
+\begin{align}
+  \cos^4\beta &= 1 + 4\left(-\frac{\beta^2}{2} + \frac{\beta^4}{24}\right) + 6\left(-\frac{\beta^2}{2}\right)^2 + O(\beta^6) \nonumber \\
+  &= 1 - 2\beta^2 + \left(\frac{1}{6} + \frac{3}{2}\right)\beta^4 + O(\beta^6) \nonumber \\
+  &= 1 - 2\beta^2 + \frac{5}{3}\beta^4 + O(\beta^6)
+\end{align}
+これを有効ポテンシャル $\Phi_{\mathrm{eff}} = -\frac{c^2}{4}(1 - \cos^4\beta)$ に代入すると、
+\begin{equation}
+  \Phi_{\mathrm{eff}} = -\frac{c^2}{4}\left(2\beta^2 - \frac{5}{3}\beta^4 + O(\beta^6)\right) = -\frac{c^2}{2}\beta^2 + \frac{5}{12}c^2\beta^4 + O(\beta^6)
+\end{equation}
+が得られます。一方、$\sinh z = z + \frac{z^3}{6} + O(z^5)$ を2乗して $z = \beta/k$ と置くと、双曲構成則の弱場展開は次のようになります。
+\begin{equation}
+  U = \sinh^2\left(\frac{\beta}{k}\right) = \frac{\beta^2}{k^2} + \frac{\beta^4}{3k^4} + O(\beta^6)
+\end{equation}
+ニュートン極限 $\Phi_{\mathrm{eff}} \approx -c^2 U$ を満たすためには、最低次の係数が一致する $-\frac{c^2}{2}\beta^2 = -c^2 \frac{\beta^2}{k^2}$ が必須となります。したがって、
+\begin{equation}
+  k^2 = 2 \implies k = \sqrt{2}
+\end{equation}
+が一意に定まります。もし $k = 2$ と誤って置くと $\beta^2 \approx 4U$ となり、$\Phi_{\mathrm{eff}} \approx -2c^2 U = 2\Phi_N$ となってニュートン重力の2倍にずれてしまいます。
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{チェック2：一次ポストニュートン（1PN）係数の検証}}{チェック2：一次ポストニュートン（1PN）係数の検証}}
+
+次に、重力理論が太陽系実験（水星の近日点移動や光の屈曲）に合格するための条件である、一次ポストニュートン（1PN）近似を検算してみましょう。
+
+$k = \sqrt{2}$ を代入した $U = \frac{\beta^2}{2} + \frac{\beta^4}{12} + O(\beta^6)$ を $\beta^2$ について逆に解きます。まず最低次で $\beta^2 \approx 2U$ ですので、これを $\beta^4$ の項に代入（逐次近似）すると、
+\begin{equation}
+  \frac{\beta^2}{2} = U - \frac{(2U)^2}{12} + O(U^3) = U - \frac{1}{3}U^2 + O(U^3)
+\end{equation}
+となり、次式が得られます。
+\begin{equation}
+  \beta^2 = 2U - \frac{2}{3}U^2 + O(U^3)
+\end{equation}
+これを $\Omega = \cos\beta = 1 - \frac{\beta^2}{2} + \frac{\beta^4}{24} + O(\beta^6)$ に代入します。
+\begin{align}
+  \Omega &= 1 - \left(U - \frac{1}{3}U^2\right) + \frac{(2U)^2}{24} + O(U^3) \nonumber \\
+  &= 1 - U + \left(\frac{1}{3} + \frac{1}{6}\right)U^2 + O(U^3) \nonumber \\
+  &= 1 - U + \frac{1}{2}U^2 + O(U^3)
+\end{align}
+さらに両辺を2乗すると、
+\begin{equation}
+  \Omega^2 = 1 - 2U + 2U^2 + O(U^3)
+\end{equation}
+が得られます。一般相対性理論における等方座標シュワルツシルト計量の時間成分 $-g_{00} = 1 - 2U + 2\beta_{\mathrm{PPN}} U^2 + O(U^3)$ および座標光速 $c\Omega^2 = c(1 - (1+\gamma)U + O(U^2))$ と比較すると、ポストニュートン・パラメータが厳密に
+\begin{equation}
+  \gamma = 1, \qquad \beta_{\mathrm{PPN}} = 1
+\end{equation}
+となり、一般相対性理論の1PN予言と完全に一致することが確認できます。
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{チェック3：最外時間反転障壁の数値検算}}{チェック3：最外時間反転障壁の数値検算}}
+
+最後に、強場領域の具体的な数値で検算します。電荷チャンネルにおける最も外側の時間反転障壁（$\beta = \pi/2$）の位置は $r_{E,0}^{\mathrm{null}} \approx 0.5458\,\ell_E$ と知られています。構成則 $U = \ell_E / r = \sinh^2(\beta/k)$ より、
+\begin{equation}
+  \frac{r_{E,0}^{\mathrm{null}}}{\ell_E} = \frac{1}{\sinh^2\left(\frac{\pi}{2k}\right)}
+\end{equation}
+を2つの候補で比較してみます。
+\begin{itemize}
+  \item \textbf{$k = \sqrt{2}$ の場合}：$\frac{\pi}{2\sqrt{2}} \approx 1.11072$、$\sinh(1.11072) \approx 1.35361$、$\sinh^2(1.11072) \approx 1.83227$ より、
+  \begin{equation}
+    \frac{r_{E,0}^{\mathrm{null}}}{\ell_E} = \frac{1}{1.83227} \approx \mathbf{0.5458}
+  \end{equation}
+  \item \textbf{$k = 2$ の場合}：$\frac{\pi}{4} \approx 0.78540$、$\sinh^2(\pi/4) \approx 0.75459$ より、$r/\ell_E \approx 1.325$ となり一致しません。
+\end{itemize}
+
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={検算の結論と学習のコツ}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+以上3つの独立した検算により、双曲構成則の正しい形は
+\begin{equation}
+  \sinh^2\left(\frac{\beta}{\sqrt{2}}\right) = U = \frac{\ell}{r}
+\end{equation}
+であることが確実に裏付けられました。物理の数式を扱う際、\textbf{「弱場極限で既知の法則に戻るか」「高次展開の係数が合うか」「具体的な数値が一致するか」}を確認する習慣は、あらゆる理論物理の学習で強力な武器になります。
+\end{tcolorbox}
+
+\section{\texorpdfstring{\textcolor{primary}{共通の数理構造でつながる物理現象}}{共通の数理構造でつながる物理現象}}
+
+正しい双曲構成則 $\sinh^2(\beta/\sqrt{2}) = \ell / r$ を用いると、任意の相互作用チャンネルは共通の有界ポテンシャル
+\begin{equation}
+  V(r) = \frac{k_{\mathrm{pair}}}{4\ell}\left(1 - \cos^4\beta(r)\right)
+\end{equation}
+を持ちます。スケールごとの物理現象は、表\ref{tab:channels}のように統一的に整理されます。
+
+\begin{table}[htbp]
+  \centering
+  \caption{DSTにおける各物理チャンネルの統一的記述}
+  \label{tab:channels}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{5.0cm} X@{}}
+    \toprule
+    \rowcolor{primary}
+    \color{white}\textbf{チャンネル} & \color{white}\textbf{構成則・基本式} & \color{white}\textbf{主な物理的帰結} \\
+    \midrule
+    \rowcolor{bgblue}
+    重力（天体） &
+      $\sinh^2(\beta/\sqrt{2}) = \ell_G / r$ &
+      弱場では一般相対論の一次ポストニュートン（1PN）検証と一致します。強場では正時間（引力）と負時間（斥力）の層が交互に重なり、事象の地平線も特異点も持たない天体構造（多層ねじれ星）を形成します。 \\
+    核力（原子核） &
+      $\sinh^2(\beta/\sqrt{2}) = \ell_{\mathrm{nuc}} / r$ &
+      最も外側の時間反転障壁の内側が負時間（斥力）領域となるため、ごく近距離で強い反発（斥力コア）が働きます。これにより原子核の崩壊が防がれ、一定の核密度が保たれます。 \\
+    \rowcolor{bgblue}
+    静電力（原子） &
+      $F_E = \kappa(\beta_E)\,\dfrac{k q_1 q_2}{r^2}$ \par\vspace{3pt}
+      {\footnotesize $\kappa(\beta) = \cos^2\beta\,\dfrac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}$} &
+      時間反転障壁を境に引力から斥力へ反転し、古典極限の静電ポテンシャルには底が4次関数のように平らな球殻状の極小（四次球面溝）が現れます。なお、実際の原子における電子の束縛状態は、量子的な定常均衡から導かれます。 \\
+    銀河力学 &
+      $v^2(r) = v_{\mathrm{bar}}^2(r)\, x\coth x$ \par\vspace{3pt}
+      {\footnotesize ($x = r/R = \sqrt{a_0/g_N}$)} &
+      双対空間 $S^3$ のコンパクト性により、暗黒物質を仮定することなく遠方で平坦な回転曲線と、銀河の質量・回転速度を結ぶタリー・フィッシャー則を導きます。 \\
+    \rowcolor{bgblue}
+    宇宙論 &
+      $\nabla^2\sinh^2(\beta/\sqrt{2})$ \par\vspace{2pt}
+      $\quad = -\dfrac{4\pi G}{c^2}\rho + \dfrac{3}{L_U^2}$ &
+      正時間領域（$0 < \beta < \pi/2$）で距離とともに枠角が緩やかに増える勾配が、有効宇宙定数 $\Lambda_{\mathrm{eff}} = 3/L_U^2$ に相当する外向きの弱い斥力を生みます。さらに超遠方（約 $8\text{--}10\,\mathrm{Gpc}$）の時間反転境界を越えると、内向きの引力へ転じます。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{\texorpdfstring{\textcolor{primary}{理解を深める応用トピック解説}}{理解を深める応用トピック解説}}
+
+最後に、本ガイドブックで学んだ微積分の手法を使って、DSTにおける3つの重要な数理的性質を詳しく確認していきましょう。
+
+\begin{tcolorbox}[colback=bgblue, colframe=primary, title={解説1：静電力の変調因子の弱場極限}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+電荷チャンネルの変調因子 $\kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}$ が、弱場極限（$\beta \to 0$）で通常のクーロンの法則（$\kappa \to 1$）に収束することを確かめます。
+
+$\beta \ll 1$ のとき、それぞれの関数は次のように近似できます。
+\begin{equation}
+  \cos^2\beta \approx 1, \qquad \sin(2\beta) \approx 2\beta, \qquad \sinh(\sqrt{2}\beta) \approx \sqrt{2}\beta
+\end{equation}
+これらを変調因子に代入すると、分母と分子がきれいに打ち消し合います。
+\begin{equation}
+  \lim_{\beta \to 0} \kappa(\beta) = 1 \cdot \lim_{\beta \to 0} \frac{2\beta}{\sqrt{2} \cdot (\sqrt{2}\beta)} = \frac{2\beta}{2\beta} = 1
+\end{equation}
+このように、弱場では厳密に通常のクーロンの法則が回復します。
+
+一方で、もし分母の $\sqrt{2}$ を誤って $2$ に変えて $\frac{\sin(2\beta)}{2\sinh(2\beta)}$ としてしまうと、$\sinh(2\beta) \approx 2\beta$ となるため、
+\begin{equation}
+  \lim_{\beta \to 0} \frac{2\beta}{2 \cdot (2\beta)} = \frac{1}{2}
+\end{equation}
+となってしまい、クーロンの法則のちょうど半分にずれてしまいます。このことからも、分母の $\sqrt{2}$ が不可欠であることがわかります。
+\end{tcolorbox}
+
+\vspace{0.5em}
+
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={解説2：有効ポテンシャルの極小値と時間反転障壁}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+有効ポテンシャル $\Phi_{\mathrm{eff}}(\beta) = -\frac{c^2}{4}(1 - \cos^4\beta)$ が極小値をとる枠角 $\beta$ と、そのときの値を求めてみましょう。
+
+$\Phi_{\mathrm{eff}}(\beta)$ を $\beta$ で微分すると、合成関数の微分より次式が得られます。
+\begin{equation}
+  \frac{d\Phi_{\mathrm{eff}}}{d\beta} = -\frac{c^2}{4}\left(-4\cos^3\beta \cdot (-\sin\beta)\right) = -c^2 \cos^3\beta \sin\beta
+\end{equation}
+極値条件 $\frac{d\Phi_{\mathrm{eff}}}{d\beta} = 0$ を満たすのは $\cos\beta = 0$ または $\sin\beta = 0$ のときです。ここで常に $0 \le \cos^4\beta \le 1$ ですので、$1 - \cos^4\beta$ が最大値 $1$ をとるとき、$\Phi_{\mathrm{eff}}(\beta)$ は最小値（極小値）をとります。
+
+すなわち $\cos\beta = 0$、具体的には
+\begin{equation}
+  \beta = \frac{\pi}{2} + n\pi \qquad (n \text{ は整数})
+\end{equation}
+のときに極小となり、その極小値は
+\begin{equation}
+  \Phi_{\mathrm{eff}}\left(\frac{\pi}{2}\right) = -\frac{c^2}{4}(1 - 0) = -\frac{c^2}{4}
+\end{equation}
+となります。これはちょうど「時間反転障壁」の位置にあたります。障壁の内側で引力が斥力へ反転するため、ポテンシャルが無限に落ち込むことなく、滑らかな底（極小値）を形成するのです。
+\end{tcolorbox}
+
+\vspace{0.5em}
+
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={解説3：銀河回転曲線の漸近挙動}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+銀河回転曲線 $v^2(r) = \frac{GM}{r}\, x\coth x$（ただし $x = r/R,\; R = \sqrt{GM/a_0}$）の振る舞いを、中心付近と遠方の2つの極限で調べてみましょう。ここで $\coth x = \frac{\cosh x}{\sinh x} = \frac{e^x + e^{-x}}{e^x - e^{-x}}$ です。
+
+\begin{enumerate}
+  \item \textbf{中心付近（$x \ll 1$）の挙動}\\
+  $x$ が非常に小さいとき、$\cosh x \approx 1$、$\sinh x \approx x$ ですので、$\coth x \approx \frac{1}{x}$ となります。したがって $x\coth x \approx 1$ となり、
+  \begin{equation}
+    v^2(r) \approx \frac{GM}{r}
+  \end{equation}
+  と通常のケプラー回転の法則に一致します。
+
+  \item \textbf{遠方（$x \gg 1$）の挙動}\\
+  $x$ が非常に大きいとき、$e^{-x} \to 0$ となるため、$\coth x = \frac{e^x + e^{-x}}{e^x - e^{-x}} \to 1$ に収束します。したがって $x\coth x \approx x = \frac{r}{R}$ となり、距離 $r$ が約分されます。
+  \begin{equation}
+    v^2(r) \approx \frac{GM}{r} \cdot \frac{r}{R} = \frac{GM}{R} = \frac{GM}{\sqrt{GM/a_0}} = \sqrt{GMa_0}
+  \end{equation}
+  両辺の平方根をとると、回転速度は距離 $r$ によらない一定値
+  \begin{equation}
+    v_\infty = (GMa_0)^{1/4}
+  \end{equation}
+  に収束します。これにより、暗黒物質を仮定することなく、観測される平坦な銀河回転曲線とタリー・フィッシャー則が自然に説明されます。
+\end{enumerate}
+\end{tcolorbox}
+
+\end{document}
