@@ -58,6 +58,17 @@
 \newtheorem{remark}[theorem]{注意}
 
 \renewcommand{\proofname}{\textbf{\color{muted}証明}}
+% amsthm の proof 見出しは \itshape を要求するため、CJK イタリック未定義警告を避ける
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}%
+  \normalfont \topsep6\p@\@plus6\p@\relax
+  \trivlist
+  \item[\hskip\labelsep #1\@addpunct{.}]\ignorespaces
+}{%
+  \popQED\endtrivlist\@endpefalse
+}
+\makeatother
 
 % 強調ボックス
 \newtcolorbox{keybox}[1][]{
@@ -136,11 +147,11 @@
 
 これに対して \textbf{FLT Short} は、楕円曲線も保型形式も一切経由しない。核心にある問いは極めて明快である。
 \begin{quote}
-\emph{「OpenAI がビール予想の Lean 証明で構築した『単一区間スペクトル不等式』だけを切り出し、初等的な不等式と組み合わせることで、大きい指数のフェルマー方程式を一括で解決できないか？」}
+\textbf{「OpenAI がビール予想の Lean 証明で構築した『単一区間スペクトル不等式』だけを切り出し、初等的な不等式と組み合わせることで、大きい指数のフェルマー方程式を一括で解決できないか？」}
 \end{quote}
 
 \subsection{2層構造による役割分担}
-FLT Short の数理的特徴は、証明の依存関係を\textbf{「完全に自己完結した初等・古典パート」}と\textbf{「外部の解析的エンジン（スペクトル不等式）を使うパート」}の2層へ厳密に切り分けている点にある（図\ref{fig:architecture}）。
+FLT Short の数理的特徴は、証明の依存関係を次の2層へ厳密に切り分けている点にある（図\ref{fig:architecture}）。第一は\textbf{完全に自己完結した初等・古典パート}、第二は\textbf{外部の解析的エンジン（スペクトル不等式）を使うパート}である。
 
 \begin{itemize}
   \item \textbf{大きい指数（$n \ge 7$）}：原始解 $A + B = C$（$A=x^n, B=y^n, C=z^n$）に対し、べき乗の間隔から得られる初等的な下界 $C^{13} \le (AB)^7$ と、$ABC$ の全素因数が7乗以上であることから導かれるスペクトル上界 $(AB)^7 < C^{13}$ を正面衝突させる。
@@ -199,7 +210,7 @@ FLT Short の数理的特徴は、証明の依存関係を\textbf{「完全に�
 \end{remark}
 
 %======================================================================
-\section{問題の定式化と「乗法形式 $\leftrightarrow$ 対数比形式」の翻訳}
+\section{\texorpdfstring{問題の定式化と「乗法形式 $\leftrightarrow$ 対数比形式」の翻訳}{問題の定式化と「乗法形式と対数比形式」の翻訳}}
 %======================================================================
 
 この章では、背理法の前提を整理したうえで、本証明の全体を貫く指標である\textbf{対数比 $R(A,B,C)$} を導入し、べき乗の不等式と対数の不等式を自由に行き来するための「翻訳辞書」を整備する。
@@ -221,7 +232,7 @@ FLT Short の数理的特徴は、証明の依存関係を\textbf{「完全に�
 \end{equation}
 へ書き換わる。この3つ組 $(A, B, C)$ を\textbf{原始解トリプル}と呼ぶ。
 
-\subsection{対数比 $R(A,B,C)$ とその自明な存在領域}
+\subsection{\texorpdfstring{対数比 $R(A,B,C)$ とその自明な存在領域}{対数比 R(A,B,C) とその自明な存在領域}}
 
 \begin{definition}[対数比]
 $A + B = C$ を満たす正の整数トリプル $(A, B, C)$（$ABC > 1$）に対して、最大項 $C$ の大きさを積 $ABC$ との対数比で測る量
@@ -279,10 +290,10 @@ $\log(ABC) > 0$ および $q > 0$ より、
 
 \begin{keybox}[魔法の数字「7・13・20」の正体]
 命題\ref{prop:dict} に $(p, q) = (7, 20)$ を代入すると $q - p = 20 - 7 = 13$ となり、
-\[
-  C^{13} \le (AB)^7 \iff R(A,B,C) \le \frac{7}{20} = 0.35, \qquad
-  (AB)^7 < C^{13} \iff R(A,B,C) > \frac{7}{20} = 0.35
-\]
+\begin{align*}
+  C^{13} \le (AB)^7 &\iff R(A,B,C) \le \frac{7}{20} = 0.35, \\
+  (AB)^7 < C^{13} &\iff R(A,B,C) > \frac{7}{20} = 0.35
+\end{align*}
 が得られる。つまり、乗法的な正面衝突 $C^{13} \le (AB)^7 < C^{13}$ は、対数比の世界における\textbf{「$R \le 0.35$ かつ $R > 0.35$」という単純な領域の非交差}を言い換えたものにほかならない。
 \end{keybox}
 
@@ -307,9 +318,9 @@ $\log(ABC) > 0$ および $q > 0$ より、
 \]
 という $1/3$ のすぐ上の極狭領域に閉じ込められる。この直感を定数因子まで含めて厳密に証明するのが\textbf{ギャップ補題}である。
 
-\subsection{ギャップ補題と $n \ge 7$ への帰結}
+\subsection{\texorpdfstring{ギャップ補題と $n \ge 7$ への帰結}{ギャップ補題と n ≥ 7 への帰結}}
 
-\begin{lemma}[ギャップ補題（Gap Lemma）]\label{lem:gap}
+\begin{lemma}[ギャップ補題]\label{lem:gap}
 任意の整数 $n \ge 3$ の原始解トリプル $(A, B, C)$（$A = x^n, B = y^n, C = z^n,\ 1 \le x \le y < z$）に対して、次が成り立つ。
 \begin{equation}\label{eq:gap-basic}
   \frac{zAB}{C^2} \ge \frac{n + 1}{4} \ge 1, \qquad \text{特に} \qquad C^2 \le zAB.
@@ -398,7 +409,7 @@ $y < z$ は整数なので差は $z - y \ge 1$ を満たす。等比数列の和
 
 前章で得た $C^{13} \le (AB)^7$ は、$A, B, C$ の「実数としての大きさ（アルキメデス的情報）」と $z - y \ge 1$ だけから導かれた。これと逆向きの不等式 $(AB)^7 < C^{13}$ を引き出すには、$A, B, C$ が持つ\textbf{「素因数分解の極端な偏り（$p$ 進的な局所情報）」}を大域的な大きさへ結びつける必要がある。本章では、その土台となる局所--大域の数理から、単一区間スペクトル不等式による矛盾の完結までを段階的に読み解く。
 
-\subsection{局所的な物差し（$p$ 進絶対値）と大域保存則（積公式）}
+\subsection{\texorpdfstring{局所的な物差し（$p$ 進絶対値）と大域保存則（積公式）}{局所的な物差し（p進絶対値）と大域保存則（積公式）}}
 
 \begin{definition}[$p$ 進付値と $p$ 進絶対値]
 素数 $p$ と正の整数 $N$ に対し、$p^k \mid N$ を満たす最大の整数 $k \ge 0$ を $N$ の\textbf{$p$ 進付値}といい $v_p(N)$ と書く。また、\textbf{$p$ 進絶対値}を
@@ -436,7 +447,7 @@ $p$ 進絶対値は、通常の絶対値とは正反対に\textbf{「素数 $p$ 
 
 つまり、掛け算だけの世界では積公式（\ref{eq:prod-formula}）によって大域的な大きさ $\log N$ と局所データ $\{v_p(N)\}$ が完全に釣り合っているが、そこに\textbf{足し算 $A + B = C$ が加わると、$A, B, C$ の3つの素因数分解が互いに排他的に干渉し合う}。この「加法と乗法の緊張」を不等式として定量化したものが高さ不等式である。
 
-\subsection{$abc$ 予想との対比：なぜ未解決予想を仮定せずに済むのか}
+\subsection{\texorpdfstring{$abc$ 予想との対比：なぜ未解決予想を仮定せずに済むのか}{abc予想との対比：なぜ未解決予想を仮定せずに済むのか}}
 この緊張関係を最も端的に表現する古典的指標が\textbf{根基（radical）} $\operatorname{rad}(N) := \prod_{p \mid N} p$（$N$ の相異なる素因数の積）である。原始解トリプル $A=x^n, B=y^n, C=z^n$ では、積 $ABC = (xyz)^n$ のすべての素因数が少なくとも $n$ 回重複するため、
 \begin{equation}\label{eq:rad-bound}
   \operatorname{rad}(ABC) = \operatorname{rad}(xyz) \le xyz = (ABC)^{1/n} < C^{3/n}
@@ -449,7 +460,7 @@ $p$ 進絶対値は、通常の絶対値とは正反対に\textbf{「素数 $p$ 
   \item \textbf{根基ではなく「高べきの局所整除条件」を直接使う}：$n \ge 7$ の原始解では、$ABC$ を割る\textbf{すべての素数 $p$ に対して $v_p(ABC) \ge 7$}（すなわち $ABC$ が 7-強力数［7-powerful］である）という非常に強い局所条件が成立する。スペクトル不等式はこの局所整除性を直接、大域高さ $\log C$ の下界へ変換する。
 \end{itemize}
 
-\subsection{単一区間スペクトル不等式と傾き $128/37$ のジェット評価}
+\subsection{\texorpdfstring{単一区間スペクトル不等式と傾き $128/37$ のジェット評価}{単一区間スペクトル不等式と傾き 128/37 のジェット評価}}
 OpenAI がビール予想の Lean 開発（2026年12月14日公開）の中で確立し、FLT Short が主入力として抽出した\textbf{単一区間スペクトル不等式（single-interval spectral inequality）}の名称には、次の3つの数理的意味が込められている。
 
 \begin{enumerate}
@@ -458,7 +469,11 @@ OpenAI がビール予想の Lean 開発（2026年12月14日公開）の中で�
   \item \textbf{単一区間（Single-Interval）}：一般のビール予想 $x^p + y^q = z^r$（$p,q,r \ge 3$）では3つの指数が異なるため、パラメータ空間の多領域分割や膨大な例外探索が必要となる。しかし FLT の $n \ge 7$ では、ギャップ補題によって対数比 $R(A,B,C)$ が $[1/3,\ 7/20]$ という\textbf{たった1つの狭い区間}に閉じ込められるため、その単一区間だけを排除する1本の高さ比較を切り出して適用できる。
 \end{enumerate}
 
-この高さ比較の中核には、\textbf{傾き $128/37$（$\approx 3.4595$）のジェット評価（jet estimate）}が据えられている。微分積分学において滑らかな関数の局所挙動がテイラー係数 $(f(x_0), f'(x_0), \dots, f^{(k)}(x_0))$ の組（＝\textbf{ジェット}）で捉えられるのと同様、数論幾何の枠組みでは $A, B, C$ がすべて高いべき乗（$n \ge 7$）であるという条件が、各素点 $p$ での「高階の局所的平坦性（高階ジェットの消滅・極小性）」として現れる。大域的な高さ $\log C$ が小さすぎる場合、そのような極端な局所平坦性を全素点で同時に維持できないことを、傾き $128/37$ のジェット評価を通じて定量化した結果、次の外部定理が得られる。
+この高さ比較の中核には、\textbf{傾き $128/37$（$\approx 3.4595$）のジェット評価（jet estimate）}が据えられている。微分積分学において滑らかな関数の局所挙動は、テイラー係数の組
+\[
+  \bigl(f(x_0), f'(x_0), \dots, f^{(k)}(x_0)\bigr)
+\]
+（＝\textbf{ジェット}）で捉えられる。これと同様に、数論幾何の枠組みでは $A, B, C$ がすべて高いべき乗（$n \ge 7$）であるという条件が、各素点 $p$ での「高階の局所的平坦性（高階ジェットの消滅・極小性）」として現れる。大域的な高さ $\log C$ が小さすぎる場合、そのような極端な局所平坦性を全素点で同時に維持できないことを、傾き $128/37$ のジェット評価を通じて定量化した結果、次の外部定理が得られる。
 
 \begin{theorem}[外部入力：単一区間スペクトル不等式（OpenAI, Dec 2026）]\label{thm:spectral}
 $n \ge 7$ の原始解トリプル $(A, B, C)$（すなわち $A + B = C$、$\gcd(A,B,C)=1$、かつ $ABC$ のすべての素因数 $p$ が $v_p(ABC) \ge 7$ を満たす）に対して、ある定数 $q > \dfrac{7}{20}$ が存在し、
@@ -468,7 +483,7 @@ $n \ge 7$ の原始解トリプル $(A, B, C)$（すなわち $A + B = C$、$\gc
 が成り立つ。
 \end{theorem}
 
-\subsection{正面衝突による定理（$n \ge 7$）の完結}
+\subsection{\texorpdfstring{正面衝突による定理（$n \ge 7$）の完結}{正面衝突による定理（n ≥ 7）の完結}}
 ここまで準備した初等的下界（系\ref{cor:gap-7}）とスペクトル上界（定理\ref{thm:spectral}）を合わせることで、$n \ge 7$ のすべての指数が一瞬で解決する。
 
 \begin{theorem}[FLT Short 核心定理：$n \ge 7$]\label{thm:flt-ge7}
@@ -499,6 +514,7 @@ $n \ge 7$ の原始解トリプル $(A, B, C)$（すなわち $A + B = C$、$\gc
 
 \begin{figure}[htbp]
 \centering
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[scale=1.0, font=\small]
   % 数直線本体（模式スケール）
   \draw[->, thick, color=muted] (0.2, 0) -- (14.2, 0) node[right, color=black] {$R = \dfrac{\log C}{\log(ABC)}$};
@@ -555,18 +571,19 @@ $n \ge 7$ の原始解トリプル $(A, B, C)$（すなわち $A + B = C$、$\gc
     (7.0, -1.28) -- (12.3, -1.28)
     node[midway, below=6pt, font=\footnotesize\bfseries, color=warm, align=center]
     {$n \le 6$ の上界は $0.35$ を超えるため古典降下法（第5章）で処理};
-\end{tikzpicture}
+\end{tikzpicture}%
+}
 \caption{対数比 $R = \log C / \log(ABC)$ の数直線上の配置（見やすさのため模式スケールで描画）}
 \label{fig:numberline}
 \end{figure}
 
 %======================================================================
-\section{小さい指数（$n = 3, 4, 5, 6$）の古典的攻略}
+\section{\texorpdfstring{小さい指数（$n = 3, 4, 5, 6$）の古典的攻略}{小さい指数（n = 3, 4, 5, 6）の古典的攻略}}
 %======================================================================
 
 図\ref{fig:numberline} に示したように、$n \le 6$ ではギャップ補題の上界 $\frac{n}{3n-1}$ が $0.35$ より大きくなり、$n \ge 7$ 用のスペクトル下界との間に隙間が生じる。FLT Short はこれらの4つの指数を OpenAI のスペクトル不等式に一切依存しない古典的手法で完結させている。
 
-\subsection{指数 $n = 4$：フェルマーの無限降下法（完全証明）}
+\subsection{\texorpdfstring{指数 $n = 4$：フェルマーの無限降下法（完全証明）}{指数 n = 4：フェルマーの無限降下法（完全証明）}}
 $n = 4$ のケースは、より強い命題「$x^4 + y^4 = w^2$ は正の整数解を持たない」に帰着させて証明する（もし $x^4 + y^4 = z^4$ の解があれば $w = z^2$ として解になるため）。
 
 \begin{theorem}[フェルマー, $n = 4$]\label{thm:n4}
@@ -574,7 +591,8 @@ $n = 4$ のケースは、より強い命題「$x^4 + y^4 = w^2$ は正の整数
 \end{theorem}
 
 \begin{proof}
-正の整数解が存在すると仮定し、そのうち $w$ が最小となる解 $(x, y, w)$ をとる。$\gcd(x, y) = 1$ である（公約数 $d > 1$ があれば $d^2 \mid w$ となり $(x/d, y/d, w/d^2)$ がより小さい解を与えて矛盾）。
+正の整数解が存在すると仮定し、そのうち $w$ が最小となる解 $(x, y, w)$ をとる。
+$\gcd(x, y) = 1$ である（公約数 $d > 1$ があれば $d^2 \mid w$ となり $(x/d, y/d, w/d^2)$ がより小さい解を与えて矛盾）。
 
 もし $x, y$ がともに奇数なら $x^4 + y^4 \equiv 1 + 1 = 2 \pmod 4$ となり平方数 $w^2$（$\equiv 0, 1 \pmod 4$）に等しくなれない。よって $x, y$ の一方は奇数、他方は偶数である。対称性より $x$ を奇数、$y$ を偶数とする。
 
@@ -601,21 +619,21 @@ $(x^2, y^2, w)$ は原始ピタゴラス数なので、互いに素かつ偶奇�
 であり、これは $w$ の最小性に矛盾する。
 \end{proof}
 
-\subsection{指数 $n = 6$：$n = 3$ への即時帰着}
+\subsection{\texorpdfstring{指数 $n = 6$：$n = 3$ への即時帰着}{指数 n = 6：n = 3 への即時帰着}}
 もし $x^6 + y^6 = z^6$ に正の整数解 $(x, y, z)$ が存在すれば、
 \[
   (x^2)^3 + (y^2)^3 = (z^2)^3
 \]
 となり、正の整数組 $(x^2, y^2, z^2)$ が $n = 3$ のフェルマー方程式の解となる。したがって、$n = 3$ の不可能性から $n = 6$ の不可能性が直ちに従う。
 
-\subsection{指数 $n = 3$：アイゼンシュタイン整数環 $\mathbb{Z}[\omega]$ 上の降下法}
+\subsection{\texorpdfstring{指数 $n = 3$：アイゼンシュタイン整数環 $\mathbb{Z}[\omega]$ 上の降下法}{指数 n = 3：アイゼンシュタイン整数環 Z[ω] 上の降下法}}
 1の原始3乗根 $\omega := \frac{-1 + \sqrt{-3}}{2}$ を添加した環 $\mathbb{Z}[\omega] = \{a + b\omega \mid a, b \in \mathbb{Z}\}$（アイゼンシュタイン整数環）はユークリッド整域であり、素元分解の一意性（UFD）を持つ。この環の中で $x^3 + y^3 = z^3$ の左辺は
 \[
   x^3 + y^3 = (x + y)(x + \omega y)(x + \omega^2 y)
 \]
 と1次式に完全分解する。$3 = -\omega^2(1 - \omega)^2$ を満たす素元 $\lambda := 1 - \omega$ に着目すると、$3 \nmid xyz$（第1ケース）は $\bmod 9$ の合同式（立方数は $\bmod 9$ で $0, \pm 1$ のみ）で即座に排除され、$3 \mid xyz$（第2ケース）はより一般的な方程式 $\alpha^3 + \beta^3 = \varepsilon \lambda^{3m}\gamma^3$（$\varepsilon$ は単数）において指数 $m \ge 1$ を strictly に下げていく無限降下法で矛盾を導く。Lean の標準数学ライブラリ Mathlib には、この $n=3$ および前節の $n=4$ の形式証明がすでに収録されており、FLT Short はこれらをそのまま活用している。
 
-\subsection{指数 $n = 5$：2次体 $\mathbb{Q}(\sqrt{5})$ 上の降下法（FLT Short 独立証明）}
+\subsection{\texorpdfstring{指数 $n = 5$：2次体 $\mathbb{Q}(\sqrt{5})$ 上の降下法（FLT Short 独立証明）}{指数 n = 5：2次体 Q(√5) 上の降下法（FLT Short 独立証明）}}
 FLT Short の特徴的な貢献のひとつが、ディリクレおよびルジャンドル（1825年）に遡る\textbf{2次体 $\mathbb{Q}(\sqrt{5})$ を用いた $n = 5$ の古典的無限降下法}を、完全な Lean ファイル（および整除の具体計算例付き）として独立に構築した点にある。その代数的骨格を見てみよう。
 
 方程式を対称形 $x^5 + y^5 + z^5 = 0$（$\gcd(x, y, z) = 1$、非零整数解）に書き直す。3数のうちちょうど1つが偶数なので、$z$ を偶数、$x, y$ をともに奇数とする。そこで
@@ -720,9 +738,12 @@ FLT Short の検証記録によれば、定理全体とその依存関係（合�
 
   \item \textbf{乗法形式と対数比形式の同値性}\\
   命題\ref{prop:dict} の証明の通り、両辺の自然対数をとり $p\log C$ を加える操作は可逆である：
-  \[
-    C^{q-p} \le (AB)^p \iff (q-p)\log C \le p\log(AB) \iff q\log C \le p\log(ABC) \iff \frac{\log C}{\log(ABC)} \le \frac{p}{q}.
-  \]
+  \begin{align*}
+    C^{q-p} \le (AB)^p
+      &\iff (q-p)\log C \le p\log(AB) \\
+      &\iff q\log C \le p\log(ABC) \\
+      &\iff \frac{\log C}{\log(ABC)} \le \frac{p}{q}.
+  \end{align*}
   $(p,q) = (7, 20)$ なら $C^{13} \le (AB)^7 \iff R \le 7/20$。$(p,q) = (6, 17)$ なら $C^{11} \le (AB)^6 \iff R \le 6/17$（これは $n = 6$ でのギャップ補題に対応する）。
 
   \item \textbf{自明な上界 $R < 1/2$ の仕組み}\\
@@ -738,7 +759,7 @@ FLT Short の検証記録によれば、定理全体とその依存関係（合�
   \]
   また $p = 5$ での超距離性を確認すると：
   \begin{itemize}
-    \item $27 + 100 = 127$：$|27|_5 = 1,\ |100|_5 = \frac{1}{25}$ と値が異なるため、$|127|_5 = 1 = \max(1, 1/25)$ と\textbf{等号が成立}する。
+    \item $27 + 100 = 127$：$|27|_5 = 1$ と $|100|_5 = \frac{1}{25}$ は値が異なる。よって $|127|_5 = 1 = \max(1, 1/25)$ となり、\textbf{等号が成立}する。
     \item $8 + 17 = 25$：$|8|_5 = |17|_5 = 1$ と値が等しく、さらに $8 + 17 \equiv 0 \pmod{25}$ と打ち消し合うため、$|25|_5 = \frac{1}{25} < 1 = \max(1, 1)$ と\textbf{厳密不等式}になる。
   \end{itemize}
 
