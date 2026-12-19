@@ -1,0 +1,615 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\theoremstyle{definition}
+\newtheorem{definition}{定義}[section]
+\newtheorem{remark}[definition]{注意}
+\theoremstyle{plain}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+\renewcommand{\proofname}{証明}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{参考文献}
+
+\title{二重時空理論における拡張量子論理：\\
+数論的非可換束、符号付き時間の対合、\\
+および二層効果代数}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+有限双対円上の数論的命題、\(\Omega=\cos\beta\) に由来する因果極性、および二重時空理論（DST）における二層効果代数を調べる。細分 \(N\to rN\) のもとで、通常格子はすべての角を保持するが、二つの半ずれ格子は奇数 \(r\) に対してのみ入れ子になる。通常格子上では、同一角包含が固定された検査 \(d\mid m\)、\(d\mid N\) を保つのは \(\gcd(d,r)=1\) のときに限る。これとは異なる単位的包含は、そのような検査をすべて保つ。極性交換を許す、入れ子になったヌル点なしの解像度を構成する。奇数階層と倍化奇数階層について、離散角群とそのコンパクト双対を同定する。同一角細分のもとで、固定された奇数整除検査は恒等作用素へ強収束するが、そのフーリエ共役は一より大きいすべての奇数約数に対して非自明な部分群平均を保持する。倍化分枝では、法二において非可換な対が残る。固定された幾何設定に対し、アンサンブル分解に依存しない有限次元確率を特徴づける。光円錐フィルターはスピノルについては二次だが、その密度行列については線形である。各アンサンブル要素ごとに別々に再重み付けされた二値応答について、二つの準備のあいだの厳密な食い違いを計算し、その符号付き時間への依存を示す。解像度を法として観測される整数について、有限の偽陽性と、零として観測される非零ラベルとを分離する。一致した切断では、固定された正の一次モーメント予算のもとでの最悪誤差は、帰還時間上限の平方根の逆数として減衰する。有限の一次絶対モーメントをもつ任意の固定された法則は、より速い減衰をもつ。
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+\section{はじめに}
+\label{sec:introduction}
+
+バーコフとフォン・ノイマンによって創始された標準的な量子論理では、物理系についての基本命題（はい／いいえの測定）は複素ヒルベルト空間 \(\mathcal{H}\) 上の直交射影 \(P=P^{\dagger}=P^{2}\) と同一視され、そのような射影全体の集合 \(\mathcal{L}(\mathcal{H})\) は分配律を破る直交モジュラー束をなす。非鋭測定（POVM）のより一般的な設定に対する確立された枠組みは、作用素区間 \([0,I]\) の効果代数である。
+
+これに対し二重時空理論（DST）は、背景となる曲がった時空多様体を仮定しない。原始的にとるのは、十六実次元の双四元数代数 \(\mathrm{Cl}(3,1)\cong\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\) の内部における通常時空枠とコンパクト双対時空枠 \(S^{3}\cong\mathrm{SU}(2)\) の対、および符号付き時間因子 \(\Omega=\cos\beta\in[-1,1]\) である。DST の量子セクターは、ウィントナーのトレース障害によって連続ローレンツ対称性 \(\mathrm{SO}^{+}(3,1)\) を有限次元双対内部 \(\mathcal{H}_{\mathrm{dual}}(N)\) から分離し、線形 CPTP チャンネルと無信号性を保持しつつ、非線形なボルン則再重み付けを排除する。
+
+本稿の目的は、DST のこの代数的・幾何学的構造が標準的な量子論理にもたらす本質的な拡張を精密化し、厳密な公理系と機械検証可能な形式化へ至る途中で決着すべき数学的問題を整理することである。表~\ref{tab:correspondence} は、標準量子論理と DST 拡張との全体的な対応を記録する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{標準量子論理と DST 量子論理の構造的対応。}
+  \label{tab:correspondence}
+  \renewcommand{\arraystretch}{1.35}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.16\textwidth}L{0.40\textwidth}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{要素} & \textbf{標準量子論理（バーコフ--フォン・ノイマン／効果代数）} & \textbf{対応する DST 構造と役割} \\
+    \midrule
+    基本命題の舞台 &
+      単一のヒルベルト空間 \(\mathcal{H}\) 上の射影束 \(\mathcal{L}(\mathcal{H})\) &
+      二層構造：有限次元双対内部 \(\mathcal{H}_{\mathrm{dual}}(N)\) のモジュラー束と、平坦通常図表上の観測命題 \\
+    否定と対合 &
+      直交補 \(P\mapsto P^{\perp}\) のみ &
+      直交補、および偶数のヌル点なし分枝上で二つの因果極性を交換する半回転 \\
+    非可換性と相補性 &
+      連続な位置と運動量の正準交換に由来する分配律の破れ &
+      離散ワイル対 \((X_{N},Z_{N})\) と枠角／双対位相の整除射影 \((P_{p,k}^{(X)},\widetilde{P}_{p,k}^{(Z)})\) に由来する数論的相補性 \\
+    分離と文脈性 &
+      背景ミンコフスキー時空上の空間的分離に由来する局所可換性 &
+      関係的距離 \(d_{\mathrm{rel}}\)、CRT 素数分解、および未来光円錐フィルター \(m(u)\) に由来する文脈と分離の構造 \\
+    確率測度（状態） &
+      グリーソンの定理による線形トレース測度 \(\operatorname{Tr}(\rho P)\) &
+      線形 CPTP チャンネルの保持、および有限切断 \(Q_{B,N}\) におけるマルコフ型近似真偽値 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{代数的舞台と基本設定}
+\label{sec:stage}
+
+DST における量子論理の舞台は、平坦通常図表上の外的自由度から分離された有限次元双対内部である。
+
+\begin{definition}[双対内部と離散双対3-トーラス]
+\label{def:dual-interior}
+整数 \(N>4\) を離散双対円 \(\mathbb{Z}/N\mathbb{Z}\) の解像度とする。その円上の平方総和可能な振幅を \(\mathcal{H}_{N}:=\ell^{2}(\mathbb{Z}/N\mathbb{Z})\) と書く。\(\mathrm{SU}(2)\) 双対スピノル空間 \(\mathbb{C}^{2}\) と離散双対3-トーラス \((\mathbb{Z}/N\mathbb{Z})^{3}\) を結合すると、DST の双対内部ヒルベルト空間
+\begin{equation}
+  \mathcal{H}_{\mathrm{dual}}(N)
+  :=
+  \mathbb{C}^{2}\otimes\mathcal{H}_{N}^{\otimes 3}
+  =
+  \mathbb{C}^{2}\otimes\ell^{2}(\mathbb{Z}/N\mathbb{Z})^{\otimes 3}.
+\end{equation}
+が得られる。その次元は \(\dim\mathcal{H}_{\mathrm{dual}}(N)=2N^{3}\) である。\(N>4\) ならば \(N\ge 5\) であり、したがって \(2N^{3}\ge 250\) である。
+\end{definition}
+
+\(\{|m\rangle\mid m\in\mathbb{Z}/N\mathbb{Z}\}\) を \(\mathcal{H}_{N}\) の標準基底とし、\(\omega_{N}:=e^{2\pi i/N}\) を原始 \(N\) 乗根とする。シフト作用素 \(X_{N}\) と時計作用素 \(Z_{N}\) からなる離散ハイゼンベルク--ワイル表現（離散ワイル対）は
+\begin{equation}
+  X_{N}|m\rangle=|m+1\bmod N\rangle,
+  \qquad
+  Z_{N}|m\rangle=\omega_{N}^{m}|m\rangle.
+\end{equation}
+によって定義される。これらの作用素は交換関係 \(Z_{N}X_{N}=\omega_{N}X_{N}Z_{N}\) を満たす。同じ有限ワイル対は、数論的テンソル幾何の研究においてシフト--指標対 \((S_{s},M_{r})\) として現れ、ワイル位相の慣例的な符号を除いて \(X_{N}=S_{1}\) および \(Z_{N}=M_{1}\) である。双対3-トーラス上では三軸がこの対の独立な複製を担い、対応する作用素代数は三重テンソル積である。
+
+相互作用層の枠角は同じ円上で離散化される。各格子点 \(m\in\mathbb{Z}/N\mathbb{Z}\) は枠角 \(\beta_{m}=\frac{2\pi m}{N}\) を担い、符号付き時間因子は絶対値を取らない \(\Omega_{m}=\cos\beta_{m}\) である。
+
+\begin{definition}[ヌル点除外と最小角間隔]
+\label{def:null-exclusion}
+通常格子 \(\beta_{m}=\frac{2\pi m}{N}\) 上で、時間反転障壁の特異点 \(\cos\beta_{m}=0\)（すなわち \(\beta_{m}\equiv\pm\pi/2\pmod{2\pi}\)）を除外する条件は \(4\nmid N\) と同値である。そのとき最小角間隔 \(\delta_{N}>0\) は
+\begin{equation}
+  \delta_{N}
+  =
+  \begin{cases}
+    \dfrac{\pi}{2N} & \text{\(N\) が奇数のとき}, \\[8pt]
+    \dfrac{\pi}{N}  & \text{\(N\equiv 2\pmod{4}\) のとき},
+  \end{cases}
+\end{equation}
+であり、すべての格子点 \(m\) において \(|\Omega_{m}|\ge\sin\delta_{N}>0\) が成り立つ。
+\end{definition}
+
+\section{数論的多尺度量子論理}
+\label{sec:arithmetic}
+
+DST の離散双対円は、素数分解を通じて自然な積分解をもつ。これにより、標準量子論理には存在しない、粗視化尺度と整除条件の非可換論理が得られる。構成はまず単一軸 \(\mathcal{H}_{N}\) 上で述べ、次いで軸ごとに双対3-トーラスへ持ち上げる。
+
+\subsection{CRT 分解と可換な数論的ブール部分束}
+\label{sec:crt}
+
+解像度の素数分解を \(N=\prod_{p}p^{a_{p}}\) とする。中国剰余環同型 \(\mathbb{Z}/N\mathbb{Z}\cong\prod_{p}\mathbb{Z}/p^{a_{p}}\mathbb{Z}\) は、単一軸状態空間のテンソル積分解
+\begin{equation}
+  \mathcal{H}_{N}
+  =
+  \ell^{2}(\mathbb{Z}/N\mathbb{Z})
+  \cong
+  \bigotimes_{p}\ell^{2}(\mathbb{Z}/p^{a_{p}}\mathbb{Z}),
+\end{equation}
+を誘導し、同様に離散ワイル対 \((X_{N},Z_{N})\) を各素数 \(p\) ごとの局所ワイル対のテンソル積へ分解する。双対3-トーラス上では、同じ分解が各軸に独立に適用される：
+\begin{equation}
+  \ell^{2}((\mathbb{Z}/N\mathbb{Z})^{3})
+  \cong
+  \Bigl(\bigotimes_{p}\ell^{2}(\mathbb{Z}/p^{a_{p}}\mathbb{Z})\Bigr)^{\otimes 3}.
+\end{equation}
+
+\begin{definition}[整除射影]
+\label{def:divisibility}
+\(p^{k}\mid N\) を満たす素数冪 \(p^{k}\) に対し、枠角（位置）整除射影 \(P_{p,k}^{(X)}\) と、離散フーリエ変換 \(F_{N}\) を通じて得られる双対位相（運動量）整除射影 \(\widetilde{P}_{p,k}^{(Z)}\) は
+\begin{equation}
+  P_{p,k}^{(X)}
+  :=
+  \sum_{\substack{m\in\mathbb{Z}/N\mathbb{Z}\\ p^{k}\mid m}}
+  |m\rangle\langle m|,
+  \qquad
+  \widetilde{P}_{p,k}^{(Z)}
+  :=
+  F_{N}^{\dagger}P_{p,k}^{(X)}F_{N}.
+\end{equation}
+によって定義される。同じ公式は \(\mathcal{H}_{N}^{\otimes 3}\) の各軸上でも適用される。
+\end{definition}
+
+ラベルの還元のもとで、\(P_{p,k}^{(X)}\) は \(\widehat{\mathbb{Z}}\cong\prod_{p}\mathbb{Z}_{p}\) の開イデアル \(p^{k}\widehat{\mathbb{Z}}\) の像を検査する。そのような相異なる射影は可換である。同一角包含は異なる極限をもつ（第\ref{sec:problem-limit}節）。
+
+\begin{proposition}[数論的ブール部分束]
+\label{prop:boolean}
+枠角整除射影の族 \(\{P_{p,k}^{(X)}\mid p^{k}\mid N\}\) は冪等性 \((P_{p,k}^{(X)})^{2}=P_{p,k}^{(X)}\)、自己随伴性 \((P_{p,k}^{(X)})^{\dagger}=P_{p,k}^{(X)}\)、および相異なる素数 \(p\neq q\) に対する積則
+\begin{equation}
+  P_{p,k}^{(X)}P_{q,l}^{(X)}=P_{p^{k}q^{l}}^{(X)}.
+\end{equation}
+を満たす。したがってそれらが生成する部分束 \(\mathcal{B}_{N}^{(X)}\subset\mathcal{L}(\mathcal{H}_{N})\) は分配律を満たす古典ブール代数であり、交わり \(\wedge\) は整除条件の連言に対応する。同じブール構造は \(\mathcal{H}_{N}^{\otimes 3}\) 上で軸ごとに成り立つ。
+\end{proposition}
+
+\subsection{双対整除射影との非可換性と数論的不確定性}
+\label{sec:complementarity}
+
+枠角整除射影 \(P_{p,k}^{(X)}\) と双対位相整除射影 \(\widetilde{P}_{p,k}^{(Z)}\) を同一の命題束 \(\mathcal{L}_{\mathrm{arith}}(N)\) に置くと、離散フーリエ変換による共役性から一般に \([P_{p,k}^{(X)},\widetilde{P}_{p,k}^{(Z)}]\neq 0\) となり、分配律
+\begin{equation}
+  P_{p,k}^{(X)}\wedge\bigl(\widetilde{P}_{p,k}^{(Z)}\vee(\widetilde{P}_{p,k}^{(Z)})^{\perp}\bigr)
+  \neq
+  \bigl(P_{p,k}^{(X)}\wedge\widetilde{P}_{p,k}^{(Z)}\bigr)
+  \vee
+  \bigl(P_{p,k}^{(X)}\wedge(\widetilde{P}_{p,k}^{(Z)})^{\perp}\bigr)
+\end{equation}
+は破れる。これは、素数冪 \(p^{k}\) において枠角をどれだけ細かく分解できるかと、双対位相の周期をどれだけ鋭く分解できるかとのあいだに本質的なトレードオフが存在することを意味する。この構造を\textbf{数論的相補性}と呼ぶ。
+
+\subsection{有限切断と定量的近似真偽値}
+\label{sec:truncation}
+
+\(d\mid N\) で割り切れるラベルへの射影を \(P_d^{(X,N)}\) と書き、\(P_1^{(X,N)}=I\) を含める。整数 \(B\ge1\) に対し \(D_B=\operatorname{lcm}(1,\ldots,B)\) と置く。剰余類上の整除検査は代表元に依存してはならない。したがって有限円上で利用できる切断部分は次に限られる：
+\begin{equation}
+  Q_{B,N}:=\bigwedge_{\substack{p^k\le B\\p^k\mid N}}P_{p,k}^{(X)}
+  =P_{M_{B,N}}^{(X,N)},\qquad M_{B,N}=\gcd(N,D_B).
+\end{equation}
+実際、各素数で利用できる最大指数は、\(N\) と \(D_B\) におけるその指数のうち小さい方である。測定されたラベル \(0\le j<N\) に対し、\(\mu_N\) を格子歩数での \(\min(j,N-j)\) の期待値とする。\(j\ne0\) が検査を通るならば、\(j\) と \(N-j\) はともに \(M_{B,N}\) の正の倍数である。したがって
+\begin{equation}
+  \varepsilon_{B,N}:=\Pr(j\ne0,\ M_{B,N}\mid j)\le\mu_N/M_{B,N}.
+\end{equation}
+分母が \(e^{\psi(B)}=D_B\) となるのは \(D_B\mid N\) のときに限る。これは有限円上の零ラベルに対する偽陽性である。零に還元される相異なる無限解像度ラベルを数えるものではない。
+
+\section{符号付き時間因子、因果極性、および時間量子論理}
+\label{sec:signed-time}
+
+標準的な量子時間論理は、時間発展ユニタリ \(U(t)\) が生成する一方向または時間対称な順序のみを扱う。DST では符号付き時間因子 \(\Omega=\cos\beta\) が固有時の向き（\(d\tau=\Omega\,dt\)）を切り替えるため、命題は因果極性の構造を獲得する。
+
+\subsection{非負確率測度の保存と偏極命題}
+\label{sec:polarity}
+
+平坦通常図表上のディラック・ハミルトニアンを、符号付き時間因子 \(\Omega(\mathbf{x})\) を用いて書くと
+\begin{equation}
+  H_{\Omega}=\Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega+m\Omega\beta_{D}.
+\end{equation}
+である。作用素 \(H_{\Omega}\) は負時間領域 \(\Omega<0\) においてもエルミートのままであり、ボルン確率密度の非負性と全確率の保存を厳密に保つ。したがって DST における量子論理の拡張は、確率測度を \([0,1]\) に保ったまま、命題の属性として\textbf{因果極性}を付与することによって進む。
+
+\begin{definition}[因果極性と時間反転対合]
+\label{def:polarity}
+\(4\nmid N\) を満たす離散双対円の各格子点 \(m\) に対し、因果極性写像 \(\sigma:\mathbb{Z}/N\mathbb{Z}\to\{+1,-1\}\) を \(\sigma(m):=\operatorname{sgn}(\cos\beta_{m})\) によって定義する。すると枠角状態空間は、正時間部分空間 \(\mathcal{H}_{+}\) と負時間部分空間 \(\mathcal{H}_{-}\) の直和
+\begin{equation}
+  \ell^{2}(\mathbb{Z}/N\mathbb{Z})=\mathcal{H}_{+}\oplus\mathcal{H}_{-}.
+\end{equation}
+として分解する。\(N\equiv2\pmod4\) のとき、\(A_N|m\rangle=|m+N/2\bmod N\rangle\) と定義する。\(\cos(\beta_m+\pi)=-\cos\beta_m\) であるから、このユニタリ対合は直和成分を交換する。選んだ軸上で、他の因子上の恒等作用素とのテンソル積は極性反転 \(\tau(P)=A_N P A_N^\dagger\) を定義する。
+\end{definition}
+
+分解だけでは交換は従わない。奇数 \(N\) では二つの次元の和が奇数になるため、それらを交換するユニタリも反ユニタリも存在しない。偶数分枝上では \(\tau\) は恒等作用素を固定し、直交補とは異なる。この有限半回転を代数的双対写像 \(X\mapsto Xi\) の表現と同一視するには、別個の構成が必要である。
+
+\subsection{地平なし条件が保証する双方向時間様相}
+\label{sec:temporal}
+
+一般相対論的事象の地平をもつ系では、地平内部の命題は外部観測者にとって原理的に検証不能であり、時間論理の到達可能性関係は一方向関係へ切断される。これに対し DST では、ヌル点除外 \(4\nmid N\) が \(|\Omega|\ge\sin\delta_{N}>0\) を保証するため、局所座標光速 \(|d\mathbf{x}/dt|=c\Omega^{2}\ge c\sin^{2}\delta_{N}>0\) は決して消えない。
+
+半径 \(R\) の強場領域における光線が、二つの時間層のあいだに全長が高々 \(2R\) の帰還路を許すと仮定する。この経路に沿って速度の逆数を積分すると、座標時間の上限
+\begin{equation}
+  T_{\mathrm{return}}\le\frac{2R}{c\sin^{2}\delta_{N}}.
+\end{equation}
+が得られる。そのような経路をもつ可逆なクリプキ到達可能性関係上では、様相「いつか到達可能」（\(\Diamond\)）および「有限時間で必ず帰還可能」（\(\Box_{\mathrm{ret}}\)）は、したがって有限の移動時間上界を許す。速度の下界だけでは、帰還路の存在も長さも確立しない。
+
+\section{二層効果代数と量子文脈性}
+\label{sec:effects}
+
+双対内部が状態を担う。通常図表上の測定は、関係的距離 \(d_{\mathrm{rel}}(a,b)=\|\mathbf{x}_b-\mathbf{x}_a\|\)、凸包平均幅 \(\mathcal W_\phi\)、および符号付き因子 \(\Omega=\cos\beta\) に依存しうる。これらの設定を、未来光円錐フィルター \(m(u)\) によって測定されるスピノルから区別する。
+
+\subsection{二次元例外の回避とグリーソン--コッヘン--スペッカー文脈性}
+\label{sec:gleason}
+
+単一の \(\mathrm{SU}(2)\) スピノル空間 \(\mathbb{C}^{2}\) は二次元であるため、グリーソンの定理は適用されず、非文脈的隠れ変数模型は排除できない。DST の双対内部 \(\mathcal{H}_{\mathrm{dual}}(N)=\mathbb{C}^{2}\otimes\ell^{2}(\mathbb{Z}/N\mathbb{Z})^{\otimes 3}\) は、\(N>4\) である限り次元 \(2N^{3}\ge 250\ge 3\) をもつ。
+
+\begin{theorem}[DST 双対内部上の文脈性と状態の一意性]
+\label{thm:gleason-ks}
+\(N>4\) とする。双対内部の射影束 \(\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) 上の完全加法的確率測度 \(\mu\) はすべて、密度作用素 \(\rho\) に対する線形トレース測度 \(\mu(P)=\operatorname{Tr}(\rho P)\) として一意に表される（グリーソンの定理）。さらに、\(\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) はコッヘン--スペッカー量子文脈性を厳密に示す。
+\end{theorem}
+
+\subsection{フィルター付き二層効果代数と無信号条件}
+\label{sec:two-layer}
+
+幾何設定 \(g\) と、有限次元の入力空間および出力空間 \(\mathcal H_{\mathrm{dual}}(N)\) および \(\mathcal H_{\mathrm{obs}}\) を固定する。状態は内部から図表へ進み、効果は逆向きに進む。\(\sum_j K_{g,j}^\dagger K_{g,j}=I_{\mathrm{in}}\) を満たす完全正値跡保存（CPTP）チャンネルに対し、二つの記述は
+\begin{equation}
+  \mathcal E_g(\rho)=\sum_j K_{g,j}\rho K_{g,j}^\dagger,\qquad
+  F_g=\mathcal E_g^*(E)=\sum_j K_{g,j}^\dagger E K_{g,j}.
+  \label{eq:effect-pullback}
+\end{equation}
+である。鋭い出力検査 \(E\) でさえ、非射影的な内部効果 \(F_g\) を与えうる。双対の正値性と単位性は \(0\le F_g\le I_{\mathrm{in}}\) を与え、補検査を \(I_{\mathrm{in}}-F_g\) へ引き戻す。巡回性により \(\operatorname{Tr}(\mathcal E_g(\rho)E)=\operatorname{Tr}(\rho F_g)\) である。これは鋭い射影の束を変えずに、利用可能な内部検査を拡張する。
+
+\paragraph{局所性が要求すること。}
+アリスが局所チャンネル \(\mathcal A_x\) を選び、その結果を捨てるとする。結合状態 \(\rho_{AB}\) と固定されたボブの効果 \(F_g\) に対し、
+\begin{equation}
+  \operatorname{Tr}\!\left[(\mathcal A_x\otimes\mathrm{id})(\rho_{AB})
+                 (I_{A'}\otimes F_g)\right]
+  =\operatorname{Tr}\!\left[\rho_{AB}(I_A\otimes F_g)\right].
+  \label{eq:remote-marginal}
+\end{equation}
+実際 \(\mathcal A_x^*(I_{A'})=I_A\) である。この議論は局所的な非選択操作を要求し、ボブの設定がアリスの選択に依存しないことを要求する。アフィン性だけでは、結合操作に局所性を課さない。
+
+\section{数学的問題と境界条件}
+\label{sec:problems}
+
+最初の二つの問題は有限解像度で扱い、問題3では二つのヌル点なし階層の双対極限を構成し、問題4では独立な整数標的に対する鋭い最悪場合トレードオフを導く。
+
+\subsection{問題1：ヌル点除外（四で割り切れない解像度）と格子包含階層の両立}
+\label{sec:problem-null}
+
+\(N>4\) および正整数 \(r\) に対する \(N'=rN\) を固定する。格子のすべての点が利用可能であることを要求する。占有点の間隔を計算する前にヌル点を削除するのは、異なる規約である。問いは二つある。同一角でどの点が残るか、およびどの命題が真偽値を保つか。
+
+\begin{theorem}[ヌル点と角の包含]
+\label{thm:angle-inclusion}
+\(a=0,1/2\) に対し、回転単位で \(G_N^a=\{(m+a)/N:0\le m<N,\ m\in\mathbb Z\}\) とする。通常格子がヌル点を含むのはちょうど \(4\mid N\) のときであり、半ずれ格子がヌル点を含むのはちょうど \(N\equiv2\pmod4\) のときである。通常格子はすべての \(r\) に対して入れ子になる。半ずれ格子は奇数 \(r\) に対して入れ子になり、偶数 \(r\) に対して交わらない。
+\end{theorem}
+\begin{proof}
+二つのヌル回転は \(1/4,3/4\) である。したがって \(4m+4a\) は \(N\) または \(3N\) に等しくなければならない。四を法とする還元は述べた条件を与える。いずれの場合も、条件が成り立つとき \(m=(N-4a)/4\) が第一の回転を実現する。回転の一致は一意の細ラベル
+\[
+    j=rm+(r-1)a.
+\]
+を強制する。これは \([0,rN)\) に属し、述べた偶奇条件のもとでちょうど整数である。この公式は逐次細分のもとで合成される。とくに \(G_8^{1/2}\) は解像度24ですべての八点を保持し、解像度16では一点も保持しないが、三つの格子はいずれもヌル点を避ける。
+\end{proof}
+
+\paragraph{解像度の選択。}
+\(B\ge4\) に対し \(4\mid D_B\) である。その列を半ずれさせるとヌル点は除かれるが、その後の各倍化で包含を失う。代わりに
+\[
+ O_B=D_B^{\mathrm{odd}}
+ =\operatorname{lcm}\{k\le B:k\ge1,\ k\text{ は奇数}\}
+ =D_B/2^{\lfloor\log_2 B\rfloor},\qquad E_B=2O_B .
+\]
+と置く。奇数 LCM は各奇素数の利用可能な最大冪をとる。\(O_B\) と \(E_B\) はともにそれぞれの後続を割り、通常のヌル点を避け、奇数の細分比をもつ。\(N>4\) の段階だけを残す。繰り返される解像度は恒等写像である。たとえば \(E_3=E_4=6\)、\(E_5=E_6=30\) であり、\(E_8=210\) は \(E_9=630\) へ増加する。分枝 \(E_B\) は法二の検査を保持し、定義~\ref{def:polarity} の極性交換を許す。\(r(m+N/2)=rm+rN/2\) が \(rN\) を法として成り立つため、角の包含と両立する。いずれの分枝も法四の検査を支えない。一致したいずれの分枝でも \(N\mid D_B\) であるから、\(Q_{B,N}=|0\rangle\langle0|\) かつ \(\varepsilon_{B,N}=0\) である。
+
+\begin{theorem}[命題を運ぶ二つの方法]
+\label{thm:transport}
+\(P_d^N=P_d^{(X,N)}\) と書き、通常の同一角等長写像 \(J|m\rangle=|rm\rangle\) を定義する。\(d\mid N\) に対し、
+\begin{equation}
+ J^\dagger P_d^{rN}J=P_{d/\gcd(d,r)}^N,\qquad
+ JP_d^N J^\dagger=P_{rd}^{rN}.
+\end{equation}
+したがって \(P_d^{rN}J=JP_d^N\) が成り立つのはちょうど \(\gcd(d,r)=1\) のときである。これに対し、商 \(j\mapsto j\bmod N\) に沿って検査を引き戻すと、すべての \(r\) に対して同じ約数が保たれる。
+\end{theorem}
+\begin{proof}
+\(g=\gcd(d,r)\) を約した後、条件 \(d\mid rm\) は \(d/g\mid m\) と同値である。\(g>1\) のとき、古いラベル \(m=d/g<N\) が検査を区別する。\(d\) の古い倍数全体の像はちょうど \(rd\) の細倍数からなり、第二の等式を証明する。最後に、\(d\mid N\) は、\(d\mid(j\bmod N)\) が \(d\mid j\) と同値であることを含意する。
+\end{proof}
+
+\(6\to18\) かつ \(d=3\) では、古い格子上では \(0,3\) だけが通るが、すべての古い角が細検査を通る。この障害は、提案された階層内の \(210\to630\) でも生じる。\(N\) のすべての固定約数が同時に残るのはちょうど \(\gcd(N,r)=1\) のときであり、既存の素数冪の増大はこの要求を破る。
+
+\paragraph{どの射影束が埋め込まれるか。}
+角写像は部分空間を \(\operatorname{ran}J\) へ埋め込み、交わりと張る空間を保つ。その頂上は \(JJ^\dagger=P_r^{rN}\) であるから、\(J(I-P)J^\dagger=JJ^\dagger-JPJ^\dagger\) は相対直交補であり、\(r>1\) のとき周囲の直交補ではない。単位的埋め込みのため、細ラベルを \(j=bN+m\)、\(0\le b<r\) と並べ、
+\[
+ \Phi_{N,rN}(P)=I_r\otimes P,\qquad
+ \Phi_{N,rN}(P_d^N)=P_d^{rN}.
+\]
+を用いる。これは各ブロックで部分空間を繰り返すため、交わり、結び、および周囲の直交補を保つ。ブロックを再び繰り返すと \(\Phi_{rN,srN}\circ\Phi_{N,rN}=\Phi_{N,srN}\) が得られる。これは対角命題上で商の引き戻しを実装し、同一角包含ではない。これらの構成は各軸に独立に適用される。すべてのフーリエ共役射影との両立を主張するものではない。
+
+\subsection{問題2：射影的非加法性と確率測度の線形性の厳密な分離}
+\label{sec:problem-linearity}
+
+区別は、振幅を加えることと準備を混合することのあいだにある。\(u\in\mathbb C^2\)、\(R_u=uu^\dagger\) とし、\(X,Y,Z\) は格子ワイル対ではなく、スピン因子上のパウリ行列を表す。DST フィルターは
+\begin{equation}
+  m(u)=(\operatorname{Tr}R_u,\operatorname{Tr}(R_u X),
+                \operatorname{Tr}(R_u Y),\operatorname{Tr}(R_u Z)).
+  \label{eq:filter-trace}
+\end{equation}
+である。たとえば \(Y\) 成分は \(2\operatorname{Im}(\bar u_0 u_1)\) である。計算基底に対し、\(m(e_0+e_1)=(2,2,0,0)\) である一方、\(m(e_0)+m(e_1)=(2,0,0,0)\) である。前者は交差項 \(e_0e_1^\dagger+e_1e_0^\dagger\) を含む。規格化の後、これらの準備はそれぞれ純粋な \(X\) 上向き状態と混合 \(I/2\) を与える。式~\eqref{eq:filter-trace} は \(R_u\) について線形である。空間座標は期待値であり、それ自体が確率ではない。
+
+\begin{theorem}[固定設定での分離]
+\label{thm:fixed-setting}
+\(p_g\) が、非零の有限次元ヒルベルト空間上の各密度行列に \([0,1]\) の数を割り当てるとする。固定された \(g\) において、次は同値である：
+\begin{enumerate}
+  \item 同じ平均状態をもつ密度行列の任意の二つの有限アンサンブルは、同じ平均応答をもつ。
+  \item \(0\le t\le1\) に対し \(p_g(t\rho+(1-t)\sigma)=t p_g(\rho)+(1-t)p_g(\sigma)\)。
+  \item \(p_g(\rho)=\operatorname{Tr}(\rho F_g)\) を満たす一意の効果 \(F_g\) が存在する。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+二元アンサンブルを、その平均を単元として扱ったものと比較すると、第一の条件から第二の条件が得られる。逆に、零重みを捨てながら二元混合を反復する。第三の条件を得るため、
+\[
+  L(A)=(\operatorname{Tr}A)\,p_g(A/\operatorname{Tr}A)
+  \quad (A\ge0,\ A\ne0),\qquad L(0)=0.
+\]
+と置く。これは正斉次である。規格化された行列をそのトレースに比例する重みで混合すると \(L(A+B)=L(A)+L(B)\) が得られる。\(L(A-B)=L(A)-L(B)\) によって延長する。\(A-B=C-D\) ならば \(A+D=C+B\) であるから、延長は矛盾なく定義される。すべてのエルミート行列はそのような差である。したがってエルミート行列上の実トレース内積は、この実線形汎関数を一意のエルミート \(F_g\) によって表す。単位ベクトルで検査すると \(0\le v^\dagger F_g v\le1\)、したがって \(0\le F_g\le I\) が得られる。トレース公式は線形性により第一の条件を含意する。
+\end{proof}
+
+この有限次元の議論は、単一のスピン因子にさえ適用される。定理~\ref{thm:gleason-ks} とは異なり、検査を固定して状態を変化させる。\(g\) についての線形性は課さない。距離、\(\mathcal W_\phi\)、または \(\sinh^2(\beta/\sqrt{2})=U\) がチャンネルの選択に入りうる。代わりに各隠れ準備から \(g\) を再計算するならば、第一の条件の新たな検査が必要になる。定理は一意のチャンネルを選択しない。
+
+\paragraph{分解依存が信号伝達を許すとき。}
+アリスが通常の量子測定によってボブを操縦でき、ボブの無条件応答がアリスのボルン重みを用いた条件付き状態上の \(p_g\) の平均であると仮定する。これらの仮定のもとで、第一の条件はすべての共有状態に対する無信号性にも必要である。実際、正の重みをもつ任意のアンサンブル \(\rho=\sum_i w_i\rho_i\) に対し、その台の上の固有基底で \(\rho\) を \(\sum_k\sqrt{\lambda_k}|k\rangle_A|k\rangle_B\) として純化する。アリスは効果
+\[
+  M_i=\left(\rho^{-1/2}w_i\rho_i\rho^{-1/2}\right)^{\mathsf T}.
+\]
+を用いることができる。これらは正であり、その台上で恒等作用素に和する。ボブの非規格化条件付き状態は \(\sqrt{\rho}\,M_i^{\mathsf T}\sqrt{\rho}=w_i\rho_i\) である。したがって二つの異なる平均は、アリスが結果を送ることなく区別されうる。逆に、平均が一致するならば、アリスの分解の選択は見えない。変わらない縮約行列にのみ適用される関数は、たとえ非線形であってもこれらの選択を区別できない。条件付き応答を平均するという仮定された規則に従う必要はない。
+
+\begin{proposition}[二値再重み付けに対する厳密なギャップ]
+\label{prop:bias-gap}
+\(a,b>0\) を固定し、\(D(p)=ap+b(1-p)\)、\(h(p)=ap/D(p)\) と書く。\(p,q,t\in[0,1]\) および \(s=tp+(1-t)q\) に対し、
+\begin{equation}
+  h(s)-t h(p)-(1-t)h(q)
+  =\frac{ab(a-b)t(1-t)(p-q)^2}{D(s)D(p)D(q)} .
+  \label{eq:bias-gap}
+\end{equation}
+したがって \(\rho\mapsto h(\operatorname{Tr}(\rho F))\) がすべての状態上でアフィンであるのはちょうど、\(a=b\) であるか、効果 \(F\) が \(I\) のスカラー倍であるときである。
+\end{proposition}
+\begin{proof}
+\(h(x)\) から \(h(y)\) を引くと \(ab(x-y)/(D(x)D(y))\) が得られる。この恒等式を \(x=s\) および \(y=p,q\) に用い、重み \(t,1-t\) で平均する。すべての分母は正である。非スカラー効果は相異なる応答 \(p,q\) をもつ二つの固有状態を許すため、任意の \(0<t<1\) が不等な重みを検出する。等しい重みは恒等関数を与え、スカラー効果は定数応答を与える。
+\end{proof}
+
+\paragraph{スピン因子上の符号付き時間の例。}
+構成則的予言ではなく例として、出力検査 \(E=|0\rangle\langle0|\) とクラウス演算子
+\[
+  K_0=\sqrt{(1+\Omega)/2}\,I,\qquad K_1=\sqrt{(1-\Omega)/2}\,X,
+  \qquad F_\Omega=\mathcal E_\Omega^*(E)=\tfrac12(I+\Omega Z).
+\]
+をとる。最後の等式は \(XZX=-Z\) から従う。二つの固有値 \(p=(1+\Omega)/2\)、\(q=(1-\Omega)/2\) は極性反転のもとで交換する。\(\Omega<0\) を含めて、それらは \([0,1]\) に留まる。スピン検査は、格子因子上の恒等作用素とのテンソル積によって全内部へ拡張される。
+
+一重項 \((|01\rangle-|10\rangle)/\sqrt2\) を共有する。アリスの \(Z\) または \(X\) 測定は、ボブ側に対応する反対の固有状態を等しい重みで準備する。両アンサンブルは \(I/2\) に平均し、ボブの固定検査は第一では確率 \(p,q\)、第二では \(1/2,1/2\) をもつ。通常の平均はいずれの場合も \(1/2\) である。代わりにボブが各条件付き確率に \(h\) を適用すると、式~\eqref{eq:bias-gap} は
+\begin{equation}
+  \overline h_X-\overline h_Z
+  =\frac{2ab(a-b)\Omega^2}
+         {(a+b)\big[(a+b)^2-(a-b)^2\Omega^2\big]} .
+  \label{eq:signed-gap}
+\end{equation}
+を与える。対比 \(p-q=\Omega\) は符号付きであるにもかかわらず、ギャップは \(\Omega\) について偶である。\(a:b=2:1\) に対し、\(\Omega=\pm1\) では \(\overline h_X=2/3\) である一方 \(\overline h_Z=1/2\) であり、\(\Omega=\pm1/2\) では \(22/35\) である。スカラー境界 \(\Omega=0\) はギャップを与えず、問題1のヌル点なし格子上には存在しない。したがってそれらの格子のすべての点が、この模型における不等な重みを証言する。
+
+通常の事後選択は異なる。はい事象とのいいえ事象が \(a,b\) に比例する確率で受理されるならば、受理されたアンサンブル重みは \(w_i\) ではなく \(w_i D(p_i)\) に比例する。その条件付きはい率は、分解に依存しない \(h(\sum_i w_i p_i)\) である。式~\eqref{eq:signed-gap} は、元の重みを保ったまま成分応答を変えることを要求する。
+
+\subsection{問題3：ヌル点なし階層の双対極限}
+\label{sec:problem-limit}
+
+\(C_N=\mathbb Z/N\mathbb Z\) と書く。\(M=rN\) に対し、問題1の二つの写像は反対向きに進む：
+\[
+ i_{N,M}:C_N\longrightarrow C_M,\quad m\longmapsto rm,
+ \qquad q_{M,N}:C_M\longrightarrow C_N,\quad k\longmapsto k\bmod N .
+\]
+すべての解像度にわたるそれらの順極限と逆極限は、それぞれ \(\mathbb Q/\mathbb Z\) と \(\widehat{\mathbb Z}\) である。いずれのヌル点なし階層も、この系において共終ではない。とくに、半回転を保持することは、\(2\)-進整数の全環を保持することを要求しない。
+
+\begin{theorem}[分枝ごとのポントリャーギン双対性]
+\label{thm:branch-duality}
+\(A=\varinjlim_i C_N\) に離散位相を、\(K=\varprojlim_q C_N\) に逆極限位相を与える。奇数分枝 \(N=O_B\) 上で、これらの群は
+\[
+ A_o=\{a\in\mathbb Q/\mathbb Z:\operatorname{ord}(a)\text{ は奇数}\},
+ \qquad K_o=\prod_{p\ne 2}\mathbb Z_p .
+\]
+である。倍化分枝 \(N=E_B\) 上では
+\[
+ A_e=A_o\oplus\{0,1/2\}\subset\mathbb Q/\mathbb Z,\qquad
+ K_e=K_o\times C_2 .
+\]
+である。いずれの分枝でも、次の対は各群を他方の連続指標群と同一視する：
+\begin{equation}
+ \chi_a(x)=\exp(-2\pi i m x_N/N),\qquad
+ a=m/N\bmod 1,\quad x=(x_N)_N\in K .
+ \label{eq:branch-pairing}
+\end{equation}
+\end{theorem}
+\begin{proof}
+写像 \(m\mapsto m/N\bmod 1\) は \(i_{N,M}\) を包含と同一視する。すべての正の奇数 \(u\) は、\(B\ge u\) となった時点で \(O_B\) を割る。したがって二つの分枝上の既約分母は、それぞれ奇数と、四で割り切れない整数である。第二の場合、位数 \(2u\)（\(u\) は奇数）の元は、奇数位数の元だけ \(1/2\) と異なる。二つの直和成分は自明に交わる。メッシュが零へ向かうため、両方の和集合は通常の円において稠密であるが、その順極限位相は離散である。すべての部分集合は各段階で開集合へ引き戻される。
+
+CRT により、両立する剰余はすべての奇素数で \(p\)-進整数を指定する。その素数のすべての冪が最終的に現れるからである。倍化分枝はさらに法二の一つの剰余を指定する。逆にこれらのデータは CRT によって各 \(x_N\) を再構成し、すべての有限座標が有限個の剰余しか用いないため、両方向に連続である。
+
+式~\eqref{eq:branch-pairing} において \(m,N\) を \(rm,rN\) で置き換えても、位相は \(2\pi\) を法として変わらない。\(A\) の指標は巡回段階の指標へ制限され、したがってその一意のラベルは両立する族 \(x\) をなす。ここでのコンパクト開位相は有限集合上の各点収束であり、ちょうど逆極限位相である。逆に、\(K\) の連続指標はある開部分群 \(\ker(x\mapsto x_N)\) を開右半円へ送る。そこに含まれる円の部分群は自明なものだけであるから、指標は \(C_N\) を通じて因子化し、\(\chi_a\) に等しい。コンパクトな \(K\) 全体上の同じ半円条件は自明指標を孤立させ、離散双対位相を与える。
+\end{proof}
+
+\begin{theorem}[フーリエ輸送]
+\label{thm:fourier-transport}
+\(C_N\) 上の計数測度とともに、
+\[
+ (F_N f)(k)=N^{-1/2}\sum_{m\in C_N}e^{-2\pi i km/N}f(m),
+ \qquad (V_{N,M}g)(k)=r^{-1/2}g(q_{M,N}k).
+\]
+とする。定理~\ref{thm:transport} の同一角等長写像 \(J=J_{N,M}\) に対し、
+\begin{equation}
+ F_M J=V_{N,M}F_N,\qquad
+ \mathcal F:\ell^2(A)\xrightarrow{\ \simeq\ } L^2(K,\mu),
+ \quad \mathcal F|a\rangle=\chi_a ,
+ \label{eq:fourier-limit}
+\end{equation}
+ここで \(\mu\) はハール確率測度であり、\(\mathcal F\) はユニタリである。
+\end{theorem}
+\begin{proof}
+各剰余は \(r\) 個の持ち上げをもつため、\(V_{N,M}\) は等長である。\(|m\rangle\) 上で両辺は \(k\) において \(M^{-1/2}\exp(-2\pi i km/N)\) を与える。角空間を \(U_N|m\rangle=|m/N\rangle\) によって、剰余空間を \((W_Ng)(x)=\sqrt N\,g(x_N)\) によって埋め込む。各ファイバーは測度 \(1/N\) をもち、\(U_M J=U_N\)、\(W_M V_{N,M}=W_N\) である。したがって \(W_N F_N\) は角空間の和集合上の等長写像を定義し、その和集合はすべての有限台ベクトルを含む。その値域は、有限商に依存するすべての関数を含む。これらの関数は点を分離し、定数を含み、積と共役のもとで閉じているため、\(C(K)\) において一様稠密であり、\(L^2(K,\mu)\) において稠密である。これは完備化の後の全射性を証明する。
+\end{proof}
+
+三つの複製をテンソル積すると、\(\ell^2(A^3)\) から \(L^2(K^3,\mu^{\otimes3})\) への変換が得られ、スピノル因子上では恒等写像である。任意の三つの有限段階は共通の細分を許す。写像 \(V_{N,M}\) はベクトルを埋め込む。行列上の単位的写像 \(\Phi_{N,M}\) ではない。群極限だけでは、観測量のフォン・ノイマン代数を選択しない。
+
+\begin{proposition}[どの整除検査が残るか]
+\label{prop:limit-tests}
+ある段階を割る \(d\) を固定し、\(d\mid N\) となる尾部を用いる。剰余側では検査は \(\mathbf 1_{dK}\) による乗算であり、ここで \(dK=\{x:x_N=0\bmod d\}\) は測度 \(1/d\) をもつ。角側ではそのフーリエ共役は射影
+\begin{equation}
+ R_d=\mathcal F^\dagger \mathbf 1_{dK}\mathcal F
+     =\frac1d\sum_{t=0}^{d-1}T_{t/d},
+ \qquad T_b|a\rangle=|a+b\rangle .
+ \label{eq:subgroup-average}
+\end{equation}
+である。これに対し、零によって延長された角対角検査は
+\begin{equation}
+ \operatorname*{s-lim}_{B\to\infty} U_N P_d^N U_N^\dagger
+ =\begin{cases}
+   I & d\text{ が奇数},\\
+ S & d\text{ が偶数（倍化分枝のみ）},
+ \end{cases}
+ \qquad S|a\rangle=\mathbf 1_{A_o}(a)|a\rangle .
+ \label{eq:angle-strong-limit}
+\end{equation}
+を満たす。いずれの収束も作用素ノルムでは起こらない。
+\end{proposition}
+\begin{proof}
+\(dK\) の記述は、定理~\ref{thm:branch-duality} から座標ごとに従う。\(d\) を法とする還元は全射であるから、そのファイバーは等しい測度をもつ。定理~\ref{thm:transport} により \(P_d^M V_{N,M}=V_{N,M}P_d^N\) である。同値に \(\mathbf 1_{dK} W_N=W_N P_d^N\) であり、したがって \(R_d U_N=U_N F_N^\dagger P_d^N F_N\) である。\(t/d\) による平行移動は \(\chi_{t/d}\) による乗算になり、これらの \(d\) 個の一の冪根の平均は \(d\mid x_N\) のとき一、そうでないとき零である。これは式~\eqref{eq:subgroup-average} を証明する。
+
+いま \(N_0=O_{B_0}\) または \(2O_{B_0}\) における古い角 \(a=m/N_0\) を固定する。\(d=u\) または \(2u\)、\(u\) は奇数、と書く。十分大きい \(B\) に対し \(O_{B_0}u\mid O_B\) であるから、\(r=N/N_0\) は奇数であり \(u\) で割り切れる。新しいラベル \(rm\) は常に奇数検査を通る。偶数検査を通るのはちょうど \(m\) が偶数のとき、同値に倍化分枝上で \(a\in A_o\) のときである。したがって射影は最終的に、各有限台ベクトル上で述べた極限と一致する。それらの一様ノルム上界が一であることから、強収束が得られる。すべての有限段階で、その像の外に奇数位数の角が存在する。その単位ベクトルは極限によって固定されるが、零延長によって消される。これは両方の場合でノルム収束を排除する。
+\end{proof}
+
+たとえば \(210\to630\) では、古い角上の検査 \(d=3,6\) はそれぞれ恒等作用素と偶数ラベル検査へ還元される。倍化極限では \(R_2=(I+T_{1/2})/2\) であり、
+\[
+ [S,R_2]|0\rangle=-\tfrac12|1/2\rangle .
+\]
+したがって、すべての固定された奇数角対角検査が自明になったにもかかわらず、非可換な対が残る。
+
+\begin{proposition}[一様な間隔のない極性]
+いずれの分枝でも \(\Omega|a\rangle=\cos(2\pi a)|a\rangle\) とする。すると \(\ker\Omega=0\) であるが、\(0\) はその連続スペクトルに属する。倍化分枝上では有限対合 \(A_N\) が \(T_{1/2}\) を誘導し、これは正および負のスペクトル部分空間を交換し、\(\mathcal F\) のもとで \((-1)^{x_2}\) による乗算として作用する。ここで \(x_2\) は法二の還元である。
+\end{proposition}
+\begin{proof}
+同一角包含は符号付き余弦を保ち、したがって両方の符号射影を保つ。\(1/4\) も \(3/4\) も \(A\) に属さないため、対角成分は消えない。しかし角は \(1/4\) へ任意に近づく。対応する単位ベクトルは任意に小さいノルムの像をもち、値域はすべての有限台ベクトルを含むが、有界逆定理により \(\ell^2(A)\) 全体ではありえない。倍化分枝上では \(U_N A_N=T_{1/2}U_N\) かつ \(\Omega T_{1/2}=-T_{1/2}\Omega\) である。式~\eqref{eq:branch-pairing} は \(\chi_{1/2}(x)=(-1)^{x_2}\) を与える。奇数分枝上では \(1/2\notin A_o\) であるから、そのような平行移動は存在しない。それでも円における稠密性により、両方の符号部分空間は可算無限次元である。それらの基底の抽象的なユニタリ交換は可能であり、半回転を実装する必要はない。
+\end{proof}
+
+\subsection{問題4：数論的切断誤差と帰還時間上限のあいだの指数的トレードオフ}
+\label{sec:problem-tradeoff}
+
+有限検査は円上では厳密でありながら、整数について誤った答えを与えうる。切断 \(B\) と解像度 \(N\) の双方から独立なラベル \(X\) に対する \(\mathbb Z\) 上の法則を固定する。標的は \(X=0\) であり、観測は同一角包含ではなく還元によって得られる \(j=X\bmod N\) である。これは追加の準備仮定である。\(j\) の分布だけでは \(X\) の法則を指定しない。\(d\ge1\) に対し
+\[
+ A(d)=\Pr(X\ne0,\ d\mid X).
+\]
+と書く。
+
+\begin{theorem}[二つの誤差と二つの切断]
+\label{thm:two-errors}
+\(M=M_{B,N}\) に対し、非零整数を受理する確率は
+\begin{equation}
+ \label{eq:two-errors}
+ \Pr(X\ne0,\ M\mid j)=A(M)=\varepsilon_{B,N}+A(N).
+\end{equation}
+である。\(B,K\ge2\) および \(N=sO_K>4\)、\(s\in\{1,2\}\) に対し、
+\begin{equation}
+ \label{eq:two-cutoffs}
+ M_{B,sO_K}=sO_{\min(B,K)}.
+\end{equation}
+したがって \(K\le B\) では有限誤差は消える。\(K\ge B\) では整数誤差は \(K\) に依存せず、有限誤差は \(K\) について非減少である。
+\end{theorem}
+\begin{proof}
+\(M\mid N\) であるから、検査 \(M\mid j\) は \(M\mid X\) と同値である。\(j\ne0\) ならば自動的に \(X\ne0\) である。\(j=0\) ならば検査は常に通り、誤答はちょうど \(N\) の非零倍数である。この交わらない分割が式~\eqref{eq:two-errors} を証明する。\(\gcd(sO_K,D_B)\) において奇数部分は、二つの入れ子になった奇数 LCM のうち小さい方である。\(B\ge2\) であるから、二の因子はちょうど \(s\) におけるものである。\(K\le B\) ではこれは \(M=N\) を与える。\(K\ge B\) では \(M=sO_B\) は固定されたままであり、\(sO_K\mid sO_{K+1}\) であるから \(A(sO_K)\) は増加しえない。
+\end{proof}
+
+たとえば \(B=5\) かつ確実に \(X=15\) をとる。\(N=15\) では観測は零であり、\(N=105\) では受理された非零ラベル 15 である。対 \((\varepsilon_{B,N},A(N))\) は \((0,1)\) から \((1,0)\) へ変わる。倍化分枝上では \(30\) と \(210\) の双方が 15 を棄却する。
+
+\begin{theorem}[鋭いモーメント上界と帰還時間上限]
+\label{thm:moment-ceiling}
+\(0\le L<\infty\) に対し、一次絶対モーメントが高々 \(L\) であるすべての法則にわたる最大整数誤差は
+\begin{equation}
+ \label{eq:sharp-moment}
+ W_{B,N}(L):=\max_{\mathbb E|X|\le L} A(M_{B,N})
+   =\min\{1,L/M_{B,N}\}.
+\end{equation}
+である。固定された \(R,c>0\) およびいずれかの分枝 \(N=sO_K>4\) に対し、長さが高々 \(2R\) の経路に対する帰還時間上限は
+\begin{equation}
+ \label{eq:stage-ceiling}
+ C_K=\frac{2R}{c\sin^2(\pi/(2O_K))},\qquad T_{\mathrm{return}}\le C_K .
+\end{equation}
+である。一致した段階 \(K=B\) において、固定された \(L>0\) に対し、
+\begin{equation}
+ \label{eq:matched-product}
+ \lim_{B\to\infty} C_B\,W_{B,sO_B}(L)^2
+   =\frac{8RL^2}{c\pi^2s^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+誤差事象上では \(|X|\ge M\) である。期待値をとると \(M A(M)\le\mathbb E|X|\) が得られる。質量 \(p=\min\{1,L/M\}\) を \(M\) に、残りの質量を零に置く。この法則はモーメント \(pM\le L\) と誤差 \(p\) をもち、\(M=N\) のときも含む。定義~\ref{def:null-exclusion} の両方の場合は同じ間隔 \(\delta_N=\pi/(2O_K)\) を与え、したがって第\ref{sec:temporal}節により同じ上限を与える。\(O_B\to\infty\) であるから、最終的に \(W_{B,sO_B}(L)=L/(sO_B)\) となる。いま \(\sin x/x\to1\) は \(C_B\sim 8R O_B^2/(c\pi^2)\) を与え、極限を証明する。
+\end{proof}
+
+指数的な率は切断を指し、経過時間を指さない。素数定理の形 \(\psi(B)\sim B\) により、\(\log O_B=\psi(B)-\lfloor\log_2 B\rfloor\log 2=B+o(B)\) である。したがって固定された \(L>0\) に対し \(W_{B,sO_B}(L)=\exp(-B+o(B))\) である一方、\(cC_B/(2R)=\exp(2B+o(B))\) である。繰り返される段階は高原を与える。同じ上限をもつ一致した段階では、\(L\le O_B\) のとき倍化は最悪誤差を半分にする。\(K\) を \(B\) を超えて増やすと、整数検査を改善せずに上限を上げうる。
+
+式~\eqref{eq:sharp-moment} の最大化法則は段階とともに変わりうる。実際、有限の一次絶対モーメントをもつ任意の一つの固定法則に対し、優収束により
+\[
+  M A(M)\le \mathbb E\!\left[|X|\,\mathbf 1_{\{|X|\ge M\}}\right]
+  \longrightarrow 0\qquad(M\to\infty)
+\]
+である。したがって、その法則の実際の誤差を \(W\) の代わりに置いた式~\eqref{eq:matched-product} の積は零へ向かう。特定の準備の誤差も、実際の帰還時間も、トレードオフから正の下界をもたない。
+
+\section{形式化と数値検証の研究計画}
+\label{sec:plan}
+
+問題1の有限算術は \texttt{Discrete/Resolution.lean} で形式化されている。四分の一回転方程式、半ずれの偶奇、LCM 整除、一致した分枝上での利用可能性、非零距離上界、および二つの述語引き戻しである。定理~\ref{thm:transport} の作用素恒等式は、ここでは基底評価によって従う。それらの行列検査は数値的であり、Lean の作用素証明ではない。
+
+問題2について、\path{Quantum/ExtendedLogic.lean} は固定観測量のトレース・アフィン性、矩形クラウスのトレース双対性、式~\eqref{eq:filter-trace}、および固有混合に対する等式判定を伴う式~\eqref{eq:bias-gap} を証明する。純粋入力に対する式~\eqref{eq:remote-marginal} の二スピノルの場合は、\path{Quantum/CollapseGravity.lean} の \path{cptp_channel_exact_no_signalling} によって覆われる。一般の表現と操縦の議論は本稿の証明であり、Lean 形式化ではない。
+
+問題3について、\path{Discrete/Refinement.lean} は二つの分母判定、式~\eqref{eq:angle-strong-limit} における古いラベル上の安定化、細分のもとでの有限指標の両立、および半回転のラベル恒等式と指標恒等式を証明する。位相的双対性、ヒルベルト空間の完備化、強収束、およびスペクトルの主張はここで証明され、Lean では証明されない。
+
+問題4について、\path{Discrete/Truncation.lean} は式~\eqref{eq:two-errors} の基礎となる各点重み分割、式~\eqref{eq:two-cutoffs} の二段階約数、巡回距離と整数大きさに対する有限重み付き上界、および二つの角間隔の一致を証明する。法則にわたる最適化と漸近的主張は本稿で証明され、Lean では証明されない。
+
+\subsection{Lean~4 における最小公理系と四つの基本定理}
+\label{sec:lean}
+
+より広い形式化には四つの目標がある：
+\begin{enumerate}
+  \item \textbf{ヌル点除外と極性分解。} \(4\nmid N\) のもとで \(|\cos\beta_{m}|\ge\sin\delta_{N}>0\) が成り立ち、退化命題（\(\Omega=0\)）は存在せず、\(\ell^{2}(\mathbb{Z}/N\mathbb{Z})=\mathcal{H}_{+}\oplus\mathcal{H}_{-}\) は直和分解である。
+  \item \textbf{離散ワイル対の CRT 分解。} 互いに素な \(m_{1},m_{2}\) に対する \((X_{m_{1}m_{2}},Z_{m_{1}m_{2}})\) のテンソル積分解と交換関係の保存。\(\mathcal{H}_{N}^{\otimes 3}\) への軸ごとの持ち上げを含む。
+  \item \textbf{整除射影束と分配律の破れ。} 射影 \(P_{p,k}^{(X)}\) はブール部分束をなし、\(\widetilde{P}_{p,k}^{(Z)}\) を付加すると分配律が破れる明示的な反例が構成される。
+  \item \textbf{有限格子マルコフ上界。} \(Q_{B,N}\) に対する有限偽陽性質量を巡回距離で、整数誤差を一次絶対モーメントで上から抑える。帰還時間上限は角間隔を別に用いる。
+\end{enumerate}
+
+\subsection{Python による数値検証}
+\label{sec:python}
+
+モジュール \path{calc/quantum_lattice.py} は厳密算術を用いて細分を計算する。\path{verify/test_quantum_lattice.py} の検査は、小さな格子上の有理回転を列挙し、符号付き余弦を比較し、\(6\to18\) 上の二つの射影写像を検査する。二つの射影族から文脈性不等式を構成することは今後の課題として残る。
+
+\path{calc/quantum_effects.py} の有限行列ルーチンは、混合、スピン座標、効果の引き戻し、および遠隔周辺を実装する。\path{verify/test_quantum_effects.py} の検査は、コヒーレント入力と非コヒーレント入力を比較し、符号付き時間障壁を越え、入力次元と出力次元が等しくないチャンネルを検査し、一重項から両アンサンブルを直接計算する。式~\eqref{eq:signed-gap} との比較は、等しい重み、\(\Omega\) の両符号、およびスカラー境界を含む。
+
+問題3について、\path{verify/test_quantum_lattice.py} は両分枝上の \(B=5\to6,5\to7,8\to9\) に対し、すべての古い基底ベクトル上で有限段階の式~\eqref{eq:fourier-limit} を検査する。FFT を直接の指標評価と比較し、共役マスクを平行移動平均と比較し、倍化半回転を偶奇指標と比較する。厳密な整数検査は、細格子を割り当てずに安定化を検査する。
+
+問題4について、同じ検査は符号付き整数を剰余ごとにまとめ、利用可能なすべての約数を誤差分割に対して直接検査する。両方の切断を変化させ、極値をとる二点法則を検証し、小さな格子上で \(cC_K/(2R)\) を最小の符号付き余弦の二乗の逆数と比較する。より大きい段階は、点を列挙せずに式~\eqref{eq:matched-product} の規格化極限を検査する。
+
+\section{結論}
+\label{sec:conclusion}
+
+ヌル点除外は、入れ子になった有限角格子と両立する。選択 \(N=2D_B^{\mathrm{odd}}>4\) は、正時間点と負時間点の厳密な交換も支える。しかし既存の素数冪を細分すると、包含の二つの意味が分離する。角を保つことは像射影の約数を尺度変換し、剰余ブロックで射影を繰り返すことはその約数と周囲の直交補を保つ。
+
+固定された幾何において、アンサンブル分解への非依存は、各二値検査に対する一意の効果と同値である。スピノル干渉はこの判定と両立する。成分ごとの不等な再重み付けは、すべての非スカラー効果に対してこの判定を破る。符号付きの例では、極性反転は二つの応答を交換するが、それらの準備ギャップは変えない。特定の幾何から測定チャンネルを導くことは未解決のままである。
+
+ヌル点なし極限はすべての奇数素数冪と、高々一つの二の因子を保持する。フーリエ輸送は剰余検査を部分群平均として保つ一方、固定された奇数角検査は恒等作用素へ強収束する。余分な二の因子は、非可換な射影対と、時間極性を交換する半回転の双方を支える。いずれの分枝も、符号付き時間因子の大きさに対する一様な正の下界をもたない。
+
+固定された整数標的に対し、検査切断を超えて細分すると、零として観測された整数を可視の偽陽性へ変えうる一方、全誤差は減少しない。一致した段階では、残る誤差はすべて、零として観測される非零整数である。平方根の逆数の法則は、モーメント予算のもとでの最悪のそのような誤差を移動時間上限へ関係づけ、測定された誤差を測定された遅延へ関係づけるものではない。
+
+\end{document}
