@@ -17,7 +17,7 @@
 \usepackage{tcolorbox}
 \tcbuselibrary{breakable}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, calc, decorations.pathreplacing}
+\usetikzlibrary{arrows.meta, positioning, calc, decorations.pathreplacing, fit, backgrounds}
 \usepackage{hyperref}
 
 % カラーパレット
@@ -150,41 +150,45 @@ FLT Short の数理的特徴は、証明の依存関係を\textbf{「完全に�
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-  node distance=0.8cm and 0.9cm,
-  box/.style={draw=primary!80, fill=white, rounded corners=3pt, minimum height=1.0cm, text width=4.5cm, align=center, font=\small},
-  extbox/.style={draw=accent, fill=softteal, rounded corners=3pt, minimum height=1.05cm, text width=5.2cm, align=center, font=\small},
-  clash/.style={draw=warm, fill=softwarm, line width=1pt, rounded corners=4pt, minimum height=1.0cm, text width=6.2cm, align=center, font=\small\bfseries},
-  goal/.style={draw=primary, fill=primary, text=white, rounded corners=4pt, minimum height=1.0cm, text width=8.6cm, align=center, font=\small\bfseries},
+  node distance=0.72cm and 1.25cm,
+  box/.style={draw=primary!80, fill=white, rounded corners=3pt, minimum height=1.0cm, text width=6.15cm, align=flush center, font=\small, inner sep=6pt},
+  extbox/.style={draw=accent, fill=softteal, rounded corners=3pt, minimum height=1.05cm, text width=6.15cm, align=flush center, font=\small, inner sep=6pt},
+  clash/.style={draw=warm, fill=softwarm, line width=1pt, rounded corners=4pt, minimum height=1.0cm, text width=6.15cm, align=flush center, font=\small\bfseries, inner sep=6pt},
+  goal/.style={draw=primary, fill=primary, text=white, rounded corners=4pt, minimum height=1.0cm, text width=12.4cm, align=flush center, font=\small\bfseries, inner sep=7pt},
+  layerlabel/.style={font=\footnotesize\bfseries, inner sep=0pt, align=flush left},
   arr/.style={-{Stealth[length=2.2mm]}, thick, color=primary!80},
   extarr/.style={-{Stealth[length=2.2mm]}, thick, color=accent}
 ]
-  % 背景の領域ラベル
-  \fill[softblue!60, rounded corners=5pt] (-6.8, 1.35) rectangle (0.3, -4.15);
-  \node[anchor=north west, font=\footnotesize\bfseries, color=primary] at (-6.65, 1.25) {自己完結層（初等代数・古典的整数論）};
+  % 左上：ギャップ補題
+  \node[box] (gap) {\textbf{ギャップ補題（第3章）}\\$n \ge 3 \implies C^2 \le zAB$\\$n \ge 7 \implies C^{13} \le (AB)^7$};
 
-  \fill[softteal!65, rounded corners=5pt] (0.65, 1.35) rectangle (6.8, -1.85);
-  \node[anchor=north west, font=\footnotesize\bfseries, color=accent] at (0.8, 1.25) {外部解析入力層（OpenAI 2026）};
-
-  % 左上：原始解＋ギャップ補題
-  \node[box] (gap) at (-3.25, 0.25) {\textbf{ギャップ補題（第3章）}\\$n \ge 3 \implies C^2 \le zAB$\\$n \ge 7 \implies C^{13} \le (AB)^7$};
-
-  % 右上：スペクトル不等式
-  \node[extbox] (spec) at (3.72, 0.25) {\textbf{単一区間スペクトル不等式（第4章）}\\全素因数で $v_p(ABC) \ge 7$（傾き $128/37$）\\$\exists q > \frac{7}{20},\ q\log(ABC) < \log C$};
+  % 右上：スペクトル不等式（上端をギャップ補題に揃える）
+  \node[extbox, anchor=north west] (spec) at ([xshift=1.25cm]gap.north east) {\textbf{単一区間スペクトル不等式（第4章）}\\全素因数で $v_p(ABC) \ge 7$\\傾き $128/37$\\$\exists q > \tfrac{7}{20},\ q\log(ABC) < \log C$};
 
   % 左下：古典降下法
-  \node[box, text width=5.9cm] (small) at (-3.25, -3.2) {\textbf{小さい指数 $n \in \{3,4,5,6\}$（第5章）}\\$n=4$：フェルマー降下法 \quad $n=3$：$\mathbb{Z}[\omega]$ 降下法\\$n=6$：$n=3$ へ帰着 \quad $n=5$：$\mathbb{Q}(\sqrt{5})$ 降下法};
+  \node[box, below=2.05cm of gap] (small) {\textbf{小さい指数 $n \in \{3,4,5,6\}$（第5章）}\\$n=4$：フェルマー降下法\\$n=3$：$\mathbb{Z}[\omega]$ 降下法\\$n=6$：$n=3$ へ帰着\\$n=5$：$\mathbb{Q}(\sqrt{5})$ 降下法};
 
-  % 中央右：衝突
-  \node[clash] (clash) at (3.72, -1.2) {正面衝突：$C^{13} \le (AB)^7 < C^{13}$\\$\Longrightarrow$ すべての $n \ge 7$ で解なし};
+  % 右中：衝突
+  \node[clash, below=of spec] (clash) {正面衝突：$C^{13} \le (AB)^7 < C^{13}$\\$\Longrightarrow$ すべての $n \ge 7$ で解なし};
 
-  % 統合先
-  \node[goal] (flt) at (0.2, -5.2) {フェルマーの最終定理の完成：すべての整数 $n \ge 3$ に対して $x^n + y^n = z^n$ は正の整数解を持たない};
+  % 統合先（左下箱の下端より下へ置き、重なりを避ける）
+  \node[goal, anchor=north] (flt) at ([yshift=-1.35cm]$(small.south)!0.5!(spec.south east |- small.south)$) {フェルマーの最終定理の完成：\\すべての整数 $n \ge 3$ に対して $x^n + y^n = z^n$ は正の整数解を持たない};
+
+  % 層見出し
+  \node[layerlabel, color=primary, anchor=south west] (leftlab) at ([yshift=3.2mm]gap.north west) {自己完結層（初等代数・古典的整数論）};
+  \node[layerlabel, color=accent, anchor=south west] (rightlab) at ([yshift=3.2mm]spec.north west) {外部解析入力層（OpenAI 2026）};
+
+  % 背景の2層
+  \begin{scope}[on background layer]
+    \node[fill=softblue!60, rounded corners=5pt, inner xsep=9pt, inner ysep=8pt, fit=(leftlab)(gap)(small)] (leftlayer) {};
+    \node[fill=softteal!65, rounded corners=5pt, inner xsep=9pt, inner ysep=8pt, fit=(rightlab)(spec)(clash)] (rightlayer) {};
+  \end{scope}
 
   % 矢印
-  \draw[arr] (gap.south) -- ++(0,-0.4) -| ([xshift=-1.6cm]clash.north);
+  \draw[arr] (gap.east) -- ++(0.55,0) |- (clash.west);
   \draw[extarr] (spec.south) -- (clash.north);
-  \draw[arr] (small.south) -- ++(0,-0.5) -| ([xshift=-2.2cm]flt.north);
-  \draw[arr] (clash.south) -- ++(0,-2.5) -| ([xshift=2.2cm]flt.north);
+  \draw[arr] (small.south) -- (small.south |- flt.north);
+  \draw[arr] (clash.south) -- (clash.south |- flt.north);
 \end{tikzpicture}
 \caption{FLT Short における証明の論理アーキテクチャと依存関係の分離}
 \label{fig:architecture}
