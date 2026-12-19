@@ -1,0 +1,759 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[japanese, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont[japanese]{rm}{Noto Sans CJK JP}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\setlist[itemize]{label=--, itemsep=0.3em}
+\setlist[enumerate]{itemsep=0.35em}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, decorations.pathreplacing}
+\usepackage{hyperref}
+
+% カラーパレット
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accent}{RGB}{9, 101, 93}
+\definecolor{warm}{RGB}{168, 86, 24}
+\definecolor{muted}{RGB}{90, 98, 110}
+\definecolor{softblue}{RGB}{238, 243, 250}
+\definecolor{softteal}{RGB}{235, 247, 245}
+\definecolor{softwarm}{RGB}{253, 245, 236}
+\definecolor{softgray}{RGB}{246, 247, 249}
+
+% 見出しデザイン（hyperref のブックマーク警告を防止）
+\titleformat{\section}{\Large\bfseries\color{primary}}{\thesection}{0.8em}{}[\vspace{2pt}{\color{primary!30}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.5em}
+
+% 日本語向け定理環境（本文を正立体にして可読性を確保）
+\newtheoremstyle{jpthm}
+  {8pt}{8pt}{\normalfont}{0pt}{\bfseries\color{primary}}{}{0.6em}{\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}
+\newtheoremstyle{jpdef}
+  {8pt}{8pt}{\normalfont}{0pt}{\bfseries\color{accent}}{}{0.6em}{\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}
+\newtheoremstyle{jprem}
+  {6pt}{6pt}{\normalfont}{0pt}{\bfseries\color{muted}}{}{0.6em}{\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}
+
+\theoremstyle{jpthm}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+
+\theoremstyle{jpdef}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{example}[theorem]{例}
+
+\theoremstyle{jprem}
+\newtheorem{remark}[theorem]{注意}
+
+\renewcommand{\proofname}{\textbf{\color{muted}証明}}
+
+% 強調ボックス
+\newtcolorbox{keybox}[1][]{
+  breakable,
+  colback=softblue,
+  colframe=primary!75!black,
+  boxrule=0.6pt,
+  arc=3pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  fonttitle=\bfseries\color{white},
+  colbacktitle=primary,
+  title=#1
+}
+
+\newtcolorbox{collisionbox}{
+  colback=softteal,
+  colframe=accent,
+  boxrule=1pt,
+  arc=4pt,
+  left=12pt, right=12pt, top=8pt, bottom=8pt,
+  halign=center
+}
+
+\newtcolorbox{warnbox}[1][]{
+  breakable,
+  colback=softwarm,
+  colframe=warm!80!black,
+  boxrule=0.6pt,
+  arc=3pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  fonttitle=\bfseries\color{warm!80!black},
+  colbacktitle=softwarm,
+  title=#1
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=accent,
+  pdftitle={FLT Short 数理ガイドブック}
+}
+
+\title{\textcolor{primary}{\textbf{FLT Short 数理ガイドブック}}\\[6pt]
+\large 1本の不等式の衝突で読み解くフェルマーの最終定理のスペクトル証明}
+\author{大学初年次〜中級向け 数理解説ノート}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+本ガイドブックは、2026年12月に公開されたフェルマーの最終定理（FLT）の短縮証明プロジェクト「FLT Short」（\url{https://nasqret.github.io/flt-short/}）の数理的構造を、大学初年次レベルの代数・微積分と初等整数論の知識から丁寧に読み解く解説書である。楕円曲線とモジュラー形式を用いるワイルズの証明とは異なり、FLT Short は指数 $n \ge 7$ の全ケースを「初等代数による下界（ギャップ補題）」と「外部入力としての単一区間スペクトル不等式による上界」の正面衝突
+\[
+  C^{13} \le (AB)^7 < C^{13}
+\]
+によって一括で排除し、残る小さい指数 $n \in \{3, 4, 5, 6\}$ を外部理論に一切依存しない古典的無限降下法で完結させる。本書では、証明全体の論理依存構造、乗法形式と対数比形式の翻訳、$p$ 進積公式からスペクトル高さ不等式に至る数理的背景、さらに $n=4, 5$ の具体的な代数構造までを体系的に解説する。
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+%======================================================================
+\section{証明の全体像と論理アーキテクチャ}
+%======================================================================
+
+\begin{theorem}[フェルマーの最終定理（Fermat's Last Theorem, FLT）]
+任意の整数 $n \ge 3$ に対して、ディオファントス方程式
+\begin{equation}\label{eq:flt}
+  x^n + y^n = z^n
+\end{equation}
+を満たす正の整数解 $(x, y, z)$ は存在しない。
+\end{theorem}
+
+1995年にアンドリュー・ワイルズ（およびリチャード・テイラー）が完成させた証明は、仮に反例 $(x,y,z)$ が存在すると構成されるフライ曲線 $E : Y^2 = X(X - x^p)(X + y^p)$ がモジュラーでありながら最小レベルの保型形式に対応できないという、現代代数幾何・表現論の壮大な矛盾を用いたものであった。
+
+これに対して \textbf{FLT Short} は、楕円曲線も保型形式も一切経由しない。核心にある問いは極めて明快である。
+\begin{quote}
+\emph{「OpenAI がビール予想の Lean 証明で構築した『単一区間スペクトル不等式』だけを切り出し、初等的な不等式と組み合わせることで、大きい指数のフェルマー方程式を一括で解決できないか？」}
+\end{quote}
+
+\subsection{2層構造による役割分担}
+FLT Short の数理的特徴は、証明の依存関係を\textbf{「完全に自己完結した初等・古典パート」}と\textbf{「外部の解析的エンジン（スペクトル不等式）を使うパート」}の2層へ厳密に切り分けている点にある（図\ref{fig:architecture}）。
+
+\begin{itemize}
+  \item \textbf{大きい指数（$n \ge 7$）}：原始解 $A + B = C$（$A=x^n, B=y^n, C=z^n$）に対し、べき乗の間隔から得られる初等的な下界 $C^{13} \le (AB)^7$ と、$ABC$ の全素因数が7乗以上であることから導かれるスペクトル上界 $(AB)^7 < C^{13}$ を正面衝突させる。
+  \item \textbf{小さい指数（$n = 3, 4, 5, 6$）}：スペクトル不等式を一切使わず、古典的な無限降下法（$n=3, 4$ は Mathlib の形式化、$n=5$ は $\mathbb{Q}(\sqrt{5})$ 上の独立 Lean 証明）および指数帰着（$n=6 \to n=3$）によって解決する。
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.8cm and 0.9cm,
+  box/.style={draw=primary!80, fill=white, rounded corners=3pt, minimum height=1.0cm, text width=4.5cm, align=center, font=\small},
+  extbox/.style={draw=accent, fill=softteal, rounded corners=3pt, minimum height=1.05cm, text width=5.2cm, align=center, font=\small},
+  clash/.style={draw=warm, fill=softwarm, line width=1pt, rounded corners=4pt, minimum height=1.0cm, text width=6.2cm, align=center, font=\small\bfseries},
+  goal/.style={draw=primary, fill=primary, text=white, rounded corners=4pt, minimum height=1.0cm, text width=8.6cm, align=center, font=\small\bfseries},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=primary!80},
+  extarr/.style={-{Stealth[length=2.2mm]}, thick, color=accent}
+]
+  % 背景の領域ラベル
+  \fill[softblue!60, rounded corners=5pt] (-6.8, 1.35) rectangle (0.3, -4.15);
+  \node[anchor=north west, font=\footnotesize\bfseries, color=primary] at (-6.65, 1.25) {自己完結層（初等代数・古典的整数論）};
+
+  \fill[softteal!65, rounded corners=5pt] (0.65, 1.35) rectangle (6.8, -1.85);
+  \node[anchor=north west, font=\footnotesize\bfseries, color=accent] at (0.8, 1.25) {外部解析入力層（OpenAI 2026）};
+
+  % 左上：原始解＋ギャップ補題
+  \node[box] (gap) at (-3.25, 0.25) {\textbf{ギャップ補題（第3章）}\\$n \ge 3 \implies C^2 \le zAB$\\$n \ge 7 \implies C^{13} \le (AB)^7$};
+
+  % 右上：スペクトル不等式
+  \node[extbox] (spec) at (3.72, 0.25) {\textbf{単一区間スペクトル不等式（第4章）}\\全素因数で $v_p(ABC) \ge 7$（傾き $128/37$）\\$\exists q > \frac{7}{20},\ q\log(ABC) < \log C$};
+
+  % 左下：古典降下法
+  \node[box, text width=5.9cm] (small) at (-3.25, -3.2) {\textbf{小さい指数 $n \in \{3,4,5,6\}$（第5章）}\\$n=4$：フェルマー降下法 \quad $n=3$：$\mathbb{Z}[\omega]$ 降下法\\$n=6$：$n=3$ へ帰着 \quad $n=5$：$\mathbb{Q}(\sqrt{5})$ 降下法};
+
+  % 中央右：衝突
+  \node[clash] (clash) at (3.72, -1.2) {正面衝突：$C^{13} \le (AB)^7 < C^{13}$\\$\Longrightarrow$ すべての $n \ge 7$ で解なし};
+
+  % 統合先
+  \node[goal] (flt) at (0.2, -5.2) {フェルマーの最終定理の完成：すべての整数 $n \ge 3$ に対して $x^n + y^n = z^n$ は正の整数解を持たない};
+
+  % 矢印
+  \draw[arr] (gap.south) -- ++(0,-0.4) -| ([xshift=-1.6cm]clash.north);
+  \draw[extarr] (spec.south) -- (clash.north);
+  \draw[arr] (small.south) -- ++(0,-0.5) -| ([xshift=-2.2cm]flt.north);
+  \draw[arr] (clash.south) -- ++(0,-2.5) -| ([xshift=2.2cm]flt.north);
+\end{tikzpicture}
+\caption{FLT Short における証明の論理アーキテクチャと依存関係の分離}
+\label{fig:architecture}
+\end{figure}
+
+\begin{remark}[一般の指数分割と FLT Short の違い]
+古典的なアプローチでは「任意の $n \ge 3$ は $4$ または奇素数 $p \ge 3$ の倍数である」という事実（第7章・演習問題4）から $n=4$ とすべての奇素数 $p$ に帰着させる。FLT Short でもその帰着自体は成り立つが、$n \ge 7$ に対しては素数か合成数かを問わず\textbf{一斉に} $C^{13} \le (AB)^7 < C^{13}$ が適用できるため、$n \ge 7$ での素数帰着すら不要になる。結果として $n=3, 4, 5, 6$ の4つのみ個別処理すれば全整数 $n \ge 3$ が網羅される。
+\end{remark}
+
+%======================================================================
+\section{問題の定式化と「乗法形式 $\leftrightarrow$ 対数比形式」の翻訳}
+%======================================================================
+
+この章では、背理法の前提を整理したうえで、本証明の全体を貫く指標である\textbf{対数比 $R(A,B,C)$} を導入し、べき乗の不等式と対数の不等式を自由に行き来するための「翻訳辞書」を整備する。
+
+\subsection{原始解への帰着}
+ある整数 $n \ge 3$ に対して正の整数解 $(x, y, z)$ が存在すると仮定する。最大公約数を $d = \gcd(x, y, z) \ge 1$ とし、$x' = x/d,\ y' = y/d,\ z' = z/d$ と置けば、$(x')^n + (y')^n = (z')^n$ かつ $\gcd(x', y', z') = 1$ を満たす正の整数解が得られる。さらに $x'$ と $y'$ の対称性より $x' \le y'$ と仮定できる。記号を改めて $(x, y, z)$ と書き直すと、一般性を失わず以下を仮定できる。
+\begin{equation}\label{eq:primitive}
+  x^n + y^n = z^n, \qquad 1 \le x \le y < z, \qquad \gcd(x, y, z) = 1.
+\end{equation}
+なお、$x^n + y^n = z^n$ と $\gcd(x,y,z)=1$ から、$x, y, z$ のうちのどの2つも互いに素である（もし素数 $p$ が $x, y$ を割れば $p^n \mid z^n$ より $p \mid z$ となり矛盾）。
+
+ここで、新しい正の整数 $A, B, C$ を
+\begin{equation}\label{eq:ABC}
+  A = x^n, \qquad B = y^n, \qquad C = z^n
+\end{equation}
+と定義すると、フェルマー方程式は\textbf{互いに素な3数による加法関係}
+\begin{equation}\label{eq:add}
+  A + B = C, \qquad 1 \le A \le B < C, \qquad \gcd(A, B) = \gcd(B, C) = \gcd(C, A) = 1
+\end{equation}
+へ書き換わる。この3つ組 $(A, B, C)$ を\textbf{原始解トリプル}と呼ぶ。
+
+\subsection{対数比 $R(A,B,C)$ とその自明な存在領域}
+
+\begin{definition}[対数比]
+$A + B = C$ を満たす正の整数トリプル $(A, B, C)$（$ABC > 1$）に対して、最大項 $C$ の大きさを積 $ABC$ との対数比で測る量
+\begin{equation}\label{eq:ratio}
+  R(A, B, C) := \frac{\log C}{\log(ABC)}
+\end{equation}
+を定義する。
+\end{definition}
+
+この量 $R(A,B,C)$ がどのような範囲を動くかを、まず初等的に確認しておこう。
+
+\begin{lemma}[対数比の自明な両側評価]\label{lem:trivial-range}
+$n \ge 3$ の原始解トリプル $(A, B, C)$ に対して、常に次が成り立つ。
+\begin{equation}
+  \frac{1}{3} < R(A, B, C) < \frac{1}{2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textbf{（下界 $1/3 < R$）} $A < C$ かつ $B < C$ より $ABC < C^3$ である。両辺の対数をとると $\log(ABC) < 3\log C$（かつ $\log(ABC) > 0$）なので、$\frac{1}{3} < \frac{\log C}{\log(ABC)}$ を得る。
+
+\textbf{（上界 $R < 1/2$）} $y < z$ は正の整数なので $z \ge y + 1 \ge 2$ である。二項展開により $(y+1)^n - y^n = \sum_{k=0}^{n-1}\binom{n}{k}y^k$ は $y \ge 1$ について単調増加であるから、$n \ge 3$ のとき
+\[
+  A = z^n - y^n \ge (y+1)^n - y^n \ge 2^n - 1^n \ge 2^3 - 1 = 7
+\]
+が成り立つ。また $A \le B$ と $A + B = C$ より $C \le 2B$、すなわち $B \ge \frac{1}{2}C$ である。これらを掛け合わせると
+\[
+  AB \ge \frac{7}{2}C > C \implies ABC > C^2.
+\]
+両辺の対数をとれば $\log(ABC) > 2\log C$ となり、$R(A,B,C) < \frac{1}{2}$ を得る。
+\end{proof}
+
+\subsection{乗法形式と対数比形式の翻訳辞書}
+FLT Short の議論は、べき乗の不等式 $C^{13} \le (AB)^7$ と対数比の不等式 $R \le 7/20$ を行き来する。この変換を一般形で押さえておくと、指数 $7, 13, 20$ の関係が一目瞭然となる。
+
+\begin{proposition}[乗法形式 $\leftrightarrow$ 対数比形式の同値性]\label{prop:dict}
+任意の正の実数 $A, B, C$（$ABC > 1$）および $0 < p < q$ に対して、次の同値関係が成り立つ。
+\begin{align}
+  R(A, B, C) \le \frac{p}{q} \quad &\Longleftrightarrow \quad C^{q - p} \le (AB)^p, \label{eq:dict-le} \\
+  R(A, B, C) > \frac{p}{q} \quad &\Longleftrightarrow \quad (AB)^p < C^{q - p}. \label{eq:dict-gt}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+$\log(ABC) > 0$ および $q > 0$ より、
+\begin{align*}
+  \frac{\log C}{\log(ABC)} \le \frac{p}{q}
+  &\iff q\log C \le p\log(ABC) = p\log(AB) + p\log C \\
+  &\iff (q - p)\log C \le p\log(AB) \\
+  &\iff \log\bigl(C^{q-p}\bigr) \le \log\bigl((AB)^p\bigr)
+  \iff C^{q-p} \le (AB)^p.
+\end{align*}
+厳密不等式（\ref{eq:dict-gt}）も、すべての $\le$ を $>$ に置き換えて全く同様に証明される。
+\end{proof}
+
+\begin{keybox}[魔法の数字「7・13・20」の正体]
+命題\ref{prop:dict} に $(p, q) = (7, 20)$ を代入すると $q - p = 20 - 7 = 13$ となり、
+\[
+  C^{13} \le (AB)^7 \iff R(A,B,C) \le \frac{7}{20} = 0.35, \qquad
+  (AB)^7 < C^{13} \iff R(A,B,C) > \frac{7}{20} = 0.35
+\]
+が得られる。つまり、乗法的な正面衝突 $C^{13} \le (AB)^7 < C^{13}$ は、対数比の世界における\textbf{「$R \le 0.35$ かつ $R > 0.35$」という単純な領域の非交差}を言い換えたものにほかならない。
+\end{keybox}
+
+%======================================================================
+\section{初等的下界の完全証明：ギャップ補題}
+%======================================================================
+
+\subsection{なぜギャップ補題が必要なのか（直感的動機）}
+一般の足し算 $A + B = C$（$1 \le A \le B < C$）では、$B \ge C/2$ なので $B$ は常に $C$ と同じオーダーの大きさを持つ。しかし、最小項 $A$ が極端に小さい場合（たとえば $A = 1,\ B = C - 1$）、積は $ABC \approx C^2$ にとどまり、対数比は
+\[
+  R(A, B, C) = \frac{\log C}{\log(ABC)} \approx \frac{\log C}{2\log C} = \frac{1}{2} = 0.5
+\]
+付近まで大きくなり得る。これでは、後のスペクトル不等式 $R > q$（$q \approx 0.35$）とまったく矛盾しない。
+
+ところが、$A = x^n,\ B = y^n,\ C = z^n$ がすべて $n$ 乗数である場合、\textbf{隣り合う $n$ 乗数の間には巨大な隙間（ギャップ）が空いている}。すなわち、$y \le z - 1$ であるだけで
+\[
+  A = z^n - y^n \ge z^n - (z - 1)^n \approx n z^{n-1} = n C^{1 - 1/n}
+\]
+という巨大な大きさが $A$ に強制される。これに $B \ge C/2$ を掛け合わせると $AB \gtrsim C^{2 - 1/n}$、すなわち $ABC \gtrsim C^{3 - 1/n}$ となり、対数比 $R$ は $1/2$ から一気に引きずり下ろされて
+\[
+  R \lesssim \frac{1}{3 - 1/n} = \frac{n}{3n - 1}
+\]
+という $1/3$ のすぐ上の極狭領域に閉じ込められる。この直感を定数因子まで含めて厳密に証明するのが\textbf{ギャップ補題}である。
+
+\subsection{ギャップ補題と $n \ge 7$ への帰結}
+
+\begin{lemma}[ギャップ補題（Gap Lemma）]\label{lem:gap}
+任意の整数 $n \ge 3$ の原始解トリプル $(A, B, C)$（$A = x^n, B = y^n, C = z^n,\ 1 \le x \le y < z$）に対して、次が成り立つ。
+\begin{equation}\label{eq:gap-basic}
+  \frac{zAB}{C^2} \ge \frac{n + 1}{4} \ge 1, \qquad \text{特に} \qquad C^2 \le zAB.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$y < z$ は整数なので差は $z - y \ge 1$ を満たす。等比数列の和の因数分解公式により、
+\begin{equation}\label{eq:factor-gap}
+  A = z^n - y^n = (z - y)\sum_{k=0}^{n-1} z^{n-1-k} y^k \ge \sum_{k=0}^{n-1} z^{n-1-k} y^k.
+\end{equation}
+両辺に $zB / C^2 = z y^n / z^{2n} = (y/z)^n \cdot z^{-(n-1)}$ を掛け、比 $t := y/z \in (0, 1)$ を導入して整理する。
+\begin{align}
+  \frac{zAB}{C^2}
+  &\ge \frac{y^n}{z^n} \sum_{k=0}^{n-1} \frac{z^{n-1-k} y^k}{z^{n-1}}
+  = t^n \sum_{k=0}^{n-1} t^k
+  = t^n \left(1 + \sum_{k=1}^{n-1} t^k\right).
+\end{align}
+ここで $x \le y$ より $z^n = x^n + y^n \le 2y^n$ なので、$t^n = (y/z)^n \ge \frac{1}{2}$ が成り立つ。また $0 < t < 1$ かつ $1 \le k \le n - 1$ より、各項は $t^k > t^n \ge \frac{1}{2}$ を満たす。これを代入すると、
+\[
+  \frac{zAB}{C^2}
+  \ge \frac{1}{2}\left(1 + (n - 1)\cdot \frac{1}{2}\right)
+  = \frac{n + 1}{4}.
+\]
+仮定 $n \ge 3$ より $\frac{n+1}{4} \ge \frac{4}{4} = 1$ であるため、両辺に $C^2 > 0$ を掛けて $C^2 \le zAB$ を得る。
+\end{proof}
+
+\begin{remark}[不等式の厳密性と漸近的な鋭さ]
+証明中で $t^k > t^n$ が真に成り立つ（さらに $n \ge 2$ で $t = y/z \in \mathbb{Q}$ ゆえ $t^n \neq 1/2$）ため、実際には厳密不等式 $C^2 < zAB$ が成り立つ。また、$y = z - 1$ かつ $z \to \infty$ の極限では $zAB / C^2 \to n$ となるため、補題\ref{lem:gap} は指数 $C^{2 - 1/n}$ のオーダーにおいて最良（シャープ）な評価を与えている。
+\end{remark}
+
+\begin{proposition}[一般指数 $n \ge 3$ に対する初等評価]\label{prop:gap-general}
+任意の $n \ge 3$ の原始解トリプル $(A, B, C)$ は、次を満たす。
+\begin{equation}\label{eq:gap-general}
+  C^{2n - 1} \le (AB)^n \quad \Longleftrightarrow \quad R(A, B, C) \le \frac{n}{3n - 1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+補題\ref{lem:gap} の $C^2 \le zAB$ の両辺を $n$ 乗すると $C^{2n} \le z^n (AB)^n$ となる。定義より $z^n = C > 0$ なので、両辺を $C$ で割ることで $C^{2n-1} \le (AB)^n$ を得る。右側の同値性は、命題\ref{prop:dict} に $(p, q) = (n, 3n-1)$（$q - p = 2n - 1$）を適用すれば直ちに従う。
+\end{proof}
+
+\begin{corollary}[$n \ge 7$ に対する一様下界]\label{cor:gap-7}
+任意の $n \ge 7$ の原始解トリプル $(A, B, C)$ は、指数 $n$ によらない一様な不等式
+\begin{equation}\label{eq:lower-bound-7}
+  C^{13} \le (AB)^7 \quad \Longleftrightarrow \quad R(A, B, C) \le \frac{7}{20} = 0.35
+\end{equation}
+を満たす。
+\end{corollary}
+
+\begin{proof}
+次の2通りの見方ができる（いずれも等価である）。
+\begin{itemize}
+  \item \textbf{乗法的な直接導出}：$C^2 \le zAB$ の両辺を7乗すると $C^{14} \le z^7 (AB)^7$。$z \ge 1$ かつ $n \ge 7$ より $z^7 \le z^n = C$ なので $C^{14} \le C(AB)^7$ となり、$C > 0$ で割って $C^{13} \le (AB)^7$ を得る。
+  \item \textbf{対数比の単調性による導出}：関数 $f(n) := \frac{n}{3n - 1} = \frac{1}{3 - 1/n}$ は $n \ge 1$ で単調減少である。したがって $n \ge 7$ ならば $R(A,B,C) \le f(n) \le f(7) = \frac{7}{20}$ となり、命題\ref{prop:dict} から $C^{13} \le (AB)^7$ が従う。
+\end{itemize}
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \caption{各指数 $n$ におけるギャップ補題の上界 $f(n) = \dfrac{n}{3n-1}$ と区間幅}
+  \label{tab:gap-bounds}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{ccccc}
+    \toprule
+    指数 $n$ & 乗法不等式 $C^{2n-1} \le (AB)^n$ & 上界 $\dfrac{n}{3n-1}$ & 小数換算 & $1/3$ との幅 $f(n) - \frac{1}{3}$ \\
+    \midrule
+    $n = 3$ & $C^5 \le (AB)^3$ & $3/8$ & $0.375000$ & $0.041667$ \\
+    $n = 4$ & $C^7 \le (AB)^4$ & $4/11$ & $0.363636\dots$ & $0.030303\dots$ \\
+    $n = 5$ & $C^9 \le (AB)^5$ & $5/14$ & $0.357143\dots$ & $0.023810\dots$ \\
+    $n = 6$ & $C^{11} \le (AB)^6$ & $6/17$ & $0.352941\dots$ & $0.019608\dots$ \\
+    \midrule
+    \textbf{$n = 7$} & \textbf{$C^{13} \le (AB)^7$} & \textbf{$7/20$} & \textbf{$0.350000$} & \textbf{$0.016667\dots$} \\
+    $n = 8$ & $C^{15} \le (AB)^8$ & $8/23$ & $0.347826\dots$ & $0.014493\dots$ \\
+    $n = 10$ & $C^{19} \le (AB)^{10}$ & $10/29$ & $0.344828\dots$ & $0.011494\dots$ \\
+    $n \to \infty$ & --- & $1/3$ & $0.333333\dots$ & $0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+表\ref{tab:gap-bounds} が示す通り、$n \ge 7$ の解が存在するとすれば、対数比 $R(A,B,C)$ は $(0.3333\dots,\ 0.3500]$ という幅わずか $1/60 \approx 0.0167$ の極狭区間に押し込められる。
+
+%======================================================================
+\section{スペクトル高さ不等式の数理と矛盾の完結}
+%======================================================================
+
+前章で得た $C^{13} \le (AB)^7$ は、$A, B, C$ の「実数としての大きさ（アルキメデス的情報）」と $z - y \ge 1$ だけから導かれた。これと逆向きの不等式 $(AB)^7 < C^{13}$ を引き出すには、$A, B, C$ が持つ\textbf{「素因数分解の極端な偏り（$p$ 進的な局所情報）」}を大域的な大きさへ結びつける必要がある。本章では、その土台となる局所--大域の数理から、単一区間スペクトル不等式による矛盾の完結までを段階的に読み解く。
+
+\subsection{局所的な物差し（$p$ 進絶対値）と大域保存則（積公式）}
+
+\begin{definition}[$p$ 進付値と $p$ 進絶対値]
+素数 $p$ と正の整数 $N$ に対し、$p^k \mid N$ を満たす最大の整数 $k \ge 0$ を $N$ の\textbf{$p$ 進付値}といい $v_p(N)$ と書く。また、\textbf{$p$ 進絶対値}を
+\begin{equation}
+  |N|_p := p^{-v_p(N)}
+\end{equation}
+と定義する（$N = 0$ のときは $|0|_p = 0$）。通常の絶対値は無限素点 $\infty$ に対応させて $|N|_\infty := N$ と書く。
+\end{definition}
+
+$p$ 進絶対値は、通常の絶対値とは正反対に\textbf{「素数 $p$ で多く割り切れる数ほど小さい」}と測る物差しである。さらに、通常の三角不等式よりも強い\textbf{非アルキメデス三角不等式（超距離性）}を満たす：
+\begin{equation}\label{eq:ultrametric}
+  |u + v|_p \le \max\bigl(|u|_p,\ |v|_p\bigr) \qquad (\text{特に } |u|_p \neq |v|_p \text{ なら等号}).
+\end{equation}
+
+\begin{proposition}[積公式（Product Formula）]\label{prop:product-formula}
+任意の正の整数 $N$ に対して、アルキメデス絶対値と全素数 $p$ にわたる $p$ 進絶対値の積は常に $1$ である。
+\begin{equation}\label{eq:prod-formula}
+  |N|_\infty \cdot \prod_{p} |N|_p = 1
+  \quad \Longleftrightarrow \quad
+  \log N = \sum_{p} v_p(N)\log p.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+算術の基本定理により $N = \prod_p p^{v_p(N)}$（有限積）と一意に素因数分解されるので、
+\[
+  |N|_\infty \cdot \prod_p |N|_p = \left(\prod_p p^{v_p(N)}\right)\left(\prod_p p^{-v_p(N)}\right) = 1.
+\]
+両辺の自然対数をとれば $\log N - \sum_p v_p(N)\log p = 0$ を得る。
+\end{proof}
+
+\begin{example}[$A+B=C$ における $p$ 進的な緊張の具体例]
+互いに素な3つ組 $9 + 16 = 25$（$3^2 + 2^4 = 5^2$）を考える。$p = 5$ での絶対値は $|9|_5 = 1,\ |16|_5 = 1$ である一方、和については $|9 + 16|_5 = |25|_5 = 1/25 < \max(1, 1)$ となる。一般に $\gcd(A,B,C)=1$ のとき、素数 $p$ が $C$ を高べきで割る（$|C|_p = p^{-v_p(C)}$ が極小になる）ためには、$|A|_p = |B|_p = 1$ を保ちながら $A \equiv -B \pmod{p^{v_p(C)}}$ という極めて精密な打ち消し合いが起きなければならない。
+\end{example}
+
+つまり、掛け算だけの世界では積公式（\ref{eq:prod-formula}）によって大域的な大きさ $\log N$ と局所データ $\{v_p(N)\}$ が完全に釣り合っているが、そこに\textbf{足し算 $A + B = C$ が加わると、$A, B, C$ の3つの素因数分解が互いに排他的に干渉し合う}。この「加法と乗法の緊張」を不等式として定量化したものが高さ不等式である。
+
+\subsection{$abc$ 予想との対比：なぜ未解決予想を仮定せずに済むのか}
+この緊張関係を最も端的に表現する古典的指標が\textbf{根基（radical）} $\operatorname{rad}(N) := \prod_{p \mid N} p$（$N$ の相異なる素因数の積）である。原始解トリプル $A=x^n, B=y^n, C=z^n$ では、積 $ABC = (xyz)^n$ のすべての素因数が少なくとも $n$ 回重複するため、
+\begin{equation}\label{eq:rad-bound}
+  \operatorname{rad}(ABC) = \operatorname{rad}(xyz) \le xyz = (ABC)^{1/n} < C^{3/n}
+\end{equation}
+が成り立つ。$abc$ 品質 $Q(A,B,C) := \frac{\log C}{\log \operatorname{rad}(ABC)}$ で見れば $Q(A,B,C) > \frac{n}{3}$ となる。もし未解決の \textbf{$abc$ 予想}（任意の $\varepsilon > 0$ に対し $C \le K_\varepsilon \operatorname{rad}(ABC)^{1+\varepsilon}$）を仮定すれば、直ちに $C \le K_\varepsilon C^{3(1+\varepsilon)/n}$ となり、十分に大きい $n$ で矛盾が出る。
+
+しかし、FLT Short の重要な立場は次の点にある。
+\begin{itemize}
+  \item \textbf{$abc$ 予想もビール予想も仮定しない}：条件付きの導出（Granville--Laishram--Shorey らによる一般化フェルマー方程式の条件付き評価など）とは異なり、無条件の定理として定式化されたスペクトル不等式のみを入力とする。
+  \item \textbf{根基ではなく「高べきの局所整除条件」を直接使う}：$n \ge 7$ の原始解では、$ABC$ を割る\textbf{すべての素数 $p$ に対して $v_p(ABC) \ge 7$}（すなわち $ABC$ が 7-強力数［7-powerful］である）という非常に強い局所条件が成立する。スペクトル不等式はこの局所整除性を直接、大域高さ $\log C$ の下界へ変換する。
+\end{itemize}
+
+\subsection{単一区間スペクトル不等式と傾き $128/37$ のジェット評価}
+OpenAI がビール予想の Lean 開発（2026年12月14日公開）の中で確立し、FLT Short が主入力として抽出した\textbf{単一区間スペクトル不等式（single-interval spectral inequality）}の名称には、次の3つの数理的意味が込められている。
+
+\begin{enumerate}
+  \item \textbf{高さ（Height）}：原始トリプル $(A,B,C)$ の大域的複雑さを対数スケール $\log C$ や $\log(ABC)$ で測る枠組み。積公式を通じ、大域高さと全素点での局所評価を同じ土俵に載せる。
+  \item \textbf{スペクトル（Spectral）}：各素数 $p$ での整除条件 $v_p(ABC) \ge 7$ という離散的・算術的な制約を、線形作用素（行列や関数空間上の演算子）の固有値分布（スペクトル）の評価問題へと翻訳し、解析的な不等式で大域高さを制御する手法。
+  \item \textbf{単一区間（Single-Interval）}：一般のビール予想 $x^p + y^q = z^r$（$p,q,r \ge 3$）では3つの指数が異なるため、パラメータ空間の多領域分割や膨大な例外探索が必要となる。しかし FLT の $n \ge 7$ では、ギャップ補題によって対数比 $R(A,B,C)$ が $[1/3,\ 7/20]$ という\textbf{たった1つの狭い区間}に閉じ込められるため、その単一区間だけを排除する1本の高さ比較を切り出して適用できる。
+\end{enumerate}
+
+この高さ比較の中核には、\textbf{傾き $128/37$（$\approx 3.4595$）のジェット評価（jet estimate）}が据えられている。微分積分学において滑らかな関数の局所挙動がテイラー係数 $(f(x_0), f'(x_0), \dots, f^{(k)}(x_0))$ の組（＝\textbf{ジェット}）で捉えられるのと同様、数論幾何の枠組みでは $A, B, C$ がすべて高いべき乗（$n \ge 7$）であるという条件が、各素点 $p$ での「高階の局所的平坦性（高階ジェットの消滅・極小性）」として現れる。大域的な高さ $\log C$ が小さすぎる場合、そのような極端な局所平坦性を全素点で同時に維持できないことを、傾き $128/37$ のジェット評価を通じて定量化した結果、次の外部定理が得られる。
+
+\begin{theorem}[外部入力：単一区間スペクトル不等式（OpenAI, Dec 2026）]\label{thm:spectral}
+$n \ge 7$ の原始解トリプル $(A, B, C)$（すなわち $A + B = C$、$\gcd(A,B,C)=1$、かつ $ABC$ のすべての素因数 $p$ が $v_p(ABC) \ge 7$ を満たす）に対して、ある定数 $q > \dfrac{7}{20}$ が存在し、
+\begin{equation}\label{eq:spectral-log}
+  q \log(ABC) < \log C \quad \Longleftrightarrow \quad R(A, B, C) > q > \frac{7}{20}
+\end{equation}
+が成り立つ。
+\end{theorem}
+
+\subsection{正面衝突による定理（$n \ge 7$）の完結}
+ここまで準備した初等的下界（系\ref{cor:gap-7}）とスペクトル上界（定理\ref{thm:spectral}）を合わせることで、$n \ge 7$ のすべての指数が一瞬で解決する。
+
+\begin{theorem}[FLT Short 核心定理：$n \ge 7$]\label{thm:flt-ge7}
+任意の整数 $n \ge 7$ に対して、方程式 $x^n + y^n = z^n$ は正の整数解を持たない。
+\end{theorem}
+
+\begin{proof}
+背理法により $n \ge 7$ の原始解トリプル $(A, B, C)$ が存在すると仮定する。
+\begin{enumerate}
+  \item \textbf{初等的下界}：系\ref{cor:gap-7} より、
+  \[
+    C^{13} \le (AB)^7 \qquad \left(\text{対数比形式：} R(A,B,C) \le \frac{7}{20}\right).
+  \]
+  \item \textbf{スペクトル上界}：定理\ref{thm:spectral} より $q > \frac{7}{20}$ を満たす定数について $q\log(ABC) < \log C$ であるから、$\frac{7}{20}\log(ABC) < \log C$ が成り立つ。命題\ref{prop:dict}（\ref{eq:dict-gt}）より、これは
+  \[
+    (AB)^7 < C^{13} \qquad \left(\text{対数比形式：} R(A,B,C) > \frac{7}{20}\right)
+  \]
+  と同値である。
+\end{enumerate}
+以上2式を連結すると、
+\begin{collisionbox}
+  $\displaystyle C^{13} \;\le\; (AB)^7 \;\textcolor{accent}{<\; C^{13}}$
+\end{collisionbox}
+となり、$C^{13} < C^{13}$ という矛盾が生じる。よって $n \ge 7$ の正の整数解は存在しない。
+\end{proof}
+
+この正面衝突の構造、および「なぜ $n \le 6$ だけが生き残るのか」を数直線上に可視化したものが図\ref{fig:numberline} である。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0, font=\small]
+  % 数直線本体（模式スケール）
+  \draw[->, thick, color=muted] (0.2, 0) -- (14.2, 0) node[right, color=black] {$R = \dfrac{\log C}{\log(ABC)}$};
+
+  % ギャップ補題の領域 (n >= 7): (1/3, 7/20]
+  \fill[primary!20] (1.0, 0.06) rectangle (4.8, 0.65);
+  \draw[primary, very thick] (1.0, 0.65) -- (4.8, 0.65);
+  \draw[primary, dashed] (1.0, 0) -- (1.0, 0.65);
+  \draw[primary, thick] (4.8, 0) -- (4.8, 0.65);
+  \node[primary, font=\footnotesize\bfseries, align=center] at (2.9, 1.15) {ギャップ補題（$n \ge 7$）\\$R \le \frac{7}{20} = 0.35$};
+
+  % スペクトル不等式の領域: (q, 1/2)
+  \fill[accent!20] (6.0, 0.06) rectangle (13.4, 0.65);
+  \draw[accent, very thick] (6.0, 0.65) -- (13.4, 0.65);
+  \draw[accent, thick] (6.0, 0) -- (6.0, 0.65);
+  \draw[accent, dashed] (13.4, 0) -- (13.4, 0.65);
+  \node[accent, font=\footnotesize\bfseries, align=center] at (9.7, 1.15) {スペクトル不等式の許容領域（$n \ge 7$）\\$R > q > \frac{7}{20}$};
+
+  % 非交差（矛盾）の表示
+  \draw[<->, thick, color=warm] (4.85, 0.35) -- (5.95, 0.35);
+  \node[warm, font=\scriptsize\bfseries, align=center] at (5.4, 1.85) {交わりが空！\\（矛盾）};
+  \draw[->, color=warm, thin] (5.4, 1.48) -- (5.4, 0.45);
+
+  % 主要目盛り
+  \foreach \x/\lbl/\sub in {
+    1.0/{$\frac{1}{3}$}/{0.3333},
+    4.8/{$\frac{7}{20}$}/{\textbf{0.3500}},
+    6.0/{$q$}/{$>0.35$},
+    13.4/{$\frac{1}{2}$}/{0.5000}
+  }{
+    \draw[thick] (\x, 0.12) -- (\x, -0.12);
+    \node[below=4pt] at (\x, -0.12) {\lbl};
+    \node[below=22pt, font=\scriptsize, color=muted] at (\x, -0.12) {\sub};
+  }
+
+  % n = 6, 5, 4, 3 の上界点（右側に逃げる様子）
+  \foreach \x/\nval/\fraclbl in {
+    7.4/{$n=6$}/{$\frac{6}{17}$},
+    8.9/{$n=5$}/{$\frac{5}{14}$},
+    10.4/{$n=4$}/{$\frac{4}{11}$},
+    11.9/{$n=3$}/{$\frac{3}{8}$}
+  }{
+    \fill[warm] (\x, 0) circle (2.4pt);
+    \node[below=4pt, font=\scriptsize, color=warm!90!black] at (\x, -0.12) {\fraclbl};
+    \node[below=22pt, font=\scriptsize\bfseries, color=warm!90!black] at (\x, -0.12) {\nval};
+  }
+
+  % 軸省略マーク（3/8 と 1/2 の間）
+  \draw[thick, color=muted] (12.55, -0.12) -- (12.7, 0.12);
+  \draw[thick, color=muted] (12.7, -0.12) -- (12.85, 0.12);
+
+  % 下括弧：古典降下法で処理する領域
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, thick, color=warm]
+    (7.0, -1.28) -- (12.3, -1.28)
+    node[midway, below=6pt, font=\footnotesize\bfseries, color=warm, align=center]
+    {$n \le 6$ の上界は $0.35$ を超えるため古典降下法（第5章）で処理};
+\end{tikzpicture}
+\caption{対数比 $R = \log C / \log(ABC)$ の数直線上の配置（見やすさのため模式スケールで描画）}
+\label{fig:numberline}
+\end{figure}
+
+%======================================================================
+\section{小さい指数（$n = 3, 4, 5, 6$）の古典的攻略}
+%======================================================================
+
+図\ref{fig:numberline} に示したように、$n \le 6$ ではギャップ補題の上界 $\frac{n}{3n-1}$ が $0.35$ より大きくなり、$n \ge 7$ 用のスペクトル下界との間に隙間が生じる。FLT Short はこれらの4つの指数を OpenAI のスペクトル不等式に一切依存しない古典的手法で完結させている。
+
+\subsection{指数 $n = 4$：フェルマーの無限降下法（完全証明）}
+$n = 4$ のケースは、より強い命題「$x^4 + y^4 = w^2$ は正の整数解を持たない」に帰着させて証明する（もし $x^4 + y^4 = z^4$ の解があれば $w = z^2$ として解になるため）。
+
+\begin{theorem}[フェルマー, $n = 4$]\label{thm:n4}
+方程式 $x^4 + y^4 = w^2$ は正の整数解 $(x, y, w)$ を持たない。特に $x^4 + y^4 = z^4$ にも正の整数解は存在しない。
+\end{theorem}
+
+\begin{proof}
+正の整数解が存在すると仮定し、そのうち $w$ が最小となる解 $(x, y, w)$ をとる。$\gcd(x, y) = 1$ である（公約数 $d > 1$ があれば $d^2 \mid w$ となり $(x/d, y/d, w/d^2)$ がより小さい解を与えて矛盾）。
+
+もし $x, y$ がともに奇数なら $x^4 + y^4 \equiv 1 + 1 = 2 \pmod 4$ となり平方数 $w^2$（$\equiv 0, 1 \pmod 4$）に等しくなれない。よって $x, y$ の一方は奇数、他方は偶数である。対称性より $x$ を奇数、$y$ を偶数とする。
+
+$(x^2, y^2, w)$ は原始ピタゴラス数なので、互いに素かつ偶奇の異なる正の整数 $u > v > 0$ を用いて
+\[
+  x^2 = u^2 - v^2, \qquad y^2 = 2uv, \qquad w = u^2 + v^2
+\]
+と表せる。第1式は $x^2 + v^2 = u^2$ であり、$x$ が奇数なので（再び $\bmod 4$ の議論より）$v$ が偶数、$u$ が奇数でなければならない。さらに $\gcd(u, v) = 1$ より $(x, v, u)$ も原始ピタゴラス数となるため、互いに素かつ偶奇の異なる正の整数 $r > s > 0$ を用いて
+\[
+  x = r^2 - s^2, \qquad v = 2rs, \qquad u = r^2 + s^2
+\]
+と書ける。これを $y^2 = 2uv$ に代入すると、
+\[
+  y^2 = 4rs(r^2 + s^2) \implies \left(\frac{y}{2}\right)^2 = r \cdot s \cdot (r^2 + s^2).
+\]
+ここで $\gcd(r, s) = 1$ より $r,\ s,\ r^2 + s^2$ はどの2つも互いに素である。互いに素な正の整数の積が平方数であれば、各因子も平方数でなければならないので、正の整数 $a, b, c$ が存在して
+\[
+  r = a^2, \qquad s = b^2, \qquad r^2 + s^2 = c^2
+\]
+となる。最初の2式を第3式に代入すれば $a^4 + b^4 = c^2$ を得る。ところが
+\[
+  c \le c^2 = u < u^2 + v^2 = w
+\]
+であり、これは $w$ の最小性に矛盾する。
+\end{proof}
+
+\subsection{指数 $n = 6$：$n = 3$ への即時帰着}
+もし $x^6 + y^6 = z^6$ に正の整数解 $(x, y, z)$ が存在すれば、
+\[
+  (x^2)^3 + (y^2)^3 = (z^2)^3
+\]
+となり、正の整数組 $(x^2, y^2, z^2)$ が $n = 3$ のフェルマー方程式の解となる。したがって、$n = 3$ の不可能性から $n = 6$ の不可能性が直ちに従う。
+
+\subsection{指数 $n = 3$：アイゼンシュタイン整数環 $\mathbb{Z}[\omega]$ 上の降下法}
+1の原始3乗根 $\omega := \frac{-1 + \sqrt{-3}}{2}$ を添加した環 $\mathbb{Z}[\omega] = \{a + b\omega \mid a, b \in \mathbb{Z}\}$（アイゼンシュタイン整数環）はユークリッド整域であり、素元分解の一意性（UFD）を持つ。この環の中で $x^3 + y^3 = z^3$ の左辺は
+\[
+  x^3 + y^3 = (x + y)(x + \omega y)(x + \omega^2 y)
+\]
+と1次式に完全分解する。$3 = -\omega^2(1 - \omega)^2$ を満たす素元 $\lambda := 1 - \omega$ に着目すると、$3 \nmid xyz$（第1ケース）は $\bmod 9$ の合同式（立方数は $\bmod 9$ で $0, \pm 1$ のみ）で即座に排除され、$3 \mid xyz$（第2ケース）はより一般的な方程式 $\alpha^3 + \beta^3 = \varepsilon \lambda^{3m}\gamma^3$（$\varepsilon$ は単数）において指数 $m \ge 1$ を strictly に下げていく無限降下法で矛盾を導く。Lean の標準数学ライブラリ Mathlib には、この $n=3$ および前節の $n=4$ の形式証明がすでに収録されており、FLT Short はこれらをそのまま活用している。
+
+\subsection{指数 $n = 5$：2次体 $\mathbb{Q}(\sqrt{5})$ 上の降下法（FLT Short 独立証明）}
+FLT Short の特徴的な貢献のひとつが、ディリクレおよびルジャンドル（1825年）に遡る\textbf{2次体 $\mathbb{Q}(\sqrt{5})$ を用いた $n = 5$ の古典的無限降下法}を、完全な Lean ファイル（および整除の具体計算例付き）として独立に構築した点にある。その代数的骨格を見てみよう。
+
+方程式を対称形 $x^5 + y^5 + z^5 = 0$（$\gcd(x, y, z) = 1$、非零整数解）に書き直す。3数のうちちょうど1つが偶数なので、$z$ を偶数、$x, y$ をともに奇数とする。そこで
+\[
+  u := \frac{x + y}{2}, \qquad v := \frac{x - y}{2} \qquad (x = u + v,\ y = u - v)
+\]
+と置くと、$u, v$ は互いに素かつ偶奇の異なる非零整数となる。この変換のもとで $x^5 + y^5$ を展開すると、驚くべきことに $\mathbb{Q}(\sqrt{5})$ のノルム形式が現れる。
+\begin{align}
+  x^5 + y^5
+  &= (u + v)^5 + (u - v)^5
+   = 2u\bigl(u^4 + 10u^2 v^2 + 5v^4\bigr) \nonumber \\
+  &= 2u\Bigl((u^2 + 5v^2)^2 - 5(2v^2)^2\Bigr). \label{eq:n5-identity}
+\end{align}
+ここで $\mathbb{Q}(\sqrt{5})$ の整数環は黄金比 $\phi := \frac{1 + \sqrt{5}}{2}$ を用いて $\mathcal{O}_{\mathbb{Q}(\sqrt{5})} = \mathbb{Z}[\phi]$ と書け、以下の3つの好条件を備えている。
+\begin{enumerate}
+  \item \textbf{ユークリッド整域（ゆえに UFD）}：ノルム $N(a + b\sqrt{5}) = a^2 - 5b^2$ に関して割り算の原理が成り立つ。
+  \item \textbf{単数群の構造}：基本単数は $\phi$（$N(\phi) = -1$）であり、任意の単数は $\pm \phi^k$（$k \in \mathbb{Z}$）と書ける。
+  \item \textbf{ノルム方程式の5乗数リフト}：式（\ref{eq:n5-identity}）の括弧内 $(u^2 + 5v^2)^2 - 5(2v^2)^2$ は $\mathbb{Z}[\phi]$ の元 $\alpha = (u^2 + 5v^2) + 2v^2\sqrt{5}$ のノルムに一致する。
+\end{enumerate}
+
+$5 \nmid u$ の場合（第1ケース）および $5 \mid u$ の場合（第2ケース、$u = 5w$ と置くと $u^4 + 10u^2v^2 + 5v^4 = 5\bigl((v^2 + 25w^2)^2 - 5(10w^2)^2\bigr)$ と同型のノルム形式に帰着する）のいずれにおいても、$2u$ と第2因子の公約数を精査したうえで $\mathbb{Z}[\phi]$ における素元分解の一意性を適用すると、$\alpha = \pm \phi^k \beta^5$ の形に持ち上げることができる。さらに $\bmod 5$ や $\bmod 2$ の合同条件から単数のべき乗 $k$ が $5$ の倍数に絞られ、$\beta$ の係数から元の解よりも真に小さい正の整数解が構成される（無限降下法の完結）。
+
+\begin{remark}[2026年12月16日版から17日版への構造改善]
+FLT Short の初版ノート（12月16日）では、$n = 5$ についても「第2の高さ評価と2つの合同式」を用いる別ルートが提示されていた。しかし翌12月17日の直接証明版では $n = 5$ を上記の古典的 $\mathbb{Q}(\sqrt{5})$ 降下法へ全面的に切り替えた。これにより、\textbf{外部のスペクトル不等式への依存を $n \ge 7$ のみに極小化する}という設計上の美しさが達成された。
+\end{remark}
+
+%======================================================================
+\section{歴史的位置づけ・形式検証（Lean 4）と批判的視点}
+%======================================================================
+
+\subsection{3つの証明ルートの比較と歴史年表}
+フェルマーの最終定理に対するアプローチの違いを整理すると、FLT Short の「短さ」の本質が明確になる（表\ref{tab:comparison}、表\ref{tab:timeline}）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{フェルマーの最終定理に対する3つのアプローチ比較}
+  \label{tab:comparison}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.8cm} X@{}}
+    \toprule
+    \textbf{アプローチ} & \textbf{主な数学的道具} & \textbf{前提・外部依存} & \textbf{数理的特徴と位置づけ} \\
+    \midrule
+    ワイルズの証明（1995） & 楕円曲線、ガロア表現、モジュラー形式（モジュラー性定理） & なし（査読・確立済み） & 現代整数論の金字塔。2026年9月に Lean での形式化検証も達成された。 \\
+    $abc$ 予想経由の導出 & 根基 $\operatorname{rad}(ABC)$ と高さの比較 & 未解決の $abc$ 予想を仮定 & 数行で十分大きい $n$ を排除できるが、条件付き結果にとどまる。 \\
+    FLT Short（2026） & ギャップ補題、単一区間スペクトル不等式、古典降下法（$n \le 6$） & OpenAI の単一区間スペクトル不等式（$n \ge 7$ のみ） & 論文の演繹本体は19頁と極めて短いが、土台のスペクトル理論は大規模である。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{フェルマーの最終定理と形式検証の主な歩み（FLT Short サイト記載に基づく）}
+  \label{tab:timeline}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.8cm} X@{}}
+    \toprule
+    \textbf{時期} & \textbf{出来事} & \textbf{概要} \\
+    \midrule
+    1630年代 & フェルマーの欄外書き込み & ディオファントス『算術』の余白に命題を記すが証明は残さず。 \\
+    1825年 & $n = 5$ の解決 & ディリクレとルジャンドルが5乗のケースを証明（$\mathbb{Q}(\sqrt{5})$ の降下法）。 \\
+    1995年 & モジュラー証明の完成 & フライ・セール・リベットの成果を受け、ワイルズとテイラーが証明を完成。 \\
+    2026年9月 & モジュラー路線の Lean 化 & ケビン・バザードのプロジェクト等を土台に Anthropic が Lean 証明を構築、MIT のアンドリュー・サザーランドが検証を記録。 \\
+    2026年12月14日 & OpenAI スペクトル不等式 & OpenAI がビール予想の Lean 開発を公開。局所整除性と大域高さを結ぶ単一区間スペクトル不等式が主入力となる。 \\
+    2026年12月16日 & FLT Short 初版ノート & ギャップ補題と $n \ge 7$ の高さ評価を結合（$n=5$ は第2の高さ評価＋2合同式）。 \\
+    2026年12月17日 & 直接証明とカーネル再生 & バルトシュ・ナスクレンチキらが Astra 6.3 で演繹を最適化。$n=5$ を古典降下法へ置換し、全定理を Lean 4.33.1 で再生検証。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{形式検証（Lean 4）の規模と読む際の注意点}
+
+\begin{warnbox}[形式検証の到達点と今後の課題（批判的視点）]
+FLT Short の検証記録によれば、定理全体とその依存関係（合計 \textbf{120,462 宣言}）が \textbf{Lean 4.33.1} の新規カーネル再生によってチェックされている。一方で、現時点では\textbf{完全なソースコードおよび再生アーカイブは非公開（private）}とされており、公開されているのは解説ページ、19頁の論文 PDF、および $n=5$ の独立 Lean ファイル等にとどまる。
+
+したがって、本ガイドブックで学んだ「ギャップ補題 $\to$ 衝突 $C^{13} \le (AB)^7 < C^{13}$」および「$n=3,4,5,6$ の古典降下法」の演繹構造は初等的に完全検算できる一方、\textbf{証明全体の最終的な数学的確立には、外部入力である単一区間スペクトル不等式を含む完全な Lean ソースの公開と、数学コミュニティによる独立した査読・再検証が不可欠である}点に留意する必要がある。
+\end{warnbox}
+
+%======================================================================
+\section{理解を深める演習問題と詳細解答}
+%======================================================================
+
+本ガイドブックで扱った代数変形・対数比・$p$ 進数・無限降下法の構造を定着させるため、以下の6問に挑戦してほしい。
+
+\subsection{問題}
+\begin{enumerate}
+  \item \textbf{ギャップ補題の一般化}：補題\ref{lem:gap} において $n = 3$ のとき $\frac{n+1}{4} = 1$ となること、および $t^n = (y/z)^n$ が有理数の $n$ 乗であることから厳密不等式 $C^2 < zAB$ が成り立つことを確かめ、一般の $n \ge 3$ に対して $C^{2n-1} < (AB)^n$ を導け。
+  \item \textbf{乗法形式と対数比形式の同値性}：正の実数 $A, B, C$（$ABC > 1$）に対し、$C^{q-p} \le (AB)^p \iff R(A,B,C) \le \frac{p}{q}$ を証明し、$(p,q) = (7, 20)$ および $(p,q) = (6, 17)$ の場合に書き下せ。
+  \item \textbf{自明な上界 $R < 1/2$ の検算}：なぜ一般の足し算 $A + B = C$（例：$A=1, B=99, C=100$）では $R$ が $1/2$ を超え得るのに、$n \ge 3$ のフェルマー方程式の原始解では必ず $R < 1/2$ となるのかを数値例と不等式で説明せよ。
+  \item \textbf{指数間の整除帰着}：$n = 4$ およびすべての奇素数 $p \ge 3$ に対してフェルマーの最終定理が成り立つならば、任意の整数 $n \ge 3$ に対して成り立つことを示せ。
+  \item \textbf{$p$ 進絶対値と積公式・超距離性}：$N = 360$ についてすべての素数での $p$ 進絶対値を求め、積公式 $|360|_\infty \cdot \prod_p |360|_p = 1$ を確かめよ。また、互いに素な3つ組 $A = 27,\ B = 100,\ C = 127$ および $A = 8,\ B = 17,\ C = 25$ について $p = 5$ での非アルキメデス三角不等式 $|A+B|_5 \le \max(|A|_5, |B|_5)$ の等号成立・不成立を比較せよ。
+  \item \textbf{$n = 5$ のノルム恒等式}：$x = u + v,\ y = u - v$ に対して恒等式
+  \[
+    x^5 + y^5 = 2u\Bigl((u^2 + 5v^2)^2 - 5(2v^2)^2\Bigr)
+  \]
+  を展開によって確かめ、さらに $u = 5w$（$5 \mid u$ の場合）を代入したときに $5$ を括り出した残りの式も再び $X^2 - 5Y^2$ の形に書けることを示せ。
+\end{enumerate}
+
+\subsection{解答と解説}
+\begin{enumerate}
+  \item \textbf{ギャップ補題の一般化と厳密性}\\
+  $n = 3$ のとき $\frac{3+1}{4} = 1$。補題\ref{lem:gap} の証明で $0 < t = y/z < 1$ であり、$k = 1, \dots, n-1$（$n \ge 3$ より少なくとも2項ある）に対して $t^k > t^n \ge \frac{1}{2}$ が厳密に成り立つ（また $\sqrt[n]{2} \notin \mathbb{Q}$ より $t^n > \frac{1}{2}$ も厳密）。よって $\frac{zAB}{C^2} > \frac{n+1}{4} \ge 1$、すなわち $C^2 < zAB$。両辺を $n$ 乗して $C^{2n} < z^n(AB)^n = C(AB)^n$、$C > 0$ で割って $C^{2n-1} < (AB)^n$ を得る。
+
+  \item \textbf{乗法形式と対数比形式の同値性}\\
+  命題\ref{prop:dict} の証明の通り、両辺の自然対数をとり $p\log C$ を加える操作は可逆である：
+  \[
+    C^{q-p} \le (AB)^p \iff (q-p)\log C \le p\log(AB) \iff q\log C \le p\log(ABC) \iff \frac{\log C}{\log(ABC)} \le \frac{p}{q}.
+  \]
+  $(p,q) = (7, 20)$ なら $C^{13} \le (AB)^7 \iff R \le 7/20$。$(p,q) = (6, 17)$ なら $C^{11} \le (AB)^6 \iff R \le 6/17$（これは $n = 6$ でのギャップ補題に対応する）。
+
+  \item \textbf{自明な上界 $R < 1/2$ の仕組み}\\
+  一般の足し算 $1 + 99 = 100$ では $ABC = 9900 < 10000 = C^2$ なので、$R = \frac{\log 100}{\log 9900} \approx 0.5005 > \frac{1}{2}$ となる。これは $A = 1$ と $B = C - 1$ により $AB < C$ が起こり得るからである。一方、$n \ge 3$ の原始解では補題\ref{lem:trivial-range} の通り $A = z^n - y^n \ge 2^3 - 1^3 = 7$ かつ $B \ge C/2$ が強制されるため、$AB \ge \frac{7}{2}C > C$ となり、必ず $ABC > C^2$ すなわち $R < 1/2$ が成り立つ。
+
+  \item \textbf{指数 $n = 4$ と奇素数への帰着}\\
+  任意の整数 $n \ge 3$ について、$n$ が奇素因数 $p \ge 3$ を持てば $n = pk$ と書け、$x^{pk} + y^{pk} = z^{pk} \implies (x^k)^p + (y^k)^p = (z^k)^p$ より指数 $p$ の解に帰着する。一方、$n$ が奇素因数を持たなければ $n = 2^m$（$m \ge 2$、なぜなら $n \ge 3$）なので $4 \mid n$ となり、$n = 4k$ として $(x^k)^4 + (y^k)^4 = (z^k)^4$ より $n = 4$ の解に帰着する。
+
+  \item \textbf{$p$ 進絶対値と積公式・超距離性}\\
+  $360 = 2^3 \cdot 3^2 \cdot 5^1$ より、$|360|_2 = \frac{1}{8},\ |360|_3 = \frac{1}{9},\ |360|_5 = \frac{1}{5}$、その他すべての素数 $p \ge 7$ で $|360|_p = 1$。したがって
+  \[
+    |360|_\infty \cdot \prod_p |360|_p = 360 \cdot \frac{1}{8} \cdot \frac{1}{9} \cdot \frac{1}{5} = 1.
+  \]
+  また $p = 5$ での超距離性を確認すると：
+  \begin{itemize}
+    \item $27 + 100 = 127$：$|27|_5 = 1,\ |100|_5 = \frac{1}{25}$ と値が異なるため、$|127|_5 = 1 = \max(1, 1/25)$ と\textbf{等号が成立}する。
+    \item $8 + 17 = 25$：$|8|_5 = |17|_5 = 1$ と値が等しく、さらに $8 + 17 \equiv 0 \pmod{25}$ と打ち消し合うため、$|25|_5 = \frac{1}{25} < 1 = \max(1, 1)$ と\textbf{厳密不等式}になる。
+  \end{itemize}
+
+  \item \textbf{$n = 5$ のノルム恒等式}\\
+  二項展開により奇数乗の $v$ の項が打ち消し合い、
+  \[
+    (u + v)^5 + (u - v)^5 = 2u^5 + 20u^3 v^2 + 10uv^4 = 2u(u^4 + 10u^2 v^2 + 5v^4).
+  \]
+  右辺の括弧内を展開して比べると
+  \[
+    (u^2 + 5v^2)^2 - 5(2v^2)^2 = (u^4 + 10u^2 v^2 + 25v^4) - 20v^4 = u^4 + 10u^2 v^2 + 5v^4
+  \]
+  となり一致する。さらに $u = 5w$ を代入すると、
+  \begin{align*}
+    (5w)^4 + 10(5w)^2 v^2 + 5v^4
+    &= 5\bigl(125w^4 + 50w^2 v^2 + v^4\bigr) \\
+    &= 5\Bigl((v^2 + 25w^2)^2 - 5(10w^2)^2\Bigr)
+  \end{align*}
+  となり、$X = v^2 + 25w^2,\ Y = 10w^2$ として再び $X^2 - 5Y^2$（$\mathbb{Z}[\phi]$ のノルム形式）で表されることがわかる。
+\end{enumerate}
+
+\end{document}
