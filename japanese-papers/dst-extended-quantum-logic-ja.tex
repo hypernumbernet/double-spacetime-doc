@@ -32,11 +32,13 @@
 \newtheorem{proposition}[definition]{命題}
 \newtheorem{theorem}[definition]{定理}
 \renewcommand{\proofname}{証明}
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\tablename}{表}
 \renewcommand{\contentsname}{目次}
 \renewcommand{\refname}{参考文献}
 
 \title{二重時空理論における拡張量子論理：\\
-数論的非可換束、符号付き時間の対合、\\
+数論的文脈性、符号付き時間の対合、\\
 および二層効果代数}
 
 \author{https://github.com/hypernumbernet}
@@ -47,7 +49,22 @@
 \maketitle
 
 \begin{abstract}
-有限双対円上の数論的命題、\(\Omega=\cos\beta\) に由来する因果極性、および二重時空理論（DST）における二層効果代数を調べる。細分 \(N\to rN\) のもとで、通常格子はすべての角を保持するが、二つの半ずれ格子は奇数 \(r\) に対してのみ入れ子になる。通常格子上では、同一角包含が固定された検査 \(d\mid m\)、\(d\mid N\) を保つのは \(\gcd(d,r)=1\) のときに限る。これとは異なる単位的包含は、そのような検査をすべて保つ。極性交換を許す、入れ子になったヌル点なしの解像度を構成する。奇数階層と倍化奇数階層について、離散角群とそのコンパクト双対を同定する。同一角細分のもとで、固定された奇数整除検査は恒等作用素へ強収束するが、そのフーリエ共役は一より大きいすべての奇数約数に対して非自明な部分群平均を保持する。倍化分枝では、法二において非可換な対が残る。固定された幾何設定に対し、アンサンブル分解に依存しない有限次元確率を特徴づける。光円錐フィルターはスピノルについては二次だが、その密度行列については線形である。各アンサンブル要素ごとに別々に再重み付けされた二値応答について、二つの準備のあいだの厳密な食い違いを計算し、その符号付き時間への依存を示す。解像度を法として観測される整数について、有限の偽陽性と、零として観測される非零ラベルとを分離する。一致した切断では、固定された正の一次モーメント予算のもとでの最悪誤差は、帰還時間上限の平方根の逆数として減衰する。有限の一次絶対モーメントをもつ任意の固定された法則は、より速い減衰をもつ。
+二重時空理論（DST）における有限双対円上の数論的命題、\(\Omega=\cos\beta\) に由来する因果極性、および二層効果代数を調べる。
+次元 \(N\) の単一巡回レジスタ上で、位置基底とフーリエ基底における二値の整除検査を分類する。
+すべての状態について可換な各文脈の確率を再現する同時確率模型が存在するための必要十分条件は、\(N\) が素数冪であることである。
+それ以外の場合、相異なる素因数のうち小さい方から二つを \(p,q\) とすると、CHSH スコアの絶対値の最大値は
+\(2\sqrt{1+4\sqrt{(p-1)(q-1)}/(pq)}\) である。
+この値を達成する状態を与え、細分のもとで四つの相関をすべて輸送し、奇数 \(N\) ではこれらの相関から離散ウィグナー関数の負性の下界を求める。
+細分 \(N\to rN\) のもとで、通常格子はすべての角を保持するが、二つの半ずれ格子が入れ子になるのは \(r\) が奇数のとき、かつそのときに限る。
+通常格子上で、\(d\mid N\) を満たす固定した整除検査 \(d\mid m\) を同一角包含が保つための必要十分条件は \(\gcd(d,r)=1\) である。別の単位的包含はそのような検査をすべて保つ。
+極性交換を許す、入れ子になったヌル点なしの解像度を構成する。奇数階層と倍化奇数階層について、離散角群とそのコンパクト双対を同定する。
+同一角細分のもとで、固定した奇数による整除検査は恒等作用素へ強収束するが、そのフーリエ共役は一より大きいすべての奇数約数に対して非自明な部分群平均を保持する。倍化分枝では法二で非可換な対が残る。
+固定した幾何設定に対し、アンサンブル分解に依存しない有限次元の確率を特徴づける。光円錐フィルターはスピノルについては二次だが、その密度行列については線形である。
+有限ワイル作用素を一つ選ぶと、スピンの占有確率の保存と、固有基底の各ベクトルにつき一つの位相整合校正とにより、相関のある入力に対しても読み出しを行う CPTP チャンネルが一意に定まる。
+校正の不完全さに起因する誤差の上界を与える。新たに準備したスピンの二つの横成分を設定を変えて測定することで、格子状態と両系列の整除確率を復元できる。
+アンサンブルの各成分で個別に再重み付けした二値応答について、二つの準備の間の差を厳密に計算し、その符号付き時間への依存を示す。
+解像度を法として観測される整数について、有限格子上の偽陽性と、零として観測される非零ラベルとを分離する。
+二つの切断を一致させると、一次モーメントに正の上限を固定したときの最悪誤差は、帰還時間上限の平方根の逆数に比例して減衰する。有限の一次絶対モーメントをもつ任意の確率分布を固定すると、誤差はさらに速く減衰する。
 \end{abstract}
 
 \tableofcontents
@@ -60,7 +77,9 @@
 
 これに対し二重時空理論（DST）は、背景となる曲がった時空多様体を仮定しない。原始的にとるのは、十六実次元の双四元数代数 \(\mathrm{Cl}(3,1)\cong\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\) の内部における通常時空枠とコンパクト双対時空枠 \(S^{3}\cong\mathrm{SU}(2)\) の対、および符号付き時間因子 \(\Omega=\cos\beta\in[-1,1]\) である。DST の量子セクターは、ウィントナーのトレース障害によって連続ローレンツ対称性 \(\mathrm{SO}^{+}(3,1)\) を有限次元双対内部 \(\mathcal{H}_{\mathrm{dual}}(N)\) から分離し、線形 CPTP チャンネルと無信号性を保持しつつ、非線形なボルン則再重み付けを排除する。
 
-本稿の目的は、DST のこの代数的・幾何学的構造が標準的な量子論理にもたらす本質的な拡張を精密化し、厳密な公理系と機械検証可能な形式化へ至る途中で決着すべき数学的問題を整理することである。表~\ref{tab:correspondence} は、標準量子論理と DST 拡張との全体的な対応を記録する。
+位置ラベルまたはフーリエラベルが指定した整数で割り切れるかどうかだけを問うとき、レジスタは文脈性を示しうるだろうか。次元の大小だけでは答えは決まらない。たとえば次元9ではどの状態にも同時模型が存在する一方、次元6では四つの検査で非文脈的な上界 \(2\) を超えるスコア \(2.787694\) を達成できる。定理~\ref{thm:prime-chain} と定理~\ref{thm:arithmetic-chsh} がこの分類を与える。両定理は有限巡回系の量子力学だけに基づき、時間の解釈にもスピンの読み出しにも依存しない。
+
+ここで重要なのは測定シナリオの違いである。ヴォルダス~\cite{vourdas} は約数束の鎖を文脈とし、部分系の結びを調べた。本稿では、互いに可換な二値射影の通常の同時スペクトル測定を用いる。シューとカベロ~\cite{xu} の両立性グラフに関する判定条件は、グラフの実現が存在するかどうかを扱う。本稿では射影そのものを固定する。クラウザー--ホーン--シモニー--ホルト（CHSH）不等式~\cite{chsh} とキウカスとウェルナーによる二射影の解析~\cite{kiukas} を出発点に、二組の射影対が素因数を共有する場合も含め、どの数論的設定が最適値を達成するかを明らかにする。表~\ref{tab:correspondence} に、これらの問いを DST 全体の枠組みの中に位置づける。
 
 \begin{table}[htbp]
   \centering
@@ -83,7 +102,7 @@
       離散ワイル対 \((X_{N},Z_{N})\) と枠角／双対位相の整除射影 \((P_{p,k}^{(X)},\widetilde{P}_{p,k}^{(Z)})\) に由来する数論的相補性 \\
     分離と文脈性 &
       背景ミンコフスキー時空上の空間的分離に由来する局所可換性 &
-      関係的距離 \(d_{\mathrm{rel}}\)、CRT 素数分解、および未来光円錐フィルター \(m(u)\) に由来する文脈と分離の構造 \\
+      単一巡回レジスタ上の可換な文脈。空間的分離を仮定せずに CRT 因子が両立可能な測定設定を与える \\
     確率測度（状態） &
       グリーソンの定理による線形トレース測度 \(\operatorname{Tr}(\rho P)\) &
       線形 CPTP チャンネルの保持、および有限切断 \(Q_{B,N}\) におけるマルコフ型近似真偽値 \\
@@ -115,7 +134,11 @@ DST における量子論理の舞台は、平坦通常図表上の外的自由�
   \qquad
   Z_{N}|m\rangle=\omega_{N}^{m}|m\rangle.
 \end{equation}
-によって定義される。これらの作用素は交換関係 \(Z_{N}X_{N}=\omega_{N}X_{N}Z_{N}\) を満たす。同じ有限ワイル対は、数論的テンソル幾何の研究においてシフト--指標対 \((S_{s},M_{r})\) として現れ、ワイル位相の慣例的な符号を除いて \(X_{N}=S_{1}\) および \(Z_{N}=M_{1}\) である。双対3-トーラス上では三軸がこの対の独立な複製を担い、対応する作用素代数は三重テンソル積である。
+によって定義される。これらの作用素は交換関係 \(Z_N X_N=\omega_N X_N Z_N\) を満たす。関連論文『数論的テンソル幾何学』のように指標の指数に負号をとる規約では、\(S_s=X_N^s,\ M_r=Z_N^{-r}\) であり、したがって \(Z_N=M_{-1}\) である。\(W(r,s)=M_r S_s\) と書き、\(S_s\) と \(M_{r'}\) の順序を入れ替えると、
+\[
+ W(r,s)W(r',s')=\omega_N^{s r'}W(r+r',s+s').
+\]
+二つの作用素を干渉計の片方の腕だけに作用させるとき、この位相が重要になる。三つの軸はそれぞれこの対の独立な複製を担う。
 
 相互作用層の枠角は同じ円上で離散化される。各格子点 \(m\in\mathbb{Z}/N\mathbb{Z}\) は枠角 \(\beta_{m}=\frac{2\pi m}{N}\) を担い、符号付き時間因子は絶対値を取らない \(\Omega_{m}=\cos\beta_{m}\) である。
 
@@ -136,7 +159,7 @@ DST における量子論理の舞台は、平坦通常図表上の外的自由�
 \section{数論的多尺度量子論理}
 \label{sec:arithmetic}
 
-DST の離散双対円は、素数分解を通じて自然な積分解をもつ。これにより、標準量子論理には存在しない、粗視化尺度と整除条件の非可換論理が得られる。構成はまず単一軸 \(\mathcal{H}_{N}\) 上で述べ、次いで軸ごとに双対3-トーラスへ持ち上げる。
+離散双対円は、素数分解を通じて積分解をもつ。得られる整除検査を、単一軸 \(\mathcal{H}_{N}\) 上の標準量子論理の内部で調べる。それらは恒等作用素とのテンソル積によって双対3-トーラスへ持ち上がる。
 
 \subsection{CRT 分解と可換な数論的ブール部分束}
 \label{sec:crt}
@@ -186,7 +209,28 @@ DST の離散双対円は、素数分解を通じて自然な積分解をもつ�
 \subsection{双対整除射影との非可換性と数論的不確定性}
 \label{sec:complementarity}
 
-枠角整除射影 \(P_{p,k}^{(X)}\) と双対位相整除射影 \(\widetilde{P}_{p,k}^{(Z)}\) を同一の命題束 \(\mathcal{L}_{\mathrm{arith}}(N)\) に置くと、離散フーリエ変換による共役性から一般に \([P_{p,k}^{(X)},\widetilde{P}_{p,k}^{(Z)}]\neq 0\) となり、分配律
+任意の \(d,e\mid N\) に対し、\(d\) の倍数への位置マスクを \(P_d\)、フーリエマスクを \(Q_e=F_N^\dagger P_e F_N\) と書く。ここで \(Q_e\) は一つの添字をもち、下の切断 \(Q_{B,N}\) とは異なる。合成マスクは、同じ基底における素数冪マスクの積である。はいを \(+1\) として符号化し、\(A_d=2P_d-I\)、\(B_e=2Q_e-I\) と置く。
+
+\begin{proposition}[射影対の数論]
+\label{prop:arithmetic-pair}
+\(t=t_N(d,e)=de/\gcd(N,de)\) および \(s(t)=2\sqrt{t-1}/t\) と置く。すると
+\begin{equation}
+ [P_d,Q_e]=0\ \Longleftrightarrow\ de\mid N,\qquad
+ (P_dQ_eP_d)^2=t^{-1}P_dQ_eP_d,\qquad
+ \tfrac12\|[A_d,B_e]\|_{\rm op}=s(t).
+ \label{eq:arith-pair}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\(h=N/e\) と書く。指標の直交性により \(Q_e=e^{-1}\sum_{j=0}^{e-1}X_N^{jh}\) である。\(h\) が生成する部分群の各剰余類は \(e\) 個の点をもち、その上で \(Q_e\) は一様単位ベクトル \(u\) へ射影する。\(d\) を法として、歩幅 \(h\) の位数は \(d/\gcd(d,h)=t\) である。したがって剰余類はマスクと交わらないか、ちょうど \(e/t\) 個の選択点を含む。零の剰余類は常に交わる。交わる剰余類上では \(P_du\) のノルムの二乗は \(1/t\) であり、圧縮恒等式が従う。\(t=1\) ではマスクは各剰余類上で定数である。そうでないとき、\(u\) の規格化された選択部分と非選択部分は不変平面を張り、その上で
+\[
+ P_d=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ Q_e=\frac1t\begin{pmatrix}1&\sqrt{t-1}\\\sqrt{t-1}&t-1\end{pmatrix}.
+\]
+である。射影はその剰余類内の直交補上で可換である。平面上の交換子をとると、ノルムと逆向きの含意が従う。
+\end{proof}
+
+とくに、\(p^a\) が \(N\) をちょうど割るならば、同じ冪 \(p^k\) における二つの検査が可換でないのはちょうど \(2k>a\) のときである。その場合、上の平面が分配律の破れを証言する：
 \begin{equation}
   P_{p,k}^{(X)}\wedge\bigl(\widetilde{P}_{p,k}^{(Z)}\vee(\widetilde{P}_{p,k}^{(Z)})^{\perp}\bigr)
   \neq
@@ -194,7 +238,25 @@ DST の離散双対円は、素数分解を通じて自然な積分解をもつ�
   \vee
   \bigl(P_{p,k}^{(X)}\wedge(\widetilde{P}_{p,k}^{(Z)})^{\perp}\bigr)
 \end{equation}
-は破れる。これは、素数冪 \(p^{k}\) において枠角をどれだけ細かく分解できるかと、双対位相の周期をどれだけ鋭く分解できるかとのあいだに本質的なトレードオフが存在することを意味する。この構造を\textbf{数論的相補性}と呼ぶ。
+平面上では左辺は直線であり、右辺は零である。この数論的相補性だけでは文脈性は従わない。
+
+\subsection{整除検査が同時模型を許すとき}
+\label{sec:arithmetic-contexts}
+
+測定ラベルとして、一つのレジスタ上の個々の \(P_d,Q_e\) だけをとる。文脈とは任意の対ごとに可換な部分集合であり、同時確率は結果射影の積に対するボルン則によって与えられる。固定された状態に対し、非文脈性とは、すべてのラベルへの符号の割り当て上の一つの確率分布が、これらの文脈周辺をもつことである。ラベルが生成する代数からの任意の測定は加えず、準備非文脈的な模型も要求しない。
+
+\begin{theorem}[素数冪の同時模型]
+\label{thm:prime-chain}
+\(N=p^a\) ならば、整除シナリオはすべての状態に対して非文脈的である。
+\end{theorem}
+\begin{proof}
+定数検査を除く。式~\eqref{eq:arith-pair} により、\(P_{p^i}\) が \(Q_{p^j}\) と可換であるのはちょうど \(i+j\le a\) のときである。したがって極大文脈は、順に
+\[
+ \mathcal C_k=\{P_{p^i}:1\le i\le a-k\}
+ \cup\{Q_{p^j}:1\le j\le k\},\qquad 0\le k\le a .
+\]
+である。任意の可換部分集合は、その最大フーリエ指数を \(k\) とし、フーリエ指数が現れなければ零とすることで、それらの一つに含まれる。\(\mathcal C_0\) 上の法則から始める。段階 \(k\) では、それまでに導入したすべてのラベルとの交わりはちょうど \(\mathcal C_k\cap\mathcal C_{k-1}\) である。そこでの二つのボルン周辺は、省略した結果について和をとることで一致する。交わりを条件とした \(\mathcal C_k\) における条件付き法則を用いて新しいフーリエ符号を付け加え、質量零の事象上では任意の法則を選ぶ。これは以前のすべての周辺を保ち、新しい周辺を実現する。これは弦グラフに対する走行交叉構成である~\cite{xu}。
+\end{proof}
 
 \subsection{有限切断と定量的近似真偽値}
 \label{sec:truncation}
@@ -261,6 +323,8 @@ DST の離散双対円は、素数分解を通じて自然な積分解をもつ�
 \(N>4\) とする。双対内部の射影束 \(\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) 上の完全加法的確率測度 \(\mu\) はすべて、密度作用素 \(\rho\) に対する線形トレース測度 \(\mu(P)=\operatorname{Tr}(\rho P)\) として一意に表される（グリーソンの定理）。さらに、\(\mathcal{L}(\mathcal{H}_{\mathrm{dual}}(N))\) はコッヘン--スペッカー量子文脈性を厳密に示す。
 \end{theorem}
 
+\noindent この主張は全束についてのものである~\cite{gleason,ks}。第\ref{sec:arithmetic-contexts}節の制限された測定に対する破れを含意しない。
+
 \subsection{フィルター付き二層効果代数と無信号条件}
 \label{sec:two-layer}
 
@@ -281,6 +345,202 @@ DST の離散双対円は、素数分解を通じて自然な積分解をもつ�
   \label{eq:remote-marginal}
 \end{equation}
 実際 \(\mathcal A_x^*(I_{A'})=I_A\) である。この議論は局所的な非選択操作を要求し、ボブの設定がアリスの選択に依存しないことを要求する。アフィン性だけでは、結合操作に局所性を課さない。
+
+\subsection{有限ワイル幾何からの校正チャンネル}
+\label{sec:weyl-channel}
+
+\(L=\mathcal H_N^{\otimes 3}\) とし、出力をスピン空間 \(\mathbb C^2\) とする。一つの軸上で \(W=W(r,s)\) を選び、他の二軸上では恒等作用素とする。以下の議論は、\(L\) 上の任意の有限次元ユニタリ \(W\) に対して成り立つ。重複度をすべて含めた正規直交固有基底 \(We_j=\lambda_j e_j\) を用いる。スピンのパウリ行列を添字なしの \(X,Y,Z\) と書き、スピン密度行列 \(D\) に対し
+\[
+ |+\rangle=(|0\rangle+|1\rangle)/\sqrt2,\qquad
+ z(D)=\operatorname{Tr}(D X)+i\operatorname{Tr}(D Y)=2D_{10}
+\]
+と置く。これらは、式~\eqref{eq:filter-trace} の光円錐フィルターの線形延長の横座標である。混合出力はそれ自体がヌルである必要はない。
+
+\begin{definition}[固定設定に対する読み出し公理]
+\label{def:readout}
+設定は、準備とは独立に、軸、\(W\)、およびスピン位相の基準を指定する。次を要求する：
+\begin{enumerate}
+ \item スピンと格子からスピンへの非選択 CPTP 写像 \(\mathcal C\)。外部系があるときは局所的に作用する。
+ \item 各 \(b=0,1\) および \(j\) に対し、入力 \(|b\rangle\otimes e_j\) は \(Z\) 基底で確実にスピン結果 \(b\) を与える。
+ \item 出力 \(D_j\) をもつ入力 \(|+\rangle\otimes e_j\) に対し、位相整合したスピン成分は
+       \(\operatorname{Re}(\overline{\lambda_j}z(D_j))=1\) を満たす。
+\end{enumerate}
+最後の検査は、スピンを \((\operatorname{Re}\lambda_j,\operatorname{Im}\lambda_j,0)\) に沿って測定する。これは相対位相を固定するのであり、結合した入出力法則を固定するのではない。
+\end{definition}
+
+\begin{theorem}[基底校正からの一意性]
+\label{thm:calibrated}
+これらの検査は、すべての結合入力 \(R\) 上でチャンネルを決定する：
+\begin{equation}
+ \mathcal C_W(R)=\operatorname{Tr}_L(U_W R U_W^\dagger),\qquad
+ U_W=|0\rangle\langle0|\otimes I_L+|1\rangle\langle1|\otimes W .
+ \label{eq:controlled-weyl}
+\end{equation}
+最初の二つの公理が厳密に成り立つが、最後の検査が不足
+\(\delta_j=1-\operatorname{Re}(\overline{\lambda_j}z(D_j))\) をもつならば、
+\begin{equation}
+ \tfrac12\|\mathcal C(R)-\mathcal C_W(R)\|_1
+ \le \min\left\{1,\sqrt{2\sum_j\delta_j}\right\}.
+ \label{eq:calibration-bound}
+\end{equation}
+この上界は、触れない有限参照系があるときにも成り立つ。
+\end{theorem}
+\begin{proof}
+\(\mathcal C\) の任意のクラウス族 \(K_a\) を等長写像 \(Vv=\sum_a K_a v\otimes|a\rangle\) へ積み上げる。各基底入力上の誤スピン確率は、その誤スピン成分のノルムの二乗である。それは消えるので、線形性により、\(L\) から環境への等長写像 \(A,B\) が存在して
+\[
+ V(|0\rangle\otimes v)=|0\rangle\otimes Av,\qquad
+ V(|1\rangle\otimes v)=|1\rangle\otimes Bv .
+\]
+とくに \(z(D_j)=\langle Ae_j,Be_j\rangle\) であり、内積は第二引数について線形である。したがって
+\begin{equation}
+ \|(B-AW)e_j\|^2=2-2\operatorname{Re}
+       \langle AWe_j,Be_j\rangle=2\delta_j .
+ \label{eq:arm-deficit}
+\end{equation}
+不足が零ならば \(B=AW\) であるから、\(V=(I_2\otimes A)U_W\) である。環境を捨てると共通の等長写像 \(A\) が除かれる。逆に、式~\eqref{eq:controlled-weyl} は検査を満たす。そのクラウス演算子 \(K_j=(I_2\otimes\langle e_j|)U_W\) は \(\sum_j K_j^\dagger K_j=U_W^\dagger U_W=I\) を満たし、校正されたスピンは \((|0\rangle+\lambda_j|1\rangle)/\sqrt2\) である。
+
+不完全な校正については、\(V\) を \(V_0=(I_2\otimes A)U_W\) と比較する。それらの作用素ノルム距離は \(\|B-AW\|_{\rm op}\) であり、式~\eqref{eq:arm-deficit} のヒルベルト--シュミット・ノルムを平方和の平方根で足したものによって上から抑えられる。\(VRV^\dagger-V_0RV_0^\dagger\) を \((V-V_0)RV^\dagger+V_0R(V-V_0)^\dagger\) と展開する。\(\|R\|_1=1\) であるから、各項のトレースノルムは高々 \(\|V-V_0\|_{\rm op}\) である。部分トレースはトレース距離を縮小し、等長写像を恒等作用素とテンソル積しても作用素ノルム距離は保たれる。これは式~\eqref{eq:calibration-bound} を証明する。
+\end{proof}
+
+\paragraph{幾何が固定しないこと。}
+ワイル対は位相ラベルを供給するのであり、装置の校正を供給するのではない。たとえば \(\mathcal C_{Z_N}\) と \(\mathcal C_{Z_N^\dagger}\) は占有検査を通り、すべての校正点で同じ \(X\) 読みを与える。\(N=6,m=1\) では双方が \(1/2\) を与えるが、それらの \(Y\) 読みは \(+\sqrt3/2\) と \(-\sqrt3/2\) である。また、可視度ではなく位相だけが指定されるならば、その後のスピン脱位相 \(D\mapsto (1+v)D/2+(1-v)ZDZ/2\)、\(0<v<1\) は、位相を変えずにすべての干渉縞を \(v\) 倍する。弱めた検査のいずれもチャンネルを選択しない。厳密な校正でさえ、一意のクラウス族も微視的相互作用ハミルトニアンも固定しない。
+
+\subsection{数論的命題の読み出し}
+\label{sec:weyl-readout}
+
+\(R_{bc}=(\langle b|\otimes I)R(|c\rangle\otimes I)\) と書くと、式~\eqref{eq:controlled-weyl} は
+\[
+ \mathcal C_W(R)=
+ \begin{pmatrix}
+ \operatorname{Tr}R_{00} & \operatorname{Tr}(R_{01}W^\dagger)\\
+ \operatorname{Tr}(WR_{10}) & \operatorname{Tr}R_{11}
+ \end{pmatrix}.
+\]
+を与える。たとえば一軸上で、状態 \((|0,1\rangle+|1,0\rangle)/\sqrt2\) は \(W=X_N\) に対して単位の \(X\) 対比を与える。その周辺の積は零を与える。したがって以下の読み出しはスピン準備を指定する。
+
+\begin{proposition}[ワイル・モーメントと整除]
+\label{prop:weyl-readout}
+\(|+\rangle\langle+|\otimes\rho\) を準備し、\(\rho_1\) を選んだ軸の縮約状態とする。出力干渉縞を \(z_W\) と書く。傍観恒等作用素を省略すると、
+\begin{equation}
+ z_W=\operatorname{Tr}(\rho_1 W),\qquad
+ \rho_1=\frac1N\sum_{r,s\in C_N} z_{W(r,s)}\,W(r,s)^\dagger ,
+ \qquad C_N=\mathbb Z/N\mathbb Z .
+ \label{eq:weyl-inversion}
+\end{equation}
+\(d\mid N,\ h=N/d\) に対し \(P_d=P_d^{(X,N)}\) と置く。すると
+\begin{equation}
+ \operatorname{Tr}(\rho_1 P_d)=\frac1d\sum_{t=0}^{d-1}z_{Z_N^{ht}},
+ \qquad
+ \operatorname{Tr}(\rho_1 F_N^\dagger P_d F_N)
+       =\frac1d\sum_{t=0}^{d-1}z_{X_N^{ht}} .
+ \label{eq:weyl-tests}
+\end{equation}
+\end{proposition}
+\begin{proof}
+ここでは \(R_{10}=\rho/2\) であり、第一の恒等式が得られる。恒等でないワイル作用素のトレースは消える。非零シフトは対角成分をもたず、非自明な指標は和が零になる。したがって \(N^2\) 個の随伴 \(W(r,s)^\dagger\) は内積 \(\operatorname{Tr}(A^\dagger B)/N\) に対する正規直交基底であり、反転が従う。\(m\) における時計平均は重み \(1/d\) で \(e^{2\pi i tm/d}\) を和し、ちょうど \(d\mid m\) の指示関数を与える。フーリエ共役は時計を逆シフトへ置き換え、\(t\) の符号反転は部分群を置換する。期待値をとると両方の公式が従う。
+\end{proof}
+
+式~\eqref{eq:weyl-inversion} は一軸のトモグラフィーであり、三軸のあいだの相関のトモグラフィーではない。繰り返し準備に対する別々のスピン測定を用いる。式~\eqref{eq:weyl-tests} では両方の平均は実であるから、\(X\) だけで足りる。それらの被加数は対比であり、はい確率ではない。\(t\) を一様に無作為化すると、第一の族に対する \(X=+1\) の確率は \((1+\operatorname{Tr}(\rho_1 P_d))/2\) となる。代わりに射影 \(P\) を単一の二値検査として実現するには、制御反射 \(W=2P-I\) をさらに実装できる。すると式~\eqref{eq:effect-pullback} により、\(X=+1\) の確率は \(\operatorname{Tr}(\rho_1 P)\) である。この反射はワイル元である必要はない。読み出しは、保持される測定後格子を指定しない。
+
+\paragraph{符号付き時間と細分。}
+点 \(m\) における \(W=Z_N\) に対し \(z_W=e^{i\beta_m}\) であるから、符号付き成分はちょうど \(\Omega_m=\cos\beta_m\) であり、\(\Pr(X=+1)=(1+\Omega_m)/2\) である。倍化分枝上の半回転は干渉縞の符号を反転し、確率を交換する。同一角包含 \(6\to18\) のもとでは、六つの時計干渉縞はすべて変わらない。それでも \(d=3\) に対する式~\eqref{eq:weyl-tests} の第一平均は、定理~\ref{thm:transport} のとおり、\(\{0,3\}\) の指示関数から六つの古い点すべてで一へ変わる。符号付き確率も、状態依存の設定選択も要求されない。
+
+\paragraph{CRT のもとでの局所設定。}
+\(N=ab\)、\(a,b>1\) が互いに素であるとき、\(u=b^{-1}\bmod a\) および \(v=a^{-1}\bmod b\) を選ぶ。剰余基底では
+\begin{equation}
+ W_N(r,s)\ \cong\ W_a(ur,s)\otimes W_b(vr,s).
+ \label{eq:weyl-crt}
+\end{equation}
+実際、\(m=bu\,m_a+av\,m_b\bmod N\) は負指標を分解し、シフトは両方の剰余に \(s\) を加える。反復すると素数冪設定が得られる。積状態では複素干渉縞は因子化し、相関状態ではそれは結合モーメントである。式~\eqref{eq:weyl-tests} における検査 \(d\mid a\) は、\(N/d\) が \(b\) の倍数であるから、\(a\) 因子上でのみ作用する。これが数論的分解の操作的役割であり、仮定されたスペクトル距離には依存しない。
+
+\subsection{単一巡回レジスタに対する厳密な CHSH 上界}
+\label{sec:arithmetic-chsh}
+
+命題~\ref{prop:arithmetic-pair} のとおり、\(A=A_d,\ A'=B_e,\ B=A_f,\ B'=B_g\) を選ぶ。四つの文脈は、各側から一つのラベルをとる対である。それらはちょうど \(dg\mid N\) かつ \(fe\mid N\) のときに存在する。
+\begin{equation}
+ H=A(B+B')+A'(B-B'),\qquad
+ S=\operatorname{Tr}(\rho H)
+ =E_{00}+E_{01}+E_{10}-E_{11}.
+ \label{eq:arith-chsh}
+\end{equation}
+と書く。ここで \(E_{ij}\) は、観測された二つの符号の積の期待値である。任意の大域割り当て上で、\(B+B'\) と \(B-B'\) のうちちょうど一方が零であり、他方は \(\pm2\) である。したがってすべての同時模型において \(|S|\le2\) である~\cite{chsh}。両側は空間的に分離している必要はない。
+
+\begin{theorem}[単一レジスタの分類と最適値]
+\label{thm:arithmetic-chsh}
+上の四つの固定された両立可能な交差対に対し、\(t=t_N(d,e)\)、\(u=t_N(f,g)\) と置く。すると
+\begin{equation}
+ \max_\rho |S|=\|H\|_{\rm op}=2\sqrt{1+s(t)s(u)} .
+ \label{eq:arith-fixed}
+\end{equation}
+整除シナリオが文脈的状態を許すための必要十分条件は、\(N\) が少なくとも二つの相異なる素因数をもつことである。その場合、小さい方から二つの素因数を \(p<q\) とし、\(N\) におけるそれらの全冪を \(p^a,q^b\) とする。各側で二つのラベルを選び交差対が可換であるすべての選択、およびすべての状態にわたって、鋭い上界は
+\begin{equation}
+ M_N=2\sqrt{1+s(p)s(q)},\qquad
+ (d,e,f,g)=(p^a,p,q^b,q)\quad\text{がそれを達成する}.
+ \label{eq:arith-optimum}
+\end{equation}
+したがって、素数冪検査だけが利用できる場合にも同じ最適値が成り立つ。
+\end{theorem}
+\begin{proof}
+\(K=[A,A']/(2i)\)、\(L=[B,B']/(2i)\) と置く。これらは可換なエルミート作用素である。二乗すると標準恒等式~\cite{kiukas}
+\[
+ H^2=4I-[A,A'][B,B']=4(I+KL).
+\]
+が得られる。\(K,L\) 上のノルム上界は式~\eqref{eq:arith-fixed} の上界を与え、いずれかが消えるときは等号が直ちに従う。逆向きの不等式については、単にノルムを掛けることはできない。二つの対は交わらないテンソル因子上で作用する必要がない。
+
+\(t,u>1\) とする。命題~\ref{prop:arithmetic-pair} の剰余類平面により、\(K^2/s(t)^2\) は活性平面の和への直交射影である。\(|0\rangle\) 上でのその作用は、零の剰余類の選択部分における点ベクトルの平均である。\(L^2/s(u)^2\) についても同じことが成り立つ。両方とも正の係数で零を含むため、これら二つの平均は正の内積をもつ。したがって二つの可換射影は非零の共通値域をもつ。その上で \(KL\) は大きさ \(s(t)s(u)\) の固有値をもち、\(A\) による共役は \(K\) を反転し \(L\) を保つので、正の符号が現れる。これは等号を証明する。
+
+任意の素数 \(\ell\) に対し、\(v_\ell(N)=m\) とし、\(d,e,f,g\) におけるその指数をそれぞれ \(i,j,k,l\) とする。交差両立性は \(i+l,k+j\le m\) を与える。したがって \(i+j\) と \(k+l\) はともに \(m\) を超えることはできず、\(\gcd(t,u)=1\) である。また \(t,u\mid N\) である。両方が一を超えるとき、それらの最小素因数は相異なり、\(s(x)\) は \(x\ge2\) で減少する。したがってそれらの非可換性の積は高々 \(s(p)s(q)\) である。表示した設定は \(t=p\) および \(u=q\) をもち、両方の交差条件を満たす。いずれかの側で単一基底からとった対は \(H^2=4I\) を与える。ラベルの入れ替えや符号の反転はノルムの議論を変えない。破れと定理~\ref{thm:prime-chain} が分類を完成させる。
+\end{proof}
+
+\paragraph{達成状態の準備。}
+以下の構成は、\(N\) 次元行列の対角化を避ける。正規直交点
+\[
+ |i,j\rangle_{\rm sub}=|iN/p+jN/q\bmod N\rangle,\qquad
+ 0\le i<p,\quad 0\le j<q .
+\]
+を用いる。各添字において、点零を論理零とし、その非零点上の一様単位ベクトルを論理一とする。位置検査はそれぞれの添字で零を選び、シフト平均は添字全体上の一様ベクトルへ射影する。したがって二つの論理量子ビット上で、それぞれの対は \(Z,c_pZ+s(p)X\) および \(Z,c_qZ+s(q)X\) であり、\(c_j=2/j-1\) である。これらのパウリ行列は符号化された自由度上で作用し、追加の読み出しスピン上では作用しない。不変平面の基底 \(\Phi_-=(|00\rangle-|11\rangle)/\sqrt2\)、\(\Psi_+=(|01\rangle+|10\rangle)/\sqrt2\) において、
+\[
+ H=\begin{pmatrix}x&y\\y&-x\end{pmatrix},\quad
+ x=1+c_p+c_q-c_pc_q+s(p)s(q),\quad
+ y=s(p)(1-c_q)+s(q)(1-c_p).
+\]
+\(x^2+y^2=M_N^2\) かつ \(y>0\) であるから、\((M_N+x)\Phi_-+y\Psi_+\) を規格化するとスコア \(+M_N\) の状態が得られる。\(N=6\) ではその相関は
+\[
+ (E_{ij})=\frac1{\sqrt3}
+ \begin{pmatrix}1&1\\\sqrt2&-\sqrt2\end{pmatrix},
+ \qquad S=2(1+\sqrt2)/\sqrt3\simeq2.787694 .
+\]
+である。
+
+\paragraph{四つの測定設定。}
+繰り返し準備において、各ラベルが現れるところでは同じ二つの二値検査を用いる。選んだ交差対 \(U,V\) に対し、\(a,b\in\{-1,1\}\) の確率は \(\operatorname{Tr}[\rho(I+aU)(I+bV)]/4\) である。最適値では CRT レジスタを別々に測定できる。各因子について、計算基底で、または局所量子フーリエ変換の後で剰余を読み、指定された整除検査を適用する。事後選択は不要である。代わりに、第\ref{sec:weyl-readout}節の制御 \(UV\) は積期待値を読むが、積の読み出しだけでは同時測定可能性も、文脈をまたぐラベルの同一性も確立しない。上界は理想的な同時測定を前提とする。これは装置独立なベル実験ではない。
+
+\paragraph{奇数次元におけるウィグナー負性の証人。}
+合成数 \(N\) を含む奇数 \(N\) に対し、\(2^{-1}\) を \(N\) を法としてとった巡回離散ウィグナー関数~\cite{gross}
+\[
+ W_\rho(x,k)=\frac1N\sum_{y\in C_N} e^{-2\pi i ky/N}
+ \langle x+y/2|\rho|x-y/2\rangle .
+\]
+を用いる。エルミート性によりこれは実であり、和は一である。負質量を \(\mathcal N(W)=(\sum_{x,k}|W(x,k)|-1)/2\) と書く。
+
+\begin{proposition}[四つの相関が負質量を下から抑える]
+\label{prop:arith-wigner}
+式~\eqref{eq:arith-chsh} の交差条件のもとで、奇数 \(N\) に対し、
+\begin{equation}
+ |S|\le 2\sum_{x,k}|W_\rho(x,k)|,\qquad
+ \mathcal N(W_\rho)\ge\max\{0,(|S|-2)/4\}.
+ \label{eq:arith-wigner}
+\end{equation}
+\end{proposition}
+\begin{proof}
+位置周辺と周波数周辺はフーリエ和によって従う。\(de\mid N\) の混合対に対し、\(e\mid k\) について和をとると \(y\) は \(N/e\) の倍数に制限され、係数 \(1/e\) が得られる。すると \(C_N\) において \(d\mid y/2\) であるから、\(d\mid x\) はいずれの端点も検査する。したがって
+\[
+ \sum_{d\mid x,\ e\mid k} W_\rho(x,k)=\operatorname{Tr}(\rho P_d Q_e).
+\]
+同じ基底の対は対応する周辺だけを用いる。したがってすべての交差相関は、位相空間上の通常の整除符号の積の符号付き平均である。点ごとの CHSH スコアの大きさは二であるから、三角不等式が主張を証明する。
+\end{proof}
+
+\(N=15\) では、設定 \((3,3,5,5)\) は \(M_{15}\simeq2.648960\) を与え、達成状態に対して少なくとも \(0.1622\) の負質量を保証する。一般の符号付き重みの議論は、キューディットのベル検査にも現れる~\cite{meyer}。ここで関係する段階は、合成巡回レジスタに対する混合周辺恒等式である。これは負性の十分条件となる証人であり、逆の主張でも、計算速度向上の主張でもない。
 
 \section{数学的問題と境界条件}
 \label{sec:problems}
@@ -327,6 +587,16 @@ DST の離散双対円は、素数分解を通じて自然な積分解をもつ�
 \end{proof}
 
 \(6\to18\) かつ \(d=3\) では、古い格子上では \(0,3\) だけが通るが、すべての古い角が細検査を通る。この障害は、提案された階層内の \(210\to630\) でも生じる。\(N\) のすべての固定約数が同時に残るのはちょうど \(\gcd(N,r)=1\) のときであり、既存の素数冪の増大はこの要求を破る。
+
+\begin{proposition}[文脈性証人の輸送]
+\label{prop:arith-transport}
+同一角等長写像 \(J\) のもとで、設定 \((d,e,f,g)\) を \((rd,e,rf,g)\) へ、状態を \(J\rho J^\dagger\) へ置き換える。四つの同時結果法則と、固定設定での最適値はすべて保たれる。
+\end{proposition}
+\begin{proof}
+定理~\ref{thm:transport} は \(P_{rd}^{rN}J=JP_d^N\) を与える。フーリエ検査 \(Q_e^N\) に対し、\(jrN/e\) による細シフトは \(jN/e\) による古いシフトと絡み合い、平均すると \(Q_e^{rN}J=JQ_e^N\) が得られる。恒等式は補と積へ延びるので、各同時法則は変わらない。交差整除は保たれ、\(t_{rN}(rd,e)=t_N(d,e)\) も保たれるので、式~\eqref{eq:arith-fixed} によりノルムの主張が従う。
+\end{proof}
+
+\(6\to18\) では、\((2,2,3,3)\) を固定したままにすると、\(3\cdot3\mid18\) であるから第二の対は可換になる。状態を再最適化しても高々二である。埋め込まれた最大化状態上では \(P_3\) は恒等作用素として作用し、第一の論理量子ビットは零の \(Z\) 平均と \(X\) 平均をもつ。残るのは \(E_{01}-E_{11}\) だけであり、\(M_6/2\) を与える。輸送された設定 \((6,2,9,3)\) は \(M_6\) を保持する。\(2\) は \(3\) と互いに素であるから、埋め込まれた状態上の \((2,2,9,3)\) も同様である。
 
 \paragraph{どの射影束が埋め込まれるか。}
 角写像は部分空間を \(\operatorname{ran}J\) へ埋め込み、交わりと張る空間を保つ。その頂上は \(JJ^\dagger=P_r^{rN}\) であるから、\(J(I-P)J^\dagger=JJ^\dagger-JPJ^\dagger\) は相対直交補であり、\(r>1\) のとき周囲の直交補ではない。単位的埋め込みのため、細ラベルを \(j=bN+m\)、\(0\le b<r\) と並べ、
@@ -575,6 +845,10 @@ CRT により、両立する剰余はすべての奇素数で \(p\)-進整数を
 
 問題2について、\path{Quantum/ExtendedLogic.lean} は固定観測量のトレース・アフィン性、矩形クラウスのトレース双対性、式~\eqref{eq:filter-trace}、および固有混合に対する等式判定を伴う式~\eqref{eq:bias-gap} を証明する。純粋入力に対する式~\eqref{eq:remote-marginal} の二スピノルの場合は、\path{Quantum/CollapseGravity.lean} の \path{cptp_channel_exact_no_signalling} によって覆われる。一般の表現と操縦の議論は本稿の証明であり、Lean 形式化ではない。
 
+\path{Quantum/ArithmeticContextuality.lean} では、\path{deterministic_score} と \path{signed_score_bound} が符号恒等式とその重み付き上界を与える。定理 \path{reflection_square} と \path{chsh_square} は環恒等式を、\path{disjoint_excess} は素指数の段階を、\path{refine_compatible} は尺度変換された交差条件を証明する。剰余類解析、確率法則の貼り合わせ、スペクトル最適化、およびウィグナー周辺はここで証明され、Lean では形式化されない。
+
+\path{Quantum/WeylChannel.lean} では、\path{weyl_isometry} と \path{complete} が有限ワイル等長写像と二腕クラウス完全性を確立する。定理 \path{output_entry} と \path{fringe} はスピン成分を計算する。二等長写像表現において、\path{calibration_deficit} は式~\eqref{eq:arm-deficit} を証明し、\path{unique_output} は不足零における任意の結合行列上の等式を証明する。操作公理から二等長写像への還元、トレース距離上界、およびトモグラフィーの議論は、ここでの証明である。
+
 問題3について、\path{Discrete/Refinement.lean} は二つの分母判定、式~\eqref{eq:angle-strong-limit} における古いラベル上の安定化、細分のもとでの有限指標の両立、および半回転のラベル恒等式と指標恒等式を証明する。位相的双対性、ヒルベルト空間の完備化、強収束、およびスペクトルの主張はここで証明され、Lean では証明されない。
 
 問題4について、\path{Discrete/Truncation.lean} は式~\eqref{eq:two-errors} の基礎となる各点重み分割、式~\eqref{eq:two-cutoffs} の二段階約数、巡回距離と整数大きさに対する有限重み付き上界、および二つの角間隔の一致を証明する。法則にわたる最適化と漸近的主張は本稿で証明され、Lean では証明されない。
@@ -593,9 +867,13 @@ CRT により、両立する剰余はすべての奇素数で \(p\)-進整数を
 \subsection{Python による数値検証}
 \label{sec:python}
 
-モジュール \path{calc/quantum_lattice.py} は厳密算術を用いて細分を計算する。\path{verify/test_quantum_lattice.py} の検査は、小さな格子上の有理回転を列挙し、符号付き余弦を比較し、\(6\to18\) 上の二つの射影写像を検査する。二つの射影族から文脈性不等式を構成することは今後の課題として残る。
+モジュール \path{calc/quantum_lattice.py} は厳密算術を用いて細分を計算する。\path{verify/test_quantum_lattice.py} の検査は、小さな格子上の有理回転を列挙し、符号付き余弦を比較し、\(6\to18\) 上の二つの射影写像を検査する。
+
+\path{calc/arithmetic_contextuality.py} の関数 \path{optimal_witness} は、四つの約数と規格化された点振幅を返す。\(5\le N\le60,\ 4\nmid N\) に対し、\path{verify/test_arithmetic_contextuality.py} はマスクと平行移動平均を直接のフーリエ共役と比較し、行列乗算によって可換な交差対を選び、スペクトルノルムを式~\eqref{eq:arith-fixed} と照合する。\(N=9,25,27\) で大域法則を再構成し、達成状態上の四つの同時分布とその共有周辺を検証し、\(6\to18\) を含む証人輸送を検査する。別の検査は、ウィグナー周辺に対して複素混合状態を用い、負性上界に対して \(N=15,21,45\) の明示的状態を用いる。これらは有限行列検査であり、実験観測ではない。
 
 \path{calc/quantum_effects.py} の有限行列ルーチンは、混合、スピン座標、効果の引き戻し、および遠隔周辺を実装する。\path{verify/test_quantum_effects.py} の検査は、コヒーレント入力と非コヒーレント入力を比較し、符号付き時間障壁を越え、入力次元と出力次元が等しくないチャンネルを検査し、一重項から両アンサンブルを直接計算する。式~\eqref{eq:signed-gap} との比較は、等しい重み、\(\Omega\) の両符号、およびスカラー境界を含む。
+
+\path{verify/test_weyl_channel.py} の検査は、\path{calc/weyl_channel.py} の矩形クラウス行列を、直接の部分トレースおよび効果の引き戻しと比較する。捨てる等長写像と可視度を変化させ、二つの時計の向きを区別し、\(N=5,6,9\) で一軸状態を再構成する。\(N=5,6,9,15,18\) に対し、両方の部分群平均を直接マスク、フーリエ共役、および制御反射と比較する。別の検査は、CRT 逆因子と、\(6\to18\) における符号付き時計を覆う。
 
 問題3について、\path{verify/test_quantum_lattice.py} は両分枝上の \(B=5\to6,5\to7,8\to9\) に対し、すべての古い基底ベクトル上で有限段階の式~\eqref{eq:fourier-limit} を検査する。FFT を直接の指標評価と比較し、共役マスクを平行移動平均と比較し、倍化半回転を偶奇指標と比較する。厳密な整数検査は、細格子を割り当てずに安定化を検査する。
 
@@ -604,12 +882,50 @@ CRT により、両立する剰余はすべての奇素数で \(p\)-進整数を
 \section{結論}
 \label{sec:conclusion}
 
+単一巡回レジスタ上で、フーリエ関係にある二つの基底における整除検査は、非可換性と文脈性を分離する。素数冪は非可換な検査を許すが、すべての状態に対して同時模型を許す。二つの相異なる素因数は破れに十分であり、小さい方から二つがその最適値を決定する。位置約数を尺度変換すると、ラベルを固定したままにすると破れが壊れる場合でも、四つの分布は輸送される。奇数次元では、同じデータがウィグナー負性を下から抑える。
+
 ヌル点除外は、入れ子になった有限角格子と両立する。選択 \(N=2D_B^{\mathrm{odd}}>4\) は、正時間点と負時間点の厳密な交換も支える。しかし既存の素数冪を細分すると、包含の二つの意味が分離する。角を保つことは像射影の約数を尺度変換し、剰余ブロックで射影を繰り返すことはその約数と周囲の直交補を保つ。
 
-固定された幾何において、アンサンブル分解への非依存は、各二値検査に対する一意の効果と同値である。スピノル干渉はこの判定と両立する。成分ごとの不等な再重み付けは、すべての非スカラー効果に対してこの判定を破る。符号付きの例では、極性反転は二つの応答を交換するが、それらの準備ギャップは変えない。特定の幾何から測定チャンネルを導くことは未解決のままである。
+固定された幾何において、アンサンブル分解への非依存は、各二値検査に対する一意の効果と同値である。スピノル干渉はこの判定と両立する。成分ごとの不等な再重み付けは、すべての非スカラー効果に対してこの判定を破る。符号付きの例では、極性反転は二つの応答を交換するが、それらの準備ギャップは変えない。
+
+有限ワイル幾何に対し、スピン占有検査と位相整合校正は、相関のある入力に対しても一意の CPTP 読み出しを選択する。新たに準備したスピンは、符号付き時間、二つの整除族、およびすべてのワイル設定にわたって選んだ軸の密度行列を読み出す。幾何だけではこの校正を課さない。それを力学的に導くこと、またはスペクトル距離と平均幅を質量や散乱観測量へ結びつけることは、未解決のままである。
 
 ヌル点なし極限はすべての奇数素数冪と、高々一つの二の因子を保持する。フーリエ輸送は剰余検査を部分群平均として保つ一方、固定された奇数角検査は恒等作用素へ強収束する。余分な二の因子は、非可換な射影対と、時間極性を交換する半回転の双方を支える。いずれの分枝も、符号付き時間因子の大きさに対する一様な正の下界をもたない。
 
 固定された整数標的に対し、検査切断を超えて細分すると、零として観測された整数を可視の偽陽性へ変えうる一方、全誤差は減少しない。一致した段階では、残る誤差はすべて、零として観測される非零整数である。平方根の逆数の法則は、モーメント予算のもとでの最悪のそのような誤差を移動時間上限へ関係づけ、測定された誤差を測定された遅延へ関係づけるものではない。
+
+\begin{thebibliography}{9}
+\bibitem{vourdas}
+A.~Vourdas, The complete Heyting algebra of subsystems and contextuality,
+\emph{J. Math. Phys.} \textbf{54}, 082105 (2013),
+\href{https://arxiv.org/abs/1310.3604}{arXiv:1310.3604}.
+\bibitem{xu}
+Z.-P.~Xu and A.~Cabello, Necessary and sufficient condition for
+contextuality from incompatibility, \emph{Phys. Rev. A} \textbf{99},
+020101(R) (2019), \href{https://arxiv.org/abs/1805.02032}{arXiv:1805.02032}.
+\bibitem{chsh}
+J.~F.~Clauser, M.~A.~Horne, A.~Shimony and R.~A.~Holt,
+Proposed experiment to test local hidden-variable theories,
+\emph{Phys. Rev. Lett.} \textbf{23}, 880--884 (1969).
+\bibitem{kiukas}
+J.~Kiukas and R.~F.~Werner, Maximal violation of Bell inequalities by
+position measurements, \emph{J. Math. Phys.} \textbf{51}, 072105 (2010),
+\href{https://arxiv.org/abs/0912.3740}{arXiv:0912.3740}.
+\bibitem{gleason}
+A.~M.~Gleason, Measures on the closed subspaces of a Hilbert space,
+\emph{J. Math. Mech.} \textbf{6}, 885--893 (1957).
+\bibitem{ks}
+S.~Kochen and E.~P.~Specker, The problem of hidden variables in quantum
+mechanics, \emph{J. Math. Mech.} \textbf{17}, 59--87 (1967).
+\bibitem{gross}
+D.~Gross, Hudson's theorem for finite-dimensional quantum systems,
+\emph{J. Math. Phys.} \textbf{47}, 122107 (2006),
+\href{https://arxiv.org/abs/quant-ph/0602001}{arXiv:quant-ph/0602001}.
+\bibitem{meyer}
+U.~I.~Meyer, I.~\v{S}upi\'c, D.~Markham and F.~Grosshans,
+Qudit Clauser-Horne-Shimony-Holt inequality and nonlocality from
+Wigner negativity, \emph{Quantum} \textbf{10}, 2139 (2026),
+\href{https://arxiv.org/abs/2405.14367}{arXiv:2405.14367}.
+\end{thebibliography}
 
 \end{document}
