@@ -362,7 +362,7 @@ ATGの素数階層による離散ワープ構造を、単なる数理的着想�
   \caption{最適モード $(M_1, M_2) = (3, 5)$ における双方向ベズー分解（$n = 3a + 5b$）}
   \label{tab:bezout_3_5}
   \renewcommand{\arraystretch}{1.25}
-  \begin{tabular}{@{}c c c l@{}}
+  \begin{tabularx}{\textwidth}{@{}c c c Y@{}}
     \toprule
     剰余類 $n \bmod 3$ & 調整回数 $b$（$p=5$） & 主跳躍回数 $a$（$p=3$） & 航行プロトコル \\
     \midrule
@@ -370,7 +370,7 @@ ATGの素数階層による離散ワープ構造を、単なる数理的着想�
     $n \equiv 1 \pmod 3$ & $-1$ & $(n + 5) / 3$ & $N=6$ で前進後、$N=10$ で1回だけ微調整後退 \\
     $n \equiv 2 \pmod 3$ & $+1$ & $(n - 5) / 3$ & $N=6$ で前進後、$N=10$ で1回だけ微調整前進 \\
     \bottomrule
-  \end{tabular}
+  \end{tabularx}
 \end{table}
 
 \subsection{粗調整・微調整ハイブリッドCRT算法と漸近実効光速}
