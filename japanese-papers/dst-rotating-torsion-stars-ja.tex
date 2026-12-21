@@ -1,0 +1,624 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\theoremstyle{definition}
+\newtheorem{proposition}{命題}[section]
+\newtheorem{remark}[proposition]{注意}
+\renewcommand{\proofname}{証明}
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\tablename}{表}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{参考文献}
+
+\title{二重時空理論における回転多層ねじれ星：\\
+ベルソル結合、高スピン非摂動影、\\
+エルゴ領域、および観測的特徴}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+二重時空理論（DST）では、強場コンパクト天体は曲がった背景時空多様体も事象の地平線も曲率特異点も置かずに模型化され、十六次元双四元数代数 \(\mathrm{Cl}(3,1)\) と有界な符号付き時間因子 \(\Omega = \cos\beta \in [-1, 1]\) に支配される静的・球対称な「多層ねじれ星」として現れる。本稿では、静的な DST コンパクト天体を定常・軸対称な回転配位――\textit{回転多層ねじれ星}――へ拡張し、一般相対性理論（GR）のカー・ブラックホールに対する DST 側の対応物とする。構成は二つの数理的柱に立つ。(i)~平坦通常図上の軸対称扁球ポテンシャル \(U(\rho, z)\) は、カーの環特異点と閉時間的曲線を除去し、それらを有界で交互する正時間・負時間のトーラス層へ置き換え、\(\chi_{\mathrm{open}} \approx 0.2729\) を超えると正時間の極チャネルを開く。(ii)~強場結合指数 \(k\) でパラメータ化した重力磁気的な枠引きずりシフト場 \(\mathbf{v}_d(\mathbf{x})\) は、すべての \(k\) について厳密な 1PN レンゼ--ティリング歳差を再現する。赤道面（\(z = 0\)）に焦点を当て、包絡定理により臨界影衝撃パラメータ \(b_{\mathrm{crit}}^\pm(\chi)\) の一次スピン摂動を導き、厳密な赤道エルゴ領域条件 \(2\chi/x^2 > \Omega(x)^{2-k}\) を確立する。\(k = 2\) の正時間エルゴ領域は有界スピン窓 \(0.1621 < \chi < 1.8379\) に限って存在し、一方すべての指数 \(k \ge 3\) では任意のスピン \(\chi > 0\) で正時間赤道エルゴ領域は存在しないことを解析的に証明する。続いて、\(\mathrm{Cl}(3,1)\) の合成ベルソルと符号付き時間ディラック・ハミルトニアン \(H_\Omega = \Omega(\boldsymbol{\alpha}\cdot c\mathbf{P})\Omega + m c^2 \Omega\beta_D\) から許容結合指数を決定する。シフト演算子の直接エルミート \(\Omega\) サンドイッチ結合は \(k = 2\) を選び、共変符号付き時間放出結合（同等に、局所エネルギー最小ゲージ結合）は \(k = 3\) を選び、座標エネルギー最小ゲージ結合は \(k = 4\) を選び、裸の \(k = 0\) シフトを厳密に排除する。中程度・高・超極限スピン \(\chi \in \{0.5, 0.9, 1.0, 1.2\}\) にわたる非摂動計算は、三つの決定的な強場結果を明らかにする。(1)~\(k = 0\) 枝はすでに \(\chi_{\mathrm{collapse}} \approx 0.0529\) でサドルノード崩壊により外側順行円光子軌道を失い、イベント・ホライズン・テレスコープ（EHT）観測によって排除される。(2)~平均赤道影半径がスピンとともに単調に縮むカー・ブラックホールとは対照的に、DST ポテンシャルの扁平膨張はすべての許容枝（\(k \in \{2, 3, 4\}\)）の平均赤道影半径 \(\bar{b}\) を中程度および高スピンで強く押し上げ（\(\chi = 1.0\) でシュワルツシルト比 \(k = 2\) が \(+16.2\%\)、\(k = 3, 4\) が \(+18.4\%\)）、Sgr A* との観測的緊張を鋭くする。(3)~すべての許容枝は地平線も裸の特異点もなしに超極限領域（\(\chi > 1\)）へ滑らかに続き、\(k = 3\) および \(k = 4\) 枝は普遍的に正時間エルゴ領域をもたない。最後に、松浦ら（2025）が主導した蝶々星雲（NGC~6302）の JWST/MIRI と ALMA の合同観測――超高温中心星を囲む濃密な赤道ダストトーラスと、高速の双極電離鉄（[Fe\,\textsc{ii}]）および [Ni\,\textsc{ii}] ジェットを直接分解した――に動機づけられ、奇パリティ \(k = 3\) 枝が地平線もエルゴ領域もない\textit{磁気反転トーラス}を形成し、その逆回転せん断、間欠的再結合、および開いた極ノズルが衝撃的な双極鉄イオン放出の物理機構を与える様子を解析し、同時にコンパクトネス尺度の階層と反証可能な偏光試験を明示的に画定する。
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+\section{はじめに}
+
+一般相対性理論（GR）において、一意な定常・軸対称真空ブラックホール解はボイヤー--リンキスト座標におけるカー計量によって記述される。カー時空は弱場の枠引きずり試験と現行のイベント・ホライズン・テレスコープ（EHT）撮像を驚くほど精密に説明する一方、その内部構造は深刻な病理を示す。一方向の因果捕獲を強制する事象の地平線、曲率が発散する赤道環特異点、深内部の閉時間的曲線（CTC）、および超極限スピン（\(a > GM/c^2\)）に対する宇宙検閲問題である。
+
+二重時空理論（DST）は、重力へ根本的に異なる基礎から接近する。曲がった背景時空多様体 \(g_{\mu\nu}\) を置く代わりに、DST はすべての巨視的力学を、符号 \((-,+,+,+)\) をもつ十六次元双四元数クリフォード代数 \(\mathrm{Cl}(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}\) を用いて平坦通常図上に直接定式化する。各質量粒子は内部枠の対――非コンパクトな通常枠と、コンパクトで時間反転した双対枠（\(S^3 \cong \mathrm{SU}(2)\)）――を運び、それらは枠角 \(\beta(\mathbf{x})\) によって隔てられる。この角 \(\beta(\mathbf{x})\) から、DST は\textbf{符号付き時間因子}
+\begin{equation}
+  \Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1],
+\end{equation}
+を定義し、絶対値を取らずにその符号を保持する。平坦通常図上の質量 \(m\)、正準運動量 \(\mathbf{p}\) の試験粒子の質量殻ハミルトニアンは
+\begin{equation}
+  H(\mathbf{x}, \mathbf{p}) = \Omega(\mathbf{x})\sqrt{\Omega(\mathbf{x})^2 c^2 \mathbf{p}^2 + m^2 c^4},
+\end{equation}
+であり、有界な局所座標速度上限 \(|\dot{\mathbf{x}}| \le c\Omega(\mathbf{x})^2 \le c\) を強制し、有界な有効ポテンシャル \(\Phi_{\mathrm{eff}}(\mathbf{x}) = -\frac{c^2}{4}(1 - \cos^4\beta(\mathbf{x})) \in [-c^2/4, 0]\) を与える。双曲構成則 \(\sinh^2(\beta/\sqrt{2}) = U = \ell_G/r\)（\(\ell_G = GM/c^2\) は重力半径）および離散双対格子除外則（\(4 \nmid N\)、\(|\Omega| \ge \sin\delta_N > 0\) を保証する）と結合すると、DST における静的球対称崩壊は地平線も特異点もない\textbf{多層ねじれ星}を生む。その外部は一次ポストニュートン（1PN）次数まで GR と一致し（\(\gamma = \beta_{\mathrm{PPN}} = 1\)）、同時に静的影の臨界衝撃パラメータが \(+7.64\%\) 大きいこと（\(b_0 \approx 5.593\,\ell_G\)、シュワルツシルトの \(3\sqrt{3}\,\ell_G \approx 5.196\,\ell_G\) に対して）を予言する。
+
+本稿では、多層ねじれ星の定常回転一般化を構成し~\cite{dst-main}、その扁平ポテンシャルと障壁トポロジーを解析し、一次赤道影摂動と厳密なエルゴ領域構造を確立し、\(\mathrm{Cl}(3,1)\) ベルソルと符号付き時間ディラック部門から許容強場結合指数 \(k\) を決定し、中程度・高・超極限スピン（\(\chi \in \{0.5, 0.9, 1.0, 1.2\}\)）にわたる非摂動数値計算を行って DST をカー・パラダイムから分離する鋭い観測的特徴を同定し、さらに蝶々星雲（NGC~6302）の最近の JWST/MIRI と ALMA の合同観測~\cite{matsuura2025}を、\(k = 3\) 磁気反転トーラスが駆動する双極電離鉄（[Fe\,\textsc{ii}]）放出の具体的な天体物理事例研究として検討する（第~\ref{sec:ngc6302}節）。
+
+\section{回転ねじれ星の数理的構成}
+
+平坦通常図も \(\Omega = \cos\beta\) の有界性も放棄せずに恒星角運動量 \(\mathbf{J}\)（スピンパラメータ \(a = |\mathbf{J}|/(Mc)\)、無次元スピン \(\chi = a/\ell_G \ge 0\)）を取り込むため、二つの構造的拡張を組み合わせる。枠角ポテンシャルの軸対称扁球変形と、重力磁気的枠引きずり結合である。
+
+\subsection{扁球ポテンシャル、極チャネル、および環特異点の解消}
+
+静的球対称の場合、無次元重力ポテンシャルは \(U(r) = \ell_G/r\) である。\(+\hat{\mathbf{z}}\) 軸まわりに回転する定常・軸対称源（\(\mathbf{J} = J\hat{\mathbf{z}}\)）に対し、円柱座標 \((\rho, z)\) において平坦図の複素シフト（ニューマン--ジャニス・シフトに類似）を適用し、ラプラス方程式の軸対称扁球解を得る：
+\begin{equation}
+  U(\rho, z) = \operatorname{Re}\!\left(\frac{\ell_G}{\sqrt{\rho^2 + (z - ia)^2}}\right), \qquad \sinh^2\!\left(\frac{\beta(\rho, z)}{\sqrt{2}}\right) = U(\rho, z),
+  \label{eq:oblate_3d}
+\end{equation}
+ここで主平方根枝（\(\operatorname{Re} \ge 0\)）を選び、空間無限遠で \(U(\rho, z) \to \ell_G / \sqrt{\rho^2 + z^2}\) となるようにする。赤道環 \((\rho = a, z = 0)\) から離れたところでは、複素ポテンシャル \(\ell_G / \sqrt{\rho^2 + (z - ia)^2}\) は平坦三次元ラプラス方程式 \(\nabla^2 U = 0\) を恒等的に満たす。\(\rho = \sqrt{r_{\mathrm{BL}}^2 + a^2}\sin\theta\) および \(z = r_{\mathrm{BL}}\cos\theta\)（\(r_{\mathrm{BL}} \ge 0\)）により扁球座標 \((r_{\mathrm{BL}}, \theta)\) を導入すると、厳密な代数的恒等式 \(\rho^2 + (z - ia)^2 = (r_{\mathrm{BL}} - ia\cos\theta)^2\) が得られ、したがって~\eqref{eq:oblate_3d} は閉じた実形式
+\begin{equation}
+  U(\rho, z) = \frac{\ell_G\,r_{\mathrm{BL}}}{r_{\mathrm{BL}}^2 + a^2\cos^2\theta}.
+  \label{eq:oblate_real}
+\end{equation}
+をとる。
+
+無次元半径 \(x = r/\ell_G\) を用いて赤道面（\(z = 0\)、\(\rho = r\)）上で~\eqref{eq:oblate_3d}--\eqref{eq:oblate_real} を評価すると、平面は環半径 \(x = \chi\) で分かれる二つの領域に分離する：
+\begin{equation}
+  U(x, 0) = \begin{cases}
+    \dfrac{1}{\sqrt{x^2 - \chi^2}}, & x > \chi, \\[10pt]
+    0, & x \le \chi.
+  \end{cases}
+  \label{eq:oblate_eq}
+\end{equation}
+GR のカー時空では、赤道環 \((\rho = a, z = 0)\) は内部 CTC を伴う曲率特異点である。DST では、ポテンシャル \(U(x, 0)\) が \(x \to \chi^+\) で発散しても、符号付き時間因子 \(\Omega = \cos\beta\) は \([-1, 1]\) 内に厳密に有界であり、有効ポテンシャル \(\Phi_{\mathrm{eff}} = -\frac{c^2}{4}(1 - \cos^4\beta)\) はすべてのスピン \(\chi \ge 0\)（超極限スピン \(\chi > 1\) を含む）について \([-c^2/4, 0]\) 内に厳密に有界である。離散双対格子除外則（\(4 \nmid N\)）と合わせて、環特異点も事象の地平線も形成されない。代わりに、環は交互する正時間（引力、\(\Omega > 0\)）層と負時間（斥力、\(\Omega < 0\)）層の入れ子トーラス殻に包まれる。最外赤道時間反転障壁（\(\beta = \pi/2\)、閾値ポテンシャル \(U_{\mathrm{null}} = \sinh^2(\pi/(2\sqrt{2})) \approx 1.83227\) に対応）は厳密な無次元半径
+\begin{equation}
+  x_{\mathrm{null}}(\chi) = \sqrt{\chi^2 + x_{\mathrm{null}}(0)^2}, \qquad x_{\mathrm{null}}(0) = \frac{1}{U_{\mathrm{null}}} \approx 0.54577,
+  \label{eq:x_null_chi}
+\end{equation}
+に位置し、すべての \(\chi \ge 0\) について \(\chi\) を厳密に超え、外部領域 \(x > x_{\mathrm{null}}(\chi)\) の至るところで \(U(x, 0) \in (0, U_{\mathrm{null}})\)、\(\beta(x, 0) \in (0, \pi/2)\)、および \(\Omega(x, 0) \in (0, 1)\) を満たす。赤道円盤の内側（\(x < \chi\)）では \(\sqrt{x^2 - \chi^2}\) は純虚数であり、その実部は消え、枠角は平坦真空値 \(\beta = 0\)（\(\Omega = 1\)）へ戻る。
+
+極スピン軸に沿って（\(\rho = 0\)、\(\sin\theta = 0\)、\(r_{\mathrm{BL}} = |z|\)）、~\eqref{eq:oblate_3d} における \(\ell_G / (|z| - ia)\) の実部を取ると、厳密に有限なプロファイル
+\begin{equation}
+  U(0, z) = \operatorname{Re}\!\left(\frac{\ell_G}{|z| - ia}\right) = \frac{\ell_G\,|z|}{z^2 + a^2} \le \frac{\ell_G}{2a} = \frac{1}{2\chi},
+  \label{eq:oblate_polar}
+\end{equation}
+が得られ、その上限 \(1/(2\chi)\) は \(|z| = a\)（無次元 \(|z|/\ell_G = \chi\)）で達成される。原点 \(z = 0\) では \(U(0, 0) = 0\) であり、内部赤道円盤の消えるポテンシャル \(U(x < \chi, 0) = 0\) へ連続的に接続する。
+
+\begin{proposition}[極軸障壁の開口]
+無次元スピンが臨界開口閾値
+\begin{equation}
+  \chi > \chi_{\mathrm{open}} \equiv \frac{1}{2 U_{\mathrm{null}}} = \frac{x_{\mathrm{null}}(0)}{2} \approx 0.2729,
+  \label{eq:chi_open}
+\end{equation}
+を超えるときはいつでも、極軸ポテンシャルはすべての \(z \in \mathbb{R}\) について \(U(0, z) \le 1/(2\chi) < U_{\mathrm{null}}\) を満たし、したがって符号付き時間因子はスピン軸全体に沿って \(\Omega(0, z) > 0\) に従う。
+\end{proposition}
+
+\begin{proof}
+すべての \(\chi > 0\) および \(z \in \mathbb{R}\) について、不等式 \((|z| - a)^2 \ge 0\) は \(2a|z| \le z^2 + a^2\) を意味するので、~\eqref{eq:oblate_polar} は \(U(0, z) \le \ell_G/(2a) = 1/(2\chi)\) を与える。\(\chi > x_{\mathrm{null}}(0)/2 = (2U_{\mathrm{null}})^{-1}\) のとき、\(\rho = 0\) 上の至るところで \(U(0, z) < U_{\mathrm{null}}\) を得る。\(\beta(U) = \sqrt{2}\operatorname{arcsinh}(\sqrt{U})\) は \([0, \infty)\) 上で狭義単調増加であり \(\beta(U_{\mathrm{null}}) = \pi/2\) であるから、\(0 \le \beta(0, z) < \pi/2\) が従い、したがってすべての \(z \in \mathbb{R}\) について \(\Omega(0, z) = \cos\beta(0, z) > 0\) である。
+\end{proof}
+
+物理的に、命題~2.1 は最外時間反転面におけるトポロジー遷移を確立する。遅いスピン（\(\chi < 0.2729\)）ではヌル面 \(\Omega = 0\) はなお極軸を横切って閉じるが、\(\chi > 0.2729\) では時間反転障壁が極でつまみ開いて環 \(x = \chi\) を囲む真正のトーラス殻となり、極軸全体に沿って妨げのない正時間チャネルを残す。
+
+\subsection{重力磁気的枠引きずり結合}
+
+回転する質量流は、スカラー枠角 \(\beta(\mathbf{x})\) に加えて方位枠引きずりシフト速度場 \(\mathbf{v}_d(\mathbf{x})\) を誘起する。弱場領域（\(r \gg \ell_G, a\)）で GR の厳密な 1PN レンゼ--ティリング歳差を再現し、引きずりを \(\mathbf{J}\) の順行向きに向けるため、漸近速度場は
+\begin{equation}
+  \mathbf{v}_d(\mathbf{x}) \simeq +\frac{2G}{c^2 r^3}(\mathbf{J} \times \mathbf{r}) \qquad (r \gg \ell_G, a).
+  \label{eq:vd_1pn}
+\end{equation}
+として固定される。\(\mathbf{J} = J\hat{\mathbf{z}}\)（\(J > 0\)）の赤道面（\(\mathbf{r} = r\hat{\mathbf{e}}_r\)）では、外積 \(\mathbf{J} \times \mathbf{r} = Jr\,\hat{\mathbf{e}}_\phi\) は順行方位方向 \(+\hat{\mathbf{e}}_\phi\) を指す。シフト場結合により \(\mathbf{v}_d(\mathbf{x})\) を平坦図質量殻ハミルトニアンへ組み込むと
+\begin{equation}
+  H(\mathbf{x}, \mathbf{p}) = \Omega(\mathbf{x})\sqrt{\Omega(\mathbf{x})^2 c^2 \mathbf{p}^2 + m^2 c^4} + \mathbf{v}_d(\mathbf{x}) \cdot \mathbf{p}.
+  \label{eq:shift_H}
+\end{equation}
+が得られる。ハミルトンの速度方程式 \(\dot{\mathbf{x}} = \partial H / \partial \mathbf{p}\) は
+\begin{equation}
+  \dot{\mathbf{x}} = \frac{\Omega(\mathbf{x})^3 c^2 \mathbf{p}}{\sqrt{\Omega(\mathbf{x})^2 c^2 \mathbf{p}^2 + m^2 c^4}} + \mathbf{v}_d(\mathbf{x}).
+  \label{eq:shift_vel}
+\end{equation}
+を与える。角運動量零の粒子（\(\mathbf{p} = \mathbf{0}\)）では、式~\eqref{eq:shift_vel} は \(\dot{\mathbf{x}} = \mathbf{v}_d(\mathbf{x})\) を与え、粒子を順行方向 \(+\hat{\mathbf{e}}_\phi\) へ引きずる。正時間外部（\(\Omega > 0\)）の光子（\(m = 0\)）では、式~\eqref{eq:shift_vel} は座標光速に方向異方性を生む。順行光線はより速く伝播し（\(c\Omega^2 + |\mathbf{v}_d|\)）、逆行光線はより遅く伝播する（\(c\Omega^2 - |\mathbf{v}_d|\)）。
+
+決定的な強場分岐点は、\(\mathbf{v}_d(\mathbf{x})\) が符号付き時間因子 \(\Omega(\mathbf{x})\) へどのように結合するかから生じる。赤道方位枠引きずり角速度 \(\omega_d(r) = v_{d,\phi}(r)/r\) を
+\begin{equation}
+  \omega_d(r) = \Omega(r)^k\,\frac{2 c \ell_G a}{r^3},
+  \label{eq:omega_d}
+\end{equation}
+とパラメータ化すると、ここで \(k\) は\textbf{強場結合指数}であり、すべての指数 \(k\) について弱場展開 \(\Omega = 1 - U + O(U^2)\) が 1PN レンゼ--ティリング歳差を完全に不変に保つことが保証される。しかし強場では、\(k\) のパリティが負時間層内部の枠引きずりの符号を支配する。偶数 \(k\)（\(k = 2\) や \(k = 4\) など）では \(\omega_d(r)\) は \(\Omega = 0\) を横切って符号を保ち、奇数 \(k\)（具体的には \(k = 3\)）では枠引きずり方向は\textbf{負時間層（\(\Omega < 0\)）で反転し}、DST の負時間部門におけるド・ジッター測地線歳差および重力電気放出加速度の反転と整合する。
+
+\subsection{カー・ブラックホールとの構造比較}
+
+表~\ref{tab:kerr_vs_dst} は、GR のカー・ブラックホールと DST の回転多層ねじれ星との基本的な物理的対照をまとめる。
+
+\begin{table}[htbp]
+  \centering
+  \caption{カー・ブラックホール（GR）と回転多層ねじれ星（DST）の物理比較}
+  \label{tab:kerr_vs_dst}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{28mm} Y Y@{}}
+    \toprule
+    \textbf{物理的特徴} & \textbf{一般相対性理論（カー解）} & \textbf{DST（回転多層ねじれ星）} \\
+    \midrule
+    事象の地平線 & 外側および内側地平線 \(r_\pm = \ell_G \pm \sqrt{\ell_G^2 - a^2}\) & \textbf{不在。} 離散双対格子（\(4 \nmid N\)）が \(|\Omega| \ge \sin\delta_N > 0\) を維持し、有限時間帰還を許す \\
+    特異点と CTC & 赤道環特異点と内部閉時間的曲線 & \textbf{不在。} 有効ポテンシャルは有界（\(\Phi_{\mathrm{eff}} \in [-c^2/4, 0]\)）。トーラス状の正／負層が環を包み、\(\chi > 0.273\) では開いた正時間極チャネルをもつ \\
+    超極限スピン（\(\chi > 1\)） & 地平線が消え、裸の特異点が露出する（宇宙検閲問題） & \textbf{非特異。} 破綻なしに高速回転する扁平多層星を滑らかに形成する \\
+    エルゴ領域 & 静的極限面（\(g_{tt} = 0\)）の内部 & 枠引きずりが局所座標光速を超える領域：\(|\mathbf{v}_d(\mathbf{x})| > c\Omega(\mathbf{x})^2\)（\(k = 2\) では有界窓 \(0.162 < \chi < 1.838\)；\(k \ge 3\) ではすべてのスピンで不在） \\
+    エネルギー抽出 & エルゴ領域内部の負エネルギー軌道（\(E < 0\)）によるペンローズ過程 & エルゴ領域（\(k = 2\)）に加え、\(H < 0\) 状態を自然に供給する\textbf{負時間層（\(\Omega < 0\)）} \\
+    平均赤道影 & スピンとともに単調に縮む（\(\bar{b} = 5.196 \to 4.500\,\ell_G\)） & 扁平障壁膨張により、すべての許容枝 \(k \in \{2, 3, 4\}\) で中程度および高スピンにおいて強く\textbf{膨張}する（\(\chi = 1\) で \(5.593 \to 6.04\text{--}6.15\,\ell_G\)） \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{赤道光子軌道、一次影シフト、およびエルゴ領域}
+
+以下では、無次元座標 \(x = r/\ell_G\) および \(\chi = a/\ell_G\) を用い、外部正時間領域 \(x > x_{\mathrm{null}}(\chi)\)（そこで \(\Omega(x) \in (0, 1)\)）の赤道面（\(z = 0\)）上で、赤道光子軌道と静止観測者極限を解析する。
+
+\subsection{非回転基準（\texorpdfstring{$\chi = 0$}{chi = 0}）}
+
+赤道面上で方位角運動量 \(L = p_\phi = r p_{\hat{\phi}}\) をもつ質量零の光子（\(m = 0\)）に対し、シフト場ハミルトニアン~\eqref{eq:shift_H} は
+\begin{equation}
+  H = \Omega(r)^2 c \sqrt{p_r^2 + \frac{L^2}{r^2}} + \omega_d(r)\,L.
+  \label{eq:photon_H}
+\end{equation}
+へ還元される。非回転極限（\(\chi = 0\)、\(\omega_d = 0\)）では、円光子軌道（\(p_r = 0\)）は無次元衝撃パラメータ \(b(x) = c|L|/(E\ell_G) = x / \Omega(x)^2\) をもつ。双曲構成則 \(\sinh^2(\beta/\sqrt{2}) = 1/x\) のもとで \(b(x)\) を \(x\) について微分すると、静的光子球角 \(\beta_0 \in (0, \pi/2)\) に対する厳密な超越条件
+\begin{equation}
+  \tan\beta_0 \tanh\!\left(\frac{\beta_0}{\sqrt{2}}\right) = \frac{1}{\sqrt{2}}.
+  \label{eq:static_ph}
+\end{equation}
+が得られる。~\eqref{eq:static_ph} の左辺は \((0, \pi/2)\) 上で狭義単調増加であるから、式~\eqref{eq:static_ph} は一意な根 \(\beta_0 \approx 0.8992\,\mathrm{rad}\) を許容し、\(\Omega_0 = \cos\beta_0 \approx 0.6222\)（\(\Omega_0^2 \approx 0.3872\)）を与え、静的 DST 光子球半径と臨界衝撃パラメータを再現する：
+\begin{equation}
+  x_0 = \frac{r_{\mathrm{ph}}}{\ell_G} \approx 2.1655 \quad (1.083\,r_s), \qquad b_0 = \frac{x_0}{\Omega_0^2} \approx 5.5931\,\ell_G.
+\end{equation}
+
+\subsection{包絡定理による一次影摂動}
+
+非零回転（\(\chi > 0\)）では、~\eqref{eq:omega_d} を円軌道条件（\(p_r = 0\)、\(H = E > 0\)）へ代入すると、順行光子（\(L = +|L| > 0\)、上符号）および逆行光子（\(L = -|L| < 0\)、下符号）に対する無次元衝撃パラメータプロファイル \(b_\pm(x) \equiv c|L|/(E\ell_G)\) が得られる：
+\begin{equation}
+  b_\pm(x) = \frac{x}{\Omega(x)^2 \pm \dfrac{2\chi}{x^2}\,\Omega(x)^k}.
+  \label{eq:b_pm}
+\end{equation}
+順行分母は逆行分母より大きいので、分母が正である限り \(b_+(x) < b_-(x)\) である。
+
+\begin{proposition}[一次赤道影シフト]
+小さい無次元スピン \(\chi \ll 1\) に対し、回転多層ねじれ星の順行（\(+\)）および逆行（\(-\)）臨界衝撃パラメータは、\(\chi\) の一次まで
+\begin{equation}
+  b_{\mathrm{crit}}^\pm(\chi) = b_0 \mp \left(\frac{2\,\Omega_0^{k-4}}{x_0}\right)\chi + O(\chi^2),
+  \label{eq:shadow_shift}
+\end{equation}
+で与えられる。ここで \(k = 0\) では \(2/(x_0 \Omega_0^4) \approx 6.161\)、\(k = 2\) では \(2/(x_0 \Omega_0^2) \approx 2.385\)、\(k = 3\) では \(2/(x_0 \Omega_0) \approx 1.484\)、\(k = 4\) では \(2/x_0 \approx 0.924\) である。
+\end{proposition}
+
+\begin{proof}
+\(\partial_x b_\pm(\chi, x_\pm(\chi)) = 0\) を満たす外側円光子軌道半径を \(x_\pm(\chi) = x_0 + O(\chi)\) とする。扁球ポテンシャル \(U(x, 0) = (x^2 - \chi^2)^{-1/2}\) は \(\chi = 0\) で \(\chi\) に関する一次導関数が消えるので、\(\Omega(x)\) は扁平変形から \(O(\chi)\) 補正を受けない。したがって \(b_\pm(\chi, x)\) における唯一の \(O(\chi)\) 依存は枠引きずり項 \(\pm (2\chi / x^2)\Omega(x)^k\) を通じて入る。包絡定理により、\(\partial_x b_\pm(0, x_0) = 0\) であるから、光子球半径の \(O(\chi)\) シフト \(x_\pm(\chi) - x_0\) は極値 \(b_{\mathrm{crit}}^\pm(\chi) = b_\pm(\chi, x_\pm(\chi))\) へ \(O(\chi^2)\) でのみ寄与する。固定した \(x = x_0\) で~\eqref{eq:b_pm} を \(\chi\) について微分すると
+\begin{equation}
+  \left.\frac{d b_{\mathrm{crit}}^\pm}{d\chi}\right|_{\chi = 0} = \left.\frac{\partial}{\partial\chi}\left(\frac{x_0}{\Omega_0^2 \pm \dfrac{2\chi}{x_0^2}\,\Omega_0^k}\right)\right|_{\chi = 0} = \mp \frac{2\,\Omega_0^{k-4}}{x_0},
+\end{equation}
+が得られ、~\eqref{eq:shadow_shift} が確立される。
+\end{proof}
+
+\subsection{エルゴ領域条件と結合指数 \texorpdfstring{$k$}{k} による厳密分岐}
+
+外部正時間領域（\(\Omega(x) > 0\)）では、赤道枠引きずり速度 \(r\omega_d(r)\) が局所座標光速 \(c\Omega(r)^2\) を超えるときはいつでも――同等に、~\eqref{eq:b_pm} の逆行分母が負になるときはいつでも――観測者は静止（\(\dot{\mathbf{x}} = \mathbf{0}\)）を保てない。\(r\omega_d(r) > c\Omega(r)^2\) を \(c\Omega(r)^k > 0\) で割ると、厳密な赤道\textbf{エルゴ領域条件}
+\begin{equation}
+  \frac{2\chi}{x^2} > \Omega(x)^{2-k}.
+  \label{eq:ergo_cond}
+\end{equation}
+が得られる。厳密な扁平ポテンシャル~\eqref{eq:oblate_eq} のもとで、条件~\eqref{eq:ergo_cond} は結合指数 \(k\) にわたって鋭く解析的に解ける分岐を生む。
+
+\begin{proposition}[\(k = 2\) エルゴ領域の有界スピン窓]
+\(k = 2\) 枝では、赤道エルゴ領域条件~\eqref{eq:ergo_cond} は外部正時間領域（\(\Omega(x) > 0\)）全体で恒等的に \(x < \sqrt{2\chi}\) へ還元される。外側正時間赤道エルゴ領域（\(x_{\mathrm{null}}(\chi) < x < \sqrt{2\chi}\)）が存在するのは、無次元スピンが有界区間
+\begin{equation}
+  \chi_{\min} < \chi < \chi_{\max}, \qquad \chi_{\min,\max} = 1 \mp \sqrt{1 - x_{\mathrm{null}}(0)^2} \approx 0.1621,\; 1.8379.
+  \label{eq:k2_window}
+\end{equation}
+にあるとき、かつそのときに限る。
+\end{proposition}
+
+\begin{proof}
+~\eqref{eq:ergo_cond} で \(k = 2\) と置くと \(2\chi/x^2 > 1\)、すなわち \(x > 0\) に対して \(x < \sqrt{2\chi}\) が得られる。このエルゴ半径が赤道時間反転障壁 \(x_{\mathrm{null}}(\chi) = \sqrt{\chi^2 + x_{\mathrm{null}}(0)^2}\) の厳密に外側にあるのは、\(\chi^2 + x_{\mathrm{null}}(0)^2 < 2\chi\) のとき、かつそのときに限り、これは \((\chi - 1)^2 < 1 - x_{\mathrm{null}}(0)^2\) へ並べ替えられる。\(U_{\mathrm{null}} > 5/3 > 1\) は \(0 < x_{\mathrm{null}}(0) < 1\) を意味するので、判別式 \(1 - x_{\mathrm{null}}(0)^2\) は厳密に正であり、~\eqref{eq:k2_window} が得られる。
+\end{proof}
+
+注目すべきことに、命題~3.2 は \(k = 2\) であっても、高い超極限スピン \(\chi \ge 1.8379\) では正時間赤道エルゴ領域が再び消えることを明らかにする。そこでは時間反転障壁の線形扁平成長 \(x_{\mathrm{null}}(\chi) \sim \chi\) が、エルゴ半径の平方根成長 \(\sqrt{2\chi}\) を追い越す。
+
+\begin{proposition}[\(k \ge 3\) における正時間エルゴ領域の普遍的不在]
+厳密な赤道扁球ポテンシャル~\eqref{eq:oblate_eq} のもとで、すべての無次元スピン \(\chi > 0\)、すべての外側正時間半径 \(x > x_{\mathrm{null}}(\chi)\)、およびすべての結合指数 \(k \ge 3\) に対し、エルゴ領域指標は厳密な大域不等式
+\begin{equation}
+  \frac{2\chi}{x^2}\,\Omega(x)^{k-2} \le U(x, 0)\,\Omega(x) = \sinh^2\!\left(\frac{\beta}{\sqrt{2}}\right)\cos\beta < 1.
+  \label{eq:k3_bound}
+\end{equation}
+に従う。したがって、\(k \ge 3\) のどの枝でも、任意のスピン（亜極限、極限、または超極限）で正時間赤道エルゴ領域は決して形成されない。
+\end{proposition}
+
+\begin{proof}
+任意の \(\chi > 0\) および \(x > x_{\mathrm{null}}(\chi) > \chi\) に対し、\(U = (x^2 - \chi^2)^{-1/2} \in (0, U_{\mathrm{null}})\) および \(\beta = \beta(U) \in (0, \pi/2)\) と置くと、\(\Omega = \cos\beta \in (0, 1)\) である。\(x^2 = \chi^2 + U^{-2}\) であるから、恒等式 \((x^2 - 2\chi^2)^2 \ge 0\) は \(4\chi^2(x^2 - \chi^2) \le x^4\) を意味し、正の平方根を取ると相加・相乗平均評価 \(2\chi/x^2 \le (x^2 - \chi^2)^{-1/2} = U\) が得られる（等号は \(x = \sqrt{2}\,\chi\)、すなわち \(\chi = U^{-1}\)）。\(0 < \Omega < 1\) かつ \(k - 2 \ge 1\) であるから \(\Omega^{k-2} \le \Omega\) であり、したがって \((2\chi/x^2)\Omega^{k-2} \le U\Omega = \sinh^2(\beta/\sqrt{2})\cos\beta\) である。\([0, \pi/3]\) 上では \(\sinh^2(\beta/\sqrt{2})\) の単調性により \(\sinh^2(\beta/\sqrt{2})\cos\beta \le \sinh^2(\pi/(3\sqrt{2})) \approx 0.656 < 1\)；\([\pi/3, \pi/2]\) 上では \(\cos\beta \le \cos(\pi/3) = 1/2\) かつ \(\sinh^2(\beta/\sqrt{2}) \le U_{\mathrm{null}} < 2\) であり、\(\sinh^2(\beta/\sqrt{2})\cos\beta < 2 \cdot \frac{1}{2} = 1\) を与える。したがって \((2\chi/x^2)\Omega^{k-2} < 1\) が普遍的に成り立つ。
+\end{proof}
+
+\((0, \pi/2)\) 上で \(f(\beta) = \sinh^2(\beta/\sqrt{2})\cos\beta\) を微分すると、命題~3.3 の大域評価はその厳密な上限へ鋭くなる。一意な停留点 \(\beta_*\) は \(\tan\beta_*\tanh(\beta_*/\sqrt{2}) = \sqrt{2}\) を満たし、\(\beta_* \approx 1.1317\,\mathrm{rad}\)、\(U_* \approx 0.7893\)（\(\chi_* = U_*^{-1} \approx 1.2669\)）、および
+\begin{equation}
+  \sup_{\chi > 0,\; x > x_{\mathrm{null}}(\chi)} \frac{2\chi}{x^2}\,\Omega(x) = U_*\cos\beta_* \approx 0.3355 < 1 \qquad (k = 3),
+  \label{eq:k3_sup}
+\end{equation}
+を与え、一方 \(k = 4\) では対応する大域上限は \(\sup_{\beta \in [0,\pi/2]} \sinh^2(\beta/\sqrt{2})\cos^2\beta \approx 0.1788 < 1\) である。表~\ref{tab:k_branching} は、\(k \in \{0, 2, 3, 4\}\) にわたる結果の領域をカーと比較してまとめる。
+
+\begin{table}[htbp]
+  \centering
+  \caption{結合指数 \(k = 0, 2, 3, 4\) に対する一次赤道影シフトとエルゴ領域構造のカーとの比較}
+  \label{tab:k_branching}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{22mm} c c Y Y@{}}
+    \toprule
+    \textbf{模型} & \textbf{影シフト \(b_{\mathrm{crit}}^\pm(\chi)\)} & \textbf{エルゴ領域条件} & \textbf{正時間エルゴ領域} & \textbf{強場／負時間の振る舞い} \\
+    \midrule
+    GR（カー） & \(5.196 \mp 2.00\,\chi\) & \(r_{\mathrm{BL}} < 2\ell_G\) & \(0 < \chi \le 1\) のすべてで \(r_+\) の外側に存在 & \(r_+\) と \(r_{\mathrm{ergo}}\) の間の負エネルギー軌道 \\
+    DST（\(k = 0\)） & \(5.593 \mp \mathbf{6.16}\,\chi\) & \(\dfrac{2\chi}{x^2} > \Omega(x)^2\) & すべての \(\chi > 0\) で存在 & 影の非対称性はカーの \(\sim 3.1\) 倍；順行光子球は \(\chi \approx 0.053\) で崩壊 \\
+    DST（\(k = 2\)） & \(5.593 \mp \mathbf{2.39}\,\chi\) & \(x < \sqrt{2\chi}\) & 厳密な解析半径；\(0.162 < \chi < 1.838\) のときかつそのときに限り存在 & カーに最も近いシフト；直接エルミート \(\Omega\) サンドイッチ・シフト結合が選択 \\
+    DST（\(k = 3\)） & \(5.593 \mp \mathbf{1.48}\,\chi\) & \(\dfrac{2\chi}{x^2}\Omega(x) > 1\) & \textbf{すべての \(\chi > 0\) で不在}（大域上限 \(0.336 < 1\)） & \(\Omega^3\) 放出則と一致；\(\Omega < 0\) 層で\textbf{枠引きずりが反転} \\
+    DST（\(k = 4\)） & \(5.593 \mp \mathbf{0.92}\,\chi\) & \(\dfrac{2\chi}{x^2}\Omega(x)^2 > 1\) & \textbf{すべての \(\chi > 0\) で不在}（大域上限 \(0.179 < 1\)） & 座標エネルギー・ゲージ結合が選択；\(\Omega < 0\) で引きずり符号は不変 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{\texorpdfstring{$\mathrm{Cl}(3,1)$}{Cl(3,1)} ベルソルとディラック部門からの結合指数 \texorpdfstring{$k$}{k} の代数的決定}
+\label{sec:versor_k}
+
+現象論的パラメータ化~\eqref{eq:omega_d} では、指数 \(k\) は自由な強場パラメータとして入った。以下では、十六次元双四元数代数 \(\mathrm{Cl}(3,1)\) および非特異符号付き時間ディラック・ハミルトニアン \(H_\Omega\) との整合を要求すると、\(k = 0\) が厳密に排除され、非特異結合 \(k \in \{2, 3, 4\}\) のみが選ばれることを示す。
+
+\subsection{\texorpdfstring{$\mathrm{Cl}(3,1)$}{Cl(3,1)} における合成ブースト--双対ベルソル}
+
+\(\{e_0, e_1, e_2, e_3\}\) を符号 \((-,+,+,+)\) をもつ \(\mathrm{Cl}(3,1)\) の正規直交基底とする（\(e_0^2 = -1\)、\(e_1^2 = e_2^2 = e_3^2 = +1\)）。三つの相対ブースト・バイベクトル \(\mathbf{e}_i = e_0 e_i\)（\(i = 1, 2, 3\)）は \(\mathbf{e}_i^2 = +1\) を満たし、空間回転バイベクトル \(e_3 e_2, e_1 e_3, e_2 e_1\) は \((e_i e_j)^2 = -1\)（\(i \ne j\)）を満たす。局所動径単位軸 \(e_1 = e_r\) に揃えた静的 DST 重力場では、双対枠場ベルソルは
+\begin{equation}
+  V_{\mathrm{dual}}(\beta) = \cos\!\left(\frac{\beta}{2}\right) - \sin\!\left(\frac{\beta}{2}\right)\mathbf{e}_1, \qquad
+  V_{\mathrm{dual}}^\dagger(\beta) = \cos\!\left(\frac{\beta}{2}\right) + \sin\!\left(\frac{\beta}{2}\right)\mathbf{e}_1,
+\end{equation}
+であり、その共役ノルムは単位ではなく、符号付き時間因子そのものである：
+\begin{equation}
+  V_{\mathrm{dual}}(\beta)\,V_{\mathrm{dual}}^\dagger(\beta) = V_{\mathrm{dual}}^\dagger(\beta)\,V_{\mathrm{dual}}(\beta) = \cos\beta = \Omega \in [-1, 1].
+\end{equation}
+特に、\(V_{\mathrm{dual}}(\beta)\) は時間軸を \(V_{\mathrm{dual}}(\beta)\,e_0\,V_{\mathrm{dual}}^\dagger(\beta) = e_0 - \sin\beta\,e_1\) へ写し、横断方位軸 \(e_2 = e_\phi\) を符号付き時間因子で直接尺度づける：\(V_{\mathrm{dual}}(\beta)\,e_2\,V_{\mathrm{dual}}^\dagger(\beta) = \Omega\,e_2\)。
+
+定常回転源では、横断方向 \(e_2 = e_\phi\) に沿う方位枠引きずりはユニモジュラ・ローレンツ・ブースト・ローター \(R_{\mathrm{drag}}(\phi_g) = \cosh(\phi_g/2) + \sinh(\phi_g/2)\,\mathbf{e}_2\) によって生成され、赤道面上の 1PN ラピディティ \(\phi_g \simeq 2\ell_G a / r^2\) とともに \(R_{\mathrm{drag}}(\phi_g) R_{\mathrm{drag}}^\dagger(\phi_g) = 1\) に従う。\(R_{\mathrm{drag}}(\phi_g)\) を \(V_{\mathrm{dual}}(\beta)\) といずれの順序でも合成すると、
+\begin{equation}
+  V(\mathbf{x}) = R_{\mathrm{drag}}(\phi_g)\,V_{\mathrm{dual}}(\beta), \qquad
+  W(\mathbf{x}) = V_{\mathrm{dual}}(\beta)\,R_{\mathrm{drag}}(\phi_g),
+  \label{eq:composite_versor}
+\end{equation}
+は厳密な符号付き共役ノルム \(V V^\dagger = W W^\dagger = \Omega = \cos\beta\) と、すべての時空ベクトル \(X\) に対する厳密な二次間隔尺度 \((V X V^\dagger)^2 = (W X W^\dagger)^2 = \Omega^2 X^2\) を保つ。さらに、時間生成子 \(e_0\) に対する \(W(\mathbf{x})\) のサンドイッチ作用を評価すると
+\begin{equation}
+  W(\mathbf{x})\,e_0\,W^\dagger(\mathbf{x}) = \cosh\phi_g\,(e_0 - \sin\beta\,e_1) + \Omega\,\sinh\phi_g\,e_2,
+  \label{eq:versor_action}
+\end{equation}
+が得られ、横断方位引きずり成分が明示的な符号付き因子 \(\Omega = \cos\beta\) を獲得し、\(\Omega < 0\) で符号を反転することが \(\mathrm{Cl}(3,1)\) の内部で直接示される。
+
+\subsection{符号付き時間ディラック部門における非特異重力磁気結合の分類}
+
+DST の量子部門では、平坦通常図上のスピン \(1/2\) 粒子は非特異でエルミートな符号付き時間ディラック・ハミルトニアン
+\begin{equation}
+  H_\Omega = \Omega(\boldsymbol{\alpha}\cdot c\mathbf{P})\Omega + m c^2 \Omega \beta_D,
+  \label{eq:dirac_H}
+\end{equation}
+に従う。ここで \(\boldsymbol{\alpha} = (\alpha_1, \alpha_2, \alpha_3)\) および \(\beta_D\) はエルミート・ディラック行列であり、\(\mathbf{P} = -i\hbar\nabla\) である。式~\eqref{eq:dirac_H} は \(\Omega = 0\) を横切る \(\Omega^{-1}\) 特異点を含まず、ハイゼンベルク速度演算子 \(\hat{\mathbf{v}} = \frac{i}{\hbar}[H_\Omega, \mathbf{x}] = \Omega^2 c\,\boldsymbol{\alpha}\)（その固有値は \(\pm c\Omega^2\) で厳密に有界）を与え、内部 \(\mathrm{Cl}(3,1)\) 擬スカラー双対写像 \(\omega = i\gamma^5\) のもとで厳密な双対写像絡み合い \(\omega H_\Omega = H_{-\Omega}\omega\) に従う。
+
+\(\Omega^{-1}\) 特異点を導入せず、またエルミート性を破らずに定常重力磁場を~\eqref{eq:dirac_H} へ組み込むことは、三つの異なる代数的実現を許容する：
+
+\begin{enumerate}
+  \item \textbf{シフト演算子の直接エルミート \(\Omega\) サンドイッチによる \(k = 2\) の選択}：
+  裸の 1PN 枠引きずりシフト演算子 \(H_{\mathrm{drag}}^{(0)} = \frac{1}{2}(\mathbf{v}_d^{(0)}\cdot\mathbf{P} + \mathbf{P}\cdot\mathbf{v}_d^{(0)})\)（\(\mathbf{v}_d^{(0)} = +\frac{2G}{c^2 r^3}(\mathbf{J}\times\mathbf{r})\)）はエルミートなスカラー行列微分演算子である。~\eqref{eq:dirac_H} で \(\boldsymbol{\alpha}\cdot c\mathbf{P}\) に作用するのと同じ両側 \(\Omega\) サンドイッチの内部へ \(H_{\mathrm{drag}}^{(0)}\) を埋め込むと
+  \begin{equation}
+    H_\Omega^{(k=2)} = \Omega\!\left(\boldsymbol{\alpha}\cdot c\mathbf{P} + \tfrac{1}{2}\bigl(\mathbf{v}_d^{(0)}\cdot\mathbf{P} + \mathbf{P}\cdot\mathbf{v}_d^{(0)}\bigr)\right)\!\Omega + m c^2 \Omega\beta_D.
+    \label{eq:dirac_k2}
+  \end{equation}
+  が得られる。ハミルトニアン~\eqref{eq:dirac_k2} は \(\Omega = 0\) を横切って明らかにエルミートかつ有限であり、厳密なハイゼンベルク速度演算子 \(\hat{\mathbf{v}} = \Omega^2 c\,\boldsymbol{\alpha} + \Omega^2 \mathbf{v}_d^{(0)}(\mathbf{x})\) を与え、古典アイコナル極限では \(\mathbf{v}_d(\mathbf{x}) = \Omega(\mathbf{x})^2 \mathbf{v}_d^{(0)}(\mathbf{x})\) を与えて \(\mathbf{k = 2}\) を選ぶ。
+
+  \item \textbf{共変符号付き時間放出結合または局所エネルギー最小ゲージ結合による \(k = 3\) の選択}：
+  二つの同等な代数経路が \(k = 3\) を選ぶ。第一に、\(H = \Omega E_{\mathrm{loc}}\) における全体の符号付き時間因子 \(\Omega\) を乗じる前に、局所固有枠エネルギー \(E_{\mathrm{loc}}\) の内部で \(\Omega^2\) サンドイッチされたシフトを結合すると
+  \begin{equation}
+    H(\mathbf{x}, \mathbf{p}) = \Omega(\mathbf{x})\!\left[\sqrt{\Omega(\mathbf{x})^2 c^2 \mathbf{p}^2 + m^2 c^4} + \Omega(\mathbf{x})^2 \mathbf{v}_d^{(0)}(\mathbf{x})\cdot\mathbf{p}\right],
+    \label{eq:k3_H}
+  \end{equation}
+  が得られ、そのシフト項は \(\mathbf{v}_d(\mathbf{x})\cdot\mathbf{p} = \Omega(\mathbf{x})^3 \mathbf{v}_d^{(0)}(\mathbf{x})\cdot\mathbf{p}\) である。第二に、ディラック運動サンドイッチ~\eqref{eq:dirac_H} において、重力磁気ベクトルポテンシャル \(\mathbf{A}_g(\mathbf{x}) = -\mathbf{v}_d^{(0)}(\mathbf{x})/c\) を\textit{局所固有枠エネルギー} \(E_{\mathrm{loc}} = E/\Omega\) で重みづけた最小ゲージ置換、すなわち \(c\mathbf{P} \to c\mathbf{P} - (E/\Omega)\mathbf{A}_g(\mathbf{x})\) を行うと、厳密なアイコナル質量殻関係
+  \begin{equation}
+    E^2 = \Omega^4\!\left(c\mathbf{p} - \frac{E}{\Omega}\mathbf{A}_g(\mathbf{x})\right)^2 + m^2 c^4 \Omega^2.
+    \label{eq:k3_shell}
+  \end{equation}
+  が得られる。\(\mathbf{A}_g = \mathbf{0}\) で~\eqref{eq:k3_shell} を \(\mathbf{A}_g\) について微分すると \(2E\,\delta E = -2\Omega^3 E\,c(\mathbf{A}_g\cdot\mathbf{p})\) となり、因子 \(E\) はすべての質量 \(m \ge 0\) について恒等的に相殺し、\(\delta E = -\Omega^3 c(\mathbf{A}_g\cdot\mathbf{p}) = +\Omega^3 \mathbf{v}_d^{(0)}\cdot\mathbf{p}\)（\(\mathbf{k = 3}\)）を生む。この枝は、普遍的 DST 放出加速度 \(a_i = -\Omega^3 c^2 \partial_i\Omega\) および遅い粒子速度 \(\dot{\mathbf{x}}|_{\mathbf{p}\to 0} = (\Omega^3/m)\mathbf{p}\) の厳密な奇冪 \(\Omega^3\) を運ぶ。
+
+  \item \textbf{座標エネルギー最小ゲージ結合による \(k = 4\) の選択}：
+  \(\Omega(\boldsymbol{\alpha}\cdot c\mathbf{P})\Omega\) 内部の最小ゲージ置換を、\(E_{\mathrm{loc}} = E/\Omega\) ではなく平坦図の\textit{座標エネルギー} \(E\) で重みづけると、すなわち \(c\mathbf{P} \to c\mathbf{P} - E\mathbf{A}_g(\mathbf{x})\) とすると、結果のアイコナル質量殻関係は
+  \begin{equation}
+    E^2 = \Omega^4\bigl(c\mathbf{p} - E\mathbf{A}_g(\mathbf{x})\bigr)^2 + m^2 c^4 \Omega^2.
+    \label{eq:k4_shell}
+  \end{equation}
+  である。\(\mathbf{A}_g = \mathbf{0}\) で~\eqref{eq:k4_shell} を微分すると \(2E\,\delta E = -2\Omega^4 E\,c(\mathbf{A}_g\cdot\mathbf{p})\) となり、したがって一次重力磁気シフトは、質量をもつ粒子（\(m > 0\)）と質量零粒子（\(m = 0\)）の双方について恒等的に \(\delta E = -\Omega^4 c(\mathbf{A}_g\cdot\mathbf{p}) = +\Omega^4 \mathbf{v}_d^{(0)}\cdot\mathbf{p}\)（\(\mathbf{k = 4}\)）である。
+\end{enumerate}
+
+一般のエルミート対称化回転ディラック・ハミルトニアン
+\begin{equation}
+  H_{\Omega, \mathbf{v}}^{(k)} = H_\Omega + \frac{1}{2}\Bigl(\Omega^k\,\mathbf{v}_d^{(0)}\cdot\mathbf{P} + \mathbf{P}\cdot\bigl(\Omega^k\,\mathbf{v}_d^{(0)}\bigr)\Bigr),
+  \label{eq:dirac_general_k}
+\end{equation}
+に対し、内部擬スカラー双対写像 \(\omega = i\gamma^5\) は厳密な絡み合い恒等式
+\begin{equation}
+  \omega\,H_{\Omega, \mathbf{v}}^{(k)} = H_{-\Omega,\,(-1)^k \mathbf{v}}^{(k)}\,\omega.
+  \label{eq:dirac_intertwine}
+\end{equation}
+を満たす。恒等式~\eqref{eq:dirac_intertwine} は、偶数指数（\(k = 2, 4\)）では時間反転 \(\Omega \mapsto -\Omega\) が枠引きずりの方向を保ち、一方奇数指数 \(k = 3\) では時間反転障壁を越えて \(\Omega < 0\) へ入ることが、実効恒星角運動量の反転 \(\mathbf{J} \mapsto -\mathbf{J}\) とユニタリ同値であることを示す。これは角運動量の時間反転奇性と、負時間部門におけるド・ジッター測地線歳差の反転と整合する。
+
+\begin{proposition}[\(k = 0\) の代数的排除]
+符号付き時間ディラック・サンドイッチ \(\Omega(\boldsymbol{\alpha}\cdot c\mathbf{P})\Omega\) から、(i)~直接エルミート \(\Omega\) サンドイッチ・シフト結合（\(k = 2\)）、(ii)~共変符号付き時間放出または局所エネルギー・ゲージ結合（\(k = 3\)）、または (iii)~座標エネルギー最小ゲージ結合（\(k = 4\)）によって構成されるすべての非特異回転ハミルトニアンは、\(\mathbf{v}_d(\mathbf{x})\) に少なくとも \(\Omega^2\) の乗法因子を必ず運ぶ。したがって裸のシフト \(k = 0\) は代数的根拠により厳密に排除される。それは \(\Omega\) サンドイッチ構造を破り、局所座標光速 \(c\Omega^2\) が消える時間反転障壁 \(\Omega = 0\) のちょうどそこで有限な引きずり速度を残すからである。
+\end{proposition}
+
+\section{非摂動高スピン数値解析（\texorpdfstring{$\chi = 0.5, 0.9, 1.0, 1.2$}{chi = 0.5, 0.9, 1.0, 1.2}）}
+\label{sec:high_spin}
+
+一次近似~\eqref{eq:shadow_shift} を超えるため、排除された基準 \(k = 0\) および代数的に許容される三枝 \(k \in \{2, 3, 4\}\) すべてについて、中程度・近極限・極限・超極限スピン \(\chi \in \{0.0, 0.5, 0.9, 1.0, 1.2\}\) にわたって厳密な赤道光子軌道方程式およびエルゴ領域方程式を数値的に解く。
+
+\subsection{数値手法}
+
+各スピン \(\chi\) および結合指数 \(k \in \{0, 2, 3, 4\}\) について、外部正時間領域 \(x > x_{\mathrm{null}}(\chi) = \sqrt{\chi^2 + 0.54577^2}\) 上で厳密な赤道扁球ポテンシャル \(U(x, 0) = (x^2 - \chi^2)^{-1/2}\) を評価し、\(\beta(x) = \sqrt{2}\operatorname{arcsinh}\!\big(U(x, 0)^{1/2}\big)\) および \(\Omega(x) = \cos\beta(x)\) を計算し、次を決定する：
+\begin{enumerate}
+  \item 外側赤道エルゴ半径 \(x_{\mathrm{ergo}}\) を、存在するときは \((x_{\mathrm{null}}(\chi), \infty)\) における \(2\chi/x^2 - \Omega(x)^{2-k} = 0\) の根として（\(k = 2\) では \(0.1621 < \chi < 1.8379\) 上で \(x_{\mathrm{ergo}} = \sqrt{2\chi}\)；\(k \ge 3\) では命題~3.3 により存在しない）。
+  \item 順行（\(x_+, b_{\mathrm{crit}}^+\)）および逆行（\(x_-, b_{\mathrm{crit}}^-\)）臨界光子軌道を、~\eqref{eq:b_pm} の \(b_\pm(x)\) の外側局所最小を \(x > x_{\mathrm{null}}(\chi)\)（順行）および \(x > \max(x_{\mathrm{null}}, x_{\mathrm{ergo}})\)（逆行）にわたって位置づけることにより。
+  \item 平均赤道影半径 \(\bar{b} = \frac{1}{2}(b_{\mathrm{crit}}^+ + b_{\mathrm{crit}}^-)\)、赤道影非対称性 \(\Delta b = b_{\mathrm{crit}}^- - b_{\mathrm{crit}}^+\)、およびシュワルツシルト基準 \(b_{\mathrm{Schw}} = 3\sqrt{3}\,\ell_G \approx 5.1962\,\ell_G\) に対する相対偏差：
+  \begin{equation}
+    \delta_{\mathrm{Schw}} \equiv \frac{\bar{b} - b_{\mathrm{Schw}}}{b_{\mathrm{Schw}}}.
+  \end{equation}
+\end{enumerate}
+
+\subsection{スピン領域にわたる非摂動結果}
+
+表~\ref{tab:high_spin} は、\(k \in \{0, 2, 3, 4\}\) に対する完全な非摂動数値結果を、厳密な赤道カー・ブラックホール基準とともに提示する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{カーおよび DST（\(k = 0, 2, 3, 4\)）に対する非摂動赤道エルゴ半径（\(x_{\mathrm{ergo}}\)）、光子球半径（\(x_\pm\)）、臨界衝撃パラメータ（\(b_\pm\)）、平均影半径 \(\bar{b}\)、およびシュワルツシルト（\(5.1962\,\ell_G\)）からの相対偏差 \(\delta_{\mathrm{Schw}}\)}
+  \label{tab:high_spin}
+  \renewcommand{\arraystretch}{1.20}
+  \small
+  \begin{tabular}{@{}l c c c c c c c c@{}}
+    \toprule
+    \textbf{模型} & \(\chi\) & \(x_{\mathrm{null}}\) & \(x_{\mathrm{ergo}}\) & \(x_+\) & \(b_+\) & \(x_-\) & \(b_-\) & \(\bar{b}\;(\delta_{\mathrm{Schw}})\) \\
+    \midrule
+    \textbf{GR（カー）} & \(0.0\) & --- & --- & \(3.000\) & \(5.196\) & \(3.000\) & \(5.196\) & \(5.196\;(+0.00\%)\) \\
+                       & \(0.5\) & --- & \(2.000\) & \(2.347\) & \(4.096\) & \(3.532\) & \(6.138\) & \(5.117\;(-1.52\%)\) \\
+                       & \(0.9\) & --- & \(2.000\) & \(1.558\) & \(2.844\) & \(3.910\) & \(6.832\) & \(4.838\;(-6.89\%)\) \\
+                       & \(1.0\) & --- & \(2.000\) & \(1.000\) & \(2.000\) & \(4.000\) & \(7.000\) & \(4.500\;(-13.40\%)\) \\
+                       & \(1.2\) & \multicolumn{7}{c}{\textit{地平線が消え、裸の環特異点が露出}} \\
+    \midrule
+    \textbf{DST（\(k = 0\)）} & \(0.0\) & \(0.546\) & なし & \(2.166\) & \(5.593\) & \(2.166\) & \(5.593\) & \(5.593\;(+7.64\%)\) \\
+                           & \(0.5\) & \(0.740\) & \(1.817\) & \(0.740^*\) & \(0.406^*\) & \(3.594\) & \(7.343\) & \(3.874\;(-25.44\%)\) \\
+                           & \(0.9\) & \(1.053\) & \(2.226\) & \(1.053^*\) & \(0.648^*\) & \(4.252\) & \(8.237\) & \(4.442\;(-14.51\%)\) \\
+                           & \(1.0\) & \(1.139\) & \(2.315\) & \(1.139^*\) & \(0.739^*\) & \(4.396\) & \(8.434\) & \(4.587\;(-11.73\%)\) \\
+                           & \(1.2\) & \(1.318\) & \(2.484\) & \(1.318^*\) & \(0.955^*\) & \(4.668\) & \(8.809\) & \(4.882\;(-6.05\%)\) \\
+    \midrule
+    \textbf{DST（\(k = 2\)）} & \(0.0\) & \(0.546\) & なし & \(2.166\) & \(5.593\) & \(2.166\) & \(5.593\) & \(5.593\;(+7.64\%)\) \\
+                           & \(0.5\) & \(0.740\) & \(1.000\) & \(1.740\) & \(4.594\) & \(2.950\) & \(6.701\) & \(5.647\;(+8.68\%)\) \\
+                           & \(0.9\) & \(1.053\) & \(1.342\) & \(1.966\) & \(4.421\) & \(3.498\) & \(7.461\) & \(5.941\;(+14.33\%)\) \\
+                           & \(1.0\) & \(1.139\) & \(1.414\) & \(2.052\) & \(4.443\) & \(3.625\) & \(7.637\) & \(6.040\;(+16.24\%)\) \\
+                           & \(1.2\) & \(1.318\) & \(1.549\) & \(2.239\) & \(4.532\) & \(3.870\) & \(7.978\) & \(6.255\;(+20.37\%)\) \\
+    \midrule
+    \textbf{DST（\(k = 3\)）} & \(0.0\) & \(0.546\) & なし & \(2.166\) & \(5.593\) & \(2.166\) & \(5.593\) & \(5.593\;(+7.64\%)\) \\
+                           & \(0.5\) & \(0.740\) & なし & \(2.050\) & \(5.074\) & \(2.672\) & \(6.416\) & \(5.745\;(+10.57\%)\) \\
+                           & \(0.9\) & \(1.053\) & なし & \(2.268\) & \(5.026\) & \(3.136\) & \(7.086\) & \(6.056\;(+16.55\%)\) \\
+                           & \(1.0\) & \(1.139\) & なし & \(2.346\) & \(5.053\) & \(3.251\) & \(7.248\) & \(6.151\;(+18.37\%)\) \\
+                           & \(1.2\) & \(1.318\) & なし & \(2.516\) & \(5.140\) & \(3.477\) & \(7.567\) & \(6.353\;(+22.27\%)\) \\
+    \midrule
+    \textbf{DST（\(k = 4\)）} & \(0.0\) & \(0.546\) & なし & \(2.166\) & \(5.593\) & \(2.166\) & \(5.593\) & \(5.593\;(+7.64\%)\) \\
+                           & \(0.5\) & \(0.740\) & なし & \(2.199\) & \(5.323\) & \(2.472\) & \(6.185\) & \(5.754\;(+10.74\%)\) \\
+                           & \(0.9\) & \(1.053\) & なし & \(2.439\) & \(5.367\) & \(2.844\) & \(6.754\) & \(6.061\;(+16.64\%)\) \\
+                           & \(1.0\) & \(1.139\) & なし & \(2.516\) & \(5.406\) & \(2.943\) & \(6.900\) & \(6.153\;(+18.41\%)\) \\
+                           & \(1.2\) & \(1.318\) & なし & \(2.684\) & \(5.507\) & \(3.147\) & \(7.191\) & \(6.349\;(+22.19\%)\) \\
+    \bottomrule
+    \multicolumn{9}{@{}p{\textwidth}@{}}{\footnotesize \(^*\)\(k = 0\) では \(\chi_{\mathrm{collapse}} \approx 0.0529\) を超えると外側順行局所最小は存在しない。\(b_+(x)\) は境界値 \(b_+(x_{\mathrm{null}}) = x_{\mathrm{null}}^3/(2\chi)\) をもって \(x_{\mathrm{null}}(\chi)\) まで単調に減少する。}
+  \end{tabular}
+\end{table}
+
+\subsection{三つの決定的な強場知見}
+
+表~\ref{tab:high_spin} の非摂動計算は、一次摂動展開~\eqref{eq:shadow_shift} では見えない三つの基本的物理現象を明らかにする：
+
+\begin{enumerate}
+  \item \textbf{サドルノード順行光子球崩壊と \(k = 0\) の反証}：裸の \(k = 0\) 枝では、抑制されない枠引きずり項 \(2\chi/x^2\) が \(\Omega(x)^2 = 0\) となる時間反転障壁 \(x_{\mathrm{null}}(\chi)\) のちょうどそこで有限のままであり、\(b_+(x)\) は正の傾きをもって有限境界値 \(b_+(x_{\mathrm{null}}) = x_{\mathrm{null}}(\chi)^3 / (2\chi)\) へ近づく。スピンが増すと、\(b_+(x)\) の内側局所最大と外側順行局所最小が互いに近づき、すでに \(\chi_{\mathrm{collapse}} \approx 0.0529\) でサドルノード分岐において対消滅する。すべての \(\chi > 0.0529\)（表~\ref{tab:high_spin} のすべての非零スピンを含む）について外側順行円光子軌道は存在せず、最小は障壁 \(x_{\mathrm{null}}(\chi)\) へ崩壊し \(b_+ \approx 0.41\text{--}0.95\,\ell_G\) となる。結果の赤道非対称性 \(\Delta b = b_- - b_+ \approx 6.94\text{--}7.85\,\ell_G\) は、EHT が M87* および Sgr A* について観測したほぼ円形の影と両立しない著しく片寄った影を生む。命題~4.1 と合わせて、これは \(k = 0\) を決定的に排除する。
+
+  \item \textbf{\(k \in \{2, 3, 4\}\) における平均赤道影の扁平膨張（カーと逆向き）}：GR では、スピンを \(\chi = 0\) から \(\chi = 1\) へ増すと平均赤道カー影は \(-13.40\%\) 単調に縮む（\(\bar{b} = 5.196 \to 4.500\,\ell_G\)）。DST では対照的に、扁球ポテンシャル \(U(x, 0) = (x^2 - \chi^2)^{-1/2}\) が時間反転障壁 \(x_{\mathrm{null}}(\chi) = \sqrt{\chi^2 + 0.546^2}\) と光子球の双方を \(O(\chi^2)\) で外側へ押し出す。したがって \(k = 3\) および \(k = 4\) では、平均赤道影半径 \(\bar{b}(\chi)\) はすべての \(\chi \ge 0\) について\textit{狭義単調増加}する。\(k = 2\) では、\(\bar{b}(\chi)\) は \(\chi \approx 0.20\) 付近で無視できる \(-0.05\%\) の浅い窪み（\(\bar{b} \approx 5.590\,\ell_G\)）を示すだけで、\(\chi \approx 0.28\) 付近で \(b_0\) を再び上回り、中程度・高・超極限スピン領域全体で強く膨張する：
+  \begin{align*}
+    k = 2: \quad \bar{b} &= 5.593 \to 5.647\;(+8.7\%) \to 5.941\;(+14.3\%) \to 6.040\;(+16.2\%) \to 6.255\;(+20.4\%), \\
+    k = 3: \quad \bar{b} &= 5.593 \to 5.745\;(+10.6\%) \to 6.056\;(+16.6\%) \to 6.151\;(+18.4\%) \to 6.353\;(+22.3\%), \\
+    k = 4: \quad \bar{b} &= 5.593 \to 5.754\;(+10.7\%) \to 6.061\;(+16.6\%) \to 6.153\;(+18.4\%) \to 6.349\;(+22.2\%).
+  \end{align*}
+  順行衝撃パラメータ \(b_+(\chi)\) そのものも、三つの許容枝すべてで非単調である。枠引きずりの下で初めは減少し、折り返し最小（\(k = 2\) では \(\chi \approx 0.84\) で \(b_+ \approx 4.418\,\ell_G\)；\(k = 3\) では \(\chi \approx 0.76\) で \(5.012\,\ell_G\)；\(k = 4\) では \(\chi \approx 0.61\) で \(5.315\,\ell_G\)）に達し、その後扁平膨張が枠引きずりを追い越すにつれて再び増加する。一方、赤道影非対称性 \(\Delta b = b_- - b_+\) はカーより小さいままである。\(\chi = 0.9\) では \(\Delta b = 3.04\,\ell_G\)（\(k = 2\)）、\(2.06\,\ell_G\)（\(k = 3\)）、および \(1.39\,\ell_G\)（\(k = 4\)）であり、カーの \(3.99\,\ell_G\) と比較される。
+
+  \item \textbf{エルゴ領域分岐と滑らかな超極限継続}：命題~3.3 と完全に一致して、\(x > x_{\mathrm{null}}(\chi)\) 上の \(k = 3\) エルゴ領域指標 \(2\chi\Omega(x)/x^2\) の最大値は \(0.255\)（\(\chi = 0.5\)）、\(0.324\)（\(\chi = 0.9\)）、\(0.330\)（\(\chi = 1.0\)）、および \(0.335\)（\(\chi = 1.2\)）に達し、すべての \(\chi > 0\) について厳密な大域天井 \(0.3355 < 1\) の厳密に下に留まる（\(k = 4\) では \(0.1788 < 1\) の下）。\(k = 2\) 枝は、命題~3.2 の有界窓 \(0.1621 < \chi < 1.8379\) にわたってのみ厳密な正時間エルゴ領域 \(x_{\mathrm{ergo}} = \sqrt{2\chi}\) を示す。三つの許容枝（\(k \in \{2, 3, 4\}\)）はすべて、地平線も裸の特異点もなしに超極限領域（\(\chi > 1\)）へ滑らかに続く。
+\end{enumerate}
+
+\section{天体物理的特徴と標準ジェット・パラダイムからの離脱}
+
+\(k \in \{2, 3, 4\}\) の代数的選択、\(\chi_{\mathrm{open}} \approx 0.273\) を超える極軸障壁開口、および非摂動高スピン結果は、四つの活発な観測前線へ直接つながる。
+
+\subsection{イベント・ホライズン・テレスコープの影と Sgr A* の緊張}
+
+いて座 A*（Sgr A*、2022 年論文 VI~\cite{eht2022_sgra}）の EHT 観測は、シュワルツシルトからの影直径の相対偏差として \(\delta = -0.04^{+0.09}_{-0.10}\)（ケック事前分布）および \(\delta = -0.08^{+0.09}_{-0.09}\)（VLTI 事前分布）を与える。非摂動計算以前には、カー計量で起こるように、高スピンが \(+7.64\%\) の静的 DST 影を Sgr A* の負の中心値へ向けて縮めうるかは未解決の問いであった。表~\ref{tab:high_spin} の非摂動結果は、赤道面上でこの問いを鋭く決着させる：\textbf{DST ではスピンは Sgr A* の緊張を緩和せず、代わりに扁平膨張がすべての許容枝（\(k \in \{2, 3, 4\}\)）にわたって \(\delta_{\mathrm{Schw}}\) を \(\chi = 0\) の \(+7.64\%\) から \(\chi = 0.9\text{--}1.0\) の \(+14.3\%\text{--}+18.4\%\) へ増幅する}。視線傾斜効果（\(i < 90^\circ\)、そこでは極軸ポテンシャル \(U(0, z) = \ell_G |z|/(z^2 + a^2) \le 1/(2\chi)\) が赤道ポテンシャルより著しく弱い）は赤道直径に対して鉛直影直径を減らすであろうが、次世代 EHT（ngEHT）による高スピン赤道測定は、カー（\(\partial\bar{b}/\partial\chi < 0\)）と DST（\(\chi \gtrsim 0.3\) で \(\partial\bar{b}/\partial\chi > 0\)）の逆向きスピン傾向をきれいに識別できる。
+
+\subsection{非ブランフォード--ズナイェク・ジェット加速：極ノズルと逆回転せん断}
+
+標準的な相対論的天体物理学では、活動銀河核ジェット（M87* など）はブランフォード--ズナイェク（BZ）機構~\cite{blandford1977}によって駆動され、それはズナイェク境界条件のもとで一方向事象の地平線を貫く磁力線に決定的に依拠する。DST 回転多層ねじれ星は事象の地平線をもたないので、相対論的ジェット形成は三つの構造的特徴に支配される根本的に異なる機構を通じて働かねばならない：
+\begin{enumerate}
+  \item \textbf{内側斥力障壁}：落下する磁化プラズマは事象の地平線に飲み込まれない。代わりに、赤道流入は最外時間反転障壁 \(x_{\mathrm{null}}(\chi) = \sqrt{\chi^2 + 0.546^2}\) に遭遇し、内部負時間層（\(\Omega < 0\)）によって強制的に斥けられる。
+  \item \textbf{開いた極軸ノズル}：赤道面は環 \(x = \chi\) を囲む入れ子の正時間・負時間トーラス障壁によって壁で閉じられる一方、命題~2.1 は任意のスピン \(\chi > \chi_{\mathrm{open}} \approx 0.2729\) について極軸ポテンシャルがヌル閾値の厳密に下に留まり（\(U(0, z) = \ell_G|z|/(z^2 + a^2) \le 1/(2\chi) < U_{\mathrm{null}}\)）、スピン軸全体に沿って \(\Omega(0, z) > 0\) を保つことを確立する。赤道斥力殻から跳ね返る高エネルギー・プラズマと圧縮磁束は、したがってこの妨げのない正時間極チャネルを通じて自然に漏斗状に導かれ、幾何学的な\textit{ノズル効果}を生む。
+  \item \textbf{逆回転磁気せん断（\(k = 3\)）}：絡み合い関係~\eqref{eq:dirac_intertwine} により、奇数 \(k = 3\) 枝は許容結合の中で唯一、時間反転障壁を越えて \(\Omega < 0\) へ入る際に枠引きずりの方向を反転する。障壁をまたぐ磁力線は激しい逆回転せん断を受け、事象の地平線も正時間エルゴ領域も要さずに連続的な大規模磁気再結合と電磁粒子加速を引き起こす。第~\ref{sec:ngc6302}節はこの磁気反転トーラス機構を詳しく展開し、NGC~6302 における双極電離鉄ジェットの最近の JWST/MIRI および ALMA 観測と対峙させる。
+\end{enumerate}
+
+\subsection{X 線反射分光とエルゴ領域不安定性}
+
+二つの追加観測チャネルが DST をカーから鋭く区別し、\(k = 2\) 枝を \(k = 3, 4\) 枝から分離する：
+\begin{itemize}
+  \item \textbf{鉄 K\(\alpha\) 反射線と ISCO}：双曲構成則 \(\sinh^2(\beta/\sqrt{2}) = U\) のもとでの 2PN 次数において、DST は光学屈折率 \(n(U) = \Omega(U)^{-2} = 1 + 2U + 2U^2 + O(U^3)\)（\(U^2\) 係数 \(2.00\)、等方 GR の \(7/4 = 1.75\) に対して）および静的時計／周波数シフト因子 \(\Omega(U) = 1 - U + \frac{1}{2}U^2 - \frac{3}{10}U^3 + O(U^4)\)（\(U^3\) 係数 \(-0.30\)、等方 GR の \(-1/4 = -0.25\) に対して、重力赤方偏移 \(z = \Omega^{-1} - 1\) では \(+0.30\) 対 \(+0.25\) に対応）の双方で、等方シュワルツシルト GR から系統的にずれる。スピン零（\(\chi = 0\)）でも、静的 DST 最内安定円軌道（ISCO）は平坦図上で \(x_{\mathrm{ISCO}} \approx 5.465\,\ell_G\) に位置し（等方シュワルツシルトの \(r_{\mathrm{iso,ISCO}} \approx 4.949\,\ell_G\) に対して）、わずかに浅い束縛エネルギー \(E_{\mathrm{ISCO}}/(mc^2) \approx 0.9468\)（\(\sqrt{8/9} \approx 0.9428\) に対して）およびより低い ISCO 重力赤方偏移 \(z_{\mathrm{ISCO}} \approx 0.2018\)（\(0.2247\) に対して）をもつ。スピンとともに、これらの 2PN および扁平ポテンシャルの差は、カーに対して順行 ISCO および広い Fe K\(\alpha\) 反射線の赤方偏移翼に測定可能なシフトを誘起する。
+  \item \textbf{\(k = 2\) と \(k \in \{3, 4\}\) を識別するエルゴ領域不安定性}：フリードマンの定理（1978）~\cite{friedman1978}により、エルゴ領域をもつ地平線なし回転コンパクト天体は一般に\textit{エルゴ領域不安定性}にさらされる。負エネルギー・モードが地平線に吸収されず指数関数的に成長するからである。命題~3.2 および~3.3 はきれいな分岐を確立する。\(k = 2\) 枝は天体物理スピン窓 \(0.1621 < \chi < 1.8379\) にわたって正時間赤道エルゴ領域（\(x_{\mathrm{ergo}} = \sqrt{2\chi}\)）を発達させるので、負時間反射によって安定化するか、連続重力波および合体後エコーを放出せねばならない。対照的に、\(k = 3\) および \(k = 4\) 枝は\textit{任意のスピンで正時間赤道エルゴ領域をもたず}、フリードマンの不安定性を完全に回避する。
+\end{itemize}
+
+\section{観測事例研究：NGC 6302（蝶々星雲）と \texorpdfstring{$k = 3$}{k = 3} 磁気反転トーラスからの鉄イオン放出}
+\label{sec:ngc6302}
+
+第~6.2 節で概説した非ブランフォード--ズナイェク・ジェット構造――開いた正時間極ノズルおよび奇パリティ（\(k = 3\)）逆回転磁気せん断と結合した赤道トーラス障壁――は、双極惑星状星雲 NGC~6302（蝶々星雲）の最近の高分解能中間赤外およびサブミリ波観測に顕著な経験的接点を見出す。本節では、松浦ら（2025）~\cite{matsuura2025}の観測知見を要約し、\(k = 3\) \textit{磁気反転トーラス}の誘導および再結合力学を定式化し、この幾何が衝撃的な双極電離鉄（[Fe\,\textsc{ii}]）および [Ni\,\textsc{ii}] 流出をどのように駆動しうるかを解析し、このシナリオを観測と対峙させるために必要なコンパクトネス尺度階層と反証可能な試験を明示的に述べる。
+
+\subsection{NGC 6302 の JWST/MIRI および ALMA 観測（松浦ら、2025）}
+
+さそり座に約 \(3{,}400\) 光年（\(\sim 1.0\text{--}1.2\,\mathrm{kpc}\)）離れて位置する NGC~6302 は、天の川で知られる最も高温の中心星の一つ（\(T_{\mathrm{eff}} \sim 220{,}000\,\mathrm{K}\)）によって駆動される高励起双極惑星状星雲である。松浦（カーディフ大学）が主導した協調研究では、ジェイムズ・ウェッブ宇宙望遠鏡中間赤外装置中分解能分光器（JWST/MIRI MRS）モザイク撮像（\(\sim 18.5'' \times 15''\) の核領域にわたる \(5\text{--}28\,\mu\mathrm{m}\)）と、冷たい分子ガス（\(^{13}\mathrm{CO}\) など）およびダスト連続光のアタカマ大型ミリ波サブミリ波干渉計（ALMA）観測~\cite{matsuura2025}を組み合わせ、四つの中核構造特徴が直接分解された：
+\begin{enumerate}
+  \item \textbf{濃密で歪んだ赤道ダスト・分子トーラス}：ALMA の分子および連続光地図と JWST/MIRI シリケート分光は、厚いほぼエッジオンの南北赤道トーラス（実質的な分子ガス貯蔵 \(\sim 1\text{--}2\,M_\odot\) およびミクロンサイズの非晶質・結晶質シリケート粒子を保持）を明らかにし、それが超高温中心星を隠し、内側星雲を象徴的な双極ローブへつまむ。
+  \item \textbf{成層した電離と衝撃的な高温泡}：空間分解された MIRI 分光は、電離ポテンシャルが \(\sim 205\,\mathrm{eV}\) に及ぶ約 \(200\) 本の分子および電離輝線を同定する。高電離種（[Mg\,\textsc{vii}] や [Si\,\textsc{vii}] など）は核付近に集中したままである一方、より低電離のガス（\(\mathrm{H}^+\) および \(\mathrm{H}_2\)）は繊維状の内側および外側泡縁をたどる。注目すべきことに、多環芳香族炭化水素（PAH）輝線は、それ以外は酸素豊富な星雲の内部で \(\mathrm{H}^+/\mathrm{H}_2\) 泡境界の外側に検出され、星雲が定常で連続的な恒星風ではなく\textit{動的で衝撃的な泡放出}によって彫刻されていることを示す~\cite{matsuura2025}。
+  \item \textbf{対向する双極 [Fe\,{\footnotesize II}] および [Ni\,{\footnotesize II}] ジェットの直接検出}：内側泡と赤道トーラスを越えて反対方向へ伸び、JWST/MIRI は禁制電離鉄遷移――具体的には \(5.34\,\mu\mathrm{m}\)、\(17.94\,\mu\mathrm{m}\)、および \(25.99\,\mu\mathrm{m}\) の [Fe\,\textsc{ii}]――によって顕著にたどられる、電離ニッケル（\(6.64\,\mu\mathrm{m}\) の [Ni\,\textsc{ii}]）を伴う、コリメートされた点対称高速ジェットを直接地図化する。
+  \item \textbf{高密度衝撃診断と双極運動学}：禁制鉄線比（\(17.94/25.99\,\mu\mathrm{m}\) および \(17.94/5.34\,\mu\mathrm{m}\)）は、電子密度 \(n_e \sim 6{,}000\text{--}20{,}000\,\mathrm{cm}^{-3}\) をもつ濃密な衝撃後ジェット・プラズマを診断する。速度分解された [Fe\,\textsc{ii}] チャネル地図（系統速度 \(v_{\mathrm{LSR}} \approx -30\,\mathrm{km\,s^{-1}}\) を基準）はきれいな反対極ドップラー偏移――南東ジェットは青方偏移し、北西ジェットは赤方偏移する――を示し、赤道トーラスを貫く軸に沿う高エネルギー双極放出を確認する~\cite{matsuura2025}。
+\end{enumerate}
+
+\subsection{\texorpdfstring{$k = 3$}{k = 3} 枝における磁気反転トーラスの形成}
+
+回転 DST の内部では、扁球ポテンシャル~\eqref{eq:oblate_3d} と、共変符号付き時間放出および局所エネルギー最小ゲージ結合によって選ばれる奇パリティ \(k = 3\) 重力磁気結合（第~\ref{sec:versor_k}節）の組み合わせが、無次元スピンが命題~2.1 の極開口閾値 \(\chi > \chi_{\mathrm{open}} \approx 0.2729\) を超えるときはいつでも、固有の赤道電磁エンジン――\textbf{磁気反転トーラス}――を生成する。
+
+第一に、\(\chi > \chi_{\mathrm{open}}\) では、最外時間反転面 \(\Sigma_{\mathrm{null}} = \{(\rho, z) : U(\rho, z) = U_{\mathrm{null}}\}\) は極軸から切り離され（\(U(0, z) \le 1/(2\chi) < U_{\mathrm{null}}\)）、環 \((\rho = a, z = 0)\) を赤道半径 \(x_{\mathrm{null}}(\chi) = \sqrt{\chi^2 + x_{\mathrm{null}}(0)^2}\) まで包む滑らかな\textit{赤道トーラス殻}へ閉じる。極スピン軸（\(\rho = 0\)）に沿う至るところで、符号付き時間因子は厳密に正のまま（\(\Omega(0, z) > 0\)）であり、妨げのない幾何学的ノズルを形成する。
+
+第二に、\(k = 3\) 枝では、方位枠引きずり角速度~\eqref{eq:omega_d} は符号付き時間因子の奇冪
+\begin{equation}
+  \omega_d^{(k=3)}(\rho, z) = \Omega(\rho, z)^3\,\omega_d^{(0)}(\rho, z),
+  \label{eq:omega_k3_torus}
+\end{equation}
+を運び、\(\mathrm{Cl}(3,1)\) 合成ベルソル作用~\eqref{eq:versor_action} および~\eqref{eq:dirac_intertwine} のディラック絡み合い関係 \(\omega H_{\Omega,\mathbf{v}}^{(3)} = H_{-\Omega, -\mathbf{v}}^{(3)}\omega\) と厳密に一致する。偶数枝（\(k = 2, 4\)）は \(\Sigma_{\mathrm{null}}\) を横切って \(\omega_d\) の符号を保つ一方、\(k = 3\) 枝は正時間外部（\(\Omega > 0\)、順行 \(\omega_d > 0\)）と内部負時間トーラス層（\(\Omega < 0\)、逆行 \(\omega_d < 0\)）の間で\textbf{方位枠引きずり方向を反転する}。
+
+第三に、平坦通常図において大規模軸対称ポロイダル磁場 \(\mathbf{B}_p = (B_\rho, 0, B_z)\) が貫く磁化プラズマを考える。軸対称理想 MHD の \(\Omega\) 効果のもとで、差動方位枠引きずりは \(\mathbf{B}_p\) をトーラス磁場 \(B_\phi\) へ巻きつける：
+\begin{equation}
+  \frac{\partial B_\phi}{\partial t} \simeq \rho\,(\mathbf{B}_p \cdot \nabla)\omega_d^{(k=3)}(\rho, z)
+  = \rho\,(\mathbf{B}_p \cdot \nabla)\!\left(\Omega^3\,\omega_d^{(0)}\right).
+  \label{eq:bphi_induction}
+\end{equation}
+トーラス障壁を横切る~\eqref{eq:omega_k3_torus} の法線勾配を評価すると
+\begin{equation}
+  \nabla\omega_d^{(k=3)} = 3\Omega^2\,\omega_d^{(0)}\,\nabla\Omega + \Omega^3\,\nabla\omega_d^{(0)}.
+  \label{eq:omega_k3_grad}
+\end{equation}
+が得られる。式~\eqref{eq:omega_k3_grad} は \(k = 3\) 結合の微妙で物理的に魅力的な性質を明らかにする。連続体極限ではせん断勾配は \(\Omega = 0\) のちょうどそこで滑らかに消え（速度場の非物理的な \(\delta\) 関数不連続を避ける）、それでも隣接する \(\Omega_+ > 0\) 層と \(\Omega_- < 0\) 層を隔てる狭いトーラス遷移帯を横切って（および \(4 \nmid N\) である離散双対格子除外ギャップ \(|\Omega| \ge \sin\delta_N > 0\) を直接横切って）、正味の方位速度差は厳密に加法的である：
+\begin{equation}
+  \Delta v_\phi = \rho\bigl(\omega_d(\Omega_+) - \omega_d(\Omega_-)\bigr)
+  = \rho\,\omega_d^{(0)}\bigl(\Omega_+^3 + |\Omega_-|^3\bigr) > 0.
+  \label{eq:counter_shear}
+\end{equation}
+したがって、\(\Sigma_{\mathrm{null}}\) を横切るポロイダル磁束は、トーラス殻の外側（\(\Omega > 0\)）と内側（\(\Omega < 0\)）で反対の方位向きにせん断され、\textbf{反平行トーラス磁場帯}（一方で \(B_\phi > 0\)、他方で \(B_\phi < 0\)）を巻き上げる。アンペールの法則 \(\mathbf{J}_{\mathrm{em}} = \frac{c}{4\pi}\nabla\times\mathbf{B}\) により、この対向トーラス磁束は赤道ヌルトーラスを直接包む強いトーラス\textit{電流シート}――自己組織化した\textbf{磁気反転トーラス}――を維持する。決定的に、命題~3.3 により \(k = 3\) 枝は任意のスピンで正時間赤道エルゴ領域をもたない（\(\sup 2\chi\Omega/x^2 \approx 0.3355 < 1\)）ので、この磁気反転トーラスは事象の地平線なしに、またフリードマンのエルゴ領域不安定性~\cite{friedman1978}を引き起こさずに完全に作動する。
+
+\subsection{双極鉄イオン（\texorpdfstring{[Fe\,{\footnotesize II}]}{[Fe II]}）放出、粒子解放、および衝撃的流出}
+
+\(k = 3\) 枝の磁気反転トーラスは、NGC~6302 で報告された三つの具体的経験的特徴~\cite{matsuura2025}につながる。流出の衝撃的性格、コリメートされた対向極ジェット、およびジェット軸に沿う電離鉄（[Fe\,\textsc{ii}]）およびニッケル（[Ni\,\textsc{ii}]）輝線の卓越である。
+
+\begin{enumerate}
+  \item \textbf{衝撃的磁気再結合バースト}：逆回転せん断が反転トーラスを横切って対向トーラス磁束（\(+B_\phi\) および \(-B_\phi\)）を連続的に巻きつけるにつれ、トーラス磁気圧 \(P_B = B_\phi^2 / (8\pi)\) は赤道電流シートがテアリングおよびプラズモイド媒介磁気再結合に対して不安定になるまで増大する。滑らかで定常な風を生む代わりに、磁気再結合は蓄えられたせん断エネルギーを\textit{離散的で間欠的な爆発}として解放する。これは松浦らが NGC~6302 の反転した \(\mathrm{H}^+/\mathrm{H}_2/\text{PAH}\) 成層から推論した衝撃的泡放出と定性的に一致する~\cite{matsuura2025}。
+  \item \textbf{赤道斥力と極ノズル・コリメーション}：赤道電流シートでエネルギーを得た物質は、斥力負時間障壁（そこで DST 放出加速度 \(a_i = -\Omega^3 c^2 \partial_i\Omega\) がヌル殻から外向きに働く）を横切って内側へ落ちることができず、赤道脱出は周囲の濃密赤道トーラスによってさらに妨げられる。再結合した磁化プラズモイドはしたがって最小抵抗の経路――妨げのない正時間極チャネル（\(\Omega(0, z) > 0\)、命題~2.1）――に沿って強制され、そこで巻きついたトーラス磁場からの磁気フープ応力と幾何学的ノズルがプラズマを点対称で反対方向の双極ジェットへコリメートする（自然に青方偏移および赤方偏移した極対応物を生む）。
+  \item \textbf{鉄ピークイオン（[Fe\,{\footnotesize II}]、[Ni\,{\footnotesize II}]）の選択的解放と加速}：二つの相乗的物理過程が、一価電離鉄およびニッケルがこれらの極ジェットの鮮明なトレーサーとして現れる理由を説明する：
+  \begin{itemize}
+    \item \textit{トーラス--ノズル境界における衝撃スパッタリングと粒子蒸発}：ALMA および JWST/MIRI が観測した濃密で冷たい赤道ダストトーラスでは、耐火性の鉄およびニッケルは主としてミクロンサイズのシリケートおよび金属ダスト粒子の内部に閉じ込められている。中心磁気反転トーラスからの衝撃的で再結合駆動の流出がダストトーラスの内縁に衝突し、それをせん断して極漏斗へ入ると、速い磁気流体力学衝撃が Fe/Ni を含む粒子をスパッタリングし蒸発させる。これは鉄およびニッケルを濃密（\(n_e \sim 6{,}000\text{--}20{,}000\,\mathrm{cm}^{-3}\)）な衝撃加熱ノットの気相へ直接戻し、そこで衝突励起と中程度の電離ポテンシャル（\(\mathrm{Fe}^+\)：\(7.90\text{--}16.19\,\mathrm{eV}\)；\(\mathrm{Ni}^+\)：\(7.64\text{--}18.17\,\mathrm{eV}\)）が中間赤外禁制 [Fe\,\textsc{ii}]（\(5.34, 17.94, 25.99\,\mu\mathrm{m}\)）および [Ni\,\textsc{ii}]（\(6.64\,\mu\mathrm{m}\)）ジェット線を照らす。
+    \item \textit{電磁ローレンツ加速と質量電荷比（\(m/q\)）選別}：気相イオンとして解放されると（またはコンパクト核付近の金属豊富な内層から浚われると）、重い一価電離鉄ピーク種（\(\mathrm{Fe}^+\)、\(A \approx 56\)；\(\mathrm{Ni}^+\)、\(A \approx 58\)）は大きな質量電荷比 \(m/q\) を運び、同等の速度の陽子より対応して大きなラーモア旋回半径 \(r_L = m v_\perp c / (q B)\) をもつ。\(k = 3\) 反転トーラスおよび極ノズルの急な磁場勾配の内部では、再結合電場 \(\mathbf{E}_{\mathrm{rec}} = -\frac{1}{c}\mathbf{v}_{\mathrm{in}}\times\mathbf{B}\) および磁気ミラー放出（\(\mathbf{F}_{\mathrm{mir}} = -\mu\nabla B\)）が、磁化されないか弱く磁化された重いイオンを開いた極磁力線に沿って選択的に放出し、一方より軽い電子は急速に熱化して放射する。
+  \end{itemize}
+\end{enumerate}
+
+表~\ref{tab:ngc6302_dst} は、NGC~6302 の主要な JWST/MIRI および ALMA 観測量を、\(k = 3\) 回転多層ねじれ星の対応する構造要素へ写像する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{NGC~6302 の JWST/MIRI + ALMA 観測~\cite{matsuura2025} と \(k = 3\) 回転多層ねじれ星との構造対応}
+  \label{tab:ngc6302_dst}
+  \renewcommand{\arraystretch}{1.28}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{28mm} Y Y@{}}
+    \toprule
+    \textbf{NGC 6302 観測量} & \textbf{JWST/MIRI + ALMA 知見~\cite{matsuura2025}} & \textbf{DST（\(k = 3\)）磁気反転トーラス解釈} \\
+    \midrule
+    赤道トーラス & \(\sim 220{,}000\,\mathrm{K}\) 核を隠す、濃密で歪んだエッジオン分子（\(^{13}\mathrm{CO}\)）および結晶質シリケート・ダストトーラス & トーラス状 \(\Omega = 0\) 障壁（\(x_{\mathrm{null}} = \sqrt{\chi^2 + 0.546^2}\)）および外側正／負時間殻幾何と整合する赤道閉じ込め \\
+    双極極ジェット & 対向する点対称高速ジェット（\(v_{\mathrm{LSR}} \approx -30\,\mathrm{km\,s^{-1}}\) に対し南東は青方偏移、北西は赤方偏移） & 地平線なし幾何学的ノズルとして働く開いた正時間極チャネル（\(\chi > 0.2729\) で \(\Omega(0, z) > 0\)、命題~2.1） \\
+    衝撃的放出 & \(\mathrm{H}^+/\mathrm{H}_2\) 縁の外側で PAH 形成を引き起こす動的で間欠的な高温泡放出 & 奇パリティ \(k = 3\) 逆回転せん断が巻きつけた対向トーラス磁場（\(+B_\phi / -B_\phi\)）の間欠的テアリングモード再結合 \\
+    {[}Fe\,\textsc{ii}{]} および {[}Ni\,\textsc{ii}{]} 線 & 明るい \(5.34, 17.94, 25.99\,\mu\mathrm{m}\) [Fe\,\textsc{ii}] および \(6.64\,\mu\mathrm{m}\) [Ni\,\textsc{ii}] ジェット（\(n_e \sim 6{,}000\text{--}20{,}000\,\mathrm{cm}^{-3}\)） & トーラス--ノズル境界における Fe/Ni ダストの再結合衝撃スパッタリングに加え、極漏斗に沿う重いイオンの \(\mathbf{E}_{\mathrm{rec}}\) および磁気ミラー放出 \\
+    地平線なしの安定性 & 地平線なしの進化星／連星中心エンジン（ブラックホール事象の地平線は不要） & \(k = 3\) における正時間エルゴ領域の普遍的不在（命題~3.3）がフリードマンのエルゴ領域不安定性を回避 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{尺度階層、コンパクト核仮説、および反証可能な観測試験}
+
+厳密な物理評価は、NGC~6302 の巨視的星雲尺度を、強場ねじれ星の相対論的コンパクトネス尺度から分離することを要求する。標準的なポスト AGB 恒星進化では、NGC~6302 の中心星は質量 \(M_* \sim 0.6\text{--}0.8\,M_\odot\)、半径 \(R_* \sim 10^{-2}\,R_\odot \approx 7 \times 10^3\,\mathrm{km}\) の超高温前白色矮星核として模型化される一方、その重力半径はわずか \(\ell_G = GM_*/c^2 \approx 1\,\mathrm{km}\) である。通常の白色矮星核の表面では、無次元ポテンシャル \(U = \ell_G/R_* \sim 10^{-4}\) は時間反転閾値 \(U_{\mathrm{null}} \approx 1.832\) より四桁下にあり、したがって \(R_*\) の外側に巨視的な \(\Omega = 0\) 障壁は存在しない。したがって、\(k = 3\) 磁気反転トーラスを NGC~6302 と対峙させることは、物理的に異なる二つの解釈へきれいに分離する：
+
+\begin{enumerate}
+  \item \textbf{直接強場領域（隠されたコンパクト核または連星伴星仮説）}：NGC~6302 の中心エンジンは極端な可視減光をもつ光学的に厚い赤道ダストトーラスの背後にあるので、中心星および近接伴星の直接光学同定は間接電離模型と赤外限界によってのみ強く制約されたままである。隠された核が高速回転するコンパクト残骸――中性子星質量または恒星質量の回転多層ねじれ星（コンパクトネス \(R \sim \ell_G\)、スピン \(\chi > \chi_{\mathrm{open}} \approx 0.2729\)）を、降着連星伴星として、または共通外層後コンパクト核として――宿すならば、\(k = 3\) 磁気反転トーラスは \(r_{\mathrm{null}} \sim \ell_G\sqrt{\chi^2 + 0.546^2}\) で直接形成される。このコンパクト・エンジンから打ち上げられた再結合駆動極ジェットはスピン軸に沿って外側へ伝播し、パーセク尺度の ALMA/JWST 分子トーラスを貫き、空洞壁に沿って Fe/Ni を含む粒子をスパッタリングし、観測された双極 [Fe\,\textsc{ii}] および [Ni\,\textsc{ii}] 流出を照らす。
+  \item \textbf{地平線なし形態テンプレートと尺度橋渡し領域}：NGC~6302 の中心星が非コンパクト白色矮星連星（\(U \ll U_{\mathrm{null}}\)）であり、その双極ジェットが通常の連星降着磁気遠心打ち上げによって駆動されるとしても、JWST/MIRI + ALMA 観測は第~6.2 節に対する重要な経験的原理実証を確立する。開いた極軸および間欠的磁気爆発と対になった濃密赤道トーラス障壁は、\textit{事象の地平線なしに}高速で点対称な双極電離鉄ジェットを頑健に生む。DST では、奇パリティ枠引きずり則 \(\omega_d = \Omega^3 \omega_d^{(0)}\) はすべてのコンパクトネス尺度にわたって滑らかに成り立ち、弱場（\(U \ll 1\)）で標準的な 1PN レンゼ--ティリング歳差を回復し、真正に相対論的なコンパクト残骸（マイクロクエーサー、X 線連星、中性子星質量ねじれ星、および活動銀河核）では完全な \(k = 3\) 磁気反転トーラスへ連続的に遷移する。
+\end{enumerate}
+
+この明示的な境界は、三つの具体的で反証可能な観測試験を与える：
+\begin{itemize}
+  \item \textbf{トーラスを横切るサブミリ波偏光とファラデー回転}：赤道トーラスおよび [Fe\,\textsc{ii}] ジェット基部を横切る高分解能 ALMA ダスト偏光および電波ファラデー回転地図化は、内側せん断帯を横切る対向トーラス磁場極性（\(+B_\phi / -B_\phi\)）および極鉄流出をコリメートする螺旋磁場を直接試験できる。
+  \item \textbf{間欠的ジェット周期と隠れたコンパクト伴星診断}：[Fe\,\textsc{ii}] ノットの多エポック JWST/MIRI および HST 固有運動測定は、放出が準周期的再結合周期に従うかを測定でき、一方ダスト帯を通じた深い硬 X 線およびサブ秒角電波監視は、NGC~6302 内部の隠されたコンパクト降着体／ねじれ星伴星を制約または検出できる。
+  \item \textbf{相対論的コンパクト天体鉄ジェット基準}：マイクロクエーサー（例えば、有名なバリオン鉄線双極ジェットを示す SS~433）および電波ラウド AGN のような真正の強場系（\(U \gtrsim 1\)）へ適用すると、\(k = 3\) 磁気反転トーラスは、地平線もエルゴ領域もない双極鉄含有ジェットが、\textit{膨張する}高スピン赤道影（\(\partial\bar{b}/\partial\chi > 0\)、表~\ref{tab:high_spin}）およびフリードマン・エルゴ領域不安定性の重力波特徴の不在と共存することを予言する。
+\end{itemize}
+
+\section{結語と展望}
+
+二重時空理論の内部で、回転多層ねじれ星をカー・ブラックホールの定常・軸対称対応物として定式化し定量的に解析した。軸対称扁球ポテンシャル \(U(\rho, z) = \operatorname{Re}\bigl(\ell_G/\sqrt{\rho^2 + (z - ia)^2}\bigr)\) を 1PN 整合な重力磁気シフト場 \(\omega_d(r) = \Omega(r)^k(2c\ell_G a / r^3)\) と組み合わせることにより、強場結合指数 \(k\) の代数的分類と、赤道影、極チャネル、およびエルゴ領域の非摂動高スピン構造の双方を確立した：
+\begin{itemize}
+  \item \textbf{\(k = 0\) の代数的選択と排除}：合成 \(\mathrm{Cl}(3,1)\) ベルソルは厳密な符号付き共役ノルム \(\Omega = \cos\beta\) を保ちつつ、方位枠引きずりを \(\Omega\) へ直接結合する。符号付き時間ディラック部門 \(H_\Omega = \Omega(\boldsymbol{\alpha}\cdot c\mathbf{P})\Omega + mc^2\Omega\beta_D\) では、直接エルミート \(\Omega\) サンドイッチ・シフト結合は \(k = 2\) を選び、共変符号付き時間放出結合（同等に、局所エネルギー最小ゲージ結合）は \(k = 3\) を選び、座標エネルギー最小ゲージ結合は \(k = 4\) を選ぶ。裸のシフト \(k = 0\) は、代数的にも、\(\chi_{\mathrm{collapse}} \approx 0.0529\) を超えるサドルノード順行光子球崩壊によっても排除される。
+  \item \textbf{赤道影における逆向きスピン傾向}：平均赤道カー影が \(\chi = 1\) で \(-13.40\%\) 単調に縮む一方、DST の扁平膨張は中程度・高・超極限スピンにわたって \(\bar{b}\) を押し上げ、\(\chi = 1\) でシュワルツシルト比 \(+16.24\%\)（\(k = 2\)）、\(+18.37\%\)（\(k = 3\)）、および \(+18.41\%\)（\(k = 4\)）に達し、EHT および ngEHT に対する決定的で反証可能な特徴を与える。
+  \item \textbf{極障壁開口、エルゴ領域分岐、および超極限正則性}：\(\chi_{\mathrm{open}} \approx 0.2729\) を超えると、時間反転障壁は極でつまみ開き、妨げのない正時間極軸（\(U(0, z) \le 1/(2\chi) < U_{\mathrm{null}}\)）を残す。三つの許容枝はすべて裸の特異点なしに超極限領域（\(\chi > 1\)）へ滑らかに続く。\(k = 2\) 正時間エルゴ領域は有界スピン窓 \(0.1621 < \chi < 1.8379\) に閉じ込められ、一方 \(k = 3\) および \(k = 4\) はすべてのスピン \(\chi > 0\) で普遍的に正時間赤道エルゴ領域をもたない。
+  \item \textbf{\(k = 3\) 磁気反転トーラスと双極鉄イオンジェット}：NGC~6302 の JWST/MIRI および ALMA 合同観測~\cite{matsuura2025}――濃密赤道ダストトーラスと対向する衝撃的双極 [Fe\,\textsc{ii}] および [Ni\,\textsc{ii}] ジェットを直接分解した――に動機づけられ、第~\ref{sec:ngc6302}節で、\(\Sigma_{\mathrm{null}}\) を横切る奇パリティ \(k = 3\) 枠引きずり反転がポロイダル磁束を反平行トーラス磁場帯（\(+B_\phi / -B_\phi\)）へ巻きつけることを示した。この地平線もエルゴ領域もない磁気反転トーラスにおける間欠的再結合は、開いた極ノズルおよびトーラス--ノズル界面での Fe/Ni ダストの衝撃スパッタリングと合わせて、隠されたコンパクト残骸核および相対論的鉄ジェット連星へ直接適用できる具体的な DST ジェット機構を提供し、同時に双極惑星状星雲流出に対する地平線なし構造対応物として働く。
+\end{itemize}
+
+この枠組みの観測的対峙を完成させる三つの直近の拡張がある。(1)~傾斜依存影輪郭 \(b_{\mathrm{crit}}(\chi, i)\) を計算し、極軸ポテンシャル軟化（\(U(0, z) \le 1/(2\chi)\)）が M87* および Sgr A* に関係する低から中程度の傾斜で鉛直影直径をどのように修正するかを定量的に試験する完全三次元非赤道光線追跡、(2)~回転質量粒子 ISCO、\(k = 2\) の非赤道エルゴ面、および \(k \in \{2, 3, 4\}\) 枝にわたる相対論的 Fe K\(\alpha\) 放射プロファイルの軸対称模型化、および (3)~再結合バースト周期、極 [Fe\,\textsc{ii}]／バリオン・ジェット・エネルギー論、および赤道反転層を横切る偏光ファラデー回転特徴を定量化する \(k = 3\) 磁気反転トーラスの時間依存抵抗性 MHD シミュレーションである。
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{matsuura2025}
+M.~Matsuura \textit{et al.},
+The JWST/MIRI view of the planetary nebula NGC~6302 -- I. A UV-irradiated torus and a hot bubble triggering PAH formation,
+\textit{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{542}, 1287--1307 (2025),
+\texttt{arXiv:2508.19332}, \texttt{doi:10.1093/mnras/staf1194}.
+
+\bibitem{eht2022_sgra}
+Event Horizon Telescope Collaboration,
+First Sagittarius A* Event Horizon Telescope Results. VI. Testing the Black Hole Metric,
+\textit{Astrophys.\ J.\ Lett.} \textbf{930}, L17 (2022).
+
+\bibitem{blandford1977}
+R.~D.~Blandford and R.~L.~Znajek,
+Electromagnetic extraction of energy from Kerr black holes,
+\textit{Mon.\ Not.\ R.\ Astron.\ Soc.} \textbf{179}, 433--456 (1977).
+
+\bibitem{friedman1978}
+J.~L.~Friedman,
+Ergosphere instability,
+\textit{Commun.\ Math.\ Phys.} \textbf{63}, 243--255 (1978).
+
+\end{thebibliography}
+
+\end{document}
