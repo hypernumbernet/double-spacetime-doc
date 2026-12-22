@@ -1,0 +1,279 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\tablename}{表}
+
+\hypersetup{
+  pdftitle={二重時空理論における半導体：パウリ遮断、相対論的構造、および次世代量子デバイス構成}
+}
+
+\title{二重時空理論における半導体：\\
+パウリ遮断、相対論的構造、\\
+および次世代量子デバイス構成}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+二重時空理論（DST）の枠組みにおいて、半導体は金属と絶縁体とのあいだの単なる中間物質ではない。むしろ、平坦通常図上の定常量子平衡 \(Q + V_E = E\) と \(\mathrm{SU}(2)\) 双対スピノルのパウリ遮断とが、等方的な非局在化（金属凝集）と方向性のある局在化（共有結合または分子結合）との境界に価電子を固定する臨界状態である。本稿は、半導体とその技術応用に対する DST の説明を四層にわたって総合する。(i)~常圧のバルク半導体および従来型 CMOS に対する厳密な零基準、(ii)~第三周期のパウリ遮断、圧力誘起の \(\beta\)-スズ金属化、古典幾何と量子平衡との二層分離、および符号付き時間ディラック演算子 \(H_\Omega\) を含む DST 固有の構造説明、(iii)~量子ドット環および二副格子超格子などの半導体ナノ構造における反証可能な予言、および (iv)~自己認証 CPTP 読み出しのための単一の補助スピン量子ビットに結合した \(N=6\) ハイブリッド次元 \(\mathrm{Si}/\mathrm{SiGe}\) 量子ドット環という具体的な次世代半導体量子デバイス構成、ならびに三世代の開発ロードマップである。
+\end{abstract}
+
+\section{はじめに：常圧バルクの零基準}
+
+二重時空理論（DST）の中心的規律は、理論が標準凝縮系物理を再現しなければならない領域と、真に異なる予言が立ち現れる領域とのあいだに鋭い境界を画することである。DST の電荷チャンネルでは、特性時空長はラム・シフトの観測上界とパラメータなし仮説とによって
+\begin{equation}
+\ell_E = \ell_Q = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}
+\end{equation}
+に固定される。固体半導体の典型的な原子間距離（\(r \sim 10^{-10}\,\mathrm{m}\)）では、無次元比は \(\ell_Q / r \sim 10^{-26} \ll 1\) を満たす。したがって、有界な静電ポテンシャル \(V_E(r)\) は標準のクーロンポテンシャルと極めて高い精度で一致する。
+
+これは厳密な\textbf{零基準}を確立する。\(\mathrm{Si}\) や \(\mathrm{GaAs}\) などのバルク半導体、および従来型の室温・常圧 CMOS トランジスタに対して、DST はバンドギャップ、格子定数、またはキャリア移動度に非クーロン的な異常を予言しない。この領域で標準のバンド理論および密度汎関数理論（DFT）の結果を再現することは、\(\ell_Q\) 仮説の直接の反証要件である。これに対し、DST の離散代数セクター——離散双対円 \(\mathbb{Z}/N\mathbb{Z}\) 上の離散ハイゼンベルク--ワイル対 \((X_N, Z_N)\)、数論的文脈性、および DST の二層効果代数から導かれる線形 CPTP 読み出し——を設計された半導体ナノ構造へ埋め込むことは、非二進（\(N \neq 2^n\)）量子デバイス構成への経路を開く。
+
+\section{パウリ遮断と相分岐}
+
+ボーア型の軌道条件やその場しのぎの遠心力障壁を仮定する代わりに、DST は原子殻と化学結合を、平坦通常図上の\textbf{定常量子平衡}
+\begin{equation}
+Q + V_E = E
+\end{equation}
+から構成する。ここで \(Q\) は波動関数の広がりから生じる量子曲率（運動学的）寄与を表し、\(V_E\) は有界な静電ポテンシャルである。これに、二本の直交双対スピノル射線と \((2l+1)\) 個の方向モードとを担うコンパクト双対空間 \(S^3 \cong \mathrm{SU}(2)\) を組み合わせる（主殻収容数 \(2n^2\) を与える）。
+
+\subsection{芯--価電子分離と方向性固定}
+
+金属相、半導体相、および分子相のあいだの分岐は、閉殻芯電子と開殻価電子とのあいだの\textbf{パウリ遮断}によって支配される。
+\begin{itemize}
+  \item \textbf{斥力的な \(\mathrm{SU}(2)\) 芯：} 第三周期（\(\mathrm{Na}\) から \(\mathrm{Ar}\)）にわたって、閉じた \(\mathrm{Ne}\) 芯（\(1s^2 2s^2 2p^6\)）は核電荷を遮蔽しつつ、\(\mathrm{SU}(2)\) 双対スピノル排他によって価電子を芯領域から排除し、実効的な斥力芯として働く。
+  \item \textbf{金属的非局在化（\(Q\) の最小化）：} 価電子波動関数を結晶格子にわたって等方的に非局在化することが、孤立原子のそれより全エネルギー \(E\) を下げるほど \(Q\) を下げるとき、固体は金属として凝縮する。
+  \item \textbf{パウリ遮断による固定：} 開いた \(3p\) 双極子副殻の方向モード \((2l+1)\) が順次占有され遮断されるにつれて、価電子は \(Q\) を等方的に下げる自由を失う。方向性のある共有結合局在がエネルギー的に優先される臨界点に達する。
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{DST における第三周期元素にわたる相分岐。}
+\label{tab:period3}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
+\toprule
+\textbf{元素} & \textbf{DST の電子的特徴} & \textbf{パウリ遮断／時間層状態} & \textbf{生じる結晶相} \\
+\midrule
+\(\mathrm{Na}, \mathrm{Mg}\) & \(3s^1\) / \(3s^2\)（近縮退 \(p\) 副殻相関） & \(3p\) 方向モードは未遮断 & 等方的非局在化；bcc / hcp 金属 \\
+\(\mathrm{Al}\)（\(Z=13\)） & 開いた \(3p\) 双極子副殻；イオン化反転 & \(3:2:1\) パウリ遮断 & 不完全な方向性固定；等方的 fcc 金属 \\
+\(\mathrm{Si}\)（\(Z=14\)） & フント則 \(3p^2\ ({}^3P_0)\)；半充填陰イオン \(\mathrm{Si}^-\) & 完全な \(3:2:1:0\) パウリ遮断 & 等方的非局在化の停止；ダイヤモンド型共有結合半導体 \\
+\(\mathrm{P}\)（\(Z=15\)） & 半充填 \(3p^3\ ({}^4S^\circ_{3/2})\) & 赤道両錐型の負時間層侵入 & 三次元共有結合網からの離脱；分子 \(\mathrm{P}_4\) および層状黒リン \\
+\(\mathrm{S}\)（\(Z=16\)） & 半充填後の \(3p^4\ ({}^3P_2)\)；四段階パウリ--シュタルク符号則 & 深い \(D_{14h}\) 負時間層侵入 & 常圧での分子 \(\alpha\)-\(\mathrm{S}_8\)；高圧下での \(\beta\)-ポロニウム金属 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{圧力誘起の半導体--金属転移}
+
+結晶 \(\mathrm{Si}\) を高圧で圧縮すると原子体積 \(V\) が減少し、局在した共有結合波動関数がより強い閉じ込めへ押し込まれ、量子曲率寄与 \(Q\) が急激に増大する。臨界体積では \(Q + V_E = E\) の均衡が移り、\(3:2:1:0\) パウリ遮断を破って価電子を非局在化することが、方向性結合を維持するよりも低い全エネルギーを与える。したがって DST では、\(\mathrm{Si}\) の高配位 \(\beta\)-スズ金属相への圧力誘起転移は、体積駆動によるパウリ遮断の解除として統一される。
+
+\section{DST 固有の構造説明}
+
+\subsection{古典幾何骨格と量子平衡}
+
+古典極限（\(\hbar \to 0\)）では、有界な電荷チャンネルポテンシャル
+\begin{equation}
+V_E(r) = \frac{k q_1 q_2}{4\ell_E}\bigl(1 - \cos^4 \beta_E\bigr)
+\end{equation}
+は \(\ell_E\) 単位で表されるスケール不変な静的定理を含む。これには、接線力零の共有結合角（\(180^\circ \to 120^\circ \to 109.47^\circ\)、理想四面体角）、アーンショーの定理を回避する動径剛性 \(S(r) = r^{-2}\,d\kappa/dr > 0\)、および III--V および II--VI 化合物半導体が共有する閃亜鉛鉱格子の二殻復元が含まれる。
+
+しかし決定的なことに、実在の半導体結晶は尺度 \(\ell_E\) の古典四次球面溝へ崩壊しない。正規化に依存しない三つのスペクトル排除定理（ハーベスト--サルピーター一様下界、ディラック--クーロン min--max 下界、および孤立溝の零束縛状態定理）が、古典溝捕獲を厳密に排除する。したがって DST は明瞭な二層分離を課す。四面体および閃亜鉛鉱幾何はスケール不変な古典骨格として現れ、物理的結晶は \(\mathrm{SU}(2)\) パウリ排他芯に支えられた定常量子平衡 \(Q + V_E = E\) として組み立てられる。
+
+\subsection{符号付き時間ディラック場 \texorpdfstring{\(H_\Omega\)}{H\_Omega} とトポロジカル半導体}
+
+重元素および狭ギャップ半導体（\(\mathrm{Ge}\)、\(\mathrm{GaAs}\)、\(\mathrm{InSb}\)、\(\mathrm{HgTe}\)）では、価電子帯のスピン--軌道分裂とバンド反転が電子物性を支配する。DST はこれらの相対論的効果を、重力セクターと共有する平坦通常図上の符号付き時間ディラック・ハミルトニアンから直接導く：
+\begin{equation}
+H_\Omega = \Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega + m c^2 \Omega \beta_D.
+\end{equation}
+これはスピン--軌道項をその場しのぎに加えることなく、\(g = 2\) の最小電磁結合を内在的に含む。
+
+この演算子は、トポロジカル絶縁体と強場 DST 時空とのあいだの構造的同型を明らかにする。トポロジカル半導体では、バンド反転が境界をまたいで有効質量項の符号を反転させ、ジャッキウ--レビ型カイラル表面状態を束縛する。DST では、符号付き時間因子 \(\Omega = \cos\beta\) が離散時間反転障壁をまたいで符号を変え、質量項 \(m c^2 \Omega \beta_D\) の符号を反転させ、面積則に従うジャッキウ--レビ型カイラル表面モードを自動的に束縛する。したがってトポロジカル端伝導と時間反転障壁伝導とは、同一の数学的機構の二つの実現である。
+
+\section{半導体ナノ構造における反証可能な予言}
+\label{sec:nanostructures}
+
+常圧のバルク半導体は零基準に従うが、\textbf{半導体ナノ構造}——具体的には \(N\) サイト量子ドット環および一次元超格子——はサイト数 \(N\)、ポテンシャル形状、およびスピン読み出しを精密に制御できるため、DST の離散代数セクターを試験する主要な基盤となる。
+
+\subsection{量子ドット環における数論的文脈性}
+
+周期的な \(N\) サイト半導体量子ドット環は、離散双対円 \(\mathbb{Z}/N\mathbb{Z}\) 上の離散ハイゼンベルク--ワイル対 \((X_N, Z_N)\) と代数的に同型であり、\(X_N\) は格子並進として、\(Z_N\) はブロッホ運動量シフトとして作用する。サイト基底とブロッホ運動量基底の双方で整除射影 \((P_{p,k}, \widetilde{P}_{p,k})\) を適用すると、文脈性に対する数論的選択則が得られる。
+\begin{itemize}
+  \item \textbf{素数冪のサイト数}（たとえば \(N = 2^n\) または \(N = 9 = 3^2\)）：すべての量子状態が非文脈的（古典的）同時確率模型を許し、CHSH スコアを \(S \le 2\) に抑える。
+  \item \textbf{相異なる素因数をもつ合成サイト数}（最小の場合 \(N = 6 = 2 \times 3\)）：数論的文脈性が作動し、最大 CHSH 値は二つの最小素因数 \(p < q\) だけによって定まる：
+  \begin{equation}
+  M_N = 2\sqrt{1 + s(p)\,s(q)}, \qquad s(p) = \frac{2\sqrt{p-1}}{p}.
+  \end{equation}
+  \(N = 6\) では、これは \(M_6 = 2(1+\sqrt{2})/\sqrt{3} \approx 2.787694 > 2\) へ跳ぶ。
+\end{itemize}
+
+\subsection{ヌル点除外 \texorpdfstring{（\(4 \nmid N\)）}{(4 は N を割り切らない)} と副格子非可換性}
+
+離散双対円上のヌル格子点（\(\cos\beta = 0\)）を避けるため、DST は格子解像度から \(4\) の倍数を除外する（\(4 \nmid N\)）。連続体極限へ近づく同一角細分のもとで、固定した奇数の整除検査は恒等作用素 \(I\) へ収束して自明になる。しかし偶数分枝 \(N \equiv 2 \pmod 4\) に沿っては、半回転極性対合 \(T_{1/2}\) および法二の非可換射影対 \([S, R_2] \neq 0\) が連続体極限まで残る。二副格子（A/B）半導体超格子および SSH 型量子ドット鎖は、\(4 \mid N\) と \(N \equiv 2 \pmod 4\) とのこの区別を試験する直接の実験室舞台を与える。
+
+\subsection{CPTP 校正読み出しと極性反転}
+
+DST の二層効果代数では、内部ワイル幾何だけでは測定装置の位相校正やデフェージング可視度は定まらない。量子ドットレジスタを、スピン占有保存と固有基底位相整合校正とに従う補助スピン量子ビットへ結合すると、横期待値 \(z(D) = \operatorname{Tr}(DX) + i\operatorname{Tr}(DY)\) を抽出する一意な線形 CPTP 読み出しチャンネル \(\mathcal{C}_W\) が選ばれ、不完全校正に対する厳密なトレース距離誤差上界も伴う。負時間領域（\(\Omega < 0\)）では、確率は \([0,1]\) に厳密に非負のまま残り、実読み出し成分 \(\Omega_m = \cos\beta_m\) は符号を反転し、正時間層と負時間層とのあいだで \(X = +1\) 結果確率 \((1 + \Omega_m)/2\) を反転させる。
+
+\begin{table}[htbp]
+\centering
+\caption{DST ナノ構造試験台と反証可能な署名の要約。}
+\label{tab:nanostructures}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm} Y Y@{}}
+\toprule
+\textbf{試験主題} & \textbf{半導体実装} & \textbf{DST の予言／検査} \\
+\midrule
+数論的文脈性 & 周期的な \(N\) サイト半導体量子ドット環 & 素数冪（\(N = 9\)）に対する古典上界（\(\le 2\)）；合成数 \(N = 6\) では \(M_6 \approx 2.787694\) へ跳ぶ \\
+ヌル点除外（\(4 \nmid N\)） & 二副格子（A/B）超格子または SSH 型ドット鎖 & 奇数の整除検査は細分のもとで自明化する；法二の非可換対 \([S, R_2] \neq 0\) は \(N \equiv 2 \pmod 4\) でのみ残る \\
+CPTP 校正読み出し & 補助スピン量子ビットに結合した量子ドットレジスタ & 横 \((X,Y)\) 読み出しからの一意な線形 CPTP チャンネル \(\mathcal{C}_W\)；位相校正誤差のもとでの厳密なトレース距離上界 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{次世代量子デバイス構成}
+\label{sec:device}
+
+第~\ref{sec:nanostructures}節のナノ構造署名をハードウェアへ翻訳すると、既存のシリコン（\(\mathrm{Si}/\mathrm{SiGe}\)）ナノ加工プロセスで構築できる実験室実現可能な半導体デバイス構成が得られる。すなわち、\textbf{単一の補助スピン読み出しチップに結合した \(N=6\) ハイブリッド次元巡回レジスタ}である。二進 \(2^n\) 次元量子ビット配列に制限された従来の量子プロセッサとは異なり、この構成は \(\mathbb{Z}/6\mathbb{Z}\) の合成数論構造と DST の二層効果代数とを活用し、単一チップでの文脈性認証と誤差上界付き読み出しを可能にする。
+
+\subsection{中核構成：\texorpdfstring{\(N=6\)}{N=6} ハイブリッド次元量子ドット環}
+
+\subsubsection{なぜ \texorpdfstring{\(N=6\)（量子ビット \(\times\) キュトリット）}{N=6（量子ビット x キュトリット）} か}
+
+DST の数論的文脈性定理により、サイト（位置）基底とブロッホ運動量（フーリエ）基底の双方で整除検査を行うと、次元 \(N\) の素因数分解によって制御される非古典性の鋭い転移が生じる。
+\begin{itemize}
+  \item \textbf{素数冪次元（\(N = 2^n, 9, \dots\)）：} すべての量子状態が古典上界 \(\mathrm{CHSH} \le 2\) に従う非文脈的記述を許し、単一レジスタの数論的文脈性は生じない。
+  \item \textbf{最小合成次元（\(N = 6 = 2 \times 3\)）：} 中国剰余定理（CRT）分解 \(\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}\) に沿って、空間的分離なしに両立可能な測定文脈が現れ、最大 CHSH スコアを
+  \begin{equation}
+  M_6 = 2\sqrt{1 + s(2)\,s(3)} = \frac{2(1+\sqrt{2})}{\sqrt{3}} \approx 2.787694 > 2
+  \end{equation}
+  へ駆動する。ここで \(s(p) = 2\sqrt{p-1}/p\) である。
+  \item \textbf{ヌル点除外（\(4 \nmid N\)）との両立：} \(N = 6 \equiv 2 \pmod 4\) であるため、レジスタは時間反転障壁のヌル点（\(\cos\beta = 0\)）を避け、極性反転の半回転対合 \(A_6 = X_6^3\) と法二の非可換射影対との双方を自然に埋め込む最小の偶数分枝解像度である。
+\end{itemize}
+
+\subsubsection{\texorpdfstring{\(\mathrm{Si}/\mathrm{SiGe}\)}{Si/SiGe} 量子ドットにおける物理配置}
+
+提案チップは、緊密に統合された二つのサブシステムからなる。
+\begin{enumerate}
+  \item \textbf{巡回レジスタ（主環）：} 閉じた 6 サイト半導体量子ドット環——または CRT 分解のもとで等価に、\(q_0\) が法二の量子ビットセクターを符号化し、\((q_1, q_2)\) が法三のキュトリット部分空間 \(\{|00\rangle, |01\rangle, |10\rangle\}\) を張る 3 量子ビットレジスタ。静電プランジャーゲートおよび障壁ゲートが、サイトポテンシャルと最近接トンネル結合とを独立に調整する。
+  \item \textbf{読み出しおよび自己認証ユニット（補助スピン量子ビット \(q_{\mathrm{anc}}\)）：} 環の中心またはレジスタに隣接して配置された単一電子スピン量子ビット。主環への交換、容量、またはマイクロ波結合を通じて、\(q_{\mathrm{anc}}\) は制御離散ワイル時計ユニタリ
+  \begin{equation}
+  U_{Z_6} = |0\rangle\langle 0| \otimes I + |1\rangle\langle 1| \otimes Z_6
+  \end{equation}
+  を実装する。
+\end{enumerate}
+
+\subsubsection{CRT 基底符号化}
+
+表~\ref{tab:crt-encoding} は、格子サイト状態 \(|m\rangle\)（\(m \in \{0,1,2,3,4,5\}\)）、\(m \equiv 3i + 2j \pmod 6\) を満たす CRT ラベル \((i, j)\)、3 量子ビット符号化 \(|q_0, q_1 q_2\rangle\)、枠角 \(\beta_m = 2\pi m/6\)、および符号付き時間固有値 \(\Omega_m = \cos\beta_m\) のあいだの対応を要約する。
+
+\begin{table}[htbp]
+\centering
+\caption{\(N=6\) ハイブリッド次元量子ドット環に対する CRT 基底符号化と符号付き時間の割り当て（\(m \equiv 3i + 2j \pmod 6\)、\(\beta_m = 2\pi m / 6\)）。}
+\label{tab:crt-encoding}
+\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\textbf{サイト} \(|m\rangle\) & \textbf{CRT} \((i, j)\) & \textbf{量子ビット状態} \(|q_0, q_1 q_2\rangle\) & \textbf{枠角} \(\beta_m\) & \textbf{符号付き時間} \(\Omega_m = \cos\beta_m\) \\
+\midrule
+\(|0\rangle\) & \((0, 0)\) & \(|0, 00\rangle\) & \(0\) & \(+1.0\)（正時間） \\
+\(|1\rangle\) & \((1, 2)\) & \(|1, 10\rangle\) & \(\pi/3\) & \(+0.5\)（正時間） \\
+\(|2\rangle\) & \((0, 1)\) & \(|0, 01\rangle\) & \(2\pi/3\) & \(-0.5\)（負時間） \\
+\(|3\rangle\) & \((1, 0)\) & \(|1, 00\rangle\) & \(\pi\) & \(-1.0\)（負時間） \\
+\(|4\rangle\) & \((0, 2)\) & \(|0, 10\rangle\) & \(4\pi/3\) & \(-0.5\)（負時間） \\
+\(|5\rangle\) & \((1, 1)\) & \(|1, 01\rangle\) & \(5\pi/3\) & \(+0.5\)（正時間） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{動作プロトコルと自己認証 CPTP 読み出し}
+
+\subsubsection{単一チップ数論的文脈性認証}
+
+空間的に分離した二つのチップを要さずに、プロセッサが非古典領域で動作することを認証するため、レジスタは三段階のベンチマークプロトコルを実行する。
+\begin{enumerate}
+  \item \textbf{最適状態 \(|\psi^*\rangle\) の準備：} \((q_0, q_1)\) をベル状態 \(|\Phi_-\rangle\) に初期化し、魔法角回転 \(R_y(\phi)\)（\(\phi = \arctan(\sqrt{2}) \approx 54.74^\circ\)）を \(q_1\) に適用し、二つのもつれゲート（\(CH\) および \(\mathrm{CNOT}\)）を用いて \((q_1, q_2)\) をキュトリット部分空間へ拡張する。
+  \item \textbf{四つの両立文脈の測定：} サイト整除検査 \(A_2, A_3\)（直接の \(Z\) 基底測定）を、フーリエ整除検査 \(B_2\)（\(q_0\) 上のアダマールゲート \(H\)）および \(B_3\)（\((q_1, q_2)\) 上の三準位逆量子フーリエ変換 \(\mathrm{QFT}_3^\dagger\)）と組にし、四つの相関子 \(E_{00}, E_{01}, E_{10}, E_{11}\) を抽出する。
+  \item \textbf{認証基準：} \(S = E_{00} + E_{01} + E_{10} - E_{11} > 2\)（理想値 \(2.787694\)）を検証する。その場対照として、素数冪 \(N=9\) 等価モードで装置を動作させると \(S \le 2\) を満たさねばならず、数論的選択則を直接確認する。
+\end{enumerate}
+
+\subsubsection{単一補助スピンによる誤差上界付き CPTP 読み出し（\texorpdfstring{\(\mathcal{C}_W\)}{C\_W}）}
+
+半導体スピン量子ビットにおける読み出しバイアスおよび位相ドリフトは、DST の二層効果代数プロトコルを用いて実時間で診断される。
+\begin{enumerate}
+  \item \textbf{制御ワイル結合：} \(q_{\mathrm{anc}}\) を \(|+\rangle\) に準備し、\(U_{Z_6}\) を適用する。表~\ref{tab:crt-encoding} の 3 量子ビット CRT 符号化では、\(U_{Z_6}\) はちょうど三つの二量子ビットゲートへ分解する。すなわち、\(q_{\mathrm{anc}}\) と \(q_0\) とのあいだの一つの制御 \(Z\) ゲート（\(CZ\)）、および二つの制御位相ゲート \(CP(2\pi/3)\)（\(q_2\) に作用）と \(CP(4\pi/3)\)（\(q_1\) に作用）である。
+  \item \textbf{直交横 \((X, Y)\) 読み出し：} \(q_{\mathrm{anc}}\) を \(X\) 基底で測定して \(\langle X \rangle = \operatorname{Re}\, z(D) = \cos\beta_m = \Omega_m\) を得、\(Y\) 基底（\(Z\) 測定の前に \(S^\dagger H\) を適用）で測定して \(\langle Y \rangle = \operatorname{Im}\, z(D) = \sin\beta_m\) を得る。\(X\) 基底読み出しだけでは \(Z_6\) と \(Z_6^\dagger\) とを区別できないため、これを \(Y\) 基底の固有基底位相整合校正と組み合わせると、線形 CPTP 読み出しチャンネル \(\mathcal{C}_W\) が一意に定まる。
+  \item \textbf{保証された誤差上界と極性反転検査：} 小さな位相校正誤差やデフェージングが存在しても、DST 読み出し定理は再構成状態と理想状態とのあいだのトレース距離に厳密な上界を保証する。さらに、\(q_0\) へ単一の \(X\) ゲートを適用すると半回転対合 \(A_6 = X_6^3\) が実現し、六サイトすべてにわたって \(\Omega_m \to -\Omega_m\) を送り、\(X = +1\) 結果確率 \((1 + \Omega_m)/2\) を厳密に反転させる。これは読み出し連鎖バイアスに対する即時の組み込み自己検査を与える。
+\end{enumerate}
+
+\subsection{次世代開発ロードマップ}
+
+\(N=6\) ハイブリッド次元の中核チップから出発して、DST は表~\ref{tab:roadmap} に要約する三世代の半導体技術ロードマップを指し示す。
+
+\begin{table}[htbp]
+\centering
+\caption{三世代の DST 半導体デバイスロードマップ。}
+\label{tab:roadmap}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.8cm} Y Y Y@{}}
+\toprule
+\textbf{世代／領域} & \textbf{デバイス構造} & \textbf{DST 設計原理} & \textbf{期待される突破} \\
+\midrule
+\textbf{第1世代}\newline （近未来；実験室で検証可能） & \(N=6\) \(\mathrm{Si}/\mathrm{SiGe}\) 量子ドット環 + 補助スピン 1 個 & 数論的文脈性（\(M_6 \approx 2.788\)）および一意な CPTP 読み出し \(\mathcal{C}_W\) & \(2^n\) を超える高密度ハイブリッド次元プロセッサ；低オーバーヘッドの自己認証読み出し \\
+\addlinespace[4pt]
+\textbf{第2世代}\newline （スケーリングとメモリ） & \(N \equiv 2 \pmod 4\) の二副格子超格子／SSH 量子ドット鎖 & \(4 \nmid N\) のもとで細分後も残る法二の非可換対 \([S, R_2] \neq 0\) & 系サイズとともに洗い流されない、スケーラブルな量子メモリおよび誤り耐性符号化 \\
+\addlinespace[4pt]
+\textbf{第3世代}\newline （無散逸エレクトロニクス） & 狭ギャップ化合物半導体（たとえば \(\mathrm{HgTe}\)）ヘテロ構造超格子 & \(H_\Omega\) の \(\Omega\) 反転障壁におけるジャッキウ--レビ型カイラル表面モード & 設計された \(\Omega_{\mathrm{eff}}(x)\) 形状による無散逸端伝導チャンネルおよびスピントロニクスデバイス \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{未解決問題と実装課題}
+
+DST 半導体を理論的総合から本格デバイスへ進めるには、基礎的な固体問題とデバイス水準の工学課題との双方を解決する必要がある。
+
+\subsection{基礎的な固体模型化}
+\begin{enumerate}
+  \item \textbf{置換ドーピングと単原子トランジスタ：} \(\mathrm{Si}\) 原子を \(\mathrm{B}\)（\(p\) 型）または \(\mathrm{P}\)（\(n\) 型）で置換することが、どのように局所的に \(3:2:1:0\) パウリ遮断を破って浅い不純物準位、キャリア統計、および将来の単原子ドーパントトランジスタを生むかを、第一原理から定式化すること。
+  \item \textbf{励起子：} 電子--正孔束縛状態を、平坦通常図上の複合 \(\mathrm{SU}(2)\) 双対スピノル平衡として記述すること。
+  \item \textbf{空乏層力学：} \(p\)--\(n\) 接合の空間電荷平衡と輸送を、平坦通常図上の定常平衡および離散ワイル対から直接導くこと。
+\end{enumerate}
+
+\subsection{デバイス水準の実装課題}
+\begin{enumerate}
+  \item \textbf{法三キュトリット部分空間の高忠実度制御：} 2 量子ビット符号化のもとで未使用状態 \(|11\rangle\) への漏れを抑えるパルス整形プロトコルを開発すること、またはネイティブな多準位単一量子ドット・キュトリット実装を最適化すること。
+  \item \textbf{現実的なデバイス雑音のもとでの CHSH および CPTP 閾値：} \(\mathrm{Si}/\mathrm{SiGe}\) の核スピンおよび電荷雑音の存在下で \(S > 2\) と \(\mathcal{C}_W\) の実用的トレース距離上界とを維持するのに必要なゲート忠実度およびコヒーレンス（\(T_2^*\)）要件を定量的に決定すること。
+\end{enumerate}
+
+\end{document}
