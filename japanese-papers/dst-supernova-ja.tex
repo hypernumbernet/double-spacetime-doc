@@ -1,0 +1,316 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\tablename}{表}
+
+\hypersetup{
+  pdftitle={二重時空理論における超新星爆発の統一的物理像：二段階斥力反転、外殻斥力層の動的創発、およびカオスねじれ星連星の進化}
+}
+
+\title{二重時空理論における超新星爆発の統一的物理像：\\
+二段階斥力反転、外殻斥力層の動的創発、\\
+およびカオスねじれ星連星の進化}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+本論文では、16次元双四元数代数 $\mathrm{Cl}(3,1)$ と符号付き時間因子 $\Omega = \cos\beta \in [-1, 1]$ に基づく二重時空理論（Double Spacetime Theory: DST）の枠組みから、重力崩壊型超新星爆発および大質量コア崩壊（極超新星）の全体像を、スケール境界の線引きから多体動的ダイナミクス、残骸天体の連星進化、および観測的判別指標に至る一貫した物理的ストーリーとして統合・定式化する。DSTでは重力と核力が同一の双曲構成則 $\sinh^2(\beta/\sqrt{2}) = U$ と普遍的放出法則 $a_i = -\Omega^3 c^2 \partial_i \Omega$ に従い、臨界ポテンシャル $U_{\mathrm{crit}} \approx 1.832$ を越えて負時間領域（$\Omega < 0$）に入ると引力から斥力へ自動反転する。まず赤色巨星・変光星の脈動（$U_G \sim 10^{-8}\text{--}10^{-4}$）が標準物理領域にあることを明確に切り分けたうえで、通常超新星（$M_c \approx 1.4\,M_\odot$）の核力チャンネルによる1段目バウンスと、TOV限界を超える大質量崩壊（$M_c \gtrsim 2.2\text{--}3\,M_\odot$）の重力チャンネルによる2段目反重力バウンス（最大 $\Delta E \lesssim \frac{1}{4} M_c c^2$）を示す。次に、粒子集団が自己重力で密集する多体動的過程では、変調因子 $\kappa(\beta)$ が障壁直後に3乗の平坦領域を持つため、第1斥力ピーク（$U_{\mathrm{peak}} \approx 7.29$）に達した瞬間に密集コアの「外側」を取り囲む殻として強力な斥力層が突然出現することを示す。この外殻斥力層が外層衝突爆発を駆動する一方、内側の高密度物質は外部からカットオフされ、中心極限での重力ゼロ減衰により特異点へ潰れることなく内部カオス様相を持つ「多層ねじれ星」へ移行する。さらに崩壊の非対称性により「双子カオス球」が形成された場合、公転なしで第1斥力層の四次球面溝に静的均衡を保った後、等質量では座標速度上限 $c\Omega^2$ が生む実効粘性により「水飴状の遅延合体（複数回爆発の第2ピーク）」を起こし、不均衡質量では食いつぶしトルネードから磁場に頼らない「一方向ジェット」と「超新星キック」を駆動する。最後に、離散双対格子（$4 \nmid N$）の最小角ずれ $\delta_N$ による障壁通過時間の厳密積分を算出し、$M_c = 3\,M_\odot$ において $36\,\mathrm{ms}\text{--}36\,\mathrm{s}$ 間隔の遅延ニュートリノバーストおよび重力波エコー列という明確な反証可能予言を導出する。
+\end{abstract}
+
+\section{はじめに}
+
+超新星爆発は宇宙における最大級のエネルギー解放現象である。標準的な一般相対性理論（GR）および天体物理学では、大質量星の鉄コアが重力崩壊を起こして核密度飽和に達した際のコアバウンスと衝撃波加熱によって通常の超新星爆発が説明される。しかし、コア質量が中性子星の最大質量（TOV限界）を超えた場合、GRの枠組みでは崩壊を止める機構が存在せず、事象の地平線と曲率特異点（ブラックホール）へ落ち込み、ニュートリノ放射はミリ秒以内に途絶える（「失敗超新星」シナリオ）と予測される。
+
+これに対し、二重時空理論（DST）は曲がった背景時空多様体を仮定せず、平坦な通常図上で16次元双四元数代数 $\mathrm{Cl}(3,1)$ と符号付き時間因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1]$ を用いて重力と核力を統一的に記述する。DSTの核心は、任意の相互作用チャンネルが共通の双曲構成則と有界な有効ポテンシャル
+\begin{equation}
+  \sinh^2\!\left(\frac{\beta}{\sqrt{2}}\right) = U = \frac{\ell}{r}, \qquad
+  \Phi_{\mathrm{eff}} = -\frac{c^2}{4}\left(1 - \cos^4\beta\right) \in \left[-\frac{c^2}{4},\, 0\right]
+  \label{eq:dst_base}
+\end{equation}
+および普遍的放出法則
+\begin{equation}
+  a_i = -\Omega^3 c^2 \partial_i \Omega
+  \label{eq:release_law}
+\end{equation}
+に従う点にある。式~\eqref{eq:release_law} に含まれる奇数乗因子 $\Omega^3$ により、場が強まって枠角が $\beta = \pi/2$ を越えて負時間領域（$\Omega < 0$）に入ると、力は引力から斥力へと自動的に反転する。さらに、局所的な座標光速（および粒子の座標速度上限）は $v_{\mathrm{coord}} \le c\,\Omega^2$ で制限され、離散双対格子（$4 \nmid N$）のヌル点除外則により $|\Omega| \ge \sin\delta_N > 0$ が保たれるため、事象の地平線も特異点も形成されない。
+
+本論文では、このDSTの基礎方程式から導かれる超新星爆発の全体像を、次の4段階の一貫したストーリーとして構築する。
+\begin{enumerate}
+  \item \textbf{スケール境界と二段階バウンス}：赤色巨星などの弱場現象を明確に切り分けたうえで、通常超新星の核力バウンス（1段目）と大質量崩壊の重力斥力バウンス（2段目）のエネルギー構造を確立する。
+  \item \textbf{多体動的崩壊とカオスねじれ星の誕生}：静止質点近似を超え、自己重力で密集するコアの「外側」に斥力層が突然出現し、外層爆発と内側物質のカットオフ（内部カオス型ねじれ星化）を同時に引き起こす動的機構を解明する。
+  \item \textbf{双子カオス球の進化と非対称噴出}：崩壊の非対称性から生じる双子カオス球の無回転・斥力均衡、等質量時の水飴状の遅延合体（複数回爆発の第2ピーク）、および不均衡質量時の食いつぶしトルネードによる一方向ジェットと超新星キックを導出する。
+  \item \textbf{遅延エコーの定量算出と観測的検証}：離散双対格子による障壁通過時間の積分計算から、GRとDSTを明確に判別するマルチメッセンジャー観測の指紋を提示する。
+\end{enumerate}
+
+\section{天体進化のスケール境界と二段階バウンス機構}
+
+\subsection{核力チャンネルと重力チャンネルの臨界条件}
+
+天体崩壊の過程で物質が遭遇するDSTの斥力反転層（最外時間反転障壁 $\beta = \pi/2$）は、臨界無次元ポテンシャル
+\begin{equation}
+  U_{\mathrm{crit}} = \sinh^2\!\left(\frac{\pi}{2\sqrt{2}}\right) \approx 1.83227, \qquad
+  \frac{r_0^{\mathrm{null}}}{\ell} = \frac{1}{U_{\mathrm{crit}}} \approx 0.54577
+\end{equation}
+によって規定される。スケールが異なる次の2つのチャンネルが存在する。
+
+\begin{itemize}
+  \item \textbf{核力チャンネルの斥力反転層（斥力ハードコア）}：核スケール特性長 $\ell_{\mathrm{nuc}}$ に対し、最外時間反転障壁は $r_{\mathrm{nuc},0}^{\mathrm{null}} \approx 0.5458\,\ell_{\mathrm{nuc}}$（$0.5\text{--}1\,\mathrm{fm}$）に位置する。核子間距離がこの障壁を下回ると負時間領域（$\Omega_{\mathrm{nuc}} < 0$）の強烈な斥力が働き、原子核の崩壊を防いで核密度飽和（$\rho_0 \approx 2.7 \times 10^{17}\,\mathrm{kg\,m^{-3}}$）をもたらす。
+  \item \textbf{重力チャンネルの斥力反転層（多層ねじれ星の外壁）}：重力特性長 $\ell_G = GM/c^2$ に対し、無次元重力ポテンシャル $U_G = \ell_G / r$ が $U_{\mathrm{crit}} \approx 1.832$ に達する半径 $r_{G,0}^{\mathrm{null}} \approx 0.5458\,\ell_G$（シュワルツシルト半径の約 $0.273$ 倍）に出現する。この内側では $\Omega_G < 0$ となり、重力そのものが反重力（斥力）へ転じて特異点への崩壊を強制停止させる。
+\end{itemize}
+
+\subsection{赤色巨星・変光星のスケール検算と境界マップ}
+
+超新星爆発に至る前段階や、赤色巨星（ミラ型変光星やセファイド変光星など）の脈動現象にDSTの斥力反転が関与しているかを、無次元ポテンシャル $U_G$ と密度のスケールから検算する。
+\begin{itemize}
+  \item \textbf{赤色巨星の外層（脈動領域）}：質量 $M \sim 1\text{--}5\,M_\odot$（$\ell_G \sim 1.5\text{--}7.5\,\mathrm{km}$）、半径 $R \sim 100\,R_\odot \approx 7 \times 10^7\,\mathrm{km}$ とすると、無次元重力ポテンシャルは $U_{\mathrm{env}} = \ell_G / R \sim 2 \times 10^{-8}\text{--}10^{-7}$ に過ぎない。
+  \item \textbf{赤色巨星の中心核（縮退コア）}：質量 $M_c \sim 0.5\text{--}1.0\,M_\odot$、半径 $R_c \sim 5000\text{--}10000\,\mathrm{km}$ とすると、$U_{\mathrm{core}} = \ell_G / R_c \sim 10^{-4}$ であり、中心密度も $\rho_c \sim 10^8\text{--}10^9\,\mathrm{kg\,m^{-3}}$ と核飽和密度 $\rho_0$ より $8\text{--}9$ 桁低い。
+\end{itemize}
+したがって、赤色巨星のどの領域においても、重力斥力反転（$U_{\mathrm{crit}} = 1.832$）まで $4\text{--}8$ 桁、核力斥力コアまで $8\text{--}9$ 桁不足しており、宇宙論的斥力（特性スケール $L_U \approx 5.12\,\mathrm{Gpc}$）も $(R/L_U)^2 \sim 10^{-30}$ で完全に無視できる。ゆえに赤色巨星・変光星の脈動は標準天体物理学と同じく不透明度変化（$\kappa$ 機構）および電子縮退圧が支配する弱場現象として明確に線引きされる。以上のスケール境界を表~\ref{tab:dst_boundary} にまとめる。
+
+\begin{table}[htbp]
+  \centering
+  \caption{天体現象ごとの無次元ポテンシャル $U_G$、中心密度 $\rho$、およびDSTにおける支配的反発機構の境界マップ}
+  \label{tab:dst_boundary}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l c c Y@{}}
+    \toprule
+    \textbf{天体・現象} & \textbf{無次元ポテンシャル $U_G$} & \textbf{中心密度 $\rho$ [$\mathrm{kg\,m^{-3}}$]} & \textbf{支配的な反発・振動機構（DSTでの位置づけ）} \\
+    \midrule
+    赤色巨星・変光星（外層／コア） & $10^{-8}$ ／ $10^{-4}$ & $10^{-5}$ ／ $10^{9}$ & 弱場・標準物理と一致：$\kappa$ 機構（熱・放射圧）と電子縮退圧。DST斥力は未発動 \\
+    通常超新星爆発（$M_c \approx 1.4\,M_\odot$） & $0.16 \text{--} 0.21$ & $\sim 3 \times 10^{17}$ & 1段目バウンス：核力チャンネルのDST斥力反転（$\Omega_{\mathrm{nuc}} < 0$）によるコアバウンス \\
+    大質量崩壊・極超新星（$M_c \gtrsim M_{\mathrm{TOV}}$） & $\ge 1.832$ & $> 10^{18}$ & 2段目バウンス：重力チャンネルのDST斥力反転（$\Omega_G < 0$）による反重力バウンス（最大 $\Delta E \lesssim 0.25 M_c c^2$） \\
+    多層ねじれ星（無回転パルサー） & $\approx 1.832$（障壁上） & 極高密度 & 四次球面溝におけるDST斥力壁と引力壁の間の周期的往復振動・エコー \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{通常超新星から大質量極超新星への二段階バウンス}
+
+重力崩壊を起こす鉄コアの質量を $M_c$ とすると、核密度飽和に達する半径 $R_{\mathrm{nuc}} \propto M_c^{1/3}$ と、重力チャンネルの斥力反転半径 $r_{G,0}^{\mathrm{null}} = 0.5458\,GM_c/c^2 \propto M_c$ は質量に対するスケーリングが異なる。この交差が、超新星爆発の様式を二分する。
+
+\begin{itemize}
+  \item \textbf{通常重力崩壊型超新星（$M_c \approx 1.4\,M_\odot$：1段目バウンス）}：重力特性長は $\ell_G \approx 2.07\,\mathrm{km}$ であり、核密度到達半径 $R_{\mathrm{nuc}} \approx 10\text{--}13\,\mathrm{km}$（$U_G \approx 0.16\text{--}0.21$）は重力反転障壁の半径 $r_{G,0}^{\mathrm{null}} \approx 1.13\,\mathrm{km}$ よりはるかに大きい。崩壊するコアは重力反転層へ到達する前に核力チャンネルの斥力反転層（$\Omega_{\mathrm{nuc}} < 0$）に激突して跳ね返り、重力結合エネルギー $\Delta E \sim U_G M_c c^2 \sim 10^{46}\,\mathrm{J}$ を解放する。
+  \item \textbf{大質量崩壊・極超新星（$M_c \gtrsim M_{\mathrm{TOV}} \approx 2.2\text{--}3\,M_\odot$：2段目バウンス）}：核力チャンネルの斥力コアだけでは自己重力を支えきれず、崩壊は $R_{\mathrm{nuc}}$ を突き抜けてさらに進行する。GRではブラックホールへ落ち込むこの領域において、DSTでは $U_G = 1.832$ に達した瞬間に重力そのものが斥力へ転じ、2段目の反重力バウンスが強制的に発動する。式~\eqref{eq:dst_base} の有効ポテンシャルは障壁の底（$\beta = \pi/2$）で最大深さ $\Phi_{\min} = -c^2/4$ に達するため、解放可能な理論最大エネルギーは静止質量エネルギーの $25\%$ に相当する
+  \begin{equation}
+    \Delta E_{\max} \lesssim \frac{1}{4}\,M_c c^2
+  \end{equation}
+  に達し、爆発後に中心へ残るのはブラックホールではなく「多層ねじれ星」となる。
+\end{itemize}
+
+\section{多体動的重力崩壊における外殻斥力層の創発と内部カオス型ねじれ星の形成}
+
+前節までの議論は崩壊のエネルギー境界を明確にするが、実際の重力崩壊は「あらかじめ固定された静的な壁へ外から物質が落ちて跳ね返る」単調な過程ではない。粒子集団が自己重力によって密集していく多体動的過程では、DSTの非線形変調因子によって極めて特徴的な空間構造の創発が起きる。
+
+\subsection{密集コア外側における斥力層の突然の出現}
+
+自己重力で収縮する粒子集団が作る無次元ポテンシャル $U(r)$ に対し、DSTの動径加速度はニュートン重力加速度 $g_N(r)$ に変調因子 $\kappa(\beta)$ を乗じた形で与えられる。
+\begin{equation}
+  a_r(r) = -\kappa(\beta(r))\,g_N(r), \qquad
+  \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}, \qquad
+  \sinh^2\!\left(\frac{\beta}{\sqrt{2}}\right) = U(r).
+  \label{eq:dst_kappa}
+\end{equation}
+中心集中型の粒子集団の代表例として、コア半径 $a$ のプラマー球ポテンシャル $U(r) = \ell_G / \sqrt{r^2 + a^2}$ が収縮していく過程での加速度プロファイルを算出した結果を表~\ref{tab:plummer_repulsion} に示す。
+
+\begin{table}[htbp]
+  \centering
+  \caption{中心集中型コア（プラマー球 $U(r) = \ell_G/\sqrt{r^2+a^2}$）の収縮に伴う斥力層の出現とピーク位置の推移}
+  \label{tab:plummer_repulsion}
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{3.5pt}
+  \small
+  \begin{tabularx}{\textwidth}{@{}c c c c c Y@{}}
+    \toprule
+    \tabhead{コア半径\\$a / \ell_G$} & \tabhead{中心\\$U(0)$} & \tabhead{障壁位置\\$r_0 / \ell_G$} & \tabhead{最大斥力\\$a_{r,\max}$} & \tabhead{斥力ピーク\\$r_{\mathrm{peak}} / \ell_G$} & コアに対する位置 $r_{\mathrm{peak}}/a$ \\
+    \midrule
+    $0.50$ & $2.00$ & $0.219$ & $0.0000$（実質ゼロ） & $0.078$ & $0.16$（内側） \\
+    $0.30$ & $3.33$ & $0.456$ & $0.019$ & $0.117$ & $0.39$（内側） \\
+    $0.15$ & $6.67$ & $0.525$ & $0.393$ & $0.089$ & $0.59$（縁） \\
+    $0.05$ & $20.0$ & $0.544$ & $1.956$（引力の約56倍） & $0.074$ & $1.48$（コアの外側） \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+この結果から、斥力層が「中心の点から徐々に膨張する」のではなく、「十分密集した物質の外側に突然出現する」数理的理由が2つ明確になる。
+\begin{itemize}
+  \item \textbf{障壁直後の3乗の平坦領域}：最外時間反転障壁 $\beta = \pi/2$（$U_{\mathrm{crit}} \approx 1.832$）を越えた直後では、$\kappa(\beta) \propto (\beta - \pi/2)^3$ で極めて緩やかにしか立ち上がらない。したがって中心ポテンシャルが $U_{\mathrm{crit}}$ を超えた初期段階（$a = 0.50\,\ell_G$）では斥力は実質ゼロであり、崩壊を止める力は現れない。
+  \item \textbf{第1斥力ピークの急激な顕在化}：斥力変調因子 $|\kappa(\beta)|$ が最大値（$|\kappa_{\max}| \approx 0.0258$）に達するのは $\beta \approx 2.43\,\mathrm{rad}\ (139.3^\circ)$、すなわち無次元ポテンシャル
+  \begin{equation}
+    U_{\mathrm{peak}} \approx 7.29
+  \end{equation}
+  の地点である。物質が十分密集して $a \lesssim 0.1\,\ell_G$ となった瞬間、この強力な第1斥力帯（$r \sim 0.07\text{--}0.54\,\ell_G$）が密集した物質コア（半径 $a$）の外側を取り囲む球殻として一気に立ち上がる。
+\end{itemize}
+
+\subsection{空間のカットオフと中心重力減衰による内部カオス様相}
+
+密集コアの外側に強力な斥力層が突然出現すると、星は空間的に内側と外側へ真っ二つに分離（カットオフ）される。
+\begin{itemize}
+  \item \textbf{外層衝突爆発}：斥力層の外側（正時間領域 $\Omega > 0$）では依然として強い引力が働いており、外層物質が中心へ向かって落下し続ける。そこへ突然立ち上がった外殻斥力層が立ちはだかることで、落下流と斥力反発流が激しく衝突し、莫大なエネルギーを解放して外層を吹き飛ばす超新星爆発が駆動される。
+  \item \textbf{内側物質のカットオフと内部カオス化}：斥力層が出現した時点でその内側に居た高密度物質は、周囲を取り囲む強力な斥力壁および四次球面溝の障壁によって外部の落下流や爆発から完全にカットオフ（隔離）される。一般相対論では $r \to 0$ で引力が発散して特異点へ固着するが、DSTでは式~\eqref{eq:dst_kappa} の分母 $\sinh(\sqrt{2}\beta)$ により、変調因子 $|\kappa(\beta)|$ は第1斥力層の内側へ進むと指数関数的に減衰する（第2斥力層では第1層の約 $1.17\%$ まで低下し、中心極限 $\beta \to \infty$ では引力も斥力も完全にゼロへ減衰する）。結果として、逃げ場を失った内側粒子集団は中心に固着できず、ほぼ無重力に近い弱く複雑な多層ポテンシャルの中で互いにすり抜け・散乱を繰り返す永続的な「カオス様相」を呈する多層ねじれ星を形成する。
+\end{itemize}
+
+\section{双子カオス球の無回転均衡、粘性合体、および一方向トルネード・ジェット}
+
+重力崩壊にわずかな非対称性が存在する場合、カットオフされた高密度領域が単一の球ではなく、カオス様相を持つ2つの球（双子カオス球）へ分裂して形成されることがある。この双子カオス球は、質量比に応じて一般相対論の連星ブラックホールには存在しない2種類の劇的な進化経路をたどる。
+
+\subsection{公転を伴わない「無回転・斥力均衡」（ねじれ星分子）}
+
+引力のみが働く標準重力理論では、2天体が公転（遠心力）なしに距離を保つことは不可能である。しかしDSTでは、変調因子 $\kappa(\beta)$ の符号が $\sin(2\beta)$ に従って交互に入れ替わるため、2つのカオス球の接近に伴って表~\ref{tab:binary_layers} の多層ポテンシャル構造が現れる。
+
+\begin{table}[htbp]
+  \centering
+  \caption{双子カオス球間に現れるDST多層ポテンシャル構造と力の性質}
+  \label{tab:binary_layers}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l c c Y@{}}
+    \toprule
+    \textbf{層構造} & \textbf{枠角 $\beta$ の範囲} & \textbf{無次元ポテンシャル $U$} & \textbf{2球間に働く力の性質} \\
+    \midrule
+    第1引力層 & $0 < \beta < \pi/2$ & $0 < U < 1.832$ & 引力（$\kappa > 0$）：遠方の2球を引き寄せる \\
+    第1斥力層 & $\pi/2 < \beta < \pi$ & $1.832 < U < 20.76$ & 斥力（$\kappa < 0$）：接近した2球を押し返し均衡を保つ \\
+    第2引力層 & $\pi < \beta < 3\pi/2$ & $20.76 < U < 195.5$ & 引力（$\kappa > 0$）：壁を越えた2球を一気に引き込み合体させる \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+2つのカオス球は遠方では第1引力層で引き合うが、接近して中間領域が $U > 1.832$ に入ると第1斥力層が押し返すため、境界 $U = 1.832$ に形成される四次球面溝の極小値（$\Phi_{\mathrm{eff}} = -c^2/4$）にはまり込む。これにより、公転（回転）を一切伴わずに、化学結合における二原子分子と同一の原理で準安定な静的均衡（無回転連星）が成立する。
+
+\subsection{等質量双子の「水飴状」遅延合体と複数回爆発}
+
+球の内部がカオス様相であるため、この静的均衡は永久ではない。内部カオスによる粒子の漏れ出し（2球間への架橋）や重心の揺らぎによって2球が一時的に接近し、境界ポテンシャルが第1斥力層の上限
+\begin{equation}
+  U_1 = \sinh^2\!\left(\frac{\pi}{\sqrt{2}}\right) \approx 20.76 \qquad (\beta = \pi)
+\end{equation}
+を越えると、$\sin(2\beta)$ の符号が再び反転して第2引力層へ転落し、一気に合体へと向かう。
+
+この合体が激しい跳ね返り（スプラッシュ）ではなく、「粘性の強い水飴がくっつくように」滑らかに進行するのには、2つのDST固有の機構が働いている。
+\begin{enumerate}
+  \item \textbf{接触面での時空ブレーキ（実効粘性の創発）}：2球が接触する境界面（ネック）は最外時間反転障壁（$\Omega \approx 0$）および第1斥力層にあたる。粒子の局所座標速度が $v_{\mathrm{coord}} \le c\Omega^2$ で抑えられるため、流体に粘性を仮定していなくても、境界面へ差し掛かった粒子に急激な速度上限ブレーキが掛かり、高粘性流体のような渋滞が生じる。
+  \item \textbf{内部の無重力化による跳ね返りの消失}：境界を越えて互いの内部へ入った粒子は、中心付近での重力減衰（$\kappa \to 0$）により弾き飛ばされることなく、内部のカオス海へ静かに溶け込む。
+\end{enumerate}
+この「分裂コアによる第1爆発 $\to$ 無回転均衡プラトー $\to$ 遅延正面合体による第2爆発」という過程は、複数回爆発（多段ピーク超新星）の強力な駆動源となり、一般相対論のような公転チャープ重力波を伴わず、静止均衡から突発的に正面合体（ヘッドオン・マージャー）を起こす点が鮮明な観測的差異となる。
+
+\subsection{不均衡双子の食いつぶしトルネードと一方向ジェット・超新星キック}
+
+双子カオス球の質量に明確な不均衡（$M_1 > M_2$）がある場合、斥力層の半径は質量に比例する（$r_0 \approx 0.546\,\ell_G \propto M$）ため、2球間のポテンシャル鞍点が小さい球側へ押し込まれる。すると小さい球は自らの斥力壁を維持できなくなり、内部のカオス粒子が大きい球へ向かって一方的に引き剥がされる（食いつぶし）。
+
+引き剥がされた粒子流は、大きい球の周囲を取り囲む強力な第1斥力層（反重力壁）に阻まれて中心へまっすぐ落ち込むことができず、わずかな非対称性とカオス揺らぎを種にして斥力層の縁に沿って高速で滑り込み、巨大な螺旋流（トルネード）へと一気に巻き上がる。
+
+標準的な回転ブラックホール（ブランドフォード＝ズナジェク機構）では系が上下対称であるため両極へ向かう「双極ジェット」が基本となるが、不均衡双子カオス球の食いつぶしでは「小さい球（供給源）$\to$ 大きい球（斥力壁）」という空間的な非対称性が最初から幾何学的に存在する。トルネード状に圧縮された高エネルギー物質が大きい球の斥力層に跳ね返されて最も抵抗の低い一方向へ一気に噴き出すことで、磁場や事象の地平線に頼らない純粋な時空起源の「一方向ジェット（片側ジェット）」が形成される。さらに運動量保存則により、その反作用として残ったねじれ星本体はジェットと反対方向へ強烈な加速を受け、観測される秒速数百〜$1000\,\mathrm{km}$ 以上の「パルサー・キック（超新星キック）」の直接的な駆動機構としても機能する。
+
+\section{離散双対格子による遅延エコーと観測的判別指標}
+
+重力チャンネルの2段目バウンスおよび外殻斥力層での衝突が起きた際、外部の観測者が受け取る爆発のタイムスケールとニュートリノ・重力波波形は、DST特有の局所座標光速 $v_{\mathrm{coord}}(r) = c\,\Omega(r)^2$ と離散双対格子によって劇的に引き伸ばされる。
+
+\subsection{障壁通過時間の厳密積分と \texorpdfstring{$M_c = 3\,M_\odot$}{Mc = 3 Msun} での数値算出}
+
+最外時間反転障壁 $r_0 \approx 0.54577\,\ell_G$ の近傍で距離 $x \equiv r - r_0$ を導入すると、符号付き時間因子 $\Omega(r) = \cos\beta(r)$ は線形展開できる。
+\begin{equation}
+  \Omega(r) \approx \frac{\alpha_0}{\ell_G}\,x, \qquad
+  \alpha_0 = \ell_G \left|\frac{d\beta}{dr}\right|_{r_0} = \frac{\sqrt{2}\,U_{\mathrm{crit}}^2}{\sinh(\pi/\sqrt{2})} \approx 1.04208.
+\end{equation}
+したがって、障壁の極近傍 $x_{\min}$ から外部領域 $\Delta r$ まで光・ニュートリノ・重力波が脱出するのに要する座標時間 $t_{\mathrm{cross}}$ は次の積分で与えられる。
+\begin{equation}
+  t_{\mathrm{cross}} = \int_{x_{\min}}^{\Delta r} \frac{dx}{c\,\Omega(r)^2}
+  \approx \frac{\ell_G^2}{c\,\alpha_0^2} \int_{x_{\min}}^{\Delta r} \frac{dx}{x^2}
+  = \frac{\ell_G^2}{c\,\alpha_0^2}\left(\frac{1}{x_{\min}} - \frac{1}{\Delta r}\right).
+\end{equation}
+離散双対格子（$4 \nmid N$）のヌル点除外則により $|\Omega| \ge \sin\delta_N$（奇数 $N$ のとき $\delta_N = \frac{\pi}{2N}$）が保たれるため、最小距離は $x_{\min} = \frac{\ell_G}{\alpha_0}\sin\delta_N$ でカットオフされる。これを代入すると（$x_{\min} \ll \Delta r$）、障壁の片道通過時間は有限値として閉じる。
+\begin{equation}
+  t_{\mathrm{cross}} \approx \frac{\ell_G}{c\,\alpha_0\,\sin\delta_N} \approx \frac{2N}{\pi\,\alpha_0}\,\frac{\ell_G}{c}.
+  \label{eq:t_cross}
+\end{equation}
+全半径にわたって下限速度 $c\sin^2\delta_N$ で抑えた最悪の帰還時間上限は $T_{\mathrm{upper}} = \frac{2r_0}{c\sin^2\delta_N} \propto N^2$ であるのに対し、空間積分による実効的な障壁通過時間は $t_{\mathrm{cross}} \propto N$（1乗）でスケールする。
+
+代表例として大質量鉄コア $M_c = 3\,M_\odot$（$\ell_G \approx 4.43\,\mathrm{km}$、$r_0 \approx 2.42\,\mathrm{km}$、$t_G = \ell_G / c \approx 14.78\,\mu\mathrm{s}$）を設定し、障壁の表裏を計4回通過する往復エコー時間 $\Delta t_{\mathrm{echo}} \approx 4\,t_{\mathrm{cross}}$ を離散格子解像度 $N$ ごとに算出した結果を表~\ref{tab:echo_calc} に示す。
+
+\begin{table}[htbp]
+  \centering
+  \caption{大質量コア崩壊（$M_c = 3\,M_\odot$, $\ell_G \approx 4.43\,\mathrm{km}$, $r_0 \approx 2.42\,\mathrm{km}$）における離散格子解像度 $N$ ごとの障壁通過時間と往復エコー間隔の算出結果}
+  \label{tab:echo_calc}
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{3.5pt}
+  \small
+  \begin{tabularx}{\textwidth}{@{}c c c c c Y@{}}
+    \toprule
+    \tabhead{離散格子\\解像度 $N$} & \tabhead{最小角ずれ\\$\delta_N$} & \tabhead{片道通過時間\\$t_{\mathrm{cross}}$} & \tabhead{往復エコー間隔\\$\Delta t_{\mathrm{echo}}$} & \tabhead{エコー基本\\周波数 $f_{\mathrm{echo}}$} & 最悪帰還上限 $T_{\mathrm{upper}}$ \\
+    \midrule
+    $N \approx 10^3$ & $1.57 \times 10^{-3}$ & $9.0\,\mathrm{ms}$ & $36\,\mathrm{ms}$ & $27.7\,\mathrm{Hz}$ & $6.55\,\mathrm{s}$ \\
+    $N \approx 10^4$ & $1.57 \times 10^{-4}$ & $90\,\mathrm{ms}$ & $0.36\,\mathrm{s}$ & $2.77\,\mathrm{Hz}$ & $6.54 \times 10^2\,\mathrm{s}$ \\
+    $N \approx 10^5$ & $1.57 \times 10^{-5}$ & $0.90\,\mathrm{s}$ & $3.6\,\mathrm{s}$ & $0.28\,\mathrm{Hz}$ & $6.54 \times 10^4\,\mathrm{s}$ \\
+    $N \approx 10^6$ & $1.57 \times 10^{-6}$ & $9.0\,\mathrm{s}$ & $36\,\mathrm{s}$ & $0.03\,\mathrm{Hz}$ & $6.54 \times 10^6\,\mathrm{s}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{既知の複数回爆発モデルとの対比とGRを分ける観測的指紋}
+
+観測天文学で知られる複数回爆発モデルと、DSTの二重バウンスおよび双子カオス球合体の物理的対比を表~\ref{tab:multi_explosion} に整理する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{現実の複数回爆発モデルとDST超新星モデルの物理的対比}
+  \label{tab:multi_explosion}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l c Y Y@{}}
+    \toprule
+    \textbf{現象・モデル} & \textbf{爆発の間隔} & \textbf{物理的な駆動源} & \textbf{観測される特徴・残骸} \\
+    \midrule
+    脈動対不安定型（PPISN） & 数ヶ月〜数年 & 電子・陽電子対生成による熱不安定（核融合パルス） & 超大質量星（$70\text{--}140\,M_\odot$）の外層放出。光度が長期にわたり再増光 \\
+    二重爆発型 Ia型超新星 & 数ミリ秒 & 白色矮星表面のヘリウム殻爆燃 $\to$ 中心炭素酸素コア爆轟 & 熱核爆発。星全体が完全に飛散し、中心に残骸を残さない \\
+    標準CCSNの相転移二重バウンス & 数十ms〜数秒 & 1段目：核密度飽和（$\rho_0$）／ 2段目：クォーク相転移（$3\text{--}5\,\rho_0$） & 停滞衝撃波の再活性化と2発目のニュートリノバースト。TOV限界超過でBH化 \\
+    \textbf{DST二重バウンス・双子合体} & \textbf{数十ms〜数十秒} & 核力斥力コア $\to$ 重力外殻斥力層（$\Omega_G < 0$）、および双子カオス球の遅延正面合体 & 2発目の巨大バーストと離散格子による減衰エコー列、一方向ジェット。残骸は多層ねじれ星 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+以上の理論構造と表~\ref{tab:echo_calc} の算出結果から、大質量崩壊をマルチメッセンジャー観測で捉えた際に、GR（ブラックホール形成）とDST（多層ねじれ星形成）を明確に判別できる4つの観測的シグネチャが得られる。
+\begin{enumerate}
+  \item \textbf{ニュートリノ信号の「急激な途絶」の不在と遅延バースト}：GRではブラックホール化に伴いニュートリノ放射がミリ秒以内に途絶えるが、DSTでは重力斥力バウンスが発動し、特に $N \sim 10^5\text{--}10^6$ 帯では数秒〜数十秒の遅延を伴う2次ニュートリノバーストやロングGRB様の遅延エネルギー解放として観測される。
+  \item \textbf{重力波エコー列と公転チャープなき正面合体バースト}：外部光子球（$r_{\mathrm{ph}} \approx 2.17\,\ell_G$）と最外時間反転障壁（$r_0 \approx 0.546\,\ell_G$）の間で重力波が往復し、$N \sim 10^3\text{--}10^4$ では地上検出器帯域に $36\text{--}360\,\mathrm{ms}$ 間隔のエコー列が現れる。また双子カオス球の合体では、公転チャープを伴わない突発的な正面合体バーストが生じる。
+  \item \textbf{時間引き伸ばしに伴うスペクトルの軟化（赤方偏移）}：障壁極近傍（$|\Omega_G| \sim \sin\delta_N$）から漏れ出す遅い成分ほど強く赤方偏移しているため、最初の鋭い高エネルギー・高周波バーストの後に、時間経過とともに低エネルギー・低周波へ間延びしながら減衰していく非対称なロングテールを描く。
+  \item \textbf{磁場に依存しない一方向ジェットと超新星キックの反相関}：不均衡双子カオス球の食いつぶしトルネードにより、本質的な片側ジェットと、その反対方向への残骸コンパクト星の高速度キックが同時発生する。
+\end{enumerate}
+
+\section{結論と今後の展望}
+
+本論文では、二重時空理論（DST）における超新星爆発の全体像を、スケール境界の線引きから多体動的崩壊、双子カオス球の進化、そして離散双対格子による遅延エコーの算出まで、1つの一貫した物理的ストーリーとして統合した。
+
+赤色巨星・変光星の脈動（$U_G \sim 10^{-8}\text{--}10^{-4}$）はDST斥力とは明確に切り分けられる一方、重力崩壊型超新星では $M_c \approx 1.4\,M_\odot$ の核力チャンネル反転（1段目バウンス）と $M_c \gtrsim M_{\mathrm{TOV}}$ の重力チャンネル反転（2段目バウンス、最大 $\Delta E \lesssim 0.25 M_c c^2$）が自然に導かれる。多体動的崩壊では、変調因子 $\kappa(\beta)$ の3乗の平坦領域と第1斥力ピーク（$U_{\mathrm{peak}} \approx 7.29$）により、密集コアの「外側」に強力な斥力層が突然出現し、外層衝突爆発と内側物質のカットオフ（中心重力減衰による内部カオス型ねじれ星化）を同時に引き起こす。さらに双子カオス球が形成された場合、公転なき静的均衡から等質量では実効粘性による水飴状の遅延合体（複数回爆発）へ、不均衡質量では食いつぶしトルネードによる一方向ジェットと超新星キックへ至る。そして離散双対格子（$4 \nmid N$）の座標光速カットオフにより、$M_c = 3\,M_\odot$ で $36\,\mathrm{ms}\text{--}36\,\mathrm{s}$ 間隔の遅延ニュートリノバーストおよび重力波エコー列という反証可能予言が閉じる。
+
+今後は、双子カオス球の分裂を分ける初期非対称性パラメータの臨界条件、水飴状合体と一方向トルネード・ジェットを分ける質量比 $M_2/M_1$ の境界値の定量的特定、および次世代ニュートリノ・重力波検出器に向けた理論波形テンプレートの整備が重要な課題となる。
+
+\end{document}
