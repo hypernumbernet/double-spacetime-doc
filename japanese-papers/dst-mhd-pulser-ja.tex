@@ -1,0 +1,486 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\tablename}{表}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{参考文献}
+
+\hypersetup{
+  pdftitle={二重時空理論における強場MHDと非回転多層ねじれ星パルサー：BEC様集団放射と不連続グリッチ}
+}
+
+\title{二重時空理論における強場 MHD と\\
+非回転多層ねじれ星パルサー：\\
+BEC 様集団放射と不連続グリッチ}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+二重時空理論（DST）は、十六次元双四元数代数 $\mathrm{Cl}(3,1)$ と有界な符号付き時間因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1]$ を用い、平坦通常図上で重力、電磁気、および量子力学を統一的に記述する。太陽表面のような弱場領域（$U \sim 10^{-6}$）では、DST は一次ポストニュートン（1PN）次数まで標準の一般相対性理論およびマクスウェル電磁気学と厳密に一致するため、通常の太陽 MHD 現象は標準記述へ還元される。本稿は、無次元重力ポテンシャルが $U \gtrsim 0.5$ に達する多層ねじれ星の強場領域に現れる DST 固有のプラズマ力学を定式化し、従来の高速回転灯台像を捨てる\emph{非回転多層ねじれ星パルサー模型}を構成する。具体的には、ミリ秒から約十秒までのパルサー周期帯の全体と永年周期増加（$\dot{P} > 0$）とが、離散双対格子（$4 \nmid N$）上の座標光速減衰 $c\sin^2\delta_N$ と、最外時間反転障壁の四次球面溝に捕獲されたプラズマの非線形振動とから自然に従うことを示す。続いて、通常の熱放射とは質的に異なる超高輝度パルスの起源を、時間反転障壁上のジャッキウ--レビ・カイラル伝導面と $\mathrm{SU}(2)$ 対形成相関から生じる BEC 様凝縮、位相ロック、およびディック超放射（$I_{\mathrm{coh}} \propto N_{\mathrm{coh}}^2$）として定式化する。次に、連続的な質量損失が不連続グリッチ（$\Delta P < 0$）を生む機構として、離散格子解像度 $N$ の量子化跳躍と多層殻の層間雪崩とを解析する。許容される二つのヌル点なし格子枝――最小の枝保存跳躍 $\Delta N = -2$ をもつ奇数 $N$、および最小の枝保存跳躍 $\Delta N = -4$ をもつ $N \equiv 2 \pmod 4$――が、厳密に同一の枝不変最小グリッチ振幅 $|\Delta P/P|_{\min} \approx (8/\pi)\sqrt{2\eta\,\tau_0/P_{\mathrm{echo}}}$ を与えることを確立し、エネルギー前払い（永年散逸）と構造後払い（臨界スナップバック）の枠組みが、グリッチ時に超新星規模の増光が観測されない事実を定量的に整合させることを示す。最後に、三つの主要な理論的問いを第一原理から解決する。(i)~障壁束縛カイラル／BEC 殻厚 $\Delta R = \eta\,\ell_G$ の局在階層。これは巨視的転回幅（$\eta \sim O(1)$）を排除し、裸の電子コンプトン層（$\sim 0.39\,\mathrm{pm}$）をかに級マイクログリッチと、固有時ジャッキウ--レビ・ガウス殻（$\sim 0.65\text{--}28\,\mu\mathrm{m}$）をほ座級巨大グリッチと同定し、これらの空洞幅を超薄く圧縮された零モード芯 $\lambda_{C,e}\sin\delta_N$ から区別する。(ii)~障壁転回点における $\mathrm{Cl}(3,1)$ ファラデー双ベクトルからの、観測される S 字（$\arctan$）直線偏光掃引と厳密な $90^\circ$ 直交偏光モード跳躍の非回転導出。(iii)~ほ座級巨大グリッチの、非電磁的ニュートリノ冷却と殻質量比てこ増幅 $\mathcal{A} = M / M_{\mathrm{shell}}$ への定量分解。これによりグリッチ間隔待ち時間に対する反証可能な枝不変スケーリング則が得られる。
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+\section{はじめに：弱場一致から固有の強場プラズマ領域へ}
+
+二重時空理論（DST）は、物質から独立した曲がった背景時空多様体を仮定しない。力学は、十六次元双四元数代数 $\mathrm{Cl}(3,1)$ と符号付き時間因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1]$ を用いて平坦通常図上で記述される~\cite{dst-main}。無次元重力ポテンシャル $U = \ell_G / r = GM / (c^2 r)$ と内部枠角 $\beta$ は、双曲構成則
+\begin{equation}
+  \sinh^2\!\left(\frac{\beta}{\sqrt{2}}\right) = U = \frac{\ell_G}{r}, \qquad \Omega = \cos\beta.
+\end{equation}
+によって関係づけられる。
+
+太陽表面およびコロナのような弱場領域（$U_\odot \approx 2.12 \times 10^{-6}$）では、DST の重力、電磁、および宇宙論チャンネルは一次ポストニュートン（1PN）次数まで標準理論と厳密に一致する。したがって、プロミネンスの磁気支持、太陽風、およびコロナ質量放出（CME）のような太陽 MHD 現象は、従来の標準 MHD と厳密に同じ記述を許す。
+
+この弱場一致を前提として、本稿は多層ねじれ星の強場領域（$U \gtrsim 0.5$）の MHD プラズマ力学と、従来の高速回転灯台模型を捨てる\textbf{非回転多層ねじれ星のパルサー機構}（往復振動エコー、BEC 様凝縮からの集団放射、およびエネルギー前払い／構造後払い型の不連続グリッチ）とを定式化し、障壁殻厚、非回転偏光掃引、および巨大グリッチてこ増幅の第一原理導出を含む定量的検証を行う。
+
+\section{強場 MHD における DST 固有のプラズマ力学}
+
+\subsection{重力変調因子と局所座標光速の減衰}
+
+双曲構成則を、平坦通常図上の質量殻ハミルトニアン $H = \Omega\sqrt{\Omega^2 c^2 \mathbf{p}^2 + m^2 c^4}$ から導かれる局所座標速度上限 $|\dot{\mathbf{x}}| \le c\Omega^2$、普遍的放出法則 $a_i = -\Omega^3 c^2 \partial_i \Omega$、および有界な有効ポテンシャル $\Phi_{\mathrm{eff}}(\beta) = -\frac{c^2}{4}(1 - \cos^4\beta)$ へ代入すると、ニュートン重力に対する厳密な重力変調因子 $\kappa(\beta)$ が得られる：
+\begin{equation}
+  a_r^{\mathrm{DST}} = -\partial_r \Phi_{\mathrm{eff}} = -\kappa(\beta)\,\frac{GM}{r^2}, \qquad
+  \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}
+  = \cos^2\beta\,\frac{\sin(2\beta)}{2\sqrt{2}\sqrt{U(1+U)}},
+\end{equation}
+ここで第二の等号は、$\beta \ge 0$ に対する厳密な構成恒等式 $\sinh(\sqrt{2}\beta) = 2\sqrt{U(1+U)}$ を用いる。平坦通常図上の至るところで、有効ポテンシャルは大域的境界 $-c^2/4 \le \Phi_{\mathrm{eff}}(\beta) \le 0$ を満たし、$\cos\beta = 0$ のときかつそのときに限り一意な最小値 $-c^2/4$ に達する。
+
+表~\ref{tab:strong_field} は、強場領域（$U = 0.5 \sim 2.5$）において DST を一般相対性理論（等方座標におけるシュワルツシルト解。$0 \le U \le 2$ に対し、外部座標光速と動径放出加速度変調は $v_{\mathrm{GR}}/c = (1 - U/2)/(1 + U/2)^3$ および $\kappa_{\mathrm{GR}} = (1 - U/2)/(1 + U/2)^7$ で与えられる）と比較する。最外時間反転障壁ポテンシャルは $U_0 = \sinh^2(\pi/(2\sqrt{2})) \approx 1.8323 < 2$ を満たすため、最外 DST 障壁 $r_0/\ell_G = 1/U_0 \approx 0.5458$ は等方シュワルツシルト事象の地平線 $r_{\mathrm{iso}}/\ell_G = 0.50$（$U = 2$）の厳密に外側にあり、DST はすでに $U = 2$ で負時間斥力層（$\Omega < 0$、$\kappa < 0$）へ入っている。さらに DST では、離散双対格子（$4 \nmid N$）が厳密なヌル格子点 $\cos\beta = 0$ を除外するため、障壁上でも符号付き時間因子は $|\Omega| \ge \sin\delta_N > 0$ を保ち、座標光速は $c\Omega^2 \ge c\sin^2\delta_N > 0$ を保つ。
+
+\begin{table}[htbp]
+  \centering
+  \caption{強場領域（$U = 0.5 \sim 2.5$）における DST と一般相対性理論（GR）の比較。}
+  \label{tab:strong_field}
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{3.5pt}
+  \small
+  \begin{tabularx}{\textwidth}{@{}c c c c c c Y@{}}
+    \toprule
+    \tabhead{$r/\ell_G$} & \tabhead{$U$} & \tabhead{$\beta$\\$[\mathrm{rad}]$} & \tabhead{$\Omega$} & \tabhead{$v/c$\\(DST/GR)} & \tabhead{$\kappa$\\(DST/GR)} & 物理的区別 \\
+    \midrule
+    $2.0$ & $0.50$ & $0.931$ & $+0.597$ & $0.356$ / $0.384$ & $+0.139$ / $+0.157$ & DST はより強い光速低下と重力減衰をもつ \\
+    $1.0$ & $1.00$ & $1.246$ & $+0.319$ & $0.102$ / $0.148$ & $+0.0153$ / $+0.0293$ & DST の座標重力は GR の約半分まで落ちる \\
+    \textbf{$0.5458$} & \textbf{$1.832$} & \textbf{$\pi/2$} & \textbf{$0^*$} & \textbf{$0^*$} / $0.0119$ & \textbf{$0$} / $+0.00088$ & \textbf{最外時間反転障壁}（四次球面溝の底） \\
+    $0.50$ & $2.00$ & $1.621$ & $-0.050$ & $0.0025$ / $0$ & $-3.6\times 10^{-5}$ / $0$ & GR の事象の地平線／DST はすでに負時間斥力層 \\
+    $0.40$ & $2.50$ & $1.752$ & $-0.180$ & $0.0325$ / （内部） & $-0.00138$ / （崩壊） & GR は特異点へ崩壊／DST は強い外向き斥力をもつ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{強場プラズマにおける三つの DST 固有現象}
+
+\begin{enumerate}
+  \item \textbf{磁気支持に要する臨界磁場の急低下、および「磁場なしのポテンシャル溝浮上」。}\\
+  磁気張力 $f_{\mathrm{mag}} = B^2/(\mu_0 R_c)$ によってプラズマを支えるのに要する臨界磁場は、$B_{\mathrm{min}} \propto \sqrt{|\kappa(\beta)|}$ として急低下する（$r = 1.0\,\ell_G$ でニュートン見積もりの約 $12\%$）。さらに最外時間反転障壁 $r_0 \approx 0.5458\,\ell_G$ では $\kappa = 0$ かつ $\Phi_{\mathrm{eff}}$ が最小値 $-c^2/4$ に達するため、磁場がなくてもプラズマは重力ポテンシャル溝（四次球面溝）に安定に浮上する。障壁の内側（$r < r_0$）では $\kappa$ が負（反重力）へ転じ、プラズマを外向きに押す。
+  \item \textbf{事象の地平線の不在と有限時間帰還。}\\
+  有効ポテンシャルが有界（$\Phi_{\mathrm{eff}} \ge -c^2/4$）であり、離散双対格子が地平線を除外するため、障壁の内側へ落下したプラズマまたは電磁波は負時間層の斥力によって折り返され、有限時間で外部へ帰還・後退できる。
+  \item \textbf{時間反転障壁上のジャッキウ--レビ・カイラル伝導面。}\\
+  符号付き時間ディラック・ハミルトニアン $H_\Omega = \Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega + m c^2 \Omega \beta_D$ の構造により、$\Omega$ の符号が反転する離散障壁面上にジャッキウ--レビ・カイラル表面伝導モード~\cite{jackiw-rebbi1976,dst-qg}が自動的に束縛される。したがって通常の縮退プラズマは、時空の符号反転だけによって無散逸なトポロジカル電流シートを形成し、強場コンパクト天体における磁場維持と電磁放射の源を与える。
+\end{enumerate}
+
+\section{非回転多層ねじれ星パルサー模型}
+
+標準天体物理学は、パルサーを、強磁場中性子星の磁極の X 線および電波放射ノズルが、星の高速回転に伴って灯台のように視線を掃く現象として解釈する。しかしこの前提には、次の物理的な不自然さが伴う：
+\begin{itemize}
+  \item 最速のミリ秒パルサーは、毎秒 $700$ 回転を超える極端な剛体回転（赤道速度が光速の $15\text{--}20\%$ に達する）を要する。
+  \item 極めて狭く安定な X 線および電波ノズルが、回転軸からずれた位置に固定され続けねばならない。
+  \item 回転エネルギーを失ってスピンダウンするはずの星が突然加速する「グリッチ」を説明するため、超流動中性子渦のピン外れという独立した内部機構を別途仮定せねばならない。
+\end{itemize}
+
+これに対し DST は、\textbf{「パルサーは回転していない（非回転多層ねじれ星である）」}という立場をとる。周期パルス、永年周期増加（$\dot{P} > 0$）、および突然のグリッチ（$\Delta P < 0$）は、最外時間反転障壁における往復振動エコー、BEC 様集団放射、および離散構造遷移によって統一的に記述される。
+
+\section{往復振動エコーの定量計算}
+
+非回転多層ねじれ星のパルス周期は、相補的な二つの側面から定量的に評価できる。(A)~離散双対格子が媒介する電磁波と相対論的プラズマの往復エコー、および (B)~四次球面溝に捕獲されたプラズマの非線形往復振動である。基準コンパクト星の質量を $M = 1.4\,M_\odot$ とすると、重力特性長と基本光横断時間は
+\begin{equation}
+  \ell_G = \frac{GM}{c^2} \approx 2.067\,\mathrm{km}, \qquad \tau_0 = \frac{\ell_G}{c} \approx 6.896\,\mu\mathrm{s}.
+\end{equation}
+である。
+
+\subsection{計算 (A)：離散双対格子上の電磁波とプラズマの往復エコー周期}
+
+ヌル格子点除外条件 $4 \nmid N$ をもつ離散双対格子 $\beta \in (2\pi/N)\mathbb{Z}$ 上では、任意のヌル角 $\beta = \pi/2 + m\pi$ から最も近い占有格子点までの最小角距離 $\delta_N$ は、二つの許容枝に分かれる：
+\begin{equation}
+  \delta_N =
+  \begin{cases}
+    \dfrac{\pi}{2N} & \text{奇数 } N\ (N \equiv 1, 3 \pmod 4), \\[8pt]
+    \dfrac{\pi}{N}  & \text{$N \equiv 2 \pmod 4$}.
+  \end{cases}
+\end{equation}
+したがって、最外時間反転障壁 $r_0 \approx 0.5458\,\ell_G$ を横断する電磁波と相対論的プラズマの座標速度の下限は $v_{\min} = c\sin^2\delta_N > 0$ である。転回層の実効往復空間幅を $\Delta R = \eta\,\ell_G$（$\eta > 0$ は無次元転回層幅）とすると、一往復帰還のエコー周期 $P_{\mathrm{echo}}$ は
+  \begin{equation}
+    P_{\mathrm{echo}} \sim \frac{2\Delta R}{c\sin^2\delta_N} = \frac{2\eta\,\tau_0}{\sin^2\delta_N}.
+    \label{eq:echo_period_ref}
+  \end{equation}
+とスケールする。
+
+表~\ref{tab:echo_period} は、$\eta = 1$（巨視的恒星尺度）および $\tau_0 = 6.896\,\mu\mathrm{s}$ に対する最小時間因子 $\Omega_{\min} = \sin\delta_N$ とエコー周期 $P_{\mathrm{echo}}$ の対応を、奇数枝格子解像度 $N_{\mathrm{odd}} \sim \pi/(2\delta_N)$ を引用して列挙する（$N \equiv 2 \pmod 4$ 枝は $N = 2 N_{\mathrm{odd}}$ で同じ $\delta_N$ を与える）。剛体回転をまったく仮定せずに、離散双対格子の座標光速減衰 $c\sin^2\delta_N$ だけで、ミリ秒から約十秒までのパルサー周期帯の全体が自然に再現される。さらに、プラズマは負時間層への進入と斥力反転の転回点で急減速・再加速されるため、得られるパルス波形は単調な正弦波ではなく鋭いスパイクとなる。
+
+\begin{table}[htbp]
+  \centering
+  \caption{最小時間因子 $\Omega_{\min} = \sin\delta_N$ と往復エコー周期 $P_{\mathrm{echo}}$（$\eta=1$、$M=1.4\,M_\odot$）。解像度列は奇数枝の値 $N_{\mathrm{odd}} \sim \pi/(2\delta_N)$ を示す。偶数許容枝 $N \equiv 2 \pmod 4$ では、同じ $\delta_N$ が $2 N_{\mathrm{odd}}$ で現れる。}
+  \label{tab:echo_period}
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4.5pt}
+  \small
+  \begin{tabularx}{\textwidth}{@{}c c c c Y@{}}
+    \toprule
+    \tabhead{$\Omega_{\min}$\\$=\sin\delta_N$} & \tabhead{奇数枝解像度\\$N_{\mathrm{odd}}\sim\pi/(2\delta_N)$} & \tabhead{光速比\\$\Omega_{\min}^2$} & \tabhead{周期\\$P_{\mathrm{echo}}$} & 観測パルサー帯 \\
+    \midrule
+    $1.0 \times 10^{-1}$ & $\sim 16$ & $1.0 \times 10^{-2}$ & $1.38\,\mathrm{ms}$ & 最速ミリ秒パルサー（PSR~J1748$-$2446ad 級） \\
+    $3.0 \times 10^{-2}$ & $\sim 52$ & $9.0 \times 10^{-4}$ & $15.3\,\mathrm{ms}$ & 通常ミリ秒パルサーおよびかにパルサー近傍 \\
+    $1.0 \times 10^{-2}$ & $\sim 157$ & $1.0 \times 10^{-4}$ & $138\,\mathrm{ms}$ & 若いパルサー（ほ座パルサー級） \\
+    $3.7 \times 10^{-3}$ & $\sim 425$ & $1.4 \times 10^{-5}$ & $1.01\,\mathrm{s}$ & 標準電波パルサー \\
+    $1.2 \times 10^{-3}$ & $\sim 1309$ & $1.4 \times 10^{-6}$ & $9.58\,\mathrm{s}$ & マグネター（長周期 X 線パルサー） \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{計算 (B)：四次球面溝におけるプラズマの厳密な非線形振動周期}
+
+最外時間反転障壁 $r_0 \approx 0.54577\,\ell_G$（$\beta = \pi/2$）のまわりに捕獲されたプラズマ塊の往復振動を、有効ポテンシャルの四次展開から計算し、その結果を完全な非線形有効ポテンシャルおよび厳密な質量殻ハミルトニアン力学の双方と比較する。双曲構成則 $\sinh^2(\beta/\sqrt{2}) = \ell_G/r$ の両辺を $r$ について微分すると
+\begin{equation}
+  \frac{1}{\sqrt{2}}\sinh(\sqrt{2}\beta)\frac{d\beta}{dr} = -\frac{\ell_G}{r^2}.
+\end{equation}
+が得られる。障壁 $\beta = \pi/2$ では、無次元ポテンシャルは $U_0 = \sinh^2(\pi/(2\sqrt{2})) \approx 1.83227$ であり、$\sinh(\pi/\sqrt{2}) = 2\sqrt{U_0(1+U_0)} \approx 4.5561$ であるから、枠角の空間勾配は
+\begin{equation}
+  \left|\frac{d\beta}{dr}\right|_{r_0} = \frac{\sqrt{2}\,U_0^2}{\ell_G \sinh(\pi/\sqrt{2})} = \frac{\sqrt{2}\sinh^3(\pi/(2\sqrt{2}))}{2\,\ell_G\cosh(\pi/(2\sqrt{2}))} \approx \frac{1.0421}{\ell_G} \equiv \frac{\alpha_0}{\ell_G},
+\end{equation}
+によって厳密に固定され、$1 < \alpha_0 < 1.1$ である。
+
+$\beta = \pi/2 + \delta\beta$（$\delta\beta \approx -\alpha_0\,\delta r / \ell_G$）を有効ポテンシャル $\Phi_{\mathrm{eff}} = -\frac{c^2}{4}(1 - \cos^4\beta)$ へ代入すると、溝の底から測った厳密なポテンシャル深さは $\Delta \Phi(\delta\beta) = \frac{c^2}{4}\sin^4(\delta\beta) \le \frac{c^2}{4}(\delta\beta)^4$ となり、小さな変位に対して純粋な四次ポテンシャル井戸（四次球面溝）へ還元される：
+\begin{equation}
+  \Delta \Phi(\delta r) = \Phi_{\mathrm{eff}}(r) + \frac{c^2}{4} \approx \frac{c^2}{4}(\delta\beta)^4 = \frac{1}{4}\lambda\,(\delta r)^4,
+  \qquad \lambda \equiv \frac{\alpha_0^4\,c^2}{\ell_G^4} \approx 1.179\,\frac{c^2}{\ell_G^4}.
+\end{equation}
+
+放出ポテンシャルの運動方程式 $\ddot{r} = -\partial_r \Phi_{\mathrm{eff}}(r)$ のもとで、単位質量あたりの振動エネルギーを $\varepsilon = E_{\mathrm{osc}}/m$（最大振幅 $r_{\max} = (4\varepsilon/\lambda)^{1/4}$）と書くと、一次元四次振動子の厳密な往復周期 $P_{\mathrm{osc}}$ は、ベータ関数 $B(1/4, 1/2) = \Gamma(1/4)\Gamma(1/2)/\Gamma(3/4) \approx 5.2441$ を通じて閉形式で積分される：
+\begin{equation}
+  P_{\mathrm{osc}} = 4 \int_0^{r_{\max}} \frac{d(\delta r)}{\sqrt{2\left(\varepsilon - \frac{1}{4}\lambda(\delta r)^4\right)}}
+  = \frac{B(1/4, 1/2)}{\lambda^{1/4}\,\varepsilon^{1/4}}
+  \approx 5.032\,\tau_0 \left(\frac{c^2}{\varepsilon}\right)^{1/4}
+  = 5.032\,\frac{GM}{c^3}\left(\frac{c^2}{\varepsilon}\right)^{1/4}.
+  \label{eq:quartic_period}
+\end{equation}
+
+$M = 1.4\,M_\odot$（$\tau_0 = 6.896\,\mu\mathrm{s}$）での数値確認は、$\varepsilon / c^2 = 10^{-8}$ に対して $P_{\mathrm{osc}} \approx 3.470\,\mathrm{ms}$、$\varepsilon / c^2 = 10^{-12}$ に対して $P_{\mathrm{osc}} \approx 34.70\,\mathrm{ms}$（かにパルサー周期 $33\,\mathrm{ms}$ と一致）を与える。完全な非線形ポテンシャル $\Phi_{\mathrm{eff}}(r) = -\frac{c^2}{4}(1 - \cos^4\beta(r))$ の直接求積は、$\sin^4(\delta\beta) \le (\delta\beta)^4$ によって厳密井戸が純粋四次近似よりわずかに柔らかいため、厳密な非線形周期が~\eqref{eq:quartic_period} を $\varepsilon/c^2 = 10^{-8}$ でわずか $+0.029\%$、$\varepsilon/c^2 = 10^{-12}$ で $+2.9\times 10^{-6}$ だけ上回ることを確認する。
+
+障壁近傍での相対論的座標速度減衰の追加効果を評価するため、完全な DST 質量殻ハミルトニアン $H = \sigma_E \Omega\sqrt{\Omega^2 c^2 p_r^2 + m^2 c^4} = E > 0$ に支配される粒子を考える（エネルギー枝符号 $\sigma_E = \pm 1$ は障壁をまたいで $\Omega$ とともに反転し、$E$ が正のままであるようにする）。運動量 $p_r$ を $\dot{r} = \partial H/\partial p_r = \Omega^4 c^2 p_r / E$ によって消去すると、厳密な動径座標速度則
+\begin{equation}
+  \dot{r}^2 = c^2 \Omega^4 \left(1 - \frac{\Omega^2}{\Omega_{\max}^2}\right), \qquad \Omega_{\max} \equiv \frac{E}{m c^2}.
+  \label{eq:mass_shell_vel}
+\end{equation}
+が得られる。線形化した障壁領域 $\Omega(x) \approx (\alpha_0/\ell_G)\,x$ において $u = |\Omega|/\Omega_{\max}$ を代入すると、初等的な原始関数 $\frac{d}{du}\bigl(-\sqrt{1 - u^2}/u\bigr) = u^{-2}(1 - u^2)^{-1/2}$ が得られる。したがって連続体通過積分は、最小値 $\Omega_{\min} \to 0^+$ のとき $u_{\min}^{-1}$ として発散し、有限時間の障壁帰還には離散双対格子の床 $|\Omega| \ge \Omega_{\min} = \sin\delta_N > 0$ が不可欠であることを解析的に示す。速度 $c\sin^2\delta_N$ での離散障壁段 $[-x_{\min}, +x_{\min}]$（$x_{\min} = (\ell_G/\alpha_0)\sin\delta_N$）と、$\Omega_{\max} > \sin\delta_N$ までの外部／内部転回尾の双方を含めると、閉形式の線形化質量殻振動周期
+\begin{equation}
+  P_{\mathrm{ms}} = \frac{4\tau_0}{\alpha_0 \sin\delta_N}\left(1 + \sqrt{1 - \frac{\sin^2\delta_N}{\Omega_{\max}^2}}\right)
+  \approx \frac{8\tau_0}{\alpha_0 \sin\delta_N} \qquad (\sin\delta_N \ll \Omega_{\max}).
+  \label{eq:mass_shell_period}
+\end{equation}
+が得られる。定数床の転回層エコー~\eqref{eq:echo_period_ref}、四次放出ポテンシャル振動~\eqref{eq:quartic_period}、および質量殻横断周期~\eqref{eq:mass_shell_period} を合わせると、強場座標速度減衰と四次溝捕獲が、恒星回転を呼び出すことなくミリ秒から秒までの周期振動を生成することが示される。
+
+\section{永年周期増加と質量損失グリッチの統一的説明}
+
+~\eqref{eq:quartic_period} の周期公式 $P_{\mathrm{osc}} \propto M\,\varepsilon^{-1/4}$ の対数微分は、単一の方程式から二つの主要なパルサー・タイミング現象を同時に与える：
+\begin{equation}
+  \frac{dP}{P} = \frac{dM}{M} - \frac{1}{4}\frac{d\varepsilon}{\varepsilon}.
+  \label{eq:dp_p}
+\end{equation}
+\begin{enumerate}
+  \item \textbf{永年周期増加（$\dot{P} > 0$）：振動エネルギーの緩やかな放射散逸。}\\
+  恒星質量 $M$ の変化率が振動エネルギーの散逸率より十分小さい永年相（$|\dot{\varepsilon}/\varepsilon| \gg |\dot{M}/M|$）では、四次球面溝を往復振動するプラズマは電磁放射によって振動エネルギー $\varepsilon$ を失う（$\dot{\varepsilon} < 0$）。二次調和振動子と異なり、四次井戸の周期はエネルギーの $-1/4$ 乗に反比例するため、周期は必然的に伸び続ける：
+  \begin{equation}
+    \frac{\dot{P}}{P} \approx -\frac{1}{4}\frac{\dot{\varepsilon}}{\varepsilon} > 0.
+  \end{equation}
+  \item \textbf{突然のグリッチ（$\Delta P < 0$）：共振器尺度の収縮。}\\
+  星自身の質量損失に伴う重力特性長 $\ell_G = GM/c^2$ の収縮、または離散格子解像度の下方跳躍によって共振器尺度が縮むと、周期は不連続に短くなり、パルス周波数 $f = 1/P$ は上方へ跳ぶ。$P + \Delta P > 0$ を満たす任意の有限周期変化 $\Delta P$ に対し、厳密な分数周波数跳躍は $\Delta f/f = -(\Delta P/P)/(1 + \Delta P/P) > 0$ を満たす。$\varepsilon$ 一定の小跳躍領域（$|\Delta P/P| \ll 1$）では、これは
+  \begin{equation}
+    \frac{\Delta P}{P} = \frac{\Delta \ell_G}{\ell_G} = \frac{\Delta M}{M} < 0 \quad \Longleftrightarrow \quad \frac{\Delta f}{f} \approx -\frac{\Delta M}{M} > 0.
+  \end{equation}
+  へ還元される。
+\end{enumerate}
+
+\section{パルサー固有の集団放射：障壁上の BEC 様凝縮と超放射}
+
+通常の熱放射は非コヒーレントである。プラズマ中の荷電粒子はランダムな位相で衝突・加速して光を放つ。したがって輝度温度は有界であり、熱放射はパルサーの異常に高い輝度温度や鋭いパルス波形を説明できない。最外 DST 時間反転障壁（$r_0 \approx 0.5458\,\ell_G$）では、次の三段の量子力学的機構を通じて、\textbf{ボース--アインシュタイン凝縮（BEC）に類似した巨視的コヒーレンスと集団放射}が生じる。
+
+\begin{enumerate}
+  \item \textbf{カイラル伝導面と $\mathrm{SU}(2)$ 対形成相関によるボソン凝縮（BEC 様状態）。}\\
+  時間反転障壁上では、符号付き時間ディラック・ハミルトニアン $H_\Omega$ の符号反転によってトポロジカルに保護された無散逸ジャッキウ--レビ・カイラル表面伝導モードが束縛される。加えて、四次球面溝の底（$\Phi_{\mathrm{eff}} = -c^2/4$）に高密度で捕獲された電子と核子は、$\mathrm{SU}(2)$ 双対スピノルの一重項対形成相関（クーパー対様ボソン化）を形成してパウリ排他を回避し、巨視的な数の粒子が溝の最低エネルギー準位を占有する BEC 様凝縮殻を形成する。
+  \item \textbf{座標光速の急低下による「強制位相ロック」。}\\
+  通常の高温プラズマでは、量子位相は粒子の熱運動（デコヒーレンス）によって直ちに破壊される。しかし DST 障壁近傍では、局所座標速度上限が $c\Omega^2 \ge c\sin^2\delta_N$ まで極端に圧縮されるため、運動自由度はほぼ凍結する。したがって凝縮殻の粒子は熱的散乱を失い、離散双対格子 $\mathbb{Z}/N\mathbb{Z}$ の単一の離散位相（時計）へ強制的に同期（位相ロック）される。
+  \item \textbf{転回点におけるディック超放射（集団放射）。}\\
+  四次球面溝を往復振動する $N_{\mathrm{coh}}$ 個の位相整列凝縮体が、負時間層（$\Omega < 0$）の斥力壁によって集団的に反射される瞬間、すべての荷電粒子の加速位相が厳密に一致する。ランダムな熱放射の強度が粒子数に比例する（$I \propto N$）のに対し、位相の揃った集団放射は電磁場振幅を加算するため、放射強度は
+  \begin{equation}
+    I_{\mathrm{coh}} \propto N_{\mathrm{coh}}^2
+  \end{equation}
+  として爆発的に増大する~\cite{dicke1954}。これが、熱放射とは質的に異なる「超高輝度・狭帯域・高偏光」パルス放射の正体である。
+\end{enumerate}
+
+\section{不連続グリッチの機構とエネルギー前払い／構造後払い模型}
+
+集団放射により、星はエネルギー（質量 $M$）を連続的に少しずつ失う。それでも周期変化が滑らかなままにならず、ある瞬間に不連続グリッチ（$\Delta P < 0$）として跳ぶためには、「歪みの連続蓄積」を「離散解放」へ変換する閾値（量子化または相転移）が必要である。
+
+\subsection{不連続グリッチを生む三つの物理機構}
+
+\begin{enumerate}
+  \item \textbf{離散双対格子 $N$ の量子化跳躍（最も DST 内在的な機構）。}\\
+  連続的な集団放射が恒星質量 $M$（したがって $\ell_G$ が定める障壁半径）を徐々に収縮させるにつれ、障壁の幾何学的表面積と、そこに束縛されたカイラル表面モードのギャップ内状態数（面積則に従う）、ならびに離散格子解像度 $N$ とのあいだにトポロジカルな不整合（歪み）が蓄積する。$N$ は $4 \nmid N$ を満たす離散整数しかとれないため、歪みが臨界閾値を超えた瞬間に格子状態は $N \to N - \Delta N$ として不連続に跳ぶ。
+  \item \textbf{多層ねじれ星の層間雪崩（殻再配置）。}\\
+  多層ねじれ星は、正時間（引力）層と負時間（斥力）層が交互する入れ子殻構造をもつ。質量 $M$ が連続的に減少するにつれ、各障壁半径 $r_{G,n}^{\mathrm{null}} = \ell_G / \sinh^2((n+1/2)\pi/\sqrt{2})$ は内側へ収縮しようとするが、各層の BEC 凝縮体と縮退物質は量子剛性とトポロジカル保護によって臨界応力まで抵抗し続ける。限界を超えた瞬間、内側の層は隣接する負時間層へ一気に雪崩込み（層間相転移）、構造は段階的に収縮する。
+  \item \textbf{BEC 凝縮体の臨界崩壊（位相すべり）。}\\
+  四次球面溝の BEC 凝縮体が、連続的な放射散逸と再凝縮の均衡を失って臨界位相勾配に達すると、超流動渦糸の放出に類似した巨視的位相すべりが不連続に起こり、溝の振動モードはより低い量子状態へ跳ぶ。
+\end{enumerate}
+
+\subsection{エネルギー前払いと構造後払いによる増光問題の解消}
+
+素朴な質量損失模型では、質量分率 $\Delta M/M \sim 10^{-6}$ がグリッチの瞬間に一気にエネルギーへ変換され、$\Delta E \sim 10^{41}\,\mathrm{J}$ の超新星規模の瞬間増光が観測されない事実と矛盾する。連続的な集団放射と離散構造遷移とを組み合わせる\textbf{エネルギー前払い（永年散逸）と構造後払い（臨界スナップバック）}の枠組みを導入すると、この矛盾は本質的に解消される。
+
+\begin{enumerate}
+  \item \textbf{平常時（永年相）：エネルギーの連続前払い。}\\
+  集団放射（および非電磁冷却）により、恒星質量 $M$ は平常時すでに連続的に少しずつ減少している。
+  \item \textbf{歪みの蓄積：構造のピン止め。}\\
+  最外時間反転障壁上の BEC 様凝縮体と離散双対格子 $N$ は、量子剛性と離散性（$4 \nmid N$）をもつ。したがって質量が減るたびに一気に滑らかに収縮することはなく、トポロジカル歪みを蓄えながら元の共振器サイズと格子状態を保持する。
+  \item \textbf{グリッチの瞬間：構造だけの後払い（スナップバック）。}\\
+  歪みが臨界閾値を超えた瞬間、共振器半径または格子解像度 $N$ は一気に新しい平衡へ跳ぶ（$\Delta P < 0$）。$\Delta M c^2$ に対応するエネルギーは、グリッチに先立つ長い永年相のあいだにすでに少しずつ放射されているため、構造切替時の小さな残余歪みエネルギー差だけがグリッチ瞬間に解放され、超新星規模の増光は起こらない。
+\end{enumerate}
+
+この前払い模型を若いパルサー（ほ座級：全放射光度 $L \sim 7 \times 10^{29}\,\mathrm{W}$、グリッチ間隔 $\Delta t \sim 3\,\text{年} \approx 10^8\,\mathrm{s}$）へ適用すると、グリッチ間の積算放射エネルギーは
+\begin{equation}
+  E_{\mathrm{rad}} = L \cdot \Delta t \sim 7 \times 10^{37}\,\mathrm{J}
+  \quad \Longrightarrow \quad
+  \frac{\Delta M_{\mathrm{rad}}}{M} = \frac{E_{\mathrm{rad}}}{M c^2} \sim 3 \times 10^{-10}.
+\end{equation}
+である。マイクログリッチ（$\Delta P/P \sim 10^{-9}$ 級）は、桁の水準では通常の集団放射の積算エネルギーだけで説明される。これに対し巨大グリッチ（$\Delta P/P \sim 10^{-6}$ 級）は、(a)~通常のニュートリノ冷却のような非電磁的永年放射の前払い、および (b)~通常の微小質量損失（$\sim 10^{-9}$）が離散格子 $N$ の跳躍または多層殻の再配置を引き起こし、周期変化 $\Delta P/P$ だけを $10^{-6}$ 尺度へ増幅する「てこの原理」によって完全に整合する。
+
+\subsection{定量評価：離散格子 \texorpdfstring{$N$}{N} の最小跳躍、枝不変性、および転回層幅 \texorpdfstring{$\eta$}{eta} への制約}
+
+一般のエコー周期公式 $P_{\mathrm{echo}} \sim 2\eta\tau_0 / \sin^2\delta_N$ において、小角領域（$\delta_N \ll 1$）では離散双対格子のいずれの許容ヌル点なし枝でも $P_{\mathrm{echo}} \propto \ell_G N^2$ となる。複合変化 $(\Delta M, \Delta N)$ に対し、$P \propto M N^2$ の厳密な相対変化は $\Delta M/M + 2(\Delta N/N) + 2(\Delta M/M)(\Delta N/N) + (1 + \Delta M/M)(\Delta N/N)^2$ であり、その先頭線形形は
+\begin{equation}
+  \frac{\Delta P}{P} \approx \frac{\Delta M}{M} + 2\frac{\Delta N}{N}.
+\end{equation}
+である。
+
+ヌル格子点除外条件（$4 \nmid N$）と角床の枝の双方を保つ最小減少量 $|\Delta N_{\min}|$ は、$N$ の $4$ を法とする剰余に依存する：
+\begin{itemize}
+  \item \textbf{奇数枝（$N \equiv 1$ または $3 \pmod 4$、$\delta_N = \pi/(2N)$）：} 減少 $\Delta N = -2$ は $N \equiv 1 \pmod 4 \leftrightarrow N - 2 \equiv 3 \pmod 4$ を写し、奇数性、$4 \nmid N$、および $\delta_N = \pi/(2N)$ を保つ。これに対し、$N \equiv 1 \pmod 4$ からの単位段 $\Delta N = -1$ は $4 \nmid N$ を破り、$N \equiv 3 \pmod 4$ からの $\Delta N = -1$ は偶数枝 $N - 1 \equiv 2 \pmod 4$ へ渡り、$\delta_N$ を $\pi/(2N)$ から $\pi/(N-1)$ へ二倍超に増やして $P_{\mathrm{echo}}$ を $4$ 倍超崩壊させる。したがって奇数枝上の最小枝保存跳躍は $\Delta N = -2$ である。
+  \item \textbf{偶数許容枝（$N \equiv 2 \pmod 4$、$\delta_N = \pi/N$）：} 減少 $\Delta N = -2$ は $N - 2 \equiv 0 \pmod 4$ に着地し、ヌル格子点除外条件 $4 \nmid N$ を破る。したがって $N \equiv 2 \pmod 4$ と $\delta_N = \pi/N$ を保つ最小減少量は $\Delta N = -4$ である。
+\end{itemize}
+注目すべきことに、得られる最小分数周期跳躍は\emph{二つの許容枝のあいだで厳密に不変}である。奇数枝では $2|\Delta N_{\min}|/N = 4/N = 8\delta_N/\pi$ であり、$N \equiv 2 \pmod 4$ 枝では $2|\Delta N_{\min}|/N = 8/N = 8\delta_N/\pi$ である。$\delta_N \approx \sqrt{2\eta\,\tau_0 / P_{\mathrm{echo}}}$ を代入すると、普遍的な枝不変スケーリング則
+\begin{equation}
+  \left|\frac{\Delta P}{P}\right|_{\min} \approx \frac{2|\Delta N_{\min}|}{N} = \frac{8\,\delta_N}{\pi} \approx \frac{8}{\pi}\sqrt{\frac{2\eta\,\tau_0}{P_{\mathrm{echo}}}}.
+  \label{eq:branch_invariant_glitch}
+\end{equation}
+が得られる。
+
+表~\ref{tab:glitch_jump} は、基準周期 $P_{\mathrm{echo}} = 0.1\,\mathrm{s}$（$M = 1.4\,M_\odot$、$\tau_0 = 6.896\,\mu\mathrm{s}$）で~\eqref{eq:branch_invariant_glitch} を自己無撞着に評価し、奇数枝解像度 $N_{\mathrm{odd}}$ を引用する（$N \equiv 2 \pmod 4$ 枝では $N = 2 N_{\mathrm{odd}}$ かつ同一の $|\Delta P/P|_{\min}$）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{$P_{\mathrm{echo}} = 0.1\,\mathrm{s}$（$M = 1.4\,M_\odot$）における離散双対格子からの枝不変最小周期跳躍 $|\Delta P/P|_{\min}$ と、転回層幅 $\Delta R = \eta\,\ell_G$ への制約。列 $N_{\mathrm{odd}}$ は奇数枝解像度（$\Delta N = -2$）を与える。$N \equiv 2 \pmod 4$ 枝は解像度 $2 N_{\mathrm{odd}}$（$\Delta N = -4$）をもち、厳密に同じ $|\Delta P/P|_{\min}$ を与える。}
+  \label{tab:glitch_jump}
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4.5pt}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.27\textwidth} c c c Y@{}}
+    \toprule
+    \tabhead{転回層幅\\$\Delta R$} & \tabhead{無次元\\$\eta$} & \tabhead{$P = 0.1\,\mathrm{s}$ を与える\\$N_{\mathrm{odd}}$} & \tabhead{$|\Delta P/P|_{\min}$} & 観測グリッチとの整合 \\
+    \midrule
+    全星尺度（$\sim 2.1\,\mathrm{km}$） & $1$ & $1.34 \times 10^2$ & $3.0 \times 10^{-2}$ & 大きすぎる（観測の $10^4$ 倍） \\
+    薄い BEC／カイラル殻（$\sim 2.1\text{--}21\,\mu\mathrm{m}$） & $10^{-9}\text{--}10^{-8}$ & $4.2\times 10^6\text{--}1.3\times 10^6$ & $9.5\times 10^{-7}\text{--}3.0\times 10^{-6}$ & \textbf{ほ座級巨大グリッチと一致} \\
+    微視的コンプトン殻（$\sim 2.1\,\mathrm{pm}$） & $10^{-15}$ & $4.23 \times 10^9$ & $9.5 \times 10^{-10}$ & \textbf{かに級マイクログリッチと一致} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+この評価は明瞭な理論的選択基準を与える。離散格子跳躍（奇数枝で $\Delta N = -2$、または $N \equiv 2 \pmod 4$ 枝で $\Delta N = -4$）が観測パルサー・グリッチの直接原因であるならば、往復エコーが起こる実効転回層幅 $\Delta R = \eta\,\ell_G$ は、障壁面に束縛された微視的 BEC／カイラル伝導殻の厚さ（数十マイクロメートル以下）でなければならない。逆に、転回層幅が巨視的（$\eta \sim O(1)$）であるならば、多層殻の層間雪崩が主要な役割を担わねばならない。
+
+\subsection{永年相、グリッチ、および回復相の統一像}
+
+表~\ref{tab:unified_phases} は、先行する議論を統合して得られるパルサーの三相物理像を要約する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{非回転多層ねじれ星パルサーにおける永年相、グリッチ、および回復相の統一像。}
+  \label{tab:unified_phases}
+  \renewcommand{\arraystretch}{1.28}
+  \setlength{\tabcolsep}{4.5pt}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{0.16\textwidth} >{\hsize=1.28\hsize\raggedright\arraybackslash}X L{0.15\textwidth} >{\hsize=0.72\hsize\raggedright\arraybackslash}X@{}}
+    \toprule
+    相 & 支配的な物理過程 & \tabhead{連続／\\不連続} & 周期 $P$ への効果 \\
+    \midrule
+    \textbf{永年相} & 障壁上の BEC 様凝縮体による集団放射（超放射）が、振動エネルギー $\varepsilon$ と微量の質量 $M$ を徐々に減らす（エネルギー前払い） & 連続 & $\dot{P}/P \approx -\frac{1}{4}\dot{\varepsilon}/\varepsilon > 0$（滑らかな周期増加） \\
+    \textbf{グリッチ} & 連続質量損失によって蓄積したトポロジカル歪みが限界を超え、離散格子 $N$ の跳躍または多層殻の層間雪崩が起こる（構造後払い） & \textbf{不連続} & $\Delta P/P < 0$（不連続な周期短縮；増光なし） \\
+    \textbf{グリッチ後回復} & 不連続スナップバックの衝撃が四次球面溝の振動エネルギー $\varepsilon$ を一時的に再励起し、その後集団放射によって再び散逸する & 連続 & 周期は元の傾向へ指数関数的に戻る（回復） \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{殻厚、偏光掃引、およびグリッチ増幅の第一原理的解決}
+
+本節では、先行する枠組みが同定した三つの理論的課題を第一原理から解決する。(1)~障壁束縛カイラル／BEC 殻の空間厚さ $\Delta R = \eta\,\ell_G$、(2)~S 字直線偏光掃引の非回転起源、および (3)~巨大グリッチにおけるニュートリノ冷却と殻質量比てこ増幅の定量的均衡である。
+
+\subsection{BEC／カイラル殻厚 \texorpdfstring{$\Delta R$}{Delta R} の第一原理計算}
+
+最外時間反転障壁 $r_0 \approx 0.54577\,\ell_G$ の近傍で $x \equiv r - r_0$ と書くと、符号付き時間因子は $\alpha_0 \approx 1.0421$ として $\Omega(x) = \cos(\pi/2 + \delta\beta) \approx (\alpha_0/\ell_G)\,x$ と線形化される。符号付き時間ディラック・ハミルトニアンに対する動径零モード方程式 $H_\Omega \psi = 0$ は
+\begin{equation}
+  c\,\Omega(x)\bigl(-i\hbar\alpha_r \partial_x\bigr)\bigl(\Omega(x)\psi(x)\bigr) + m c^2 \Omega(x)\beta_D \psi(x) = 0.
+\end{equation}
+と読める。動径カイラル行列 $\Gamma_r \equiv -i\alpha_r\beta_D$ はエルミートかつ対合的（$\Gamma_r^\dagger = \Gamma_r$、$\Gamma_r^2 = 1$）であるため、その固有値は厳密に $\pm 1$ である。再スケールしたスピノル $\chi(x) \equiv \Omega(x)\psi(x)$ を導入し、離散双対格子上（$|\Omega| \ge \sin\delta_N > 0$）で $\Omega(x)$ によって割り通すと、カイラル固有状態 $(-i\alpha_r\beta_D)\chi = -\chi$ は一次方程式
+\begin{equation}
+  \partial_x \chi(x) = -\frac{1}{\lambda_C}\frac{\ell_G}{\alpha_0 x}\,\chi(x), \qquad \lambda_C \equiv \frac{\hbar}{mc}.
+\end{equation}
+を満たす。標準の固有時ジャッキウ--レビ・ソリトン（運動項にサンドイッチ因子 $\Omega^2$ をもたない）が幅 $\sigma = \sqrt{\lambda_C \ell_G / \alpha_0}$ のガウス分布 $\exp(-x^2/(2\sigma^2))$ を与えるのに対し、DST 演算子 $H_\Omega$ は、障壁の両側（$x > 0$ および $x < 0$）で零モード方程式を対称に解く指数 $\nu \equiv \ell_G / (\alpha_0 \lambda_C) \gg 1$ の超鋭い冪則局在 $\chi(x) \propto |x|^{-\nu}$ を生む。最小離散格子距離 $x_{\min} = (\ell_G/\alpha_0)\sin\delta_N$ から外側へ、$(1 + \Delta R_{\mathrm{JR}}/x_{\min})^{-\nu} = e^{-1}$ によって厳密な $e$ 倍減衰幅 $\Delta R_{\mathrm{JR}}$ を測ると $\Delta R_{\mathrm{JR}} = x_{\min}(e^{1/\nu} - 1) > x_{\min}/\nu$ が得られ、$\nu \gg 1$（$\nu_e \approx 5.14 \times 10^{15}$）では
+\begin{equation}
+  \Delta R_{\mathrm{JR}} \approx \frac{x_{\min}}{\nu} = \lambda_C \sin\delta_N.
+\end{equation}
+へ単純化される。注目すべきことに、この線形化 $e$ 倍幅は、離散障壁ジャッキウ--レビ表面モード $\Psi(r_*) = \exp(-M_0 |r_*|)$ の平坦図座標減衰長と恒等的に一致する~\cite{dst-qg}。トータス座標減衰尺度 $\Delta r_* = M_0^{-1} = \lambda_C/\Omega_0$ を、$|\Omega_0| = \sin\delta_N$ における $dr = \Omega_0^2\,dr_*$ によって変換すると、$\Delta r = \Omega_0^2/(\Omega_0/\lambda_C) = \lambda_C \sin\delta_N$ が得られる。
+
+これらの局在幅を往復エコー公式~\eqref{eq:echo_period_ref} へ挿入すると、決定的なスケーリングの区別が直ちに従う。圧縮された零モード芯 $\Delta R_{\mathrm{JR}} = \lambda_{C,e}\sin\delta_N$ そのものを完全なエコー空洞幅とみなすと、$P_{\mathrm{echo}} = 2(\lambda_{C,e}\sin\delta_N)/(c\sin^2\delta_N) = 2\lambda_{C,e}/(c\sin\delta_N) \propto N$ において $\sin\delta_N$ の一乗が相殺し、$P \sim 0.033\text{--}0.1\,\mathrm{s}$ に要する解像度は $N \sim 2\text{--}6\times 10^{19}$ まで押し上げられ、$|\Delta P/P| \sim 10^{-19}$ となり、観測マイクログリッチをはるかに下回る。したがって $\Delta R_{\mathrm{JR}} = \lambda_{C,e}\sin\delta_N$ はトポロジカル表面電流の厳密な内側局在床を表す。一方、物理厚さが $\delta_N$ から独立に裸の電子コンプトン尺度 $\Delta R \sim \lambda_{C,e} \approx 0.386\,\mathrm{pm}$（$\eta \approx 1.87 \times 10^{-16}$）に固定されたエコー空洞は、かに周期（$P = 33.4\,\mathrm{ms}$）で $|\Delta P/P|_{\min} \approx 7.1 \times 10^{-10}$ を直接生み、かに級マイクログリッチと一致する。同様に、固有時ジャッキウ--レビ・ガウス幅 $\sigma = \sqrt{\lambda_C \ell_G / \alpha_0}$ は $0.65\,\mu\mathrm{m}$（核子、$\eta \approx 3.1\times 10^{-10}$）から $27.7\,\mu\mathrm{m}$（電子、$\eta \approx 1.34\times 10^{-8}$）まで及び、ほ座周期（$P = 89.3\,\mathrm{ms}$）で $|\Delta P/P|_{\min} = 5.6\times 10^{-7}\text{--}3.7\times 10^{-6}$ を与え、ほ座級巨大グリッチと直接一致する。最後に、運動零点エネルギー $\hbar^2/(m x^2)$ と四次溝ポテンシャル $m(\alpha_0^4 c^2 / \ell_G^4)x^4$ の均衡は、巨視的溝包絡幅を $x = (\lambda_C \ell_G^2)^{1/3}\alpha_0^{-2/3}$ に固定する。
+
+基準星 $M = 1.4\,M_\odot$（$\ell_G \approx 2.067\,\mathrm{km}$）に対する微視的局在尺度の全階層を、換算電子コンプトン波長 $\lambda_{C,e} \approx 3.86 \times 10^{-13}\,\mathrm{m}$ および核子コンプトン波長 $\lambda_{C,n} \approx 2.10 \times 10^{-16}\,\mathrm{m}$ で評価すると、表~\ref{tab:shell_thickness} が得られる。
+
+\begin{table}[htbp]
+  \centering
+  \caption{$M = 1.4\,M_\odot$ に対する障壁束縛殻厚 $\Delta R = \eta\,\ell_G$ の第一原理階層。最終列は、得られる枝不変グリッチ振幅~\eqref{eq:branch_invariant_glitch} を表~\ref{tab:glitch_jump} と比較する。}
+  \label{tab:shell_thickness}
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{3pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{0.22\textwidth} L{0.16\textwidth} c L{0.17\textwidth} Y@{}}
+    \toprule
+    局在機構 & スケーリング則 & \tabhead{$\Delta R$\\$(1.4\,M_\odot)$} & \tabhead{無次元\\$\eta$} & 物理的役割／グリッチ級 \\
+    \midrule
+    圧縮 $H_\Omega$ 零モード芯（電子） & $\lambda_{C,e}\sin\delta_N$ & $\ll 0.39\,\mathrm{pm}$ & $\ll 1.9\times 10^{-16}$ & 内側電流シート床（空洞なら $P \propto N$） \\
+    裸の電子コンプトン層 & $\lambda_{C,e}$ & $0.39\,\mathrm{pm}$ & $1.9\times 10^{-16}$ & \textbf{かに級マイクログリッチ}（$33\,\mathrm{ms}$ で $7\times 10^{-10}$） \\
+    固有時 JR ガウス（核子--電子） & $\sqrt{\lambda_C \ell_G / \alpha_0}$ & $0.65\,\mu\mathrm{m}$--$28\,\mu\mathrm{m}$ & $3.1\times 10^{-10}$--$1.3\times 10^{-8}$ & \textbf{ほ座級巨大グリッチ}（$5.6\times 10^{-7}$--$3.7\times 10^{-6}$） \\
+    四次溝の量子零点幅 & $(\lambda_C \ell_G^2)^{1/3}\alpha_0^{-2/3}$ & $0.94\,\mathrm{mm}$--$1.15\,\mathrm{cm}$ & $4.5\times 10^{-7}$--$5.6\times 10^{-6}$ & 巨視的溝 BEC 包絡 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+すべての量子力学的局在チャンネルにおいて、無次元転回層幅は $\eta \ll 1$ を満たし、巨視的な全星転回幅 $\eta \sim O(1)$ を排除する。これは明瞭な理論的選択を与える。\textbf{離散双対格子の量子化跳躍（奇数枝で $\Delta N = -2$、または $N \equiv 2 \pmod 4$ 枝で $\Delta N = -4$）がパルサー・グリッチの一次駆動因}であり、裸の電子コンプトン層（$\mathrm{pm}$ 尺度）と固有時ジャッキウ--レビ／BEC カイラル殻（$\mu\mathrm{m}$ 尺度）の二層構造が、かに級マイクログリッチとほ座級巨大グリッチの観測二分法を直接説明する。
+
+\subsection{S 字偏光掃引の非回転起源}
+
+標準の回転ベクトル模型では、パルス輪郭を横切る直線偏光位置角 $\psi(t)$ の S 字（$\arctan$）振りは、回転する磁極の幾何学的掃引に帰せられる。非回転 DST パルサーでは、厳密に同じ $\arctan$ 曲線が、$\mathrm{Cl}(3,1)$ ファラデー双ベクトル $F = \mathbf{E} + I c \mathbf{B}$（擬スカラー $I^2 = -1$）に作用する障壁転回点での座標光速圧縮から直接従う。
+
+ジャッキウ--レビ・カイラル伝導面は、符号が $\operatorname{sgn}(\Omega)$ に追随するトポロジカル・ホール伝導率を担い、空間回転双ベクトル $B_k = I \hat{\mathbf{k}} e_0$ が生成する伝播方向 $\hat{\mathbf{k}}$ に沿った旋光能を与える（$+z$ 方向伝播では、$I e_3 e_0$ が交換子 $\frac{1}{2}[B_z, e_1] = e_2$、$\frac{1}{2}[B_z, e_2] = -e_1$ を通じて横 $(x, y)$ 平面の厳密な回転を生成する）。振動する BEC 凝縮体が四次球面溝の転回点 $t = t_0$ を通過するとき、時間因子の二乗は離散格子床 $\Omega_{\min}^2 = \sin^2\delta_N$ に達し、局所的に
+\begin{equation}
+  \Omega^2(t) \approx \Omega_{\min}^2 + \gamma^2 (t - t_0)^2.
+\end{equation}
+と展開される。局所座標速度上限が $c\Omega^2(t)$ まで圧縮されるため、単位座標時間あたりの実効光路長とファラデー回転率は $\Omega^{-2}(t)$ によって増強され、$t_0$ を中心とする鋭いローレンツ型ピークを形成する：
+\begin{equation}
+  \frac{d\psi}{dt} = \frac{\kappa_{\mathrm{pol}}}{\Omega^2(t)} \approx \frac{\kappa_{\mathrm{pol}}}{\Omega_{\min}^2 + \gamma^2 (t - t_0)^2}.
+\end{equation}
+座標時間 $t$ について積分すると、特性パルス幅 $\tau_w \equiv \Omega_{\min}/\gamma$ をもつ厳密な S 字 $\arctan$ 掃引
+\begin{equation}
+  \psi(t) - \psi_0 = \Delta\psi_{\max}\,\frac{2}{\pi}\arctan\!\left(\frac{t - t_0}{\tau_w}\right),
+  \qquad \Delta\psi_{\max} = \frac{\pi \kappa_{\mathrm{pol}}}{2\gamma \Omega_{\min}},
+\end{equation}
+が得られる。ここで $\Delta\psi_{\max} = \psi(+\infty) - \psi(t_0)$ は振りの半振幅を表す（したがって $t \to -\infty$ から $t \to +\infty$ までの完全な漸近振りは $2\Delta\psi_{\max} = \pi\kappa_{\mathrm{pol}}/(\gamma\Omega_{\min})$ である）。追加仮定なしに、二つの観測署名が直ちに従う：
+\begin{enumerate}
+  \item \textbf{最急掃引とパルスピークの一致、および厳密な率--幅相関：} $|d\psi/dt|$ は、$|\Omega|$ が $\Omega_{\min}$ に達しディック超放射がピークとなる厳密な瞬間 $t = t_0$ で一意な大域最大値に達し、厳密な相関
+  \begin{equation}
+    \left|\frac{d\psi}{dt}\right|_{\max} = \frac{\kappa_{\mathrm{pol}}}{\Omega_{\min}^2} = \frac{2}{\pi}\,\frac{\Delta\psi_{\max}}{\tau_w}.
+  \end{equation}
+  に従う。
+  \item \textbf{厳密な $90^\circ$ 直交偏光モード（OPM）跳躍：} 任意の横電磁平面波（$\mathbf{B} = \hat{\mathbf{k}} \times \mathbf{E}$、クリフォード・ヌル $F^2 = 0$）に対し、内部擬スカラー $i$ による右乗（$F \mapsto F i$）は $(\mathbf{E}, c\mathbf{B}) \mapsto (c\mathbf{B}, -\mathbf{E})$ を送る。変換後の波は厳密に横かつクリフォード・ヌルのままで、同一の場強度（$|\mathbf{E}'|^2 = |\mathbf{E}|^2$）をもち、電場ベクトルは厳密に $90^\circ$ 回転する（$\mathbf{E} \cdot \mathbf{E}' = 0$）。$(F i) i = -F$ は $\mathbf{E} \mapsto -\mathbf{E}$ を反転し、向きのない直線偏光軸を変えないため、この次数 $4$ の双対写像は、$\Omega$ が離散障壁をまたいで符号を反転するたびに、二つの直交直線偏光モードのあいだの厳密な対合として働く。
+\end{enumerate}
+
+\subsection{ニュートリノ前払いと殻質量てこ増幅の定量化}
+
+ほ座級パルサーでは、電磁前払い $\Delta M_{\mathrm{rad}}/M \approx 2.8 \times 10^{-10}$（$\Delta t \sim 10^8\,\mathrm{s}$ にわたる $L_{\mathrm{rad}} \sim 7\times 10^{29}\,\mathrm{W}$）は、巨大グリッチ振幅 $|\Delta P/P| \sim 10^{-6}$ に対して因子 $\sim 3\text{--}10 \times 10^3$ だけ不足する。このギャップを、非電磁的ニュートリノ冷却と殻質量比てこ因子へ定量的に分解する。
+
+\begin{enumerate}
+  \item \textbf{永年ニュートリノ冷却：} 若いコンパクト星（年齢 $\sim 10^4\,\mathrm{yr}$、芯温度 $T \sim 3\times 10^8\text{--}10^9\,\mathrm{K}$）では、修正または直接ウルカ・ニュートリノ放射が光度 $L_\nu \sim 10^{31}\text{--}10^{32}\,\mathrm{W}$ を担い、$L_{\mathrm{rad}} \sim 7\times 10^{29}\,\mathrm{W}$ を一桁から二桁上回る。グリッチ間隔 $\Delta t \sim 10^8\,\mathrm{s}$ にわたる、前払いされる全分数質量損失は
+  \begin{equation}
+    \frac{\Delta M_{\mathrm{tot}}}{M} = \frac{(L_{\mathrm{rad}} + L_\nu)\Delta t}{M c^2} \approx 4\times 10^{-9}\text{--}4\times 10^{-8}.
+  \end{equation}
+  である。
+  \item \textbf{殻質量比てこの原理：}\\
+  てこ増幅因子を $\mathcal{A} \equiv |\Delta P/P|_{\min} / (\Delta M_{\mathrm{tot}}/M)$ によって定義する。トポロジカル歪みと離散格子 $N$ は、全恒星質量 $M$ ではなく、最外障壁に束縛された質量 $M_{\mathrm{shell}} \ll M$ の薄い BEC／カイラル殻によって支えられる。永年エネルギー損失 $\Delta E_{\mathrm{tot}} = \Delta M_{\mathrm{tot}} c^2$ がこの殻の面積則平衡を負荷すると、殻内に蓄積する相対歪みは $M / M_{\mathrm{shell}}$ によって増幅される：
+  \begin{equation}
+    \varepsilon_{\mathrm{strain}} = \frac{\Delta E_{\mathrm{tot}}}{M_{\mathrm{shell}} c^2} = \left(\frac{M}{M_{\mathrm{shell}}}\right)\frac{\Delta M_{\mathrm{tot}}}{M}.
+  \end{equation}
+  $\varepsilon_{\mathrm{strain}}$ を枝不変臨界跳躍閾値 $\varepsilon_{\mathrm{crit}} = |\Delta P/P|_{\min} = 2|\Delta N_{\min}|/N = 8\delta_N/\pi$ に等置すると、てこ因子は直ちに $\mathcal{A} = M / M_{\mathrm{shell}}$ に固定される。殻質量分率 $M_{\mathrm{shell}}/M \sim 10^{-3}\text{--}10^{-2}$（従来の中性子星模型における地殻／超流動分率に匹敵し、$\mathcal{A} \sim 10^2\text{--}10^3$ を与える）に対し、相関したパラメータ対 $(L_\nu \sim 10^{31}\,\mathrm{W},\, M_{\mathrm{shell}}/M \sim 10^{-3})$ および $(L_\nu \sim 10^{32}\,\mathrm{W},\, M_{\mathrm{shell}}/M \sim 10^{-2})$ はいずれも $\Delta t \sim 10^8\,\mathrm{s}$ にわたって臨界歪み $\varepsilon_{\mathrm{strain}} \approx 4\times 10^{-6}$ を積み上げ、ほ座の電子固有時 JR 殻閾値 $|\Delta P/P|_{\min} \approx 3.7\times 10^{-6}$（$P = 89.3\,\mathrm{ms}$ で $N_{\mathrm{odd}} \approx 1.1\times 10^6$）と一致する。
+\end{enumerate}
+
+$\varepsilon_{\mathrm{strain}} = \varepsilon_{\mathrm{crit}}$ を $\Delta t$ について解くと、グリッチ間隔待ち時間に対する反証可能な枝不変スケーリング則
+\begin{equation}
+  \Delta t_{\mathrm{glitch}} \approx \frac{M_{\mathrm{shell}} c^2}{L_{\mathrm{rad}} + L_\nu}\,\left|\frac{\Delta P}{P}\right|_{\min}
+  = \frac{M_{\mathrm{shell}} c^2}{L_{\mathrm{rad}} + L_\nu}\,\frac{2|\Delta N_{\min}|}{N}
+  = \frac{M_{\mathrm{shell}} c^2}{L_{\mathrm{rad}} + L_\nu}\,\frac{8}{\pi}\sqrt{\frac{2\eta\,\tau_0}{P_{\mathrm{echo}}}},
+\end{equation}
+が得られる。ここで $2|\Delta N_{\min}|/N$ は奇数枝で $4/N$、$N \equiv 2 \pmod 4$ 枝で $8/N$ に等しい。上記のほ座パラメータでこの公式を評価すると $\Delta t_{\mathrm{glitch}} \approx 9.2 \times 10^7\,\mathrm{s} \approx 2.9\,\mathrm{yr}$ が得られ、ほ座の観測 $\sim 3\,\mathrm{yr}$ グリッチ周期と直接定量的に一致する。$\Delta t_{\mathrm{glitch}}$ は $L_\nu$ について厳密に減少するため、このスケーリング則は、若く熱いパルサー（大きな $L_\nu$）が頻繁な巨大グリッチを起こし、一方より古く冷えたパルサー（$L_\nu \ll L_{\mathrm{rad}}$）が鋭く低下したグリッチ率を示すという観測傾向も再現する。
+
+\section{結論と精密観測試験の展望}
+
+本稿は、二重時空理論の強場 MHD 力学に基づき、高速剛体回転を仮定しない非回転多層ねじれ星パルサー模型を定式化した。四次球面溝の非線形振動、離散双対格子の座標光速減衰、障壁上の BEC 様凝縮からのディック超放射、およびエネルギー前払い／構造後払い型の不連続グリッチ機構を統合することにより、パルサー周期帯、永年周期増加、超高輝度集団放射、増光を伴わないグリッチ、およびグリッチ後回復が、すべて単一の整合した枠組みに収まることを示した。
+
+さらに、第~7 節および第~8 節の第一原理解析は、模型の三つの基礎的問いを閉じた：
+\begin{enumerate}
+  \item すべての量子力学的障壁局在チャンネルは微視的殻厚（$\eta \ll 1$）を与え、巨視的転回幅を排除し、枝不変離散格子跳躍（奇数枝で $\Delta N = -2$、$N \equiv 2 \pmod 4$ 枝で $\Delta N = -4$。いずれも $|\Delta P/P|_{\min} \approx (8/\pi)\sqrt{2\eta\,\tau_0/P_{\mathrm{echo}}}$ を与える）を一次グリッチ機構として選び、裸の電子コンプトン層（$\sim 0.39\,\mathrm{pm}$）がかに級マイクログリッチを、固有時ジャッキウ--レビ・ガウス殻（$\sim 0.65\text{--}28\,\mu\mathrm{m}$）がほ座級巨大グリッチを説明する。
+  \item S 字（$\arctan$）直線偏光掃引と厳密な $90^\circ$ OPM 跳躍は、障壁転回点におけるカイラル・ファラデー回転のローレンツ型 $\Omega^{-2}(t)$ 増強と次数 $4$ 双対写像 $F \mapsto F i$ から、恒星回転を呼び出すことなく直接従う。
+  \item 永年ニュートリノ冷却（$L_\nu \sim 10^{31}\text{--}10^{32}\,\mathrm{W}$）と殻質量比てこ因子 $\mathcal{A} = M/M_{\mathrm{shell}} \sim 10^2\text{--}10^3$ を組み合わせると、ほ座級巨大グリッチとその $\sim 3\,\mathrm{yr}$ 待ち時間が定量的に再現され、枝不変グリッチ間隔スケーリング $\Delta t_{\mathrm{glitch}} \propto M_{\mathrm{shell}} c^2 |\Delta P/P|_{\min} / (L_{\mathrm{rad}} + L_\nu)$ が予言される。
+\end{enumerate}
+
+今後の研究は、これらの定量予言を精密タイミングおよび偏光測定データセットと直接対峙させる。具体的には、厳密な率--幅相関 $|d\psi/dt|_{\max} = (2/\pi)\Delta\psi_{\max}/\tau_w$ の試験、および若いパルサーと中年パルサーにわたる恒星冷却曲線に対するグリッチ間隔待ち時間分布の適合である。
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{jackiw-rebbi1976}
+R.~Jackiw and C.~Rebbi,
+``Solitons with fermion number $1/2$,''
+\textit{Phys.\ Rev.\ D} \textbf{13}, 3398--3409 (1976).
+
+\bibitem{dicke1954}
+R.~H.~Dicke,
+``Coherence in spontaneous radiation processes,''
+\textit{Phys.\ Rev.} \textbf{93}, 99--110 (1954).
+
+\end{thebibliography}
+
+\end{document}
