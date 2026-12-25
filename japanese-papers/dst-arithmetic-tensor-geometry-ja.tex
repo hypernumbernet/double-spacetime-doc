@@ -6,220 +6,293 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{geometry}
+\usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 
 \geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
 \emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
-\title{数論的テンソル幾何学と二重時空理論の双対ヒルベルト空間統合：\\
-巡回畳み込みテンソル、有限ワイル対、および素数別スペクトル幾何の徹底検証}
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\tablename}{表}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{参考文献}
+
+\title{二重時空理論における\\
+数論的テンソル幾何学と双対ヒルベルト統合：\\
+巡回畳み込みテンソル、有限ワイル対、\\
+および素数別スペクトル幾何}
 
 \author{https://github.com/hypernumbernet}
 \date{\today}
 
 \begin{document}
+
 \maketitle
 
 \begin{abstract}
-OpenAIが2026年11〜12月に公開した\textbf{数論的テンソル幾何学（Arithmetic Tensor Geometry）}と、\textbf{二重時空理論（Double Spacetime Theory; DST）}の数理構造を統合的に検証する。本稿では、通常時空上の多粒子系へ外からテンソル幾何学を適用する従来の視点を反転させ、DSTのコンパクト双対セクターに固有の正定値ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$（ただし $\mathcal{H}_N = \ell^2(\mathbb{Z}/N\mathbb{Z})$）の内部幾何として数論的テンソル幾何学をネイティブ統合する数式モデルを構築する。具体的には、(1) 巡回畳み込み3階構造テンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ の有限フーリエ対角化と中国剰余定理による素数積公式、ならびに有理数体・有限体上での非自明な数論的スペクトル、(2) 有限ワイル対 $(S_s, M_r)$ が生成するねじれ群環テンソル $T_{\mathrm{Weyl}, N}$ と $N \times N$ 行列積テンソル $\langle N, N, N \rangle$ の厳密同型、(3) ディリクレ核 $D_N(\theta)$ と離散不確定性下界（$AB \ge N$ および素数 $p$ での $A+B \ge p+1$）の幾何学的意味、(4) 素体 $\mathbb{F}_p$（$p \equiv 3 \pmod 4$）上の楕円曲線 $E_g(\mathbb{F}_p)$ とヴェイユ対 $e_m$、および射影極限 $\widehat{\mathbb{Z}}$ への昇格、(5) 離散双対スピノル・ステップと未来光円錐フィルター $m(u)$ を介した通常チャート射影の境界を厳密に精査する。
+OpenAIが2026年11〜12月に公開した\textbf{数論的テンソル幾何学}の数理構造を、\textbf{二重時空理論（DST）}と統合する。通常のミンコフスキー図上の多粒子状態へテンソル幾何学を外から適用するのではなく、視点を反転させ、数論的テンソル幾何学をDSTのコンパクト双対セクターに固有の内部幾何として扱う。その実現は、正定値な単一粒子双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$（$\mathcal{H}_N = \ell^2(\mathbb{Z}/N\mathbb{Z})$）による。具体的には、次の五つの構造的結果を確立する。(1)~巡回畳み込み3階構造テンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ の $\mathbb{C}$ 上での有限フーリエ対角化、中国剰余定理による素数積分解、および有理数体 $\mathbb{Q}$ 上（$R_{\mathbb{Q}}(T_{\mathbb{Z}/N\mathbb{Z}}) \ge 2N - \tau(N)$）と有限体 $\mathbb{F}_q$ 上での明示的な数論的テンソルランク下界。(2)~有限ワイル対 $(S_s, M_r)$ が生成するねじれ群環テンソル $T_{\mathrm{Weyl}, N}$ と行列積テンソル $\langle N, N, N \rangle$ との明示的基底変換同型、およびその中国剰余分解。(3)~ディリクレ核 $D_N(\theta)$、離散不確定性下界（$A \cdot B \ge N$、すべての約数 $d \mid N$ に対するピケットフェンス等号、および素数 $p$ に対するタオの加法的下界 $A + B \ge p + 1$ とチェボタレフの非零小行列式定理との対）。(4)~等高線楕円曲線 $E_g(\mathbb{F}_p)$。その有理点数 $M_p = \#E_g(\mathbb{F}_p)$ は、すべての奇素数 $p$ とすべての許容レベル $g$ に対して普遍的整除性 $8 \mid M_p$ を満たし、$p \equiv 3 \pmod 4$ と $p \equiv 1 \pmod 4$ を区別する厳密な4等分点二分法を伴う。あわせてコバウンダリ同型 $T_{\mathrm{Weil}, m}(E_g) \cong T_{\mathrm{Weyl}, m} \cong \langle m, m, m \rangle$ と、射影極限塔 $\widehat{\mathbb{Z}}$ に沿った単調なテンソル制限を示す。(5)~離散双対スピノル遷移確率、厳密な2軸ローター交換子、および未来光円錐フィルター $m(u)$ が定める非加法的射影境界。
 \end{abstract}
 
-\section{背景と構造的対比の要約}
+\section{背景と構造的対比}
 \label{sec:atg-background}
 
 数論的テンソル幾何学と二重時空理論（DST）は、「背景となる滑らかな多様体を先験的に仮定せず、純粋な代数・テンソル構造からユークリッド幾何学と関係的距離を立ち上げる」という根底のパラダイムを共有する。
 
 \begin{itemize}
-\item \textbf{数論的テンソル幾何学（OpenAI）}：テンソル半環 $\mathcal{T}$ 上のストラッセン漸近スペクトル $\Delta(\mathcal{T})$ に対し、各スペクトル点 $\phi \in \Delta(\mathcal{T})$ がテンソルの添字頂点を実ヒルベルト空間 $\mathcal{H}$ の点配置 $x_\phi(v)$ へ写し、共有エンタングルメントの対数コストをユークリッド距離 $\log_2 \phi(\mathrm{EPR}_{ab}) = \|x_\phi(a) - x_\phi(b)\|_{\mathcal{H}}$、多点結合を凸包の平均幅（3点では三角形半周長）として評価する。さらに有理数体 $\mathbb{Q}$ の各素点 $v \in M_{\mathbb{Q}}$ における局所テンソル汎関数 $\phi_v$ と積公式へ持ち上げることで、計算複雑性（行列積指数 $\omega$ や有限フーリエ変換の下界）と数論的難問（abc予想・シャヌエル予想・拡張リーマン予想）を統一的に扱う。
-\item \textbf{二重時空理論（DST）}：16次元実双四元数代数 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$ の内部で、非コンパクトな双曲的通常セクター（ブースト生成子 $(B_a^+)^2 = +1$）とコンパクトな楕円的双対セクター（回転生成子 $(B_a^-)^2 = -1$、$S^3 \cong \mathrm{SU}(2)$）を併置し、擬スカラー $i = e_0 e_1 e_2 e_3$ による時間反転双対写像 $X \mapsto Xi$ で結ぶ。曲がった背景多様体を先験的に置かず、巨視的事象と二粒子間の関係的距離 $d_{\mathrm{rel}}(a,b) = \|\mathbf{x}_b - \mathbf{x}_a\|$ は平坦なユークリッド通常図の記帳ルール上で直接記録され、相互作用層は符号付き時間因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1]$（$\sinh^2(\beta/\sqrt{2}) = U$）によって支配される。
+\item \textbf{数論的テンソル幾何学（OpenAI）}：テンソル半環 $\mathcal{T}$ 上のストラッセン漸近スペクトル $\Delta(\mathcal{T})$ に対し、各スペクトル点 $\phi \in \Delta(\mathcal{T})$ が添字頂点を実ヒルベルト空間 $\mathcal{H}$ の点 $x_\phi(v)$ として配置し、共有エンタングルメントの対数コストをユークリッド距離 $\log_2 \phi(\mathrm{EPR}_{ab}) = \|x_\phi(a) - x_\phi(b)\|_{\mathcal{H}}$ として評価し、多点縮約を凸包の平均幅（3点では三角形の半周長）として評価する。有理数体の各素点 $v \in M_{\mathbb{Q}}$ における局所テンソル汎関数 $\phi_v$ と積公式へ持ち上げることで、計算複雑性（行列積指数 $\omega$、有限フーリエ変換の下界）とディオファントス問題（$abc$予想、シャヌエル予想、拡張リーマン予想）を統一する。
+\item \textbf{二重時空理論（DST）}：十六実次元双四元数代数 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$ の内部で、非コンパクトな双曲的通常セクター（ブースト生成子 $(B_a^+)^2 = +1$）とコンパクトな楕円的双対セクター（回転生成子 $(B_a^-)^2 = -1$、$S^3 \cong \mathrm{SU}(2)$）を併置し、擬スカラー $i = e_0 e_1 e_2 e_3$ による時間反転双対写像 $X \mapsto Xi$ で結ぶ。曲がった背景多様体を先験的に置かず、巨視的事象と二点間の関係的距離 $d_{\mathrm{rel}}(a,b) = \|\mathbf{x}_b - \mathbf{x}_a\|$ は平坦なユークリッド通常図上で直接記録され、相互作用層は符号付き時間因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1]$（$\sinh^2(\beta/\sqrt{2}) = U$）によって支配される。
 \end{itemize}
 
-両者を通常時空上の多粒子系 $|\Psi\rangle \in (\mathbb{C}^2)^{\otimes k}$ で直接突き合わせると、(i) 漸近極限（$T^{\otimes n}, n \to \infty$）と物理的単一コピー（$n=1$）のギャップ、(ii) 正定値ユークリッド計量と符号付き時間 $\Omega = \cos\beta$ の衝突、(iii) $k \ge 3$ での多体もつれ軌道（GHZ/W型）の分岐と平坦通常図上の二粒子関係的距離 $d_{\mathrm{rel}}(a,b) = \|\mathbf{x}_b - \mathbf{x}_a\|$ との不一致、という3つの摩擦が生じる。しかし視点を反転させ、\textbf{数論的テンソル幾何学を「通常時空」ではなく「双対時空のヒルベルト空間そのものの内部幾何」として直接統合する}と、これらの摩擦は劇的に解消される。以下、その数式モデルを徹底検証する。
+両者を通常時空上の多粒子状態 $|\Psi\rangle \in (\mathbb{C}^2)^{\otimes k}$ で直接突き合わせると、三つの摩擦が生じる。(i)~漸近極限（$T^{\otimes n}$、$n \to \infty$）と物理的単一コピー（$n=1$）のギャップ。(ii)~正定値ユークリッド計量と符号付き時間 $\Omega = \cos\beta$ の衝突。(iii)~$k \ge 3$ における多体もつれ軌道（GHZ/W型）と、通常図上の二点関係的距離 $d_{\mathrm{rel}}(a,b) = \|\mathbf{x}_b - \mathbf{x}_a\|$ との不一致。視点を反転させ、数論的テンソル幾何学を通常時空ではなく\textbf{双対セクター・ヒルベルト空間そのものの内部幾何}として統合すると、これらの摩擦は解消される。以下、そのモデルを数式で検証する。
 
-\section{双対ヒルベルト空間 \texorpdfstring{$\mathcal{H}_{\mathrm{dual}}(N)$}{H\_dual(N)} の正定値性と構造分離}
+\section{\texorpdfstring{$\mathcal{H}_{\mathrm{dual}}(N)$}{H\_dual(N)} の正定値性と役割分離}
 
-DSTの認識論的アーキテクチャにおいて、符号付き時間因子 $\Omega = \cos\beta \in [-1, 1]$ は相互作用層の場であり、双対時空のヒルベルト空間自体は厳密に正定値である。離散双対3-トーラス $(\mathbb{Z}/N\mathbb{Z})^3$（$N > 4$ は観測入力である巨大な整数）と双対スピノル空間 $\mathbb{C}^2$ を結合した単一粒子の完全な双対ヒルベルト空間を
+DSTの認識論的アーキテクチャにおいて、符号付き時間因子 $\Omega = \cos\beta \in [-1, 1]$ は相互作用層の場であり、双対セクターのヒルベルト空間自体は厳密に正定値である。離散双対3-トーラス $(\mathbb{Z}/N\mathbb{Z})^3$（$N > 4$ は大きな観測整数）と双対スピノル空間 $\mathbb{C}^2$ を結合すると、単一粒子双対ヒルベルト空間
 \begin{equation}
-\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N \otimes \mathcal{H}_N \otimes \mathcal{H}_N, \qquad \mathcal{H}_N = \ell^2(\mathbb{Z}/N\mathbb{Z}) \cong \mathbb{C}[\mathbb{Z}/N\mathbb{Z}]
+\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N \otimes \mathcal{H}_N \otimes \mathcal{H}_N, \qquad \mathcal{H}_N = \ell^2(\mathbb{Z}/N\mathbb{Z}) \cong \mathbb{C}[\mathbb{Z}/N\mathbb{Z}].
 \end{equation}
-と定義する。各因子は厳密な正定値内積を備える：
+が得られる。各因子は厳密な正定値内積を備える：
 \begin{equation}
 \langle f, g \rangle_N = \sum_{j \in \mathbb{Z}/N\mathbb{Z}} f(j)^* g(j), \qquad \sum_{k=0}^{N-1} |\hat{f}(k)|^2 = N \sum_{j=0}^{N-1} |f(j)|^2, \qquad \|\mathbf{r}(u)\|_{\mathbb{R}^3}^2 = \|u\|_{\mathbb{C}^2}^4.
 \end{equation}
-ここにブロッホ恒等式 $\|\mathbf{r}(u)\| = \|u\|^2$ は、未来光円錐条件 $Q(m(u)) = 0$ の空間成分そのものであり、3軸双対トーラス上ではプランシュレル因子が $N^3$ へ持ち上がる。この空間上では、数論的テンソル幾何学が要求する「実ヒルベルト空間の正定値ユークリッド距離と凸幾何（CAT(0)空間）」が通常時空の不定値ミンコフスキー計量と一切競合せず、最初から完全に整合している。
+ブロッホ恒等式 $\|\mathbf{r}(u)\| = \|u\|^2$ は、未来光円錐条件 $Q(m(u)) = 0$ の空間成分そのものであり、双対3-トーラス上ではプランシュレル重みが $N^3$ へ持ち上がる。この空間上では、数論的テンソル幾何学が要求する正定値ユークリッド距離と凸幾何（CAT(0)空間）が、通常図の不定値ミンコフスキー計量と競合しない。
 
-さらに、ウィントナーのトレース障害により、任意の有限次元 $n \times n$ 行列 $A, B$ に対して $\operatorname{Tr}(AB - BA) = 0 \neq n i = \operatorname{Tr}(i I_n)$ であり、同じ障害は双対円の全行列環 $\mathrm{End}(\mathcal{H}_N) \cong M_N(\mathbb{C})$ 上でも成り立つ。したがって正準交換関係 $[X^\nu, P_\mu] = i\delta^\nu_\mu$ は有限次元の双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)$ には住めず、通常チャート上の微分可能場へ厳密に割り当てられる。この役割分担によって、通常チャートの連続ローレンツ対称性 $\mathrm{SO}^+(3,1)$ を一切壊すことなく、$\mathcal{H}_{\mathrm{dual}}(N)$ 内部に離散調和解析と数論的テンソル幾何学を完全に閉じ込めることができる。
+さらに、ウィントナーのトレース障害により、任意の有限次元 $n \times n$ 複素行列 $A, B \in M_n(\mathbb{C})$ は $\operatorname{Tr}(AB - BA) = 0 \neq n i = \operatorname{Tr}(i I_n)$ を満たす。特にこのトレース障害は、単一円の演算子代数 $\mathrm{End}(\mathcal{H}_N) \cong M_N(\mathbb{C})$ 上でも、完全な単一粒子双対演算子代数 $\mathrm{End}(\mathcal{H}_{\mathrm{dual}}(N)) \cong M_{2N^3}(\mathbb{C})$ 上でも直接成り立つ。したがって正準交換関係 $[X^\nu, P_\mu] = i\delta^\nu_\mu$ は有限次元双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)$ の内部では実現できず、通常図上の微分可能場へ厳密に割り当てられる。この役割分離により、通常図の連続ローレンツ対称性 $\mathrm{SO}^+(3,1)$ を乱すことなく、離散調和解析と数論的テンソル幾何学を $\mathcal{H}_{\mathrm{dual}}(N)$ の内部へ完全に閉じ込めることができる。
 
-\section{巡回畳み込み3階構造テンソル \texorpdfstring{$T_{\mathbb{Z}/N\mathbb{Z}}$}{T\_Z/NZ} のスペクトル検証}
+\section{巡回畳み込みテンソル \texorpdfstring{$T_{\mathbb{Z}/N\mathbb{Z}}$}{T\_Z/NZ} のスペクトル検証}
 
-\subsection{有限フーリエ対角化と複素数体 \texorpdfstring{$\mathbb{C}$}{C} 上での単位テンソル同型}
+\subsection{有限フーリエ対角化と \texorpdfstring{$\mathbb{C}$}{C} 上の単位テンソル同型}
 
-DSTの離散双対ヒルベルト空間 $\mathcal{H}_N$ に公理的に備わっている構造は、ユニタリ有限フーリエ変換 $\mathcal{F}_N$ および巡回畳み込み $(f \ast g)(c) = \sum_{a+b \equiv c \pmod N} f(a) g(b)$ である。群環 $\mathbb{C}[\mathbb{Z}/N\mathbb{Z}]$ の乗算則を定める3階構造テンソルは
+DSTの離散双対円 $\mathcal{H}_N$ の基本解析構造は、ユニタリ有限フーリエ変換 $\mathcal{F}_N$ と円畳み込み $(f \ast g)(c) = \sum_{a+b \equiv c \pmod N} f(a) g(b)$ からなる。群環 $\mathbb{C}[\mathbb{Z}/N\mathbb{Z}]$ の3階構造テンソルは
 \begin{equation}
-T_{\mathbb{Z}/N\mathbb{Z}} = \sum_{a, b \in \mathbb{Z}/N\mathbb{Z}} |a\rangle \otimes |b\rangle \otimes |a + b \bmod N\rangle \in \mathcal{H}_N^{\otimes 3}
+T_{\mathbb{Z}/N\mathbb{Z}} = \sum_{a, b \in \mathbb{Z}/N\mathbb{Z}} |a\rangle \otimes |b\rangle \otimes |a + b \bmod N\rangle \in \mathcal{H}_N^{\otimes 3}.
 \end{equation}
-と書き下される。ユニタリ有限フーリエ変換 $\mathcal{F}_N |a\rangle = N^{-1/2} \sum_{k=0}^{N-1} e^{-2\pi i a k / N} |k\rangle$ を第1・第2成分に、その共役転置 $\mathcal{F}_N^\dagger$ を第3成分に作用させると、周波数空間の構造定数
+である。ユニタリ有限フーリエ変換 $\mathcal{F}_N |a\rangle = N^{-1/2} \sum_{k=0}^{N-1} e^{-2\pi i a k / N} |k\rangle$ を第1・第2テンソル因子に、その共役転置 $\mathcal{F}_N^\dagger$ を第3因子に作用させると、周波数空間の構造定数
 \begin{equation}
-\sum_{a,b} e^{-2\pi i (a k_1 + b k_2 - (a+b) k_3)/N} = N^2\,\delta_{k_1,k_3}\delta_{k_2,k_3}
+\sum_{a,b \in \mathbb{Z}/N\mathbb{Z}} e^{-2\pi i (a k_1 + b k_2 - (a+b) k_3)/N} = N^2\,\delta_{k_1,k_3}\delta_{k_2,k_3},
 \end{equation}
-が対角成分 $k_1 = k_2 = k_3$ でのみ非零となることにより、巡回畳み込みテンソルは厳密に単位ランク $N$ テンソル $\langle N \rangle = \sum_{k=0}^{N-1} |k\rangle \otimes |k\rangle \otimes |k\rangle$ へと対角化される：
+が得られ、これらは対角 $k_1 = k_2 = k_3$ 上でのみ非零である。三つの正規化因子 $N^{-1/2}$ で割ると、ユニタリ変換 $\mathcal{F}_N \otimes \mathcal{F}_N \otimes \mathcal{F}_N^\dagger$ は巡回畳み込みテンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ を、単位ランク $N$ テンソル $\langle N \rangle = \sum_{k=0}^{N-1} |k\rangle \otimes |k\rangle \otimes |k\rangle$ のスカラー倍へ厳密に対角化する：
 \begin{equation}
 (\mathcal{F}_N \otimes \mathcal{F}_N \otimes \mathcal{F}_N^\dagger)\big(T_{\mathbb{Z}/N\mathbb{Z}}\big) = \sqrt{N} \sum_{k=0}^{N-1} |k\rangle \otimes |k\rangle \otimes |k\rangle = \sqrt{N}\,\langle N \rangle.
 \end{equation}
-これは、有限フーリエ変換が円畳み込みを点ごとの積へ写すこと、および位置基底の構造定数 $(\delta_a \ast \delta_b)(c) = \delta_{c,\,a+b}$ が指標基底で完全対角化されることと同値である。したがって、複素数体 $\mathbb{C}$ 上の3階テンソル半環 $\mathcal{T}_3(\mathbb{C})$ においては、$T_{\mathbb{Z}/N\mathbb{Z}} \cong \langle N \rangle$ であり、任意のストラッセン・スペクトル点 $\phi \in \Delta(\mathcal{T}_3(\mathbb{C}))$ に対して
+同値に、因子 $N^{-1/2}$ を第3脚へ吸収すると $(\mathcal{F}_N \otimes \mathcal{F}_N \otimes N^{-1/2}\mathcal{F}_N^\dagger)(T_{\mathbb{Z}/N\mathbb{Z}}) = \langle N \rangle$ となり、有限フーリエ変換が円畳み込みを点ごとの積へ写し、位置基底の構造定数 $(\delta_a \ast \delta_b)(c) = \delta_{c,\,a+b}$ を指標基底で完全対角化することを表す。したがって、$\mathbb{C}$ 上の3階テンソル半環 $\mathcal{T}_3(\mathbb{C})$ において巡回畳み込みテンソルは $T_{\mathbb{Z}/N\mathbb{Z}} \cong \langle N \rangle$ を満たし、任意のストラッセン・スペクトル点 $\phi \in \Delta(\mathcal{T}_3(\mathbb{C}))$ は
 \begin{equation}
-\phi(T_{\mathbb{Z}/N\mathbb{Z}}) = \phi(\langle N \rangle) = N
+\phi(T_{\mathbb{Z}/N\mathbb{Z}}) = \phi(\langle N \rangle) = N.
 \end{equation}
-が恒等的に成り立つ。また、DSTの双対3-トーラス $(\mathbb{Z}/N\mathbb{Z})^3$ の畳み込みテンソルは3重テンソル積 $T_{(\mathbb{Z}/N\mathbb{Z})^3} = T_{\mathbb{Z}/N\mathbb{Z}}^{\otimes 3}$ となり、分離可能振幅のフーリエ変換は各軸の積に因子化し、乗法性から $\phi(T_{(\mathbb{Z}/N\mathbb{Z})^3}) = N^3$ を得る。これはDSTにおける3軸プランシュレル因子 $N^3$ および3軸不確定性下界 $AB \ge N^3$ と完全に一致する。
+と評価する。DSTの双対3-トーラス $(\mathbb{Z}/N\mathbb{Z})^3$ 上では、3軸畳み込みテンソルは三重テンソル積 $T_{(\mathbb{Z}/N\mathbb{Z})^3} = T_{\mathbb{Z}/N\mathbb{Z}}^{\otimes 3}$ である。$\mathcal{F}_N^{\otimes 3} \otimes \mathcal{F}_N^{\otimes 3} \otimes (\mathcal{F}_N^\dagger)^{\otimes 3}$ を作用させると $T_{(\mathbb{Z}/N\mathbb{Z})^3}$ は直接 $N^{3/2}\,\langle N^3 \rangle$ へ写り、$\phi$ の乗法性から $\phi(T_{(\mathbb{Z}/N\mathbb{Z})^3}) = N^3$ を得る。これは3軸プランシュレル重み $N^3$ および3軸不確定性下界 $A \cdot B \ge N^3$ と厳密に一致する。
 
-\subsection{中国剰余定理による素数積公式と数論的体（\texorpdfstring{$\mathbb{Q}, \mathbb{F}_p$}{Q, F\_p}）上での非自明性}
+\subsection{中国剰余素数積公式と数論的体上の非自明性}
 
-離散双対格子の整数 $N$ を素因数分解 $N = \prod_{i=1}^m p_i^{e_i}$ すると、中国剰余定理 $\mathbb{Z}/N\mathbb{Z} \cong \prod_{i=1}^m \mathbb{Z}/p_i^{e_i}\mathbb{Z}$ により、単一粒子の双対ヒルベルト空間と巡回畳み込みテンソルそのものが、各素数因子ごとのテンソル積へと厳密に分解される：
+離散双対格子サイズを $N = \prod_{i=1}^m p_i^{e_i}$ と素因数分解すると、中国剰余定理 $\mathbb{Z}/N\mathbb{Z} \cong \prod_{i=1}^m \mathbb{Z}/p_i^{e_i}\mathbb{Z}$ により、単軸双対ヒルベルト空間 $\mathcal{H}_N$ と巡回畳み込みテンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ はいずれも素数冪因子にわたるテンソル積へ分解される：
 \begin{equation}
 \mathcal{H}_N \cong \bigotimes_{i=1}^m \mathcal{H}_{p_i^{e_i}}, \qquad T_{\mathbb{Z}/N\mathbb{Z}} \cong \bigotimes_{i=1}^m T_{\mathbb{Z}/p_i^{e_i}\mathbb{Z}}.
 \end{equation}
-これにより、多粒子系や無限コピー極限を外から導入せずとも、単一粒子内部の巨大な双対格子 $N$ の素因数分解そのものが、任意のスペクトル点 $\phi$ に対する\textbf{素数別積公式（対数加法則）}を自動的に生成する：
+具体的に、互いに素な整数 $m$ と $n$ に対し、合同条件 $c \equiv a + b \pmod{mn}$ が成り立つのは $c \equiv a + b \pmod m$ と $c \equiv a + b \pmod n$ がともに成り立つとき、かつそのときに限るので、構造テンソル $T_{\mathbb{Z}/mn\mathbb{Z}}$ は成分ごとに $T_{\mathbb{Z}/m\mathbb{Z}} \otimes T_{\mathbb{Z}/n\mathbb{Z}}$ へ因子化する。多粒子系や無限コピー極限を外から導入せずとも、単一粒子内部の巨大な双対格子サイズ $N$ の素因数分解そのものが、任意のスペクトル点 $\phi$ に対する\textbf{素数別積公式（対数加法性）}を自動的に生成する：
 \begin{equation}
 \phi(T_{\mathbb{Z}/N\mathbb{Z}}) = \prod_{i=1}^m \phi\!\left(T_{\mathbb{Z}/p_i^{e_i}\mathbb{Z}}\right), \qquad \log \phi(T_{\mathbb{Z}/N\mathbb{Z}}) = \sum_{i=1}^m \log \phi\!\left(T_{\mathbb{Z}/p_i^{e_i}\mathbb{Z}}\right).
 \end{equation}
 
-ここで極めて重要な数論的検証が現れる。$\mathbb{C}$ 上では $1$ の原始 $N$ 乗根 $\zeta_N = e^{2\pi i/N}$ が常に存在するため $T_{\mathbb{Z}/N\mathbb{Z}}$ は $\langle N \rangle$ へ対角化され、テンソル・ランクは自明に $N$ となる。しかし基礎体を有理数体 $\mathbb{Q}$ や素体 $\mathbb{F}_q$ へ降ろすと、円分多項式 $\Phi_d(x)$ の既約分解に従って群環は
+基礎体を $\mathbb{C}$ から $\mathbb{Q}$ または有限体 $\mathbb{F}_q$ へ降ろすと、鋭い数論的対比が現れる。$\mathbb{C}$ 上では $1$ の原始 $N$ 乗根 $\zeta_N = e^{2\pi i/N}$ が常に存在するため、$T_{\mathbb{Z}/N\mathbb{Z}}$ は $\langle N \rangle$ へ対角化され、$\mathbb{C}$ 上のテンソルランクは $R_{\mathbb{C}}(T_{\mathbb{Z}/N\mathbb{Z}}) = N$ である。これに対し有理数体 $\mathbb{Q}$ 上では、群環 $\mathbb{Q}[\mathbb{Z}/N\mathbb{Z}]$ は既約分解 $x^N - 1 = \prod_{d \mid N} \Phi_d(x)$ に従って円分体へ分解する：
 \begin{equation}
-\mathbb{Q}[\mathbb{Z}/N\mathbb{Z}] \cong \mathbb{Q}[x]/(x^N - 1) \cong \bigoplus_{d \mid N} \mathbb{Q}(\zeta_d)
+\mathbb{Q}[\mathbb{Z}/N\mathbb{Z}] \cong \mathbb{Q}[x]/(x^N - 1) \cong \prod_{d \mid N} \mathbb{Q}(\zeta_d),
 \end{equation}
-と直和分解される。各円分体 $\mathbb{Q}(\zeta_d)$ の乗算テンソル $T_{\mathbb{Q}(\zeta_d)}$ の $\mathbb{Q}$ 上のテンソル・ランクは一般に次数 $\varphi(d)$ を厳密に上回り（$d \ge 3$ で $R_{\mathbb{Q}}(T_{\mathbb{Q}(\zeta_d)}) \ge 2\varphi(d) - 1$ のウィノグラード下界に従う）、さらに有限体 $\mathbb{F}_q$ 上では $q \bmod d$ の乗法位数に依存して分裂の仕方が変化する。すなわち、\textbf{DSTの巡回畳み込みテンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ を数論的体上で評価した瞬間に、複素数体上では隠れていた「各素数ごとの円分分岐と非自明なテンソル・スペクトル構造」が鮮明に立ち上がる}のである。
+ここで各因子 $\mathbb{Q}(\zeta_d) \cong \mathbb{Q}[x]/(\Phi_d(x))$ は $\mathbb{Q}$ 上次元 $\varphi(d)$ の体であり、$\sum_{d \mid N} \varphi(d) = N$ である。有限次元斜体とその直積に対するウィノグラードおよびアルダー＝ストラッセンの双線型ランク下界~\cite{winograd,alder-strassen}により、各円分因子は
+\begin{equation}
+R_{\mathbb{Q}}(T_{\mathbb{Q}(\zeta_d)}) \ge 2\varphi(d) - 1,
+\end{equation}
+を満たし、これはすべての $d \ge 3$ で体次数 $\varphi(d)$ を厳密に上回る（$d \ge 3$ では $\varphi(d) \ge 2$）。さらに $\mathbb{Q}$ 上の巡回畳み込みテンソル全体は大域下界
+\begin{equation}
+R_{\mathbb{Q}}(T_{\mathbb{Z}/N\mathbb{Z}}) \ge 2N - \tau(N),
+\end{equation}
+を満たす。ここで $\tau(N) = |\{d \in \mathbb{N} : d \mid N\}|$ は $N$ の正の約数の個数である。すべての整数 $N \ge 3$ で $\tau(N) < N$ が成り立つため、有理テンソルランク $R_{\mathbb{Q}}(T_{\mathbb{Z}/N\mathbb{Z}})$ は、すべての格子サイズ $N \ge 3$ で複素ランク $N = R_{\mathbb{C}}(T_{\mathbb{Z}/N\mathbb{Z}})$ を厳密に上回る。$\gcd(q, N) = 1$ を満たす有限体 $\mathbb{F}_q$ 上では、多項式 $x^N - 1$ は $t_q(N) = \sum_{d \mid N} \varphi(d)/\operatorname{ord}_d(q)$ 個の既約因子へ分裂し（規約 $\operatorname{ord}_1(q) = 1$）、対応する下界
+\begin{equation}
+R_{\mathbb{F}_q}(T_{\mathbb{Z}/N\mathbb{Z}}) \ge 2N - t_q(N).
+\end{equation}
+を与える。この下界が $N$ へ潰れるのは $q \equiv 1 \pmod N$ のとき（$\mathbb{F}_q$ が $1$ の原始 $N$ 乗根を含み $t_q(N) = N$ となるとき）に限られ、$q \not\equiv 1 \pmod N$ のときは $N$ を厳密に上回る。すなわち、\textbf{DSTの巡回畳み込みテンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ を数論的体上で評価した瞬間に、$\mathbb{C}$ 上では隠れていた円分分岐と非自明なランク構造が、素数ごとに明示される}。
 
-\section{有限ワイル対 \texorpdfstring{$(S_s, M_r)$}{(S\_s, M\_r)}・行列積テンソル同型・ディリクレ核の検証}
+\section{有限ワイル対、行列積同型、およびディリクレ核}
 
-\subsection{有限ワイルねじれ群環テンソル \texorpdfstring{$T_{\mathrm{Weyl}, N}$}{T\_Weyl,N} と行列積テンソル \texorpdfstring{$\langle N, N, N \rangle$}{<N,N,N>} の厳密同型}
+\subsection{\texorpdfstring{$T_{\mathrm{Weyl}, N}$}{T\_Weyl,N} と \texorpdfstring{$\langle N, N, N \rangle$}{<N,N,N>} の厳密同型}
 
-巡回畳み込みテンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ は可換群 $\mathbb{Z}/N\mathbb{Z}$ の乗算であり、複素数体上では対角化可能であった。しかし、DSTの離散双対円 $\mathcal{H}_N$ には、シフト作用素 $(S_s f)(j) = f(j - s)$ と巻き数指標乗算 $(M_r f)(j) = e^{-2\pi i r j / N} f(j)$ という\textbf{非可換な有限ワイル対}が公理的に備わっている：
+巡回畳み込みテンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ は可換群 $\mathbb{Z}/N\mathbb{Z}$ の乗算であり、$\mathbb{C}$ 上では対角化可能である。しかしDSTの離散双対円 $\mathcal{H}_N$ には、シフト $(S_s f)(j) = f(j - s)$ と巻き数指標乗算 $(M_r f)(j) = e^{-2\pi i r j / N} f(j)$ からなる\textbf{非可換な有限ワイル対}も備わっている：
 \begin{equation}
 S_s^N = M_r^N = I, \qquad M_r S_s = \zeta_N^{-rs} S_s M_r \qquad (\zeta_N = e^{2\pi i / N}).
 \end{equation}
-この $N^2$ 個のユニタリ演算子 $W(r, s) \equiv M_r S_s$（$r, s \in \mathbb{Z}/N\mathbb{Z}$）は、ヒルベルト・シュミット内積
+$N^2$ 個のユニタリ演算子 $W(r, s) \equiv M_r S_s$（$r, s \in \mathbb{Z}/N\mathbb{Z}$）は、ヒルベルト＝シュミット内積
 \begin{equation}
-\frac{1}{N}\operatorname{Tr}\bigl(W(r, s)^\dagger W(r', s')\bigr) = \delta_{r,r'}\delta_{s,s'}
+\frac{1}{N}\operatorname{Tr}\bigl(W(r, s)^\dagger W(r', s')\bigr) = \delta_{r,r'}\delta_{s,s'},
 \end{equation}
-に関して完全正規直交であり、したがって線型独立な $N^2$ 個の行列として $\dim_{\mathbb{C}} M_N(\mathbb{C}) = N^2$ を埋め尽くし、$M_N(\mathbb{C})$ の基底をなす。さらにねじれ積（シンプレクティック2-コサイクル $\omega((r_1,s_1), (r_2,s_2)) = \zeta_N^{-s_1 r_2}$）に従って閉じる：
+に関して完全正規直交であり、したがって線型独立な $N^2$ 個の行列として $\dim_{\mathbb{C}} M_N(\mathbb{C}) = N^2$ を埋め尽くし、$M_N(\mathbb{C})$ の基底をなす。$S_{s_1}$ を $M_{r_2}$ の向こうへ移すと、ワイル関係における指標の逆が寄与する。したがって順序付き基底 $M_rS_s$ は次のねじれ積をもつ：
 \begin{equation}
-W(r_1, s_1)\, W(r_2, s_2) = \zeta_N^{-s_1 r_2}\, W(r_1 + r_2 \bmod N, \, s_1 + s_2 \bmod N).
+W(r_1, s_1)\, W(r_2, s_2) = \zeta_N^{s_1 r_2}\, W(r_1 + r_2 \bmod N, \, s_1 + s_2 \bmod N).
 \end{equation}
-シフトと巻き数乗算はそれぞれ位数ちょうど $N$ のユニタリであり、$M_r S_s = \zeta_N^{-r s} S_s M_r$ を行列として満たす。ここで、この有限ワイル代数 $\mathcal{A}_N = \operatorname{span}_{\mathbb{C}}\{W(r, s)\}$ の乗算則を定める3階構造テンソル $T_{\mathrm{Weyl}, N} \in \mathcal{A}_N^{\otimes 3}$ を定義する：
+生成子 $S_1$ と $M_1$ はそれぞれ厳密に位数 $N$ をもつ。有限ワイル代数 $\mathcal{A}_N = \operatorname{span}_{\mathbb{C}}\{W(r, s)\}$ の3階構造テンソルは
 \begin{equation}
-T_{\mathrm{Weyl}, N} = \sum_{r_1, s_1, r_2, s_2 \in \mathbb{Z}/N\mathbb{Z}} \zeta_N^{-s_1 r_2}\, |r_1, s_1\rangle \otimes |r_2, s_2\rangle \otimes |r_1 + r_2, \, s_1 + s_2\rangle.
+T_{\mathrm{Weyl}, N} = \sum_{r_1, s_1, r_2, s_2 \in \mathbb{Z}/N\mathbb{Z}} \zeta_N^{s_1 r_2}\, |r_1, s_1\rangle \otimes |r_2, s_2\rangle \otimes |r_1 + r_2, \, s_1 + s_2\rangle.
 \end{equation}
-$W(r, s)$ がすでに $M_N(\mathbb{C})$ の基底を与えるため、有限ワイル代数は全行列環と代数として同型（$\mathcal{A}_N \cong M_N(\mathbb{C})$）であり、ウェダーバーンの抽象定理に依らず具体的な基底同定が得られる。したがって、\textbf{DSTの有限ワイル対が定める構造テンソル $T_{\mathrm{Weyl}, N}$ は、OpenAIのテンソル・ユークリッド幾何学の主対象である $N \times N$ 行列積テンソル $\langle N, N, N \rangle$ と厳密に同型である}：
+である。演算子 $W(r, s)$ がすでに $M_N(\mathbb{C})$ の正規直交基底をなすため、有限ワイル代数 $\mathcal{A}_N$ は、$\{W(r, s)\}$ と標準行列単位 $\{E_{a, b}\}$ のあいだの明示的な可逆基底変換により、結合代数として全行列環 $M_N(\mathbb{C})$ と同型である。$N^2 \times N^2$ 遷移行列 $U_{(a,b),(r,s)} = W(r,s)_{a,b}$ とその明示的逆 $(U^{-1})_{(r,s),(a,b)} = N^{-1} W(r,s)_{a,b}^*$（したがって $U^{-1} U = U U^{-1} = I_{N^2}$）を定義すると、基底変換 $((U^{-1})^T \otimes (U^{-1})^T \otimes U)$ はワイル構造テンソル $T_{\mathrm{Weyl}, N}$ を $N \times N$ 行列積テンソル $\langle N, N, N \rangle = \sum_{a,b,c} |a,b\rangle \otimes |b,c\rangle \otimes |a,c\rangle$ へ恒等的に写す。したがって、\textbf{DSTの有限ワイル対が定める構造テンソル $T_{\mathrm{Weyl}, N}$ は、OpenAIのテンソル・ユークリッド幾何学の主対象である行列積テンソル $\langle N, N, N \rangle$ と明示的に同型である}：
 \begin{equation}
 T_{\mathrm{Weyl}, N} \cong \langle N, N, N \rangle \in (\mathbb{C}^{N^2})^{\otimes 3}.
 \end{equation}
 
-この厳密同型は、DSTと数論的テンソル幾何学を直結する決定的な数理的架橋である。
+この厳密同型は、DSTと数論的テンソル幾何学を結ぶ中心的な数理的架橋である。
 \begin{enumerate}
-\item \textbf{行列積指数 $\omega$ とワイル・ユークリッド距離}：任意のスペクトル点 $\phi \in \Delta(\mathcal{T}_3)$ に対し、$\phi(T_{\mathrm{Weyl}, N}) = \phi(\langle N, N, N \rangle) = N^{\omega_\phi}$ が成り立つ（ここで $\omega = \inf\{\alpha : \forall \phi, \, \phi(\langle N, N, N \rangle) \le N^\alpha\}$ は行列積指数であり、OpenAIのテンソル・ユークリッド幾何学では三角形半周長と共有エンタングルメント距離から $\omega$ の幾何学的構造が解析される）。すなわち、DSTの双対位相空間 $(\mathbb{Z}/N\mathbb{Z})^2$ 上の非可換ワイル演算子積の複雑性そのものが、ユークリッド空間上の3点配置の幾何学に支配される。
-\item \textbf{中国剰余定理によるワイル代数の素数別分解}：$N = \prod_{i=1}^m p_i^{e_i}$ に対し、$\mathcal{A}_N \cong \bigotimes_{i=1}^m \mathcal{A}_{p_i^{e_i}} \cong \bigotimes_{i=1}^m M_{p_i^{e_i}}(\mathbb{C})$ より、ワイル構造テンソルも厳密に素数分解される：
+\item \textbf{行列積指数 $\omega$ とワイル＝ユークリッド距離}：すべての格子サイズ $N \ge 2$ とすべてのスペクトル点 $\phi \in \Delta(\mathcal{T}_3)$ に対し、評価は $\phi(T_{\mathrm{Weyl}, N}) = \phi(\langle N, N, N \rangle) = N^{\omega_\phi}$ を満たす。ここで $\omega = \inf\{\alpha : \forall \phi \in \Delta(\mathcal{T}_3),\, \phi(\langle N, N, N \rangle) \le N^\alpha\}$（任意に固定した $N \ge 2$ に対して）は行列積指数である~\cite{strassen,openai-tensor}。したがって、DSTの双対位相空間 $(\mathbb{Z}/N\mathbb{Z})^2$ 上の非可換ワイル演算子積の双線型複雑性は、ユークリッド空間における3点配置の幾何学によって直接支配される。
+\item \textbf{ワイル代数の中国剰余素数分解}：互いに素な整数 $m$ と $n$ に対し、法逆元 $u n \equiv 1 \pmod m$ および $v m \equiv 1 \pmod n$ を選ぶと、合成ワイル演算子 $W_{mn}(r, s)$ は $\mathcal{H}_{mn} \cong \mathcal{H}_m \otimes \mathcal{H}_n$ のもとでクロネッカー積 $W_m(u r \bmod m,\, s \bmod m) \otimes W_n(v r \bmod n,\, s \bmod n)$ と同一視される。素数冪分解 $N = \prod_{i=1}^m p_i^{e_i}$ にわたって反復すると $\mathcal{A}_N \cong \bigotimes_{i=1}^m \mathcal{A}_{p_i^{e_i}} \cong \bigotimes_{i=1}^m M_{p_i^{e_i}}(\mathbb{C})$ となり、ワイル構造テンソルもこれに従って因子化する：
 \begin{equation}
 T_{\mathrm{Weyl}, N} \cong \bigotimes_{i=1}^m T_{\mathrm{Weyl}, p_i^{e_i}}, \qquad \phi(T_{\mathrm{Weyl}, N}) = \prod_{i=1}^m \phi(T_{\mathrm{Weyl}, p_i^{e_i}}).
 \end{equation}
-\item \textbf{双対3-トーラス上の3軸ワイル結合}：3つの双対角 $(\mathbb{Z}/N\mathbb{Z})^3$ 全体では $\mathcal{A}_N^{\otimes 3} \cong M_{N^3}(\mathbb{C})$ となり、その乗算テンソルは $\langle N^3, N^3, N^3 \rangle = T_{\mathrm{Weyl}, N}^{\otimes 3}$ を与える。
+\item \textbf{双対3-トーラス上の3軸ワイル結合}：三つの双対角 $(\mathbb{Z}/N\mathbb{Z})^3$ 全体では、合成演算子代数は $\mathcal{A}_N^{\otimes 3} \cong M_{N^3}(\mathbb{C})$ を満たし、その構造テンソルは $\langle N^3, N^3, N^3 \rangle \cong T_{\mathrm{Weyl}, N}^{\otimes 3}$ を満たす。
 \end{enumerate}
 
-\subsection{ディリクレ核と離散不確定性下界（合成数 \texorpdfstring{$N$}{N} vs 素数 \texorpdfstring{$p$}{p}）の数論的対比}
+\subsection{ディリクレ核と離散不確定性：合成数 \texorpdfstring{$N$}{N} 対素数 \texorpdfstring{$p$}{p}}
 
-DSTでは、$N$ 個の双対位相のコヒーレント平均として正規化ディリクレ核
+DSTは、$N$ 個の双対位相にわたるコヒーレント平均として正規化ディリクレ核を導入する：
 \begin{equation}
-D_N(\theta) \equiv \frac{\sin(N\theta/2)}{N\sin(\theta/2)} = \frac{1}{N}\sum_{k=0}^{N-1} \exp\!\left(i\left(k - \frac{N-1}{2}\right)\theta\right), \qquad |D_N(\theta)| \le 1
+D_N(\theta) \equiv \frac{\sin(N\theta/2)}{N\sin(\theta/2)} = \frac{1}{N}\sum_{k=0}^{N-1} \exp\!\left(i\left(k - \frac{N-1}{2}\right)\theta\right), \qquad |D_N(\theta)| \le 1.
 \end{equation}
-が導入され、格子点 $\theta \in 2\pi\mathbb{Z}$ での $0/0$ はロピタル極限により $|D_N| = 1$ へ除去可能であり、かつ中心化周波数が $\mathbb{Z}/N\mathbb{Z}$ の指標となるのは $N$ が奇数のときに限られる。有界性 $|D_N(\theta)| \le 1$ 自体は素数性を一切要求しない。
+格子点 $\theta = 2\pi m$（$m \in \mathbb{Z}$）では、比の形に見える $0/0$ 特異点は除去可能であり、核は明示的に $D_N(2\pi m) = (-1)^{m(N+1)}$ と評価される。これは奇数のすべての $N$ で $+1$ に等しく、偶数の $N$ では $(-1)^m$ と交代するため、いずれの場合も $|D_N(2\pi m)| = 1$ である。中心化周波数シフト $k - (N-1)/2$ が $\mathbb{Z}/N\mathbb{Z}$ の整数値指標を定めるのは $N$ が奇数のときに限られる一方、一様上界 $|D_N(\theta)| \le 1$ は $N$ の素数性も偶奇も要求しない。
 
-さらに、有限ワイル対 $(S_s, M_r)$ と $\mathcal{F}_N$ が強制する離散不確定性下界には、格子サイズ $N$ の数論的性質（合成数か素数か）によって劇的な構造差が現れる：
+有限ワイル対 $(S_s, M_r)$ と有限フーリエ変換 $\mathcal{F}_N$ が強制する離散不確定性下界は、格子サイズ $N$ の数論的性質に応じて鋭い構造的対比を示す：
 \begin{itemize}
-\item \textbf{一般の整数 $N$（乗法的ドノホ＝スターク下界）}：任意の非ゼロ振幅 $\psi \in \mathcal{H}_N$ に対し、占有サイト数 $A = |\operatorname{supp}(\psi)|$ と占有巻き数 $B = |\operatorname{supp}(\mathcal{F}_N \psi)|$ は
+\item \textbf{一般の整数 $N$（乗法的ドノホー＝スターク下界）}：任意の非零振幅 $\psi \in \mathcal{H}_N$ に対し、占有サイト数 $A = |\operatorname{supp}(\psi)|$ と占有巻き数 $B = |\operatorname{supp}(\mathcal{F}_N \psi)|$ はドノホー＝スターク不等式~\cite{donoho-stark}を満たす：
 \begin{equation}
-A \cdot B \ge N \qquad \text{（3軸 $(\mathbb{Z}/N\mathbb{Z})^3$ 上では $A \cdot B \ge N^3$）}
+A \cdot B \ge N \qquad \text{(and on the 3-torus $(\mathbb{Z}/N\mathbb{Z})^3$, $A \cdot B \ge N^3$)}.
 \end{equation}
-を満たす。等号は単一サイト状態および単一巻き数指標で達成され、合成数 $N = d \cdot (N/d)$ の場合には部分群 $d\mathbb{Z}/N\mathbb{Z}$ の特性関数（ピケットフェンス状態）が $A = N/d, B = d$ でも等号を達成する。これは中国剰余定理によるテンソル分解 $\mathcal{H}_N \cong \mathcal{H}_d \otimes \mathcal{H}_{N/d}$ の分離可能状態に対応する。
-\item \textbf{素数 $N = p$（タオの加法的下界）}：$N = p$ が素数のとき、$\mathbb{Z}/p\mathbb{Z}$ は非自明な部分群を持たないため、乗法的下界 $AB \ge p$ を厳密に上回る\textbf{加法的下界}（テレンス・タオ, 2005）
+等号は単一サイト状態（$A = 1$、$B = N$）および単一巻き数状態（$A = N$、$B = 1$）で達成される。より一般に、すべての約数 $d \mid N$（$N = p^2$ のときの $d = p$ のような素数冪約数を含む）に対し、部分群 $d\mathbb{Z}/N\mathbb{Z}$ の特性関数 $\mathbf{1}_{d\mathbb{Z}/N\mathbb{Z}}$（ピケットフェンス状態）は $A = N/d$、$B = d$、$A \cdot B = N$ で厳密な等号を達成する。このピケットフェンス状態が中国剰余分解 $\mathcal{H}_N \cong \mathcal{H}_d \otimes \mathcal{H}_{N/d}$ の分離可能な積状態に対応するのは、$\gcd(d, N/d) = 1$ のとき、かつそのときに限る。
+\item \textbf{素数 $N = p$（タオの加法的下界とチェボタレフの定理）}：$N = p$ が素数のとき、巡回群 $\mathbb{Z}/p\mathbb{Z}$ は真の非自明部分群をもたず、離散フーリエ行列 $\mathcal{F}_p$ のすべての正方小行列式は非零である（チェボタレフの定理）。その直接の帰結として、任意の非零振幅 $\psi \in \mathcal{H}_p$ はテレンス・タオの\textbf{加法的不確定性下界}~\cite{tao-uncertainty}を満たす：
 \begin{equation}
-A + B \ge p + 1
+A + B \ge p + 1.
 \end{equation}
-が成立する。すなわち、素数格子上では非自明な部分群への局在化が完全に禁止され、フーリエ変換 $\mathcal{F}_p$ のすべての小行列式が非ゼロ（チェボタレフの定理）となることで、テンソル的な分離不能性・スクランブリング強度が最大化される。
+この加法的下界は、中間の台サイズ $2 \le A \le p - 1$ のすべてで乗法的下界 $A \cdot B \ge p$ を厳密に強化する（その範囲では $p + 1 - A > p/A$ であり、$A = 1$ および $A = p$ では二つの下界は一致する）。等号 $A + B = p + 1$ はすべての整数 $1 \le A \le p$ で達成される。したがって素数双対格子上では、非自明部分群への局在化が禁じられ、テンソル的分離不能性とフーリエ・スクランブリング強度がともに最大化される。
 \end{itemize}
 
-\section{素体 \texorpdfstring{$\mathbb{F}_p$ ($p \equiv 3 \pmod 4$)}{F\_p (p ≡ 3 mod 4)}・楕円曲線 \texorpdfstring{$E_g(\mathbb{F}_p)$}{E\_g(F\_p)}・ヴェイユ対への数論的リフト}
+\section{\texorpdfstring{$\mathbb{F}_p$}{F\_p}、\texorpdfstring{$E_g(\mathbb{F}_p)$}{E\_g(F\_p)}、およびヴェイユ対への数論的持ち上げ}
 
-離散双対格子サイズを素数 $N = p$ として有限体 $\mathbb{F}_p$ へ持ち上げると、DSTの幾何学は数論的構造と直接融合する。
+離散双対格子サイズを奇素数 $N = p$ とし、座標を素体 $\mathbb{F}_p$ へ持ち上げると、DSTの双曲・楕円幾何が有限体算術と直接融合する。
 
-\subsection{\texorpdfstring{$p \equiv 3 \pmod 4$}{p ≡ 3 mod 4} による分岐保存と楕円曲線畳み込みテンソル}
+\subsection{分岐保存、普遍的 \texorpdfstring{$8 \mid M_p$}{8 | M\_p} 整除性、およびヴェイユねじれテンソル}
 
-素体 $\mathbb{F}_p$ 上で $-1 \notin (\mathbb{F}_p^\times)^2$ となる条件は $p \equiv 3 \pmod 4$ と同値であり、この素数族においてのみ、通常セクターの双曲線（$p - 1$ 点）と双対セクターの円（$p + 1$ 点）の幾何学的区別が厳密に保存される。このとき、DSTの単軸実効ローレンツ因子 $\gamma_{\mathrm{eff}}(\alpha, \theta) = \cosh\alpha - \sinh\alpha\sin\theta = g$ の等高線が定める楕円曲線
+奇素数体 $\mathbb{F}_p$ 上で、非平方条件 $-1 \notin (\mathbb{F}_p^\times)^2$ は合同 $p \equiv 3 \pmod 4$ と同値である。通常セクターの双曲線 $x^2 - y^2 = 1$ は $\mathbb{F}_p$ 上で常に $p - 1$ 個の有理点をもつ一方、双対セクターの円 $x^2 + y^2 = 1$ は $p \equiv 3 \pmod 4$ のとき $p + 1$ 個、$p \equiv 1 \pmod 4$ のとき $p - 1$ 個の有理点をもつ。したがって、双曲枝と楕円枝の幾何学的分離を厳密に保存するのは素数族 $p \equiv 3 \pmod 4$ に限られる。
+
+DSTの単軸実効ローレンツ因子 $\gamma_{\mathrm{eff}}(\alpha, \theta) = \cosh\alpha - \sinh\alpha\sin\theta = g$ の等高線が切り出す楕円曲線は
 \begin{equation}
-E_g(\mathbb{F}_p) : s^2 = t(t - g)(gt - 1) \qquad (g \in \mathbb{F}_p \setminus \{0, 1, -1\})
+E_g(\mathbb{F}_p) : s^2 = t(t - g)(gt - 1) \qquad (g \in \mathbb{F}_p \setminus \{0, 1, -1\}).
 \end{equation}
-は完全2-捩れ部分群 $E_g[2](\mathbb{F}_p) = \{\mathcal{O}, (0,0), (g,0), (g^{-1},0)\} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$ を持ち、点数 $M_p = \#E_g(\mathbb{F}_p)$ は必ず4の倍数となり、ハッセ限界 $|M_p - (p+1)| \le 2\sqrt{p}$ に従う。実際、$p \equiv 3 \pmod 4$ の代表例 $p \in \{7,11,19,23\}$ では、すべての許容レベル $g$ について $4 \mid M_p$ が直接確認される。
+である。線形座標変換 $x = gt$、$y = gs$ のもとで、この曲線は $\mathbb{F}_p$ 上でルジャンドル型ヴァイエルシュトラス曲線 $y^2 = x(x - 1)(x - g^2)$ と同型であり、完全な $\mathbb{F}_p$-有理2等分点部分群
+\begin{equation}
+E_g[2](\mathbb{F}_p) = \{\mathcal{O}, (0,0), (1,0), (g^2,0)\} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}
+\end{equation}
+をもつ（$(t, s)$ 座標では $\{\mathcal{O}, (0,0), (g^{-1},0), (g,0)\}$ に対応する）。実際、$E_g(\mathbb{F}_p)$ の捩れ構造は2等分点だけよりも厳密に強い。\textbf{すべての}奇素数 $p$ と\textbf{すべての}許容レベル $g \in \mathbb{F}_p \setminus \{0, 1, -1\}$ に対し、群 $E_g(\mathbb{F}_p)$ は有理4等分点を含み、したがって $\mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$ と同型な有理部分群を含む。その結果、有理点数 $M_p = \#E_g(\mathbb{F}_p)$ は、すべての奇素数 $p$ とすべての $g \in \mathbb{F}_p \setminus \{0, 1, -1\}$ に対して\textbf{普遍的整除性}
+\begin{equation}
+8 \mid M_p \qquad \text{and} \qquad |M_p - (p + 1)| \le 2\sqrt{p}
+\end{equation}
+を満たす。さらに4等分点の分布は、法 $4$ の二つの剰余類のあいだに厳密な数論的二分法を示す：
+\begin{itemize}
+\item \textbf{分岐保存素数 $p \equiv 3 \pmod 4$}：$-1$ は $\mathbb{F}_p^\times$ の非平方であるため、2等分点 $(0, 0)$ は $E_g(\mathbb{F}_p)$ において決して2倍されない（すなわち $(0, 0) \notin 2E_g(\mathbb{F}_p)$）。同時に、$1 - g^2$ と $g^2 - 1 = -(1 - g^2)$ は反対の平方指標をもつので、\textbf{ちょうど一方}だけが $\mathbb{F}_p^\times$ の非零平方である。$1 - g^2 = u^2$ ならば $(1, 0) = 2(1 + u, u(1 + u))$ であり、$g^2 - 1 = v^2$ ならば $(g^2, 0) = 2(g^2 + gv, gv(g + v))$ である。したがって4等分点持ち上げは、$(1,0)$ と $(g^2,0)$ のうち一意な非自明枝を選ぶ。
+\item \textbf{分裂素数 $p \equiv 1 \pmod 4$}：$\mathbb{F}_p^\times$ において $-1 = i^2$ と書くと、点 $(0, 0)$ は常に $(0, 0) = 2(g, i g (g - 1))$ により $E_g(\mathbb{F}_p)$ で2倍される。さらに $1 - g^2$ も $\mathbb{F}_p^\times$ の平方であるときは、三つの非自明2等分点が同時に2倍され、完全有理4等分点 $E_g[4](\mathbb{F}_p) \cong \mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/4\mathbb{Z}$ および $16 \mid M_p$ が得られる。
+\end{itemize}
 
-この有限アーベル群 $E_g(\mathbb{F}_p)$ 上の群環 $\mathbb{C}[E_g(\mathbb{F}_p)]$ に対しても、巡回畳み込みテンソル $T_{\mathbb{Z}/p\mathbb{Z}}$ の直接の一般化として\textbf{楕円曲線群加算テンソル}
+群環 $\mathbb{C}[E_g(\mathbb{F}_p)]$ 上の\textbf{楕円群加算テンソル}
 \begin{equation}
 T_{E_g(\mathbb{F}_p)} = \sum_{P, Q \in E_g(\mathbb{F}_p)} |P\rangle \otimes |Q\rangle \otimes |P \oplus Q\rangle \in \mathbb{C}[E_g(\mathbb{F}_p)]^{\otimes 3}
 \end{equation}
-を構成できる。さらに、$m$-捩れ群 $E_g[m] \cong \mathbb{Z}/m\mathbb{Z} \times \mathbb{Z}/m\mathbb{Z}$ 上の非退化・交代双線形な\textbf{ヴェイユ対}
+は、巡回畳み込みテンソル $T_{\mathbb{Z}/p\mathbb{Z}}$ を楕円群法則へ直接一般化する。$p$ と互いに素な任意の整数 $m \ge 2$（または $\mathbb{C}$ 上）に対し、$\overline{\mathbb{F}_p}$ 上の $m$ 等分点部分群 $E_g[m] \cong \mathbb{Z}/m\mathbb{Z} \times \mathbb{Z}/m\mathbb{Z}$（$E_g[m] \subseteq E_g(\mathbb{F}_p)$ のとき、たとえば $m = 2$ のときはすでに $\mathbb{F}_p$ 上）は、非退化交代双線型な\textbf{ヴェイユ対}
 \begin{equation}
-e_m : E_g[m] \times E_g[m] \longrightarrow \mu_m
+e_m : E_g[m] \times E_g[m] \longrightarrow \mu_m.
 \end{equation}
-を2-コサイクルとして導入すれば、有限ワイル対のシンプレクティック拡張となる\textbf{ヴェイユねじれテンソル}
+を備える。$e_m(P_1, P_2) = \zeta_m$ を満たす $E_g[m]$ のシンプレクティック基底 $(P_1, P_2)$ を固定し、$m$ が奇数で $h \equiv 2^{-1} \pmod m$ のとき、対称な\textbf{ヴェイユねじれテンソル}
 \begin{equation}
-T_{\mathrm{Weil}, m}(E_g) = \sum_{P, Q \in E_g[m]} e_m(P, Q)^{1/2}\, |P\rangle \otimes |Q\rangle \otimes |P \oplus Q\rangle \cong \langle m, m, m \rangle
+T_{\mathrm{Weil}, m}(E_g) = \sum_{P, Q \in E_g[m]} e_m(P, Q)^{h}\, |P\rangle \otimes |Q\rangle \otimes |P \oplus Q\rangle.
 \end{equation}
-（$m$ が奇数の場合、$2^{-1} \bmod m$ を用いて定義）が立ち上がる。これは、DSTの離散双対円上の有限ワイル対 $(S_s, M_r)$ が、楕円曲線の実周期（通常ブースト）と虚周期（双対回転）の双方を跨ぐ2次元シンプレクティック対へと自然に昇格することを示している。
-
-\subsection{射影極限 \texorpdfstring{$\widehat{\mathbb{Z}}$}{Z-hat} とアデール的スペクトル幾何への接続}
-
-単一の観測入力 $N$ に留まらず、離散双対格子をすべての整除関係 $N \mid N'$ に沿って細分していく射影極限をとると、
+を定義する。基底座標 $P = r_1 P_1 + s_1 P_2$ および $Q = r_2 P_1 + s_2 P_2$ では、ヴェイユ因子は $e_m(P, Q)^h = \zeta_m^{h(s_1 r_2 - r_1 s_2)}$ に等しい。可逆な対角コバウンダリ $D(r, s) = \zeta_m^{h r s}$ を第1・第2テンソル脚へ、$D(r, s)^{-1}$ を第3脚へ作用させると、厳密な恒等式
 \begin{equation}
-\widehat{\mathbb{Z}} = \varprojlim_{N} \mathbb{Z}/N\mathbb{Z} \cong \prod_{p \text{ prime}} \mathbb{Z}_p
+D(r_1, s_1)\, D(r_2, s_2)\, D(r_1 + r_2, s_1 + s_2)^{-1}\, \zeta_m^{s_1 r_2} = \zeta_m^{h(s_1 r_2 - r_1 s_2)},
 \end{equation}
-が得られる。各有限レベル $N$ での巡回畳み込みテンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ およびワイル・テンソル $T_{\mathrm{Weyl}, N}$ の族は、中国剰余定理による素数分解を通じて各 $p$-進整数環 $\mathbb{Z}_p$ 上の局所テンソル汎関数 $\phi_p$ の積へと自然に統合される。これは数論的テンソル幾何学における「すべての素点 $v \in M_{\mathbb{Q}}$ にわたる局所汎関数と積公式」の枠組みと構造的に完全に並行している。
+が成り立ち、$T_{\mathrm{Weyl}, m}$ を $T_{\mathrm{Weil}, m}(E_g)$ へ恒等的に変換して、明示的同型
+\begin{equation}
+T_{\mathrm{Weil}, m}(E_g) \cong T_{\mathrm{Weyl}, m} \cong \langle m, m, m \rangle.
+\end{equation}
+を確立する。（偶数 $m$、有理2等分点 $m = 2$ を含む場合は、$\beta(P, Q)\beta(Q, P)^{-1} = e_m(P, Q)$ を満たす偏極双指標 $\beta : E_g[m] \times E_g[m] \to \mu_m$ を選ぶと、$\langle m, m, m \rangle$ との同じ同型が得られる。）これは、DSTの離散双対円上の有限ワイル対 $(S_s, M_r)$ が、楕円曲線の実周期（通常ブースト）と虚周期（双対回転）の双方を張る2次元シンプレクティック対へ自然に昇格することを示している。
 
-\section{スピノル・位相結合空間と未来光円錐フィルターによる通常チャート射影}
+\subsection{射影極限 \texorpdfstring{$\widehat{\mathbb{Z}}$}{Z-hat} とアデール的スペクトル幾何}
 
-最後に、離散双対位相空間 $\mathcal{H}_N^{\otimes 3}$ と双対スピノル空間 $\mathbb{C}^2$ の結合、および通常ミンコフスキー・チャートへの射影構造を検証する。
+単一の観測入力 $N$ から、すべての整除関係 $N \mid N'$ に沿った射影極限へ移ると、射影有限整数環
+\begin{equation}
+\widehat{\mathbb{Z}} = \varprojlim_{N} \mathbb{Z}/N\mathbb{Z} \cong \prod_{p \text{ prime}} \mathbb{Z}_p.
+\end{equation}
+が得られる。$N' = r N$ を満たす各整除段階 $N \mid N'$ において、部分群埋め込み $a \mapsto r a$（$\mathbb{Z}/N\mathbb{Z} \hookrightarrow \mathbb{Z}/N'\mathbb{Z}$）は、$r c \equiv r a + r b \pmod{rN}$ が成り立つのは $c \equiv a + b \pmod N$ のとき、かつそのときに限ることを満たし、$T_{\mathbb{Z}/N\mathbb{Z}}$ を $T_{\mathbb{Z}/N'\mathbb{Z}}$ の厳密なテンソル制限として実現する（$T_{\mathbb{Z}/N\mathbb{Z}} \le T_{\mathbb{Z}/N'\mathbb{Z}}$）。同様に、左上 $N \times N$ 行列ブロック埋め込みは、$T_{\mathrm{Weyl}, N} \cong \langle N, N, N \rangle$ を $T_{\mathrm{Weyl}, N'} \cong \langle N', N', N' \rangle$ の制限として実現する。したがって任意のスペクトル点 $\phi$ は、各 $p$-進塔 $p \mid p^2 \mid p^3 \mid \cdots$ に沿って単調非減少である。中国剰余素数分解を通じて、有限レベルの族 $\{T_{\mathbb{Z}/N\mathbb{Z}}\}$ および $\{T_{\mathrm{Weyl}, N}\}$ は、各 $p$-進整数環 $\mathbb{Z}_p$ 上の局所テンソル汎関数 $\phi_p$ に対応する素数冪にわたる積へと自然に組織される。これは、数論的テンソル幾何学におけるすべての素点 $v \in M_{\mathbb{Q}}$ にわたる局所から大域への積の枠組みと構造的に並行している。
+
+\section{スピノル・位相結合と未来光円錐フィルターによる射影}
+
+最後に、離散双対位相空間 $\mathcal{H}_N^{\otimes 3}$ と双対スピノル空間 $\mathbb{C}^2$ の結合、および通常ミンコフスキー図への射影構造を調べる。
 
 \subsection{離散双対スピノル・ステップと非可換誤差比}
 
-$\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$ において、離散双対円の1ステップ $\Delta\theta = 2\pi/N$ は $\mathbb{C}^2$ 上の $\mathrm{SU}(2)$ 双対ローター $R_{\mathrm{dual}}(2\pi/N, \hat{\mathbf{n}}) = \cos(\pi/N) I_2 - i\sin(\pi/N)(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})$ として作用する。計算基底 $e_\uparrow = (1, 0)^T$ に対する横軸（$\hat{\mathbf{n}} \perp \hat{\mathbf{z}}$）の1ステップ遷移確率と、直交する2横軸（$\hat{\mathbf{x}}, \hat{\mathbf{y}}$）の連続ステップ確率は厳密に
+$\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$ において、離散双対円に沿った1ステップ $\Delta\theta = 2\pi/N$ は、双対スピノル因子 $\mathbb{C}^2$ 上で $\mathrm{SU}(2)$ 双対ローター $R_{\mathrm{dual}}(2\pi/N, \hat{\mathbf{n}}) = \cos(\pi/N) I_2 - i\sin(\pi/N)(\hat{\mathbf{n}}\cdot\boldsymbol{\sigma})$ として作用する。計算基底状態 $e_\uparrow = (1, 0)^T$ から出発すると、任意の横軸（$\hat{\mathbf{n}} \perp \hat{\mathbf{z}}$）に沿った1ステップ遷移確率と、直交する横軸（$\hat{\mathbf{x}}, \hat{\mathbf{y}}$）に沿った2ステップ遷移確率は
 \begin{equation}
-p_\perp(1) = \sin^2\!\left(\frac{\pi}{N}\right), \qquad p_\perp(x, y) = p_\perp(y, x) = \frac{1}{2}\sin^2\!\left(\frac{2\pi}{N}\right) = \frac{1}{2} p_\perp(2) < 2 p_\perp(1)
+p_\perp(1) = \sin^2\!\left(\frac{\pi}{N}\right), \qquad p_\perp(x, y) = p_\perp(y, x) = \frac{1}{2}\sin^2\!\left(\frac{2\pi}{N}\right) = \frac{1}{2} p_\perp(2) < 2 p_\perp(1),
 \end{equation}
-を満たす。横軸1ステップの反転確率は $\sin^2(\pi/N)$ に厳密に一致し、2軸結合の上界 $\frac12\sin^2(2\pi/N) = 2\sin^2(\pi/N)\cos^2(\pi/N)$ は $N > 2$ で $2\sin^2(\pi/N)$ を厳密に下回る。ここで $N \gtrsim 10^{19}$（陽子スケールでのプランク質量比程度）ならば $p_\perp(1) \lesssim 10^{-37}$ となり、現在の量子デバイス雑音フロアを遥かに下回りつつ、時間反転障壁上で一様な下限 $|\Omega| \ge \sin\delta_N > 0$ を保証する。
+に等しい。ここで厳密な不等式 $\frac{1}{2}\sin^2(2\pi/N) = 2\sin^2(\pi/N)\cos^2(\pi/N) < 2\sin^2(\pi/N)$ はすべての $N > 2$ で成り立つ。2軸遷移確率 $p_\perp(x, y) = p_\perp(y, x)$ は $\hat{\mathbf{x}}$ ステップと $\hat{\mathbf{y}}$ ステップの順序交換のもとで対称であるが、二つの双対ローター自体は可換ではなく、厳密な交換子
+\begin{equation}
+\big[R_{\mathrm{dual}}(2\pi/N, \hat{\mathbf{x}}),\, R_{\mathrm{dual}}(2\pi/N, \hat{\mathbf{y}})\big] = -2i\sin^2\!\left(\frac{\pi}{N}\right)\sigma_z,
+\end{equation}
+を満たす。これはスピノル振幅へ順序依存の相対位相を刻み込む一方、遷移確率は変えない。プランク質量と陽子質量の比のスケール $N \sim m_{\mathrm{P}}/m_p \approx 1.30 \times 10^{19}$ では、1ステップ確率は $p_\perp(1) \approx 5.8 \times 10^{-38} < 10^{-37}$ であり（$N = 10^{19}$ では $p_\perp(1) \approx 9.9 \times 10^{-38} < 10^{-37}$）、現在の量子デバイス雑音フロアを遥かに下回りつつ、離散時間反転障壁上で一様な下限 $|\Omega| \ge \sin\delta_N > 0$ を保証する。
 
-\subsection{未来光円錐フィルター \texorpdfstring{$m(u)$}{m(u)} と未解決の射影同定問題}
+\subsection{未来光円錐フィルター \texorpdfstring{$m(u)$}{m(u)} と未解決の射影問題}
 \label{sec:projection}
 
-双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)$ の内部で数論的テンソル幾何学が定める正定値な情報幾何（スペクトル点 $\phi$、ユークリッド距離 $d_\phi$、凸包平均幅 $\mathcal{W}_\phi$）は、通常ミンコフスキー・チャートへ直接現れるのではなく、\textbf{未来光円錐フィルター}
+$\mathcal{H}_{\mathrm{dual}}(N)$ の内部で数論的テンソル幾何学が定める正定値情報幾何 $(\phi, d_\phi, \mathcal{W}_\phi)$ は、通常ミンコフスキー図へ直接現れない。それが巨視的観測量へ入るのは、\textbf{未来光円錐フィルター}
 \begin{equation}
 m(u) = \big(\|u\|^2, \, \mathbf{r}(u)\big) \in \mathbb{R}^{1,3}, \qquad Q(m(u)) = 0, \qquad m(u+v) + m(u-v) = 2\big(m(u) + m(v)\big)
 \end{equation}
-（干渉則 $m^\mu(u+v) = m^\mu(u) + m^\mu(v) + 2\operatorname{Re}(u^\dagger\sigma^\mu v)$ を含む）およびカイラル質量結合による時間的確率流 $J(u, iu) = (2\|u\|^2, 0, 0, 0)$（$Q(J) = -4\|u\|^4 < 0$）と、相互作用層の符号付き時間因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1,1]$ を通過して初めてマクロな物理量となる。$m(u)$ が干渉交差項 $2\operatorname{Re}(u^\dagger\sigma^\mu v)$ を伴う二次写像であり、$\mathcal{H}_{\mathrm{dual}}(N)$ 内の多点結合が二粒子座標和ではなく凸包平均幅 $\mathcal{W}_\phi$ で評価され、さらに相互作用層が有界かつ非線形な $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x})$ として作用するため、平坦通常図上の観測量への射影は大域的なユークリッド加法和ではなく本質的に非加法的である。
+（干渉則 $m^\mu(u+v) = m^\mu(u) + m^\mu(v) + 2\operatorname{Re}(u^\dagger\sigma^\mu v)$ を含む）、カイラル質量対形成による厳密に時間的な静止確率流 $J(u, iu) = (2\|u\|^2, 0, 0, 0)$（すべての非零スピノル $u \neq 0$ に対して $Q(J(u, iu)) = -4\|u\|^4 < 0$）、および相互作用層の符号付き時間因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1,1]$ を通過した後に限られる。フィルター $m(u)$ は干渉交差項 $2\operatorname{Re}(u^\dagger\sigma^\mu v)$ を伴う二次写像であり、$\mathcal{H}_{\mathrm{dual}}(N)$ 内の多点縮約は二点座標和ではなく凸包平均幅 $\mathcal{W}_\phi$ によって支配され、相互作用層は有界非線形因子 $\Omega(\mathbf{x}) = \cos\beta(\mathbf{x})$ を通じて入るため、平坦図上の観測量への射影は大域的なユークリッド加法和ではなく、本質的に非加法的である。
 
-このネイティブ統合によって、今後の研究課題は極めて鋭い1点へ集約される。すなわち、\textbf{双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N)$ の内部で巡回畳み込みテンソル $T_{\mathbb{Z}/N\mathbb{Z}}$ やワイル行列積テンソル $T_{\mathrm{Weyl}, N}$ の素数別スペクトル評価 $\phi_p$ が定めるユークリッド情報幾何が、未来光円錐フィルター $m(u)$ と符号付き時間 $\Omega = \cos\beta$ を通過したとき、通常チャート上のいかなる観測量（粒子の質量スペクトル、散乱位相シフト、多層トーション星のユニタリ還流スペクトル、あるいは平坦通常図上の関係的距離 $d_{\mathrm{rel}}$）として現れるのか}という射影対応の厳密な同定である。
+ここには有限の操作的区別がある。関連論文
+『二重時空理論における拡張量子論理』では、校正された
+スピン干渉計が格子状態 $\rho$ 上で $\operatorname{Tr}(\rho M_r S_s)$ を読む。
+特に時計演算子 $M_{-1}$ はサイト $j$ で対角実部 $\cos(2\pi j/N)$ をもつ。
+その読み出しは、干渉計設定を固定したとき密度行列 $\rho$ について線形であるため、
+振幅の干渉は非線形確率を要求しない。
+校正は追加の物理入力を供給するが、双対テンソルの素数別スペクトル評価 $\phi_p$ から
+質量スペクトル、散乱位相、帰還スペクトル、あるいは関係的距離 $d_{\mathrm{rel}}$ への
+射影写像を同定するものではない。
 
 \section{結論と認識論的総括台帳}
 \label{sec:atg-conclusion}
 
-数論的テンソル幾何学を「通常時空上の多粒子系」ではなく「DSTの双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$ の内部幾何」として統合することで、計量の正定値性、中国剰余定理による素数別積公式、および有限ワイル対と行列積テンソル $\langle N, N, N \rangle$ の厳密同型という3つの強力な数理的共鳴が明らかになった。本稿の検証結果と境界条件を表\ref{tab:ledger}の認識論的総括台帳に記録する。
+数論的テンソル幾何学を、通常時空上の多粒子構造としてではなく、DSTの双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$ の内部幾何として統合すると、三つの具体的な数理的架橋が明らかになる。すなわち、双対内積の正定値性、中国剰余素数積公式と $\mathbb{Q}$ および $\mathbb{F}_q$ 上の数論的ランク下界、ならびに有限ワイルテンソル $T_{\mathrm{Weyl}, N}$ とヴェイユねじれ等分点テンソル $T_{\mathrm{Weil}, m}(E_g)$ の双方が行列積テンソル $\langle N, N, N \rangle$ と明示的に同型であることである。本枠組みで確立された代数的定理、進行中の数論的仮説、および構造的境界を表~\ref{tab:ledger} に要約する。
 
 \begin{table}[htbp]
 \centering
 \caption{双対ヒルベルト空間への数論的テンソル幾何学統合における認識論的総括台帳}
 \label{tab:ledger}
-\begin{tabularx}{\textwidth}{@{}lX@{}}
+\small
+\begin{tabularx}{\textwidth}{@{}L{0.22\textwidth}Y@{}}
 \toprule
 分類 & 内容および境界条件 \\
 \midrule
-厳密な代数的定理・同型 & 双対ヒルベルト空間 $\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$ の厳密正定値性（1軸・3軸プランシュレル、$ \|\mathbf{r}(u)\|^2 = \|u\|^4$）；ウィントナーのトレース障害（$\mathrm{End}(\mathcal{H}_N)$ を含む）による通常チャート $[X^\nu, P_\mu] = i\delta^\nu_\mu$ と双対内部の役割分離；巡回畳み込みの周波数対角化（構造定数は $k_1=k_2=k_3$ でのみ $N^2$）と $(\mathcal{F}_N \otimes \mathcal{F}_N \otimes \mathcal{F}_N^\dagger) T_{\mathbb{Z}/N\mathbb{Z}} = \sqrt{N}\langle N \rangle$、中国剰余定理分解 $\mathbb{C}[\mathbb{Z}/mn\mathbb{Z}] \cong \mathbb{C}[\mathbb{Z}/m\mathbb{Z}] \otimes \mathbb{C}[\mathbb{Z}/n\mathbb{Z}]$；有限ワイル対 $W(r,s)$ のヒルベルト・シュミット正規直交基底（$N^2 = \dim M_N(\mathbb{C})$）とねじれ積、したがって $T_{\mathrm{Weyl}, N} \cong \langle N, N, N \rangle$；ディリクレ核 $|D_N| \le 1$（格子点で $|D_N|=1$）；$AB \ge N$（3軸では $N^3$）と単一サイト・単一巻き数での等号、素数 $p$ でのタオ加法的下界 $A+B \ge p+1$；$p \equiv 3 \pmod 4$ での双曲線 $p-1$・円 $p+1$、および $E_g$ の完全2-捩れ $\mathbb{Z}/2\mathbb{Z}\times\mathbb{Z}/2\mathbb{Z}$（$p\in\{7,11,19,23\}$ で $4\mid M_p$）；横軸1ステップ $p_\perp(1)=\sin^2(\pi/N)$ と $p_\perp(x,y)=\frac12 p_\perp(2)<2p_\perp(1)$；未来光円錐のヌル性・平行四辺形則・静止電流 $J(u,iu)$。 \\
-導入仮説・数論的拡張 & $\mathbb{Q}$ や $\mathbb{F}_q$ 上での円分分解による $T_{\mathbb{Z}/N\mathbb{Z}}$ の非自明な局所スペクトル評価 $\phi_p$；楕円曲線群加算テンソル $T_{E_g(\mathbb{F}_p)}$ およびヴェイユねじれテンソル $T_{\mathrm{Weil}, m}(E_g)$ のスペクトル幾何；射影極限 $\widehat{\mathbb{Z}} = \varprojlim \mathbb{Z}/N\mathbb{Z}$ を介したアデール的局所大域積公式への昇格。 \\
-本質的な構造境界 & 双対内部のスペクトル幾何 $(\phi, d_\phi, \mathcal{W}_\phi)$ が未来光円錐フィルター $m(u)$ と符号付き時間 $\Omega = \cos\beta$ を通過した際の通常チャート観測量（質量・散乱位相・関係的距離 $d_{\mathrm{rel}}$）への非加法的射影写像は未同定；格子サイズ $N$ は観測入力であり代数からは決まらない；通常チャートの連続ローレンツ対称性 $\mathrm{SO}^+(3,1)$ は保持され、時空自体は離散化されない；OpenAIの2026年12月数論手稿群の査読・形式検証整合性は現在進行中。 \\
+厳密な代数的定理と同型 &
+$\mathcal{H}_{\mathrm{dual}}(N) = \mathbb{C}^2 \otimes \mathcal{H}_N^{\otimes 3}$ の正定値性（1軸・3軸プランシュレル；$\|\mathbf{r}(u)\|^2 = \|u\|^4$）；$\mathrm{End}(\mathcal{H}_N) \cong M_N(\mathbb{C})$ および $\mathrm{End}(\mathcal{H}_{\mathrm{dual}}(N)) \cong M_{2N^3}(\mathbb{C})$ 上のウィントナーのトレース障害による、通常図 $[X^\nu, P_\mu] = i\delta^\nu_\mu$ と双対内部の分離；巡回畳み込みの周波数対角化（$(\mathcal{F}_N \otimes \mathcal{F}_N \otimes \mathcal{F}_N^\dagger) T_{\mathbb{Z}/N\mathbb{Z}} = \sqrt{N}\langle N \rangle$、3軸では $N^{3/2}\langle N^3 \rangle$ へ持ち上がる）；中国剰余分解 $T_{\mathbb{Z}/mn\mathbb{Z}} \cong T_{\mathbb{Z}/m\mathbb{Z}} \otimes T_{\mathbb{Z}/n\mathbb{Z}}$ および $N \mid N'$ に対する単調制限 $T_{\mathbb{Z}/N\mathbb{Z}} \le T_{\mathbb{Z}/N'\mathbb{Z}}$；円分分裂 $\mathbb{Q}[x]/(x^N-1) \cong \prod_{d \mid N}\mathbb{Q}(\zeta_d)$ とウィノグラードおよびアルダー＝ストラッセン下界 $R_{\mathbb{Q}}(T_{\mathbb{Q}(\zeta_d)}) \ge 2\varphi(d)-1$、$R_{\mathbb{Q}}(T_{\mathbb{Z}/N\mathbb{Z}}) \ge 2N - \tau(N) > N$（$N \ge 3$）、および $R_{\mathbb{F}_q}(T_{\mathbb{Z}/N\mathbb{Z}}) \ge 2N - t_q(N)$（$\gcd(q,N)=1$）；$M_N(\mathbb{C})$ のヒルベルト＝シュミット正規直交ワイル基底 $\{W(r,s)\}$ と明示的基底変換同型 $T_{\mathrm{Weyl}, N} \cong \langle N, N, N \rangle$ および中国剰余ワイル分解；ディリクレ核 $|D_N(\theta)| \le 1$ と $D_N(2\pi m) = (-1)^{m(N+1)}$；ドノホー＝スターク下界 $A \cdot B \ge N$（3軸では $N^3$）とすべての $d \mid N$ に対するピケットフェンス等号（中国剰余分離可能であるのは $\gcd(d, N/d) = 1$ のとき、かつそのときに限る）、チェボタレフの非零小行列式定理、および素数 $p$ に対するタオの加法的下界 $A + B \ge p + 1$；$p \equiv 3 \pmod 4$ での双曲線 $p-1$ と円 $p+1$、すべての奇素数 $p$ と許容 $g$ に対する $E_g(\mathbb{F}_p)$ 上の普遍的整除性 $8 \mid M_p$ と厳密な4等分点二分法、およびコバウンダリ同型 $T_{\mathrm{Weil}, m}(E_g) \cong T_{\mathrm{Weyl}, m} \cong \langle m, m, m \rangle$；横スピノル確率 $p_\perp(1) = \sin^2(\pi/N)$、$p_\perp(x,y) = \frac{1}{2} p_\perp(2) < 2 p_\perp(1)$（$N > 2$）、および交換子 $[R_x, R_y] = -2i\sin^2(\pi/N)\sigma_z$；未来光円錐のヌル性、平行四辺形則、時間的静止流 $J(u, iu)$（$u \neq 0$）、および $M_{-1}$ 時計読み出し $\operatorname{Re}((M_{-1})_{j,j}) = \cos(2\pi j/N)$。 \\
+\midrule
+作業仮説と数論的拡張 &
+$\mathbb{Q}$ および $\mathbb{F}_q$ 上での $T_{\mathbb{Z}/N\mathbb{Z}}$ の非自明な局所スペクトル評価 $\phi_p$、および楕円群加算テンソル $T_{E_g(\mathbb{F}_p)}$ の明示的決定；射影極限 $\widehat{\mathbb{Z}} = \varprojlim \mathbb{Z}/N\mathbb{Z}$ を完全なアデール的局所・大域積公式へ組み立てること。 \\
+\midrule
+本質的な構造境界 &
+双対内部のスペクトル幾何 $(\phi, d_\phi, \mathcal{W}_\phi)$ を $m(u)$ と $\Omega = \cos\beta$ を通じて通常図観測量（質量スペクトル、散乱位相、関係的距離 $d_{\mathrm{rel}}$）へ運ぶ非加法的射影は未同定である；格子サイズ $N$ は代数からは定まらない観測入力である；通常図の連続ローレンツ対称性 $\mathrm{SO}^+(3,1)$ は保持され、時空自体は離散化されない；OpenAIの2026年12月数論手稿群の査読と独立検証は進行中である。 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -240,8 +313,17 @@ Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed T
 Elliptic Curve Structures in Double Spacetime Theory: Hyperbolic--Elliptic Sector Bridging, Jacobi Doubly Periodic Orbits, and Finite-Field Dual Lattices (2026).
 \url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-elliptic-curve.pdf}.
 
+\bibitem{winograd}
+S. Winograd, ``Some bilinear forms whose multiplicative complexity depends on the field of constants,'' \textit{Math. Systems Theory} \textbf{10}, 169--180 (1977).
+
+\bibitem{alder-strassen}
+A. Alder and V. Strassen, ``On the algorithmic complexity of associative algebras,'' \textit{Theoret. Comput. Sci.} \textbf{15}, 201--211 (1981).
+
 \bibitem{strassen}
 V. Strassen, ``The asymptotic spectrum of tensors,'' \textit{J. Reine Angew. Math.} \textbf{384}, 102--152 (1988).
+
+\bibitem{donoho-stark}
+D. L. Donoho and P. B. Stark, ``Uncertainty principles and signal recovery,'' \textit{SIAM J. Appl. Math.} \textbf{49}, 906--931 (1989).
 
 \bibitem{tao-uncertainty}
 T. Tao, ``An uncertainty principle for cyclic groups of prime order,'' \textit{Math. Res. Lett.} \textbf{12}, 121--127 (2005).
