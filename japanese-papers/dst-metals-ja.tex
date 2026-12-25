@@ -1,7 +1,8 @@
-\documentclass[a4paper]{article}
+\documentclass[a4paper,11pt]{article}
 \usepackage{luatexja}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{amsthm}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -24,15 +25,25 @@
 \hfuzz=0.5pt
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+
 \renewcommand{\abstractname}{要旨}
 \renewcommand{\tablename}{表}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{参考文献}
 
 \hypersetup{
-  pdftitle={二重時空理論における金属：統一的説明と反証可能な予言}
+  pdftitle={二重時空理論における金属物質：統一的説明、厳密なスペクトル限界、および極端領域にわたる反証可能な予言}
 }
 
-\title{二重時空理論における金属：\\
-統一的説明、零基準、および反証可能な予言}
+\title{二重時空理論における金属物質：\\
+統一的説明、厳密なスペクトル限界、\\
+および極端領域にわたる反証可能な予言}
 
 \author{https://github.com/hypernumbernet}
 \date{\today}
@@ -42,144 +53,410 @@
 \maketitle
 
 \begin{abstract}
-二重時空理論（DST）の枠組みにおいて金属の物理を調べ、DST が標準固体物理を再現する領域と、固有の統一的説明および反証可能な予言を与える領域との境界を明確に画定する。ラム・シフトの制約が、パラメータなしの電荷時空長を \(\ell_Q = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}\) に固定するため、DST は常圧金属に対して厳密な零基準を予言する。すなわち、通常の格子定数や電気伝導率に非クーロン的な異常は現れない。この基準を超えて、DST は金属凝集、殻閉包、パウリ遮断、および相対論的な重金属効果を、\(\mathrm{SU}(2)\) 双対スピノル、平坦通常図上の定常量子平衡 \(Q + V_E = E\)、および符号付き時間ディラック演算子 \(H_\Omega\) からなる単一の代数的・幾何学的構造のもとで統一する。最後に、DST が標準凝縮系理論および重力理論から分岐する四つの具体的な前線を同定する。(i)~濃密な天体物理地殻における時空の時間反転障壁が誘導するジャッキウ--レビ型カイラル伝導面、(ii)~点電荷の段階で超臨界ディラック--クーロン閾値を \(Z_{\mathrm{crit}} = 137.31\) へずらすこと、(iii)~離散ワイル対に支配されるメゾスコピック金属環における数論的文脈性と法二の選択則、および (iv)~金属ナノ共振器干渉法に対する厳密な重力--デコヒーレンス--加熱不等式 \(F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p\) である。
+二重時空理論（DST）は、十六次元双四元数クリフォード代数 \(\mathrm{Cl}(3,1)\)、有界な符号付き時間因子 \(\Omega = \cos\beta \in [-1,1]\)、コンパクト内部双対球面 \(S^3 \cong \mathrm{SU}(2)\)、および \(\mathbb{Z}/N\mathbb{Z}\) 上の離散双対円の数論を用い、平坦通常図上で重力、核結合、電磁気、および量子力学を定式化する。本稿は、金属物質について DST が同一に再現するもの、DST が構造的に統一するもの、および DST が固有に予言するものを確立する。第一に、鋭い常圧零基準を確立する。水素の \(2s\)--\(2p\) ラム・シフトの精密分光は、あらゆる電磁特性長 \(\ell_E\) を \(\ell_E < 2.5 \times 10^{-7}\,\mathrm{fm}\) に制限する一方、DST のパラメータなし電荷時空長はライスナー--ノルドシュトロム尺度 \(\ell_Q = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}\) に固定される。通常の金属原子間間隔（\(r \ge 10^{-10}\,\mathrm{m}\)）では、無次元比 \(\ell_Q / r\) は \(1.4 \times 10^{-26}\) 未満に留まるため、室温・常圧の金属は平衡格子定数、凝集エネルギー、または電気伝導率に測定可能な非クーロン的ずれを示さない。正規化に依存しない三つのスペクトル定理——ヘルブスト--ザルペーター一様下界（\(Z \le 87\)）、ディラック--クーロン min--max 下界（\(Z \le 137\)）、および孤立溝の零束縛状態定理（ザルペーター--ソボレフ解析で \(Z \le 302\)、動径ディラックのプリューファー角解析で \(Z \le 528\)）——は、古典（\(\hbar \to 0\)）の四次球面溝を定常量子状態から排除し、自然界に存在するすべての重金属およびアクチノイドの相対論的安定性を保証する。第二に、DST が主殻収容数 \(2n^2\)、第二周期から第四周期にわたるパラメータなし空芯金属凝集弧（\(\mathrm{Li}\) から \(\mathrm{Cr}\)。\(\mathrm{Na}\)--\(\mathrm{Ar}\) にわたる完全な第三周期の金属--非金属転移、\(\mathrm{K}\) および \(\mathrm{Ca}\) における \(+107.2\,\mathrm{eV}\) の第四周期金属再開放、および \(\mathrm{Sc}\)、\(\mathrm{Ti}\)、\(\mathrm{V}\)、\(\mathrm{Cr}\) にわたる \(3d\) バンド共有結合凝集の定量的切り分けを含む）、重金属の相対論的構造、電磁ファラデー双ベクトル応答、および熱黒体放射を、単一の代数的構造のもとでいかに統一するかを示す。第三に、DST が標準凝縮系理論および重力理論から離れる極端領域における四つの反証可能な予言を提示する。(1)~濃密な縮退金属地殻における静的重力時間反転障壁上で面積則に従うジャッキウ--レビ・カイラル伝導シートの出現、(2)~超重 \(1s_{1/2}\) 超臨界降下閾値の点電荷ずれ \(Z_{\mathrm{crit}}\alpha \approx 1.00196\)（\(Z_{\mathrm{crit}} \approx 137.31\)）、(3)~ヌル点除外則 \(4 \nmid N\) のもとで離散ワイル対 \((X_N, Z_N)\) に支配される \(N\) サイト・メゾスコピック金属環における数論的文脈性および校正有界の完全正値跡保存（CPTP）読み出し、および (4)~金属ナノ共振器および浮上超伝導微小球における収縮誘導力を制約する厳密な力--デコヒーレンス--加熱不等式 \(F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p\) である。最後に、観測入力、理論的導出、未解決問題（クロムを超えるより重い \(d\)/\(f\) 殻金属バンドおよび微視的クーパー対超伝導を含む）、および定量的反証基準を明確に分離して結ぶ。
 \end{abstract}
+
+\tableofcontents
+\vspace{1em}
 
 \section{はじめに}
 
-標準固体物理は、非相対論的または相対論的量子力学、スピン--統計定理、結晶学的対称性、および密度汎関数近似またはバンド構造近似を、互いに独立な要素として組み合わせて金属を記述する。二重時空理論（DST）は、曲がった背景時空多様体を置かず、十六次元双四元数代数 \(\mathrm{Cl}(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}\) の内部で非コンパクトな通常枠とコンパクトな双対枠 \(S^3 \cong \mathrm{SU}(2)\) とを対にし、平坦通常図上で基本相互作用を再定式化する。
+標準凝縮系物理は、いくつかの相異なる理論的要請——非相対論的または相対論的量子力学、パウリ排他のためのスピン--統計定理、クーロン静電気学、周期結晶格子上のブロッホ・バンド理論、および古典または半古典重力への外部結合——を組み合わせることにより、並外れた定量的精度を達成する。二重時空理論（DST）は、曲がった背景時空多様体を導入することなく、平坦通常図上で直接定義された単一の代数的・幾何学的基礎からこれらの物理セクターを再構成する。DST の中核代数構造は、十六次元双四元数クリフォード代数 \(\mathrm{Cl}(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}\) であり、コンパクト内部双対球面 \(S^3 \cong \mathrm{SU}(2)\) および離散双対円 \(\mathbb{Z}/N\mathbb{Z}\) と対をなす。
 
-凝縮系における DST の規律ある物理的評価は、次の三層を分離することを要する。
+DST を金属物質へ適用するには、二つの相異なる問いを厳密に分離して保つことが必要である。
 \begin{enumerate}
-  \item \textbf{常圧の零基準：} 理論が確立された金属現象論と一致しなければならない場所、およびいかなるずれもパラメータなしの尺度を反証する仕方。
-  \item \textbf{統一的な構造説明：} 既知の金属性質（殻閉包、金属結合対共有結合、および重元素の相対論的効果）が、単一の DST 原理の組からどのように立ち現れるか。
-  \item \textbf{反証可能な予言：} DST が標準固体物理および一般相対性理論と異なる定量的予言を与える、極端な天体物理・超重・メゾスコピック・量子重力の領域。
+  \item \textbf{DST はどこで標準固体物理を同一に再現しなければならないか。} パラメータなしの常圧零基準を確立することは、通常の実験室金属における非クーロン静電異常の誤った主張を防ぐ。
+  \item \textbf{DST はどこで金属物質の統一的な構造説明、または標準理論から分岐する鋭い反証可能な予言を与えるか。}
 \end{enumerate}
 
-\section{常圧の零基準}
+本稿の残りは、自己完結した進行で双方の問いに答える。第~\ref{sec:null_baseline}節は有界電荷チャンネル・ポテンシャル \(V_E(r)\) を定義し、ライスナー--ノルドシュトロム尺度 \(\ell_Q\) における常圧零基準を確立し、古典溝局在を排除しつつ重金属の安定性を確保する正規化に依存しない三つのスペクトル限界を述べる。第~\ref{sec:explanations}節は、双対スピノル殻閉包、\(\mathrm{Li}\)--\(\mathrm{Cr}\) にわたるパラメータなし空芯金属凝集（第三周期非金属の非束縛証明書および第四周期 \(3d\) バンド凝集の分離を含む）、古典結晶対称性、重元素の相対論的結合、および黒体放射に対する DST の統一的説明を体系化し、超伝導のような未解決問題を明示的に画定する。第~\ref{sec:predictions}節は、天体物理コンパクト星地殻、超重核電荷、メゾスコピック金属環、および卓上量子重力ナノ共振器にわたる四つの具体的で反証可能な予言を展開する。第~\ref{sec:roadmap}節は、標準理論との領域ごとの比較、観測入力を理論的導出および未解決問題から区別する境界台帳、および定量的反証ロードマップをまとめる。
 
-DST では、静電（電荷）チャンネルは、重力および核力を規制するのと同一の双曲構成則および有界対ポテンシャルに支配される：
+\section{常圧の零基準と厳密なスペクトル限界}
+\label{sec:null_baseline}
+
+\subsection{有界電荷チャンネル・ポテンシャルとパラメータなし尺度 \texorpdfstring{\(\ell_Q\)}{ell\_Q}}
+
+DST では、特性長 \(\ell > 0\) をもつあらゆる基本相互作用チャンネルは、間隔 \(r > 0\) における内部枠角 \(\beta(r) > 0\) を無次元ポテンシャル \(U(r) = \ell / r\) へ結ぶ双曲構成則に従う：
 \begin{equation}
-  V_E(r) = \frac{k q_1 q_2}{4\ell_E}\left(1 - \cos^4\beta_E(r)\right), \qquad
-  \sinh^2\left(\frac{\beta_E}{\sqrt{2}}\right) = \frac{\ell_E}{r},
+  \sinh^2\!\left(\frac{\beta(r)}{\sqrt{2}}\right) = \frac{\ell}{r},
+  \qquad
+  \Omega(r) = \cos\beta(r) \in [-1,1].
+  \label{eq:constitutive}
 \end{equation}
-ここで \(k = 1/(4\pi\varepsilon_0)\) であり、\(\ell_E\) は電磁特性長である。弱場領域（\(\beta_E \ll 1\)）では \(1 - \cos^4\beta_E \approx 2\beta_E^2 \approx 4\ell_E/r\) となり、標準のクーロンポテンシャル \(V_E(r) \approx k q_1 q_2 / r\) が回復する。
-
-水素の \(2s\text{--}2p\) ラム・シフトの精密分光測定は \(\ell_E\) に厳しい上限を課し、換算コンプトン波長と古典電子半径の双方を排除する。DST のパラメータなし定式化では、電荷時空長はライスナー--ノルドシュトロム型の尺度
+量 \(\Omega(r) = \cos\beta(r)\) は\textbf{符号付き時間因子}であり、あらゆる時間反転障壁 \(\beta = (n + \tfrac{1}{2})\pi\)（\(n = 0, 1, 2, \dots\)）を越えてその符号を保持する。そこでは固有時が向きを反転する（\(d\tau = \Omega\,dt\)）。特性長 \(\ell_E > 0\) をもつ静電（電荷）チャンネルでは、非負の単位ポテンシャル核を
 \begin{equation}
-  \ell_E = \ell_Q = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}
+  V_1(r) := \frac{1 - \cos^4\beta_E(r)}{4\ell_E}.
+  \label{eq:v1_kernel}
 \end{equation}
-に固定される。ここで \(\alpha\) は微細構造定数、\(\ell_P\) はプランク長である。
+と定義する。点電荷 \(q_1\) および \(q_2\) のあいだの有界対ポテンシャル \(V_E(r)\) および動径力 \(F_E(r) = -dV_E/dr\)（クーロン定数 \(k = 1/(4\pi\varepsilon_0)\)）は厳密形
+\begin{equation}
+  V_E(r) = k q_1 q_2\,V_1(r) = \frac{k q_1 q_2}{4\ell_E}\left(1 - \cos^4\beta_E(r)\right),
+  \qquad
+  F_E(r) = \kappa(\beta_E(r))\,\frac{k q_1 q_2}{r^2},
+  \label{eq:ve_fe}
+\end{equation}
+をとる。ここで無次元動径変調因子 \(\kappa(\beta)\) は
+\begin{equation}
+  \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}.
+  \label{eq:kappa}
+\end{equation}
+である。弱場領域 \(U = \ell_E / r \ll 1\) では、式~\eqref{eq:constitutive} を逆に解くと厳密な級数展開
+\begin{equation}
+  \frac{V_E(r)}{k q_1 q_2 / r} = 1 - 2U + \frac{14}{5}U^2 - \frac{113}{35}U^3 + O(U^4),
+  \qquad
+  \kappa(U) = 1 - 4U + \frac{42}{5}U^2 - \frac{452}{35}U^3 + O(U^4).
+  \label{eq:weak_series}
+\end{equation}
+が得られる。短距離では、符号付き時間因子 \(\Omega_E(r) = \cos\beta_E(r)\) は同心の時間反転障壁
+\begin{equation}
+  r_{E,n}^{\mathrm{null}} = \frac{\ell_E}{\sinh^2\!\bigl((n + \tfrac{1}{2})\pi/\sqrt{2}\bigr)}
+  \qquad (n = 0, 1, 2, \dots),
+\end{equation}
+で消失して符号を変え、その連続半径は幾何比 \(r_{E,n+1}^{\mathrm{null}} / r_{E,n}^{\mathrm{null}} \to e^{-\sqrt{2}\pi}\) で漸近的に収縮する。最外障壁は \(r_{E,0}^{\mathrm{null}} \approx 0.54577\,\ell_E\) にある。異符号電荷（\(q_1 q_2 = -Z e^2 < 0\)）に対して、動径力 \(F_E(r)\) は \(r_{E,0}^{\mathrm{null}}\) の外側の引力（\(\kappa > 0\)）から、第一負時間層 \((r_{E,0}^{\mathrm{eq}}, r_{E,0}^{\mathrm{null}})\) の内側の斥力（\(\kappa < 0\)）へ反転し、あらゆる障壁 \(r_{E,n}^{\mathrm{null}}\) において厳密な深さ \(-Z k e^2 / (4\ell_E)\) の滑らかな平底四次球面溝を作る。
 
-典型的な金属の原子間間隔（\(r \sim 10^{-10}\,\mathrm{m}\)）では、無次元比 \(\ell_Q / r \sim 10^{-26}\) により \(\beta_E\) は消失するほど小さい。したがって DST は\textbf{厳密な零基準}を確立する。常圧の実験室条件のもとで、有界な静電ポテンシャルは金属の格子定数、凝集エネルギー、または電気伝導率に測定可能なずれを導入しない。通常金属における非クーロン的電磁異常の不在は、したがって \(\ell_E = \ell_Q\) 仮説の必要な整合条件である。
+精密原子分光は、一次の水素 \(2s\)--\(2p\) エネルギー分裂 \(\delta E_{2s} - \delta E_{2p} = \tfrac{2}{3} Z^3 \mathrm{Ry}_{\mathrm{H}}\,\eta_{\mathrm{H}}\,(\ell_E / a_0)\)（ここで \(\eta_{\mathrm{H}} = m_p / (m_e + m_p)\) は換算質量因子、\(a_0\) はボーア半径）を通じて、\(\ell_E\) に厳しい観測上限を課す：
+\begin{itemize}
+  \item 観測される水素 \(2s\)--\(2p\) ラム・シフト全体（\(\approx 1057.845\,\mathrm{MHz}\)）を電荷チャンネル・ポテンシャルに帰するには \(\ell_E < 0.0256\,\mathrm{fm}\) を要する。
+  \item あらゆる非 QED 残差ずれを高々 \(10\,\mathrm{kHz}\) に制限すると、この観測上界は \(\ell_E < 2.5 \times 10^{-7}\,\mathrm{fm}\) へ引き締まる。
+\end{itemize}
+これらの分光制約は、電子の換算コンプトン波長（\(\ell_C = \hbar/(m_e c) \approx 386.16\,\mathrm{fm}\)）および古典電子半径（\(r_{\mathrm{cl}} = k e^2 / (m_e c^2) \approx 2.818\,\mathrm{fm}\)）の双方を \(\ell_E\) の候補から決定的に排除する。DST の内部では、重力半径 \(\ell_G = G M / c^2\) に対するパラメータなし電荷時空対応物はライスナー--ノルドシュトロム長
+\begin{equation}
+  \ell_Q = \frac{\sqrt{G k}\,e}{c^2} = \sqrt{\alpha}\,\ell_P \approx 1.3807 \times 10^{-36}\,\mathrm{m},
+  \qquad
+  \lambda_Q := \frac{\ell_Q}{a_0} \approx 2.609 \times 10^{-26},
+  \label{eq:ell_q}
+\end{equation}
+である。ここで \(\alpha = k e^2 / (\hbar c)\) は微細構造定数、\(\ell_P = \sqrt{\hbar G / c^3}\) はプランク長である。
 
-\section{金属性の DST 固有の統一説明}
+\begin{proposition}[金属に対する常圧零基準]
+\label{prop:null_baseline}
+あらゆる金属原子間間隔 \(r \ge 10^{-10}\,\mathrm{m}\) において、パラメータなし電荷チャンネル比 \(U = \ell_Q / r\) は \(0 < \ell_Q / r < 1.381 \times 10^{-26}\) を満たす。式~\eqref{eq:weak_series} により、対ポテンシャル \(V_E(r)\) の厳密クーロン・ポテンシャル \(k q_1 q_2 / r\) からの相対静電偏差は \(-2\ell_Q / r\)（大きさとして \(2.8 \times 10^{-26}\) 未満）であり、対力 \(F_E(r)\) のクーロン力 \(k q_1 q_2 / r^2\) からの相対偏差は \(-4\ell_Q / r\)（大きさとして \(5.6 \times 10^{-26}\) 未満）である。したがって DST は、通常の室温・常圧金属の平衡格子定数、凝集エネルギー、体積弾性率、フェルミ面、または電気伝導率に、測定可能な非クーロン的ずれが生じないと予言する。
+\end{proposition}
 
-常圧の金属観測量は標準計算と一致するが、DST はそれらを著しく異なる概念的基礎から導く。
+予言能力の欠如を表すのではなく、命題~\ref{prop:null_baseline} は同定 \(\ell_E = \ell_Q\) に対する鋭い反証基準を確立する。原子または金属の長さ尺度で確認されたいかなる非クーロン静電異常も、パラメータなし \(\ell_Q\) 尺度をただちに反証する。
 
-\subsection{双対スピノルによる殻閉包とパウリ遮断}
+\subsection{正規化に依存しない三つのスペクトル限界と重金属の安定性}
 
-抽象ヒルベルト空間上の反対称化を独立な要請として導入する代わりに、DST はコンパクト双対空間 \(S^3 \cong \mathrm{SU}(2)\) から電子殻の収容数を数える。主殻収容数 \(2n^2\) は、\((2l+1)\) 個の方向角運動量モードと、\(\mathrm{SU}(2)\) 上の二本の直交双対スピノル射線とを組にすることから生じる。
+有界引力ポテンシャル \(V_E(r) = -Z k e^2 V_1(r)\) は \(r_{E,0}^{\mathrm{null}} \approx 0.54577\,\ell_E\) に深さ \(-Z k e^2 / (4\ell_E)\) の深い古典溝を形成する（金原子核で \(Z = 79\) かつ \(\ell_E = \ell_Q\) のとき \(-2.05 \times 10^{28}\,\mathrm{eV}\) を超える）ため、整合した金属理論は、金（\(\mathrm{Au}\)、\(Z=79\)）、水銀（\(\mathrm{Hg}\)、\(Z=80\)）、鉛（\(\mathrm{Pb}\)、\(Z=82\)）、およびウラン（\(\mathrm{U}\)、\(Z=92\)）のような重金属中の電子が短距離溝へ崩壊しえないことを厳密に証明しなければならない。
 
-原子結合および金属凝集は、ボーア軌道条件もその場しのぎの遠心力項も用いず、平坦通常図上の定常量子平衡によって定式化される：
+発見的水準では、量子電子を尺度 \(\ell_E \ll \ell_C\) へ局在化することは相対論的運動エネルギー \(T_{\mathrm{rel}} = \sqrt{(\hbar c / \ell_E)^2 + (m_e c^2)^2} - m_e c^2\) を要し、その溝深さ \(Z k e^2 / (4\ell_E)\) に対する比は \(\frac{4}{Z\alpha}\bigl(\sqrt{1 + (\ell_E/\ell_C)^2} - \ell_E/\ell_C\bigr)\) に等しく、\(\ell_E\) が縮むにつれて単調に増大する。発見的運動量見積もりを超えて、式~\eqref{eq:v1_kernel} の単位ポテンシャル核 \(V_1(r)\) は厳密な点ごとの支配不等式
+\begin{equation}
+  0 \le V_1(r) \le \frac{1}{4\ell_E}
+  \quad\text{および}\quad
+  V_1(r) < \frac{1}{r}
+  \qquad (\forall\, r > 0,\; \ell_E > 0),
+  \label{eq:pointwise_domination}
+\end{equation}
+に従う。等号 \(V_1(r_{E,n}^{\mathrm{null}}) = 1/(4\ell_E)\) はあらゆる時間反転障壁 \(r_{E,n}^{\mathrm{null}}\) で達成され、厳密不等式 \(V_1(r) < 1/r\) は至るところで成り立つ。なぜなら \(1 - \cos^4\beta = \sin^2\beta(1 + \cos^2\beta) \le 2\sin^2\beta < 2\beta^2 \le 4\sinh^2(\beta/\sqrt{2}) = 4\ell_E / r\) だからである。式~\eqref{eq:pointwise_domination} だけから、すべての \(\ell_E > 0\) に対して正規化に依存しない三つのスペクトル排除定理が従う：
+
+\begin{theorem}[古典溝状態の正規化に依存しないスペクトル排除]
+\label{thm:spectral_exclusion}
+核電荷 \(Z\) の電子系が、任意の正の長さ \(\ell_E > 0\) をもつ有界引力核ポテンシャル \(V_E(r) = -Z k e^2 V_1(r)\)、非負の電子--電子斥力、および非負の核反跳を通じて相互作用するとする。
+\begin{enumerate}
+  \item \textbf{ヘルブスト--ザルペーター一様下界（\(Z \le 87\)）：} 式~\eqref{eq:pointwise_domination} をカトーの不等式 \(\langle|\mathbf{p}|\rangle \ge (2/\pi)\hbar\langle 1/r\rangle\) および \(\eta = \tfrac{\pi}{2} Z\alpha < 1\) における厳密な相対論的分散接線下界 \(\sqrt{p^2 c^2 + m_e^2 c^4} \ge \eta p c + m_e c^2 \sqrt{1 - \eta^2}\) と組み合わせると、\(\ell_E\) に依存しない \(N\) 電子基底状態下界
+  \begin{equation}
+    E_{\mathrm{rel}}(N) \ge -N m_e c^2 \left(1 - \sqrt{1 - \left(\frac{\pi Z \alpha}{2}\right)^2}\right)
+    \qquad \left(Z\alpha < \frac{2}{\pi},\;\text{すなわち } Z \le 87\right).
+    \label{eq:herbst_bound}
+  \end{equation}
+  が得られる。とくに、あらゆる非放射性重金属は \(\ell_E\) に依存しない原子尺度の相対論的安定床を満たす。一電子あたり、この下界は \(\mathrm{Au}\)（\(Z=79\)）で \(-294.2\,\mathrm{keV}\)、\(\mathrm{Hg}\)（\(Z=80\)）で \(-307.2\,\mathrm{keV}\)、\(\mathrm{Pb}\)（\(Z=82\)）で \(-336.6\,\mathrm{keV}\) を超える。
+  \item \textbf{ディラック--クーロン min--max 下界（\(Z \le 137\)）：} すべての \(r > 0\) で \(-Z k e^2 V_1(r) > -Z k e^2 / r\) が点ごとに成り立つため、ディラック min--max 単調性はあらゆる離散一粒子ギャップ固有値を点クーロン \(1s_{1/2}\) エネルギーの厳密に上へ抑える
+  \begin{equation}
+    E_{1s_{1/2}}^{\mathrm{Dirac}}(V_E) > m_e c^2 \sqrt{1 - (Z\alpha)^2} > 0
+    \qquad (Z\alpha < 1,\;\text{すなわち } Z \le 137).
+    \label{eq:dirac_minmax}
+  \end{equation}
+  この下界は相対論的安定性を \(Z = 87\) を超えてすべてのアクチノイドへ延長し、一粒子エネルギーを \(\mathrm{Au}\)（\(Z=79\)）で \(+417.5\,\mathrm{keV}\) 超、\(\mathrm{U}\)（\(Z=92\)）で \(+378.7\,\mathrm{keV}\) 超に保つ。
+  \item \textbf{孤立溝の零束縛状態定理（\(r \le 4\ell_E\)）：} ポテンシャルを孤立短距離溝領域 \(W_{\mathrm{tr}}(r) = -Z k e^2 V_1(r)\mathbf{1}_{r \le 4\ell_E}\) へ切り詰めると、厳密な \(L^3\) スケール不変性が \(\ell_E\) を完全に消去する。鋭い三次元 \(H^{1/2} \hookrightarrow L^3\) ソボレフ定数 \(S_{1/2} = 2^{1/3}\pi^{2/3} \approx 2.7026\) を \(\|v\,\mathbf{1}_{[0,4]}\|_{L^3(\mathbb{R}^3)} \approx 1.2233\) と組み合わせると、ザルペーター運動学のもとで \(Z \le 302\)（\(Z_{\max} \approx 302.75\)）に対するすべての束縛状態が排除される。一方、最低チャンネル（\(\kappa = -1\)）における質量零動径ディラック・プリューファー角方程式 \(\theta'(x) = -Z\alpha\,v(x) - x^{-1}\sin(2\theta)\) は、\(Z \le 528\)（\(Z_{\max} \approx 528.26\)）に対するすべての束縛状態を排除する。
+\end{enumerate}
+\end{theorem}
+
+定理~\ref{thm:spectral_exclusion} は、古典点電荷溝、静的平衡多面体、および古典共有結合正方形を、\(V_E(r)\) の純粋に古典（\(\hbar \to 0\)）な臨界点として厳密に排除する。結合エネルギーが \(-1/\ell_E\) としてスケールする量子束縛状態は \(\ell_E \to 0\) のとき存在しない。したがってすべての物理的原子殻および金属固体は、平坦通常図上の定常量子平衡から生じなければならない。
+
+\section{DST 固有の説明：金属の構造の統一}
+\label{sec:explanations}
+
+命題~\ref{prop:null_baseline} は常圧実験室金属において標準クーロン静電気学との厳密な数値一致を保証するが、DST は金属物質の概念的支柱——殻収容数、パウリ排他、周期表にわたる金属凝集、結晶対称性制約、相対論的重金属効果、および熱放射——を単一の代数的・幾何学的枠組みから導く。
+
+\subsection{双対スピノル殻閉包とパラメータなし空芯凝集弧（\texorpdfstring{\(\mathrm{Li}\)--\(\mathrm{Cr}\)}{Li--Cr}）}
+
+DST では、素な量子状態はコンパクト双対スピノル空間 \(S^3 \cong \mathrm{SU}(2)\)（\(\mathbb{C}^2\) 上に作用）と離散双対円 \(\mathbb{Z}/N\mathbb{Z}\) との積の上に居住し、二次の未来光円錐フィルター \(m(u)\) を通じて平坦通常図へ射影する。ボーア円周量子化（\(pr = n\hbar\)）も基底状態におけるその場しのぎの遠心力障壁も援用せずに、定常電子束縛は平坦通常図のボーム--シュレーディンガー平衡
 \begin{equation}
   Q + V_E = E,
+  \qquad
+  Q(\mathbf{r}) = -\frac{\hbar^2}{2\mu}\frac{\nabla^2 \psi}{\psi},
+  \label{eq:bohm_balance}
 \end{equation}
-ここで \(Q\) は波動関数の量子ポテンシャル（運動学的広がりの寄与）を表す。この枠組みでは、価電子波動関数を結晶格子にわたって非局在化することが、静電的な芯--価電子エネルギー \(V_E\) を上げる以上に \(Q\) を下げるときに金属結合が生じる。さらに、方向性のある共有結合半導体と等方的な金属との転移は、開殻方向モードの\textbf{パウリ遮断}によって定量化される。たとえばアルミニウムにおける \(3:2:1\) パウリ遮断は面心立方（fcc）の金属凝集を安定化し、シリコンにおける完全な \(3:2:1:0\) パウリ遮断は常圧でダイヤモンド型半導体を優先し、圧縮のもとで \(\beta\)-スズ金属化へ転移する。
+から生じる。ここで \(Q(\mathbf{r})\) は非局在空間振幅 \(\psi\) の量子曲率ポテンシャル、\(\mu\) は二体換算質量である。あらゆる非零双対スピノル \(u = (u_0, u_1) \in \mathbb{C}^2\) は、空間ブロッホ・ベクトルを反転する一意の直交スピン反転相手 \(u_\perp = (-u_1^*, u_0^*)\) をもつ（\(m(u_\perp) = -m_{\mathrm{spatial}}(u)\)）。この相手は \(\mathbb{C}^2\) を尽くし（第三の互いに直交する非零スピノルは存在しない）、対称な反復射線 \(u \otimes u\) が反対称スピン \(0\) 一重項 \(u \otimes u_\perp - u_\perp \otimes u\) を形成することを禁ずる。\(2l+1\) 個の方向角モード（\(l = 0, 1, 2, 3\)）をこれら二本の直交双対スピノル射線と組にすると、厳密な主殻収容数 \(2n^2 = 2, 8, 18, 32\) が生成され、芯--価電子パウリ排他が強制される。
 
-\subsection{古典剛性と量子凝集の二層分離}
-
-古典極限（\(\hbar \to 0\)）では、有界ポテンシャル \(V_E(r)\) は \(r_{E,0}^{\mathrm{null}} \approx 0.5458\,\ell_E\)（\(\beta_E = \pi/2\)）に最外の時間反転障壁を示し、深さ \(-Zke^2/(4\ell_E)\) の平底四次球面溝を形成する。この古典セクターはスケール不変な構造定理を含み、アーンショーの定理を破る剛性 \(S(r) = r^{-2}\,d\kappa/dr > 0\)、二殻復元（岩塩型および塩化セシウム型幾何の安定化）、および五回対称軸を排除する結晶学的制限を含む。
-
-しかし DST のスペクトル排除定理は、尺度 \(\ell_Q\) の孤立した四次球面溝が量子束縛状態を支えないことを証明する。相対論的な運動学的局在化エネルギーが溝の深さを大きく上回るためである。したがって実在の金属結晶は \(\hbar \to 0\) の古典臨界多様体から厳密に分離され、定常量子平衡 \(Q + V_E = E\) だけによって組み立てられる。
-
-\subsection{符号付き時間ディラック場による相対論的重金属}
-
-\(d\) ブロックおよび \(f\) ブロックの遷移金属ならびに重金属（金、水銀、鉛など）では、相対論的な軌道収縮とスピン--軌道結合が本質的である。DST では、これらの効果は強重力場中のフェルミオンを記述するのと同一の、平坦通常図上の符号付き時間ディラック・ハミルトニアンに支配される：
+この芯--価電子構造が、調整パラメータなしに単純金属、常圧非金属、および \(3d\) 遷移金属をいかに区別するかを試験するため、DST はウィグナー--ザイツ／アシュクロフト空芯の伝導電子あたりエネルギーを評価する（ハートリー原子単位。電子球半径 \(r_s\) は \(a_0\) 単位、価数 \(z\)、格子マデルング定数 \(\alpha_M\)）：
 \begin{equation}
-  H_\Omega = \Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega + m\Omega\beta_D,
+  e_{\mathrm{ec}}(r_s; r_c, z, \alpha_M)
+  = \frac{3}{10}\!\left(\frac{9\pi}{4}\right)^{2/3}\frac{1}{r_s^2}
+  - \left[\frac{3}{4\pi}\!\left(\frac{9\pi}{4}\right)^{1/3} + \frac{\alpha_M z^{2/3}}{2}\right]\frac{1}{r_s}
+  + \frac{3 r_c^2}{2 r_s^3}
+  - \frac{0.44}{r_s + 7.8}.
+  \label{eq:empty_core}
 \end{equation}
-ここで \(\Omega = \cos\beta \in [-1,1]\) は符号付き時間因子である。\(H_\Omega\) は \(g = 2\) の最小電磁結合を内部に取り込むため、重金属の相対論的化学と重力的スピン力学とは単一の自己共役演算子の内部で統一される。
-
-\section{標準固体物理を超える四つの反証可能な予言}
-
-金属電子系を強場、超重、メゾスコピック、または量子重力の領域へ押し進めると、DST は標準理論から離れる四つの鋭い予言を与える。
-
-\subsection{時間反転障壁におけるジャッキウ--レビ型カイラル伝導面}
-
-符号付き時間ディラック演算子 \(H_\Omega\) において、\(\Omega = \cos\beta\) が正から負へ符号を変える離散時間反転障壁は、縮退が面積則に従う\textbf{ジャッキウ--レビ型カイラル表面モード}（ギャップ内状態）を束縛する。
-
-従来の凝縮系では、そのようなカイラル境界状態はトポロジカル絶縁体またはワイル半金属における設計されたバンド反転を要する。しかし DST では、地平なきコンパクト天体（多層ねじれ星）の内部で、\emph{時空そのもの}が \(\Omega\) の符号反転を供給する。したがって、重力的時間反転障壁を横切る通常の縮退電子ガスまたは濃密な金属地殻は、障壁面に沿ってトポロジカルなカイラル伝導シートを自動的に形成する。障壁の外側では座標速度上限 \(c\Omega^2\) が急激に低下し、負時間層（\(\Omega < 0\)）の内側では普遍的放出加速度
+ここで芯排除半径 \(r_c\) は、各元素の閉じた双対スピノル芯の第一原理全電子イオン芯二乗平均平方根直径へ、\emph{自由パラメータ零}で固定される。\(e_{\mathrm{ec}}'(r_s^*) = 0\) および \(e_{\mathrm{ec}}''(r_s^*) > 0\) を満たす厳密に凸な平衡 \(r_s^*\) において、原子あたりのパラメータなし凝集エネルギーおよび零温度体積弾性率は
 \begin{equation}
-  a_i = -\Omega^3 c^2 \partial_i \Omega
+  E_{\mathrm{coh}}^* = -\sum_{k=1}^{z} I_k - z\,e_{\mathrm{ec}}(r_s^*)\,\mathrm{Ha}_\mu,
+  \qquad
+  B_0^* = \frac{e_{\mathrm{ec}}''(r_s^*)}{12\pi r_s^*}\,\frac{\mathrm{Ha}}{a_0^3} > 0,
+  \label{eq:ecoh_b0}
 \end{equation}
-と測地スピン歳差の双方が符号を反転し、一般相対論的コンパクト星に対して磁気流体輸送および磁場の錨着を変える。
-
-\subsection{超重金属系における超臨界降下のずれ（\texorpdfstring{\(Z \approx 137\)}{Z approx 137}）}
-
-標準の点核ディラック--クーロン問題では、基底状態エネルギー \(m_e c^2\sqrt{1 - (Z\alpha)^2}\) は \(Z\alpha = 1\)（\(Z = 137.036\)）で破綻し、正則化のために有限核サイズを要する。DST では、\(\ell_E = \ell_Q\) をもつ有界静電ポテンシャル \(V_E(r)\) が、すでに点電荷の段階で厳密なディラック--クーロン min--max 下界を確立する。
-
-その結果、超臨界降下の閾値は
-\begin{equation}
-  Z_{\mathrm{crit}}\alpha = 1.0020 \quad \Longrightarrow \quad Z_{\mathrm{crit}} = 137.31
-\end{equation}
-へ上方にずれる。これは超重元素および重イオン衝突準分子における内殻電子構造に対する、理論固有の正則化基準を与える。
-
-\subsection{メゾスコピック金属環における数論的文脈性}
-
-DST の離散双対円 \(\mathbb{Z}/N\mathbb{Z}\) は離散ハイゼンベルク--ワイル対 \((X_N, Z_N)\) を担い、これは周期的な \(N\) サイトのメゾスコピック金属環（アハラノフ--ボーム環）または量子ドット配列上の格子並進演算子 \(X_N\) および逆格子（ブロッホ運動量）シフト演算子 \(Z_N\) と数学的に同型である。
-
-サイトおよび運動量ラベルに対する整除検査へ DST の拡張量子論理を適用すると、標準ブロッホ理論にはない数論的選択則が得られる：
-\begin{itemize}
-  \item \textbf{素数冪対合成数のサイト数：} 環サイズ \(N\) が素数冪（たとえば \(N = 9\)）のとき、すべての整除検査統計は非文脈的な古典確率模型を許す。\(N\) が少なくとも二つの相異なる素因数をもつやいなや（最小では \(N = 6 = 2 \times 3\)）、CHSH 相関は古典上界 \(2\) を破り、二つの最小素因数 \(p < q\) だけによって定まる最大値 \(2.787694\) に達する。
-  \item \textbf{ヌル点除外と法二の残存：} ヌル格子点 \(\cos\beta = 0\) を避けるため、DST は \(4 \nmid N\) を課す。同一角の連続体細分のもとで、固定した奇数の整除検査はすべて恒等作用素 \(I\) へ強収束して自明になる一方、倍化分枝 \(N = 2 \times \text{奇数}\) に沿っては、単一の非可換な法二射影対 \([S, R_2] \neq 0\) が極限で残る。したがって \(N \equiv 2 \pmod 4\) のメゾスコピック金属環は、DST の離散双対代数に対する直接の実験室試験台を与える。
-\end{itemize}
-
-\subsection{金属ナノ共振器における重力--デコヒーレンス--加熱不等式}
-
-浮上した金属ナノ粒子および超伝導微小球による現代の干渉実験は、重力が波動関数の収縮を誘導するかどうかを探る。厳密な無信号性によって制約された線形な完全正値跡保存（CPTP）チャンネルから、DST は純粋にエルミートな空間局在化散逸子が零の重力を生むことを証明する。散逸的重力 \(F_{\mathrm{diss}}\) は複素位相の偏りをもつチャンネルを要し、厳密なトレードオフ不等式
-\begin{equation}
-  F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}}\, D_p
-\end{equation}
-に従う。これは力 \(F_{\mathrm{diss}}\)、全空間デコヒーレンス率 \(\Gamma_{\mathrm{tot}}\)、および運動量拡散（加熱）率 \(D_p\) を結びつける。この上界は、標準のペンローズ--ディオシ収縮模型よりも鋭い実験的制約を金属ナノ共振器干渉法に課す。
-
-\section{比較要約}
-
-表~\ref{tab:comparison} は、常圧および極端領域にわたる標準固体物理と DST との対比を要約する。
+である。ここで \(I_1, \dots, I_z\) は NIST 価電子イオン化エネルギー、\(\mathrm{Ha}_\mu\) は当該元素の換算質量ハートリー・エネルギーである。式~\eqref{eq:empty_core}--\eqref{eq:ecoh_b0} をリチウム（\(Z=3\)）からクロム（\(Z=24\)）まで第二、第三、および第四周期にわたって系統的に評価すると、表~\ref{tab:cohesion_arc} が得られ、三つの相異なる物理領域が現れる：
 
 \begin{table}[htbp]
   \centering
-  \caption{金属系に対する標準固体物理と二重時空理論（DST）の比較。}
-  \label{tab:comparison}
-  \renewcommand{\arraystretch}{1.35}
-  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.2cm} Y@{}}
+  \caption{第二〜第四周期（\(\mathrm{Li}\)--\(\mathrm{Cr}\)）にわたるパラメータなし空芯金属凝集。芯半径 \(r_c\) は第一原理全電子芯直径である。\(r_s^*\)、\(E_{\mathrm{coh}}^*\)、および \(B_0^*\) は、NIST イオン化エネルギー \(I_1,\dots,I_z\) および格子マデルング定数（\(\alpha_M^{\mathrm{BCC}} = 1.79186\)、\(\alpha_M^{\mathrm{FCC}} = 1.79175\)、\(\alpha_M^{\mathrm{HCP}} = 1.79168\)）を用いて式~\eqref{eq:empty_core}--\eqref{eq:ecoh_b0} から評価する。}
+  \label{tab:cohesion_arc}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{3pt}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}l c c c c c c Y@{}}
     \toprule
-    \textbf{領域／側面} & \textbf{標準理論} & \textbf{DST の説明または予言} \\
+    \textbf{元素} & \(Z\) & \(z\) & \(r_c\,(a_0)\) & \(r_s^*\,(a_0)\) & \(E_{\mathrm{coh}}^*\,(\mathrm{eV})\) & \(B_0^*\,(\mathrm{GPa})\) & \textbf{物理領域（観測 \(E_{\mathrm{coh}}\)）} \\
     \midrule
-    常圧金属 &
-      クーロンポテンシャル + DFT／バンド理論 &
-      厳密一致（\(\ell_Q \approx 1.381 \times 10^{-36}\,\mathrm{m}\)）。異常の不在が零基準となる。 \\
-    殻と金属結合 &
-      スピン--統計、混成、自由電子ガス &
-      \(\mathrm{SU}(2)\) 双対スピノル収容数 \(2n^2\)、パウリ遮断、および平坦通常図上の平衡 \(Q + V_E = E\)。 \\
-    濃密な天体物理地殻 &
-      TOV 方程式 + 通常の縮退電子ガス &
-      時空の \(\Omega\) 反転障壁がジャッキウ--レビ型カイラル伝導シートを束縛する。\(\Omega < 0\) の内側で歳差が反転する。 \\
-    超重極限（\(Z \approx 137\)） &
-      \(Z\alpha = 1\) での点核破綻（核サイズが必要） &
-      有界な \(V_E\) が点電荷を正則化し、閾値を \(Z_{\mathrm{crit}} = 137.31\) へずらす。 \\
-    メゾスコピック金属環 &
-      ブロッホ定理と AB 振動（\(N\) の素因数に不感） &
-      数論的文脈性（素数冪対合成数の \(N\)）および \(4 \nmid N\) で残る法二の非可換対。 \\
-    金属ナノ共振器 &
-      ペンローズ--ディオシの重力誘導収縮模型 &
-      力、デコヒーレンス、および加熱のあいだの厳密な無信号 CPTP トレードオフ \(F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p\)。 \\
+    \(\mathrm{Li}\) & 3  & 1 & 1.336   & 3.322 & \(+2.06\)   & 13.9   & BCC アルカリ金属（\(1.63\,\mathrm{eV}\)） \\
+    \(\mathrm{Be}\) & 4  & 2 & 0.9640  & 2.174 & \(+1.83\)   & 98.4   & HCP アルカリ土類金属（\(3.32\,\mathrm{eV}\)；\(B_0\) の七倍跳躍） \\
+    \midrule
+    \(\mathrm{Na}\) & 11 & 1 & 1.6049  & 3.771 & \(+1.592\)  & 8.79   & BCC アルカリ金属（\(1.113\,\mathrm{eV}\)） \\
+    \(\mathrm{Mg}\) & 12 & 2 & 1.3787  & 2.772 & \(+1.387\)  & 40.6   & HCP アルカリ土類金属（\(1.51\,\mathrm{eV}\)） \\
+    \(\mathrm{Al}\) & 13 & 3 & 1.2066  & 2.209 & \(+1.099\)  & 121.9  & FCC 多価金属（\(3.39\,\mathrm{eV}\)；\(3:2:1\) 遮断） \\
+    \(\mathrm{Si}\) & 14 & 4 & 1.0776  & 1.845 & \(-3.480\)  & 288.8  & 非束縛（\(3:2:1:0\) 遮断；ダイヤモンド \(\to\beta\)-スズ） \\
+    \(\mathrm{P}\)  & 15 & 5 & 0.97212 & 1.584 & \(-14.634\) & 595.9  & 非束縛（平方和証明書；\(\mathrm{P}_4\)／黒リン） \\
+    \(\mathrm{S}\)  & 16 & 6 & 0.88700 & 1.389 & \(-32.454\) & 1106.9 & 非束縛（平方和証明書；\(\alpha\)-\(\mathrm{S}_8 \to \beta\)-ポロニウム） \\
+    \(\mathrm{Cl}\) & 17 & 7 & 0.81589 & 1.237 & \(-62.042\) & 1906.2 & 非束縛（平方和証明書；分子 \(\mathrm{Cl}_2\)） \\
+    \(\mathrm{Ar}\) & 18 & 8 & 0.75560 & 1.115 & \(-105.84\) & 3093.8 & 非束縛（平方和証明書；閉殻 fcc 固体） \\
+    \midrule
+    \(\mathrm{K}\)  & 19 & 1 & 2.0843  & 4.580 & \(+1.393\)  & 4.29   & BCC 金属再開放（\(+107.2\,\mathrm{eV}\) 跳躍；\(0.934\,\mathrm{eV}\)） \\
+    \(\mathrm{Ca}\) & 20 & 2 & 1.8518  & 3.466 & \(+1.935\)  & 17.65  & FCC 二価金属（\(1.84\,\mathrm{eV}\)、\(+5.2\%\)；\(B_0\) \(+2.6\%\)） \\
+    \(\mathrm{Sc}\) & 21 & 3 & 1.6730  & 2.831 & \(-0.155\)  & 48.28  & \(3d\) 零凝集閾値（\(+4.06\,\mathrm{eV}\) の \(d\) バンド余剰） \\
+    \(\mathrm{Ti}\) & 22 & 4 & 1.5288  & 2.404 & \(-11.797\) & 107.50 & HCP \(3d\) 金属（\(+16.65\,\mathrm{eV}\) の \(d\) バンド余剰） \\
+    \(\mathrm{V}\)  & 23 & 5 & 1.4098  & 2.093 & \(-35.109\) & 210.29 & BCC \(3d\) 金属（\(+40.42\,\mathrm{eV}\) の \(d\) バンド余剰） \\
+    \(\mathrm{Cr}\) & 24 & 6 & 1.3091  & 1.855 & \(-73.511\) & 375.73 & BCC \(3d\) 金属（\(+77.61\,\mathrm{eV}\) の \(d\) バンド余剰；スピン密度波） \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{enumerate}
+  \item \textbf{第二周期および第三周期の単純金属（\(\mathrm{Li}, \mathrm{Be}, \mathrm{Na}, \mathrm{Mg}, \mathrm{Al}\)）：} 閉じた双対スピノル芯はパウリ排他によって価電子振幅を斥け、\(s\) および \(sp\) 価電子が格子非局在化を通じて量子曲率 \(Q\) を下げることを許す。コンパクトな \(\mathrm{Be}^{2+}\) 芯直径（\(0.9640\,a_0\)）を直接代入すると、BCC \(\mathrm{Li}\)（\(B_0^* = 13.9\,\mathrm{GPa}\)、観測 \(13.0\,\mathrm{GPa}\)）から HCP \(\mathrm{Be}\)（\(B_0^* = 98.4\,\mathrm{GPa}\)、観測 \(110\)--\(113\,\mathrm{GPa}\)）への体積剛性の七倍跳躍が再現される。第三周期にわたって、\(\mathrm{Na}\)（\(z=1\)、BCC）、\(\mathrm{Mg}\)（\(z=2\)、HCP）、および \(\mathrm{Al}\)（\(z=3\)、FCC。\(3p\) 双極子副殻を開くと方向モードにわたって \(3:2:1\) パウリ遮断パターンが生じる）はすべて、全電子芯直径のもとで厳密に束縛されたまま残る（\(E_{\mathrm{coh}}^* > 0\)）。
+  \item \textbf{完全な第三周期金属--非金属転移（\(\mathrm{Si}\) から \(\mathrm{Ar}\)）：} シリコン（\(z=4\)）では、完全な \(3:2:1:0\) パウリ遮断が常圧 \(\mathrm{Si}\) を方向性のあるダイヤモンド型共有結合半導体（原子体積 \(20.02\,\text{\AA}^3\)）へ固定する一方、空芯金属は厳密に非束縛となる（\(E_{\mathrm{coh}}^* = -3.480\,\mathrm{eV}\)）。約 \(22\%\) の体積圧縮（\(15.61\,\text{\AA}^3\) へ）は \(Q + V_E\) 平衡を高圧 \(\beta\)-スズ金属相へ移す。五つの第三周期常圧非金属（\(\mathrm{Si}, \mathrm{P}, \mathrm{S}, \mathrm{Cl}, \mathrm{Ar}\)）のすべてにわたって、厳密な大域平方和多項式証明書は、空芯金属エネルギーがあらゆる \(r_s > 0\) に対して厳密に非束縛のまま残り、閉殻 \(\mathrm{Ar}\) で \(E_{\mathrm{coh}}^* = -105.84\,\mathrm{eV}\) まで単調に深まることを証明する。それでも高圧圧縮は、原子間重なりが分子ギャップを克服すると非金属を金属相へ駆動する。体積減少 \(68.9\%\) における \(\beta\)-ポロニウム硫黄に見られるとおりである。
+  \item \textbf{第四周期金属再開放（\(\mathrm{K}, \mathrm{Ca}\)）および定量的 \(3d\) バンド分離（\(\mathrm{Sc}\)--\(\mathrm{Cr}\)）：} \(4s\) 殻を開くと、非束縛 \(\mathrm{Ar}\) から束縛 BCC カリウム（\(E_{\mathrm{coh}}^* = +1.393\,\mathrm{eV}\)）へ \(+107.2\,\mathrm{eV}\) の跳躍が生じる。二価 FCC カルシウム（\(z=2\)）では、十八電子芯直径（\(r_c = 1.8518\,a_0\)）が観測凝集エネルギー（\(+1.935\,\mathrm{eV}\) 対観測 \(1.84\,\mathrm{eV}\)、\(+5.2\%\)）および体積弾性率（\(17.65\,\mathrm{GPa}\) 対観測 \(17.2\,\mathrm{GPa}\)、\(+2.6\%\)）の双方を適合パラメータなしに再現する。これに対し外側 \(M\) 殻半径は非束縛となり、芯貫入判定を確認する。スカンジウム（\(Z=21\)）で \(3d\) 遷移金属ブロックへ入るとただちに、純粋 \(sp\) 空芯ジェリウムはその厳密な零凝集閾値（\(E_{\mathrm{coh}}^* = -0.155\,\mathrm{eV}\)）を横切り、チタン（\(-11.80\,\mathrm{eV}\)）、バナジウム（\(-35.11\,\mathrm{eV}\)）、およびクロム（\(-73.51\,\mathrm{eV}\)）を通じて急速に落ち込む。この純粋 \(sp\) 基準を観測凝集エネルギーから差し引くと、増大する \(3d\) バンド共有結合凝集余剰が定量的に切り分けられる。\(\mathrm{Sc}\) で \(+4.06\,\mathrm{eV}\)、\(\mathrm{Ti}\) で \(+16.65\,\mathrm{eV}\)、\(\mathrm{V}\) で \(+40.42\,\mathrm{eV}\)、\(\mathrm{Cr}\) で \(+77.61\,\mathrm{eV}\) である（半充填 \(3d^5 4s\;{}^7S_3\) マデルング例外は、\(T_N = 311\,\mathrm{K}\) 未満の反強磁性スピン密度波秩序を伴う）。
+\end{enumerate}
+
+\subsection{古典結晶幾何と量子凝集の二層分離}
+
+DST は、\(V_E(r)\) のスケール不変な古典（\(\hbar \to 0\)）幾何を量子金属凝集から二つの厳密な層へ分離する。\(\ell_E\) 単位で、\(V_E(r)\) の静的定理は、接線力零の共有結合角（\(180^\circ \to 120^\circ \to \arccos(-1/3) \approx 109.47^\circ\)）、非共有電子対角の狭まり、外側井戸におけるアーンショーの定理を破る動径剛性 \(S(r) = r^{-2}\,d\kappa/dr = 4\ell_E / r^4 - \tfrac{84}{5}\ell_E^2 / r^5 + O(\ell_E^3 / r^6) > 0\)、二殻イオン格子復元（岩塩、塩化セシウム、閃亜鉛鉱、および蛍石構造に対する \(N_2 Q_2 k_1^2 < N_1 Q_1 k_2^2\)）、および五回回転対称を排除する結晶学的制限（\(2\cos(2\pi/n) \in \mathbb{Z} \implies n \in \{1, 2, 3, 4, 6\}\)）を含む。定理~\ref{thm:spectral_exclusion} により、実在の金属結晶は古典 \(\ell_E\) 尺度の溝内部へ局在しない。代わりに、巨視的結晶対称性および芯--価電子充填は、定常量子平衡 \(Q + V_E = E\) がパウリ排除された \(\mathrm{SU}(2)\) イオン芯の上で作動するときに立ち現れる。
+
+\subsection{重金属の相対論的構造、電磁応答、および熱放射}
+
+遷移金属（\(d\) 殻）および重金属（\(f\) 殻および高い核電荷 \(Z\)。\(\mathrm{Au}\)、\(\mathrm{Hg}\)、および \(\mathrm{Pb}\) など）では、相対論的軌道収縮、スピン--軌道結合、および磁気応答が光学色、液体／固体相安定性、および電子バンド構造を支配する。DST では、これらの相対論的現象は外部結合要請を要しない。それらは、重力結合を支配するのと同一の、平坦通常図上の非特異エルミート符号付き時間ディラック・ハミルトニアンから従う：
+\begin{equation}
+  H_\Omega = c\,\Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega + m c^2 \Omega \beta_D,
+  \label{eq:dirac_H}
+\end{equation}
+ここで \(\mathbf{P} = -i\hbar\nabla\) は正準運動量演算子、\(\alpha^k = \gamma^0 \gamma^k\)（\(k = 1, 2, 3\)）はエルミート・ディラック速度行列、\(\beta_D = -i\gamma^0\) は \(\beta_D^\dagger = \beta_D\) および \(\beta_D^2 = I_4\) を満たす。双四元数クリフォード代数 \(\mathrm{Cl}(3,1)\) の内部で、クリフォード因数分解されたディラック方程式は二つのヌル・スピノル像を静止質量 \(m\) を通じて時間的確率流へ対にし、厳密な \(g = 2\) 最小電磁結合および六次元ファラデー双ベクトル代数を内部生成し、内部双対写像 \(X \mapsto Xi\) および四元数荷電共役を通じて反粒子を構成する。さらに、平坦通常図上で二つの横偏光をもつ空洞モードのボース--アインシュタイン占有は、ウィーンの変位則（極大 \(x_\lambda = hc/(\lambda_{\mathrm{peak}} k_B T) \approx 4.9651 \in (\tfrac{9}{2}, 5)\)）およびシュテファン--ボルツマン放射則 \(j = \sigma T^4\)（\(\sigma = 2\pi^5 k_B^4 / (15 h^3 c^2) \approx 5.6704 \times 10^{-8}\,\mathrm{W\,m^{-2}\,K^{-4}}\)）の双方を再現し、金属熱放射および自由電子電磁応答との完全な整合を確保する。
+
+\begin{remark}[未解決問題：金属超伝導]
+DST の原子枠組みは、ヘリウムにおける低温複合量子統計および \(\mathrm{H}_2\) における反対称 \(\mathrm{SU}(2)\) 双対スピノル一重項対形成を確立するが、金属超伝導の第一原理微視的導出——具体的にはフォノン媒介 \(\mathrm{SU}(2)\) 双対スピノル一重項クーパー対の巨視的凝縮および超伝導エネルギー・ギャップ——は今後の研究に残る未解決問題である。
+\end{remark}
+
+\section{金属系に対する DST の四つの反証可能な予言}
+\label{sec:predictions}
+
+金属物質を常圧実験室条件を超えて、極端な重力、超重核電荷、メゾスコピック離散環、および卓上量子重力の領域へ押し進めると、DST が標準凝縮系および相対論的枠組みから定量的に離れる四つの鋭い予言が得られる。
+
+\subsection{予言 1：時間反転障壁とジャッキウ--レビ・カイラル伝導面}
+\label{sec:pred_chiral}
+
+強い静的重力場に埋め込まれた高密度縮退電子ガスまたは金属地殻、たとえば地平なき特異点なし静的多層ねじれ星の内部または地殻を考える。平坦通常図上で、符号付き時間ディラック・ハミルトニアン~\eqref{eq:dirac_H} は座標速度が厳密に \(|\dot{\mathbf{x}}| \le c\Omega^2\) に抑えられた非負ボルン確率密度を保つ一方、内部擬スカラー双対写像 \(\omega = i\gamma^5\) は時間符号反転を同一に絡める：\(\omega H_\Omega = H_{-\Omega} \omega\)。
+
+\(\Omega^2\) が二次で消失する連続障壁をまたいで、表面重力は消失し、定常ホーキング流束は生じない。離散双対格子（\(N > 4\)、\(4 \nmid N\)）上で、あらゆる占有サイトは \(|\Omega| \ge \sin\delta_N > 0\) を満たし（事象の地平を防ぐ）、半径 \(R\) の星をまたぐ往復座標帰還時間は有限上限 \(T_{\mathrm{return}} \le 2R / (c\sin^2\delta_N)\) に従い、エネルギー \(|E| > m c^2 \sin\delta_N\) をもつあらゆる伝播モードは厳密に正の障壁脱出透過 \(T(E) = 1 - (m c^2 \sin\delta_N)^2 / E^2 > 0\) を担う。半径 \(r_0\) および表面積 \(A_0 = 4\pi r_0^2\) の離散符号反転障壁 \(\Omega(r_*) = s\,\Omega_0\,\operatorname{sgn}(r_*)\)（\(s = \pm 1\)、\(\Omega_0 > 0\)）をまたいで、動径ディラック方程式は、動径流零および質量零分散をもつ厳密に指数局在したジャッキウ--レビ \((2+1)\) 次元カイラル表面固有状態を許す：
+\begin{equation}
+  \Psi_{\kappa_j}(r_*) = e^{-m c \Omega_0 |r_*| / \hbar}\begin{pmatrix} 1 \\ s \end{pmatrix},
+  \qquad
+  E_{\kappa_j} = -s\,\frac{\hbar c\,\kappa_j\,\Omega_0^2}{r_0}.
+  \label{eq:jackiw_rebbi}
+\end{equation}
+ディラック角縮退 \(4k\) を \(k = 1, \dots, K\)（\(K = \lfloor m c r_0 / (\hbar \Omega_0) \rfloor\)）にわたって和すると、厳密なギャップ内表面モード数 \(N_{\mathrm{surf}}(K) = 2K(K+1)\) が得られ、これは厳密な両側面積則サンドイッチ
+\begin{equation}
+  \frac{m^2 c^2}{2\pi \hbar^2 \Omega_0^2}\,A_0 - \frac{2 m c r_0}{\hbar \Omega_0}
+  < N_{\mathrm{surf}}(K) \le
+  \frac{m^2 c^2}{2\pi \hbar^2 \Omega_0^2}\,A_0 + \frac{2 m c r_0}{\hbar \Omega_0}.
+  \label{eq:area_law}
+\end{equation}
+を満たす。濃密な天体物理金属地殻に対して、式~\eqref{eq:jackiw_rebbi}--\eqref{eq:area_law} は一般相対論のトルマン--オッペンハイマー--ヴォルコフ（TOV）縮退ガス模型からの二つの定性的分岐を与える：
+\begin{enumerate}
+  \item \textbf{物質バンド反転を伴わない時空誘導トポロジカル伝導：} 標準凝縮系物理では、保護されたカイラル表面モードは内在的な電子バンド反転を要する（トポロジカル絶縁体またはワイル半金属におけるように）。DST では、\(H_\Omega\) の質量項 \(m c^2 \Omega \beta_D\) における \(\Omega = \cos\beta\) の重力的符号反転が、重力時間反転障壁をまたぐあらゆる通常の縮退金属電子ガスを、モード数が障壁面積 \(A_0\) とともにスケールするトポロジカル・カイラル伝導シートへ自動的に変換する。
+  \item \textbf{負時間層における放出加速度および測地スピン歳差の反転：} 外部から障壁へ近づくと、局所座標速度上限 \(c\Omega^2\) は急激に低下する。負時間層（\(\Omega < 0\)）の内側では、普遍的重力放出加速度 \(a_i = -\Omega^3 c^2 \partial_i \Omega\) および \(3/2\) ド・ジッター測地スピン--軌道歳差の双方が符号を反転し、超高密度コンパクト星地殻内部の電子輸送およびスピン力学を変える。
+\end{enumerate}
+
+\subsection{予言 2：超重金属領域 \texorpdfstring{（\(Z \approx 137\)）}{(Z approx 137)} および点電荷超臨界性のずれ}
+\label{sec:pred_superheavy}
+
+標準の点核ディラック--クーロン方程式では、\(1s_{1/2}\) 基底状態エネルギー \(E = m_e c^2\sqrt{1 - (Z\alpha)^2}\) は \(Z\alpha = 1\)（\(Z = \alpha^{-1} \approx 137.036\)）で終わり、\(Z > 137\) の超重元素に対して電子波動関数および金属バンドを定義するには有限核電荷半径の切断を要する。
+
+DST では、パラメータなしライスナー--ノルドシュトロム尺度 \(\ell_E = \ell_Q = \sqrt{\alpha}\,\ell_P\) で評価した有界静電ポテンシャル \(V_E(r) = -Z k e^2 V_1(r)\) は、すでに点電荷の段階で短距離特異点を正則化する。ディラック--クーロン min--max 単調性（定理~\ref{thm:spectral_exclusion}）はすべての \(Z \le 137\) に対して \(E_{1s_{1/2}} > m_e c^2\sqrt{1 - (Z\alpha)^2} > 0\) を保証する一方、下連続体降下閾値 \(E = -m_e c^2\) で動径 \(1s_{1/2}\)（\(\kappa = -1\)）ディラック方程式を直接解き——\(\ell_Q\) 正則化された内側動径解を、\(\gamma = \sqrt{(Z\alpha)^2 - 1}\) をもつ厳密な外側クーロン変形ベッセル尾 \(G_{\mathrm{out}}(r) = K_{2i\gamma}(\sqrt{8 Z\alpha r / \ell_C})\) へ整合させる——と、点電荷超臨界降下閾値の厳密なパラメータなしずれが定まる：
+\begin{equation}
+  Z_{\mathrm{crit}}\alpha \approx 1.001964 \quad (1.0020)
+  \qquad \Longleftrightarrow \qquad
+  Z_{\mathrm{crit}} \approx 137.305 \quad (137.31),
+  \label{eq:z_crit}
+\end{equation}
+これは特異ディラック--クーロン境界 \(1/\alpha \approx 137.036\) を \(\Delta Z \approx +0.269\) だけ超える。式~\eqref{eq:z_crit} は、核電荷分布の模型化に依存しない、超重金属および超臨界重イオン衝突における芯準位降下および内殻相対論的限界に対する、理論固有でパラメータなしの点電荷参照閾値を確立する。
+
+\subsection{予言 3：メゾスコピック金属環、数論的文脈性、および校正有界 CPTP 読み出し}
+\label{sec:pred_mesoscopic}
+
+\(N\) 個の格子サイトおよび周期境界条件をもつ一次元メゾスコピック金属環（アハラノフ--ボーム環）または閉じた量子ドット配列は、有限ハイゼンベルク--ワイル対 \((X_N, Z_N)\) を担う DST の離散双対円 \(\mathbb{Z}/N\mathbb{Z}\) と代数的に同型である。ここで \(X_N |j\rangle = |j + 1 \bmod N\rangle\) は離散サイト並進を生成し、\(Z_N |j\rangle = e^{2\pi i j / N}|j\rangle\) は逆格子（ブロッホ運動量）シフトを生成する。
+
+任意の約数 \(d \mid N\)（とくに任意の素数冪 \(p^k \mid N\)）に対し、サイト基底およびフーリエ（運動量）基底における整除射影は、ワイル冪の有限幾何平均として閉じる：
+\begin{equation}
+  P_{p,k} = \frac{1}{p^k}\sum_{r=0}^{p^k - 1}\left(Z_N^{N/p^k}\right)^r,
+  \qquad
+  \widetilde{P}_{p,k} = \frac{1}{p^k}\sum_{r=0}^{p^k - 1}\left(X_N^{N/p^k}\right)^r.
+  \label{eq:div_proj}
+\end{equation}
+DST の拡張有限量子論理を \(N\) サイト・メゾスコピック金属環へ適用すると、標準ブロッホ理論にはない四つの鋭い数論的予言が生じる：
+
+\begin{enumerate}
+  \item \textbf{素数冪対合成数の文脈性二分法：} サイト基底および運動量基底における粗視化整除射影の可換対のもとで、環の\emph{すべての}量子状態に対して同時非文脈確率模型が存在するための必要十分条件は、サイト数 \(N\) が素数冪であることである（たとえば \(N = 9 = 3^2\)。ここで最大 CHSH スコアは \(M_9 = 2\)）。\(N\) が少なくとも二つの相異なる素因数をもつやいなや、環は数論的文脈性を示し、厳密な最大絶対 CHSH 値は \(N\) の二つの最小の相異なる素因数 \(p < q\) だけによって定まる：
+  \begin{equation}
+    M_N = 2\sqrt{1 + s(p)\,s(q)},
+    \qquad
+    s(t) := \frac{2\sqrt{t - 1}}{t}.
+    \label{eq:chsh_MN}
+  \end{equation}
+  最小の許容合成環 \(N = 6 = 2 \times 3\) では、\(s(2) = 1\) および \(s(3) = 2\sqrt{2}/3\) であり、式~\eqref{eq:chsh_MN} は厳密に
+  \begin{equation}
+    M_6 = \frac{2(1 + \sqrt{2})}{\sqrt{3}} \approx 2.787694 \in (2,\, 2\sqrt{2}).
+    \label{eq:chsh_M6}
+  \end{equation}
+  へ還元される。さらに、あらゆる奇数合成環（たとえば \(N = 15 = 3 \times 5\)）では、四つの整除相関が離散巡回ウィグナー関数 \(W\) の負質量に厳密な正の下界を強制する：
+  \begin{equation}
+    \sum_{W < 0} (-W) \ge \frac{M_N - 2}{4} > 0.
+    \label{eq:wigner_neg}
+  \end{equation}
+  \item \textbf{ヌル点除外（\(4 \nmid N\)）および法 \(2\) 非可換性の残存：} \(\Omega = \cos\beta = 0\)（\(\beta \equiv \pi/2, 3\pi/2 \pmod{2\pi}\)）となるヌル格子サイトを除外することは \(4 \mid N\) を禁じ、格子細分を奇数枝 \(O_B = \operatorname{lcm}\{k \le B : k \text{ は奇数}\}\) および倍化奇数枝 \(E_B = 2 O_B\) へ制限する。同一角連続体細分（\(B \to \infty\)）のもとで、あらゆる固定奇数法の角整除検査は恒等作用素 \(I\) へ強収束して自明になる一方、倍化奇数枝 \(N \equiv 2 \pmod 4\) 上に残る唯一の因子 \(2\) は、半回転因果極性対合 \(A_N |m\rangle = |m + N/2 \bmod N\rangle\) および非可換な法 \(2\) 射影対の双方を保持する。したがって \(N \equiv 2 \pmod 4\) の金属環は、連続体細分を生き延びる一意の数論的非可換性を切り分ける。
+  \item \textbf{校正有界 CPTP ワイル読み出し：} 内部ワイル幾何だけでは物理的読み出し装置を一意に指定しない。たとえば \(Z_N\) および \(Z_N^\dagger\) は同一の \(X\) 求積期待値を生み、環境デフェージングは干渉可視度を下げる。\(Z\) 基底におけるスピン占有保存、および結合した探査スピン上の位相整合固有基底校正 \(\operatorname{Re}(\overline{\lambda_j}\,z(D_j)) = 1\)（横複素縞 \(z(D) = \operatorname{Tr}(DX) + i\operatorname{Tr}(DY)\)）だけを課すと、すべての結合入力 \(R\) 上で一意の線形 CPTP 読み出しチャンネル \(\mathcal{C}_W(R) = \operatorname{Tr}_L(U_W R U_W^\dagger)\) が定まる。ここで \(U_W = |0\rangle\langle 0|\otimes I_L + |1\rangle\langle 1|\otimes W\) である。固有基底不足 \(\delta_j = 1 - \operatorname{Re}(\overline{\lambda_j}\,z(D_j)) \ge 0\) をもつ不完全校正のもとで、あらゆる占有保存読み出しチャンネル \(\mathcal{C}\) は厳密なトレース距離上界
+  \begin{equation}
+    \frac{1}{2}\left\|\mathcal{C}(R) - \mathcal{C}_W(R)\right\|_1
+    \le \min\left\{1,\; \sqrt{2\sum_{j}\delta_j}\right\}.
+    \label{eq:calib_bound}
+  \end{equation}
+  に従う。
+  \item \textbf{逆平方根の解像度--帰還トレードオフ：} 切断 \(B\) で切り詰めた \(N\) サイト環上で有限格子偽陽性を法エイリアシングから分離すると、偽陽性確率は \(\varepsilon_{B,N} \le \mu_N / M_{B,N}\) によって抑えられる。ここで \(\mu_N\) は零からの平均巡回距離、\(D_B = \operatorname{lcm}(1, \dots, B) = e^{\psi(B)}\)（\(\psi\) は第二チェビシェフ関数）、および \(M_{B,N} = \gcd(N, D_B)\) である。分母が \(e^{\psi(B)}\) に達するのは \(D_B \mid N\) のときに限る（これは \(B \ge 4\) に対してヌル・サイトを導入する）。ヌルなし枝 \(N = s O_B\)（\(s \in \{1, 2\}\)）上では \(M_{B, s O_B} = s O_B\) であり、\(\log O_B = \psi(B) - \lfloor\log_2 B\rfloor \log 2 = B + o(B)\) である。固定した一次モーメント予算 \(\mathbb{E}|X| \le L\) のもとで、鋭い最悪整数誤差 \(W_{B,N}(L) = \min\{1, L / M_{B,N}\}\) は、整合段階（\(K = B\)）における障壁帰還時間上限 \(C_K = 2R / \bigl(c\sin^2(\pi / (2 O_K))\bigr)\) と、厳密な逆平方根漸近則
+  \begin{equation}
+    \lim_{B \to \infty} C_B\,W_{B, s O_B}(L)^2 = \frac{8 R L^2}{c \pi^2 s^2}
+    \qquad (s \in \{1, 2\}).
+    \label{eq:tradeoff_limit}
+  \end{equation}
+  を通じてトレードオフする。
+\end{enumerate}
+
+\subsection{予言 4：金属ナノ共振器および重力デコヒーレンス--加熱限界}
+\label{sec:pred_nano}
+
+卓上量子重力実験は、金属ナノ粒子、ナノ機械共振器、および磁気浮上超伝導微小球を空間重ね合わせへ置き、自発波動関数収縮が重力を生むか、または異常デコヒーレンスを誘導するかを試験する。DST は、あらゆる因果的収縮誘導重力に対して三つの厳密な構造制約を確立する：
+
+\begin{enumerate}
+  \item \textbf{非線形ボルン再重み付けの排除：} もつれた二スピノル一重項上の等しい射影ボルン確率 \((\tfrac{1}{2}, \tfrac{1}{2})\) を不等な正の重み \(w_+ \neq w_-\) で再重み付けすると、遠隔相手の単位軸 \(\hat{\mathbf{b}}\) に沿う還元スピン期待値が \(0\) から \(-\frac{w_+ - w_-}{w_+ + w_-}(\hat{\mathbf{a}}\cdot\hat{\mathbf{b}})\) へ移り、超光速信号伝達を可能にする。したがってあらゆる因果的力学的収縮機構は、線形な完全正値跡保存（CPTP）チャンネルでなければならない。
+  \item \textbf{位相偏り要件および厳密な力--デコヒーレンス--加熱不等式：} 空間リンドブラッド跳躍演算子の任意の有限族 \(L_k = g_k(\hat{x})\) に対し、ハイゼンベルク位置ドリフトは恒等的に消失し（\(\mathcal{D}_k^\dagger(\hat{x}) = 0\)）、創発散逸力は純粋に乗法的である：
+  \begin{equation}
+    F_{\mathrm{diss}}(x) = \hbar \sum_k \operatorname{Im}\!\left(g_k^*(x)\,g_k'(x)\right).
+    \label{eq:f_diss}
+  \end{equation}
+  したがって、あらゆる純粋に実（エルミート）な空間局在化散逸子は、その収縮率 \(\Gamma(x) = \sum_k g_k(x)^2\) が空間的に任意に変化する場合でも、\emph{恒等的に零の正味の力}を生む。非零の散逸力は複素位相偏り跳躍演算子を要し、\(F_{\mathrm{diss}}\)、全デコヒーレンス率 \(\Gamma_{\mathrm{tot}} = \sum_k |g_k|^2\)、および運動量拡散係数 \(D_p = \hbar^2 \sum_k |g_k'|^2\) を結ぶ普遍的コーシー--シュワルツ不等式
+  \begin{equation}
+    F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}}\,D_p
+    \qquad \Longrightarrow \qquad
+    P_{\mathrm{heat}} := \frac{D_p}{2m} \ge \frac{F_{\mathrm{diss}}^2}{2m\,\Gamma_{\mathrm{tot}}},
+    \label{eq:diss_tradeoff}
+  \end{equation}
+  に従う。等号が飽和するのは、あらゆるチャンネルが純粋位相勾配偏り \(g_k' = i\kappa g_k\) を満たすとき、かつそのときに限る。
+  \item \textbf{DST 内部実現およびコンプトン率加熱床：} DST の内部では、三つの連動機構が式~\eqref{eq:diss_tradeoff} を尊重しつつ、あらゆる正時間層および負時間層にわたって普遍的符号付き時間重力放出加速度 \(a_i = -\Omega^3 c^2 \partial_i \Omega\) を再現する。(i)~ステップ率 \(\Gamma(m) = \lambda m c^2 / \hbar\) および幾何位相 \(\phi(x) = (1 - \Omega(x)^4)/(4\lambda)\) をもつコンプトン率位相偏りチャンネル。このとき \(m\) および \(\hbar\) の双方が \(a_i\) から相殺し（厳密な弱い等価原理）、飽和した粒子あたり異常加熱出力は厳密に質量非依存となる，
+  \begin{equation}
+    P_{\mathrm{heat}}^{\mathrm{DST}} = \frac{\hbar a^2}{2\lambda c^2}
+    \approx 5.64 \times 10^{-50}\,\mathrm{W}
+    \qquad \bigl(\lambda = 1,\; a = 9.80665\,\mathrm{m\,s^{-2}}\bigr);
+    \label{eq:compton_heat}
+  \end{equation}
+  (ii)~詳細釣り合いの逆固有時計滞在因子 \(|\Omega|^{-1}\) で重み付けた普遍的静止枠ディラック速度分散 \(\operatorname{Var}(\hat{v}^k) = c^2 \Omega^4\)；および (iii)~固有時ラピディティ偏り \(d\alpha / d\tau = c\,\Omega'\) に駆動される通常セクター・ローレンツ・ブーストと同一に一致するエルミート速度枝クラウス演算子 \(K_z(\alpha) = \cosh(\alpha/2) I_4 + \sinh(\alpha/2)\alpha^3\)。
+\end{enumerate}
+
+不等式~\eqref{eq:diss_tradeoff} は、金属ナノ共振器または浮上超伝導微小球に作用するあらゆる収縮誘導重力 \(F_{\mathrm{diss}} = m g\) に対して、模型非依存の実験的加熱床 \(D_p / (2m) \ge m g^2 / (2\Gamma_{\mathrm{tot}})\) を課し、DST を標準ディオシ--ペンローズ空間局在化のような非位相偏り収縮模型から鋭く区別する。
+
+\section{比較要約、境界台帳、および反証ロードマップ}
+\label{sec:roadmap}
+
+\subsection{標準固体物理対二重時空理論}
+
+表~\ref{tab:comparison} は、本稿で解析したすべての金属領域にわたる、標準凝縮系／重力枠組みと DST とのあいだの構造的および実験的対比を要約する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{金属領域にわたる標準凝縮系／重力枠組みと二重時空理論（DST）との比較。}
+  \label{tab:comparison}
+  \renewcommand{\arraystretch}{1.26}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.55cm} Y Y@{}}
+    \toprule
+    \textbf{領域／側面} & \textbf{標準理論} & \textbf{DST の説明／予言} \\
+    \midrule
+    常圧実験室金属 & クーロン静電気学 + DFT／ブロッホ・バンド理論 & \textbf{厳密一致}（\(\ell_Q \approx 1.381 \times 10^{-36}\,\mathrm{m}\)、相対偏差 \(< 6 \times 10^{-26}\)）；非クーロン異常の不在が \(\ell_Q\) 零基準を定義する \\
+    殻閉包および凝集（\(\mathrm{Li}\)--\(\mathrm{Cr}\)） & スピン--統計要請、軌道混成、ジェリウム模型 & \(\mathrm{SU}(2)\) 双対スピノル収容数 \(2n^2\)、平坦通常図平衡 \(Q + V_E = E\)、パラメータなし空芯弧（\(\mathrm{Na}\)--\(\mathrm{Ar}\) 転移、\(\mathrm{K}\)/\(+107\,\mathrm{eV}\) 再開放、\(\mathrm{Ca}\)、\(\mathrm{Sc}\)--\(\mathrm{Cr}\) \(3d\) バンド余剰） \\
+    重金属安定性 & 有限核半径をもつ点核ディラック--クーロン & 三つの \(\ell_E\) 正則化スペクトル限界：ヘルブスト--ザルペーター（\(Z \le 87\)）、ディラック min--max（\(Z \le 137\)）、孤立溝零束縛状態（ザルペーター \(Z \le 302\)、ディラック \(Z \le 528\)） \\
+    濃密コンパクト星地殻 & TOV 方程式 + 通常の縮退電子ガス & 静的 \(\Omega\) 反転障壁上の\textbf{ジャッキウ--レビ・カイラル伝導シート}（面積則モード数 \(2K(K+1)\)）；\(\Omega < 0\) に対する加速度およびスピン歳差の反転 \\
+    超重極限（\(Z \approx 137\)） & \(Z\alpha = 1\)（\(Z = 137.036\)）での点核破綻 & \(\ell_E = \ell_Q\) における点電荷 \(1s_{1/2}\) 超臨界降下が \(Z_{\mathrm{crit}}\alpha \approx 1.00196\)（\(Z_{\mathrm{crit}} \approx 137.31\)）へずれる \\
+    メゾスコピック金属環 & ブロッホ定理および AB 振動（\(N\) の素因数分解に不感） & \textbf{数論的文脈性}（\(M_N = 2\sqrt{1+s(p)s(q)}\)、\(M_6 = 2(1+\sqrt{2})/\sqrt{3}\) 対 \(M_9 = 2\)；\(4 \nmid N\) の法 \(2\) 残存；校正 CPTP 読み出し \(\mathcal{C}_W\)；\(C_B W^2 \to 8RL^2/(c\pi^2 s^2)\)） \\
+    金属ナノ共振器 & ディオシ--ペンローズまたは現象論的収縮--加熱模型 & 厳密な線形 CPTP 限界 \(F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p\)（\(P_{\mathrm{heat}} \ge F_{\mathrm{diss}}^2 / (2m\Gamma_{\mathrm{tot}})\)）および質量非依存コンプトン床 \(\hbar g^2 / (2\lambda c^2)\) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{観測入力、理論的導出、未解決問題、および反証基準}
+
+経験的入力とパラメータなし理論的導出とのあいだの透明な境界を保つため、表~\ref{tab:boundary_ledger} は本稿で用いる観測入力を DST の構造的導出および残る未解決問題から分離し、表~\ref{tab:falsification} は定量的実験反証基準を指定する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{DST における金属物質について、観測入力、確立された理論的結果、および未解決の物理問題を分離する境界台帳。}
+  \label{tab:boundary_ledger}
+  \renewcommand{\arraystretch}{1.26}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.15cm} Y@{}}
+    \toprule
+    \textbf{区分} & \textbf{量／物理セクター} \\
+    \midrule
+    観測入力 & CODATA~2018 基本定数（\(G, \alpha, \hbar, c, m_e, m_p, e, k_B\)）、核原子質量、NIST 原子イオン化エネルギー \(I_k\)、および \(\ell_E\) に対する分光水素 \(2s\)--\(2p\) ラム・シフト上限 \\
+    確立された理論的結果 & ライスナー--ノルドシュトロム尺度 \(\ell_Q = \sqrt{\alpha}\,\ell_P\) および常圧金属零基準；\(V_1(r)\) の厳密な点ごと支配および障壁飽和；正規化に依存しない三つのスペクトル限界（\(Z \le 87\)、\(Z \le 137\)、\(Z \le 302/528\)）；双対スピノル収容数 \(2n^2\) およびパラメータなし空芯凝集弧（\(\mathrm{Li}\)--\(\mathrm{Cr}\)）；結晶対称性制限および黒体則；ジャッキウ--レビ・カイラル表面面積則；動径ディラック \(Z_{\mathrm{crit}} \approx 137.31\)；メゾスコピック数論的文脈性（\(M_N\)、ウィグナー負性、\(\mathcal{C}_W\) 校正限界、\(C_B W^2\) 極限）；線形 CPTP 力--デコヒーレンス--加熱限界 \(F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p\) \\
+    未解決の物理問題 & \(H_\Omega\) のもとでのより重い遷移金属、ランタノイド、およびアクチノイド（\(\mathrm{Mn}\) から \(f\) 殻金属）に対する第一原理相対論的金属バンドおよび凝集計算；フォノン媒介 \(\mathrm{SU}(2)\) 双対スピノル一重項クーパー対凝縮（金属超伝導）の微視的導出 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{金属系に対する DST 予言の定量的反証ロードマップ。}
+  \label{tab:falsification}
+  \renewcommand{\arraystretch}{1.26}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.85cm} >{\raggedright\arraybackslash}p{3.55cm} Y@{}}
+    \toprule
+    \textbf{実験舞台} & \textbf{DST 基準値} & \textbf{反証条件} \\
+    \midrule
+    精密原子／金属分光 & \(\ell_E = \ell_Q \approx 1.381 \times 10^{-36}\,\mathrm{m}\) & \(\ell_E > 2.5 \times 10^{-7}\,\mathrm{fm}\) に対応する非クーロン静電偏差の検出は \(\ell_E = \ell_Q\) 基準を反証する \\
+    超重重イオン衝突 & \(Z_{\mathrm{crit}} \approx 137.31\)（点電荷基準） & 点電荷へ外挿した \(1s_{1/2}\) 降下閾値が \(\ell_Q\) 有界ポテンシャル \(V_E(r)\) と整合しない \\
+    メゾスコピック環／量子ドット配列 & \(M_6 = \frac{2(1+\sqrt{2})}{\sqrt{3}} \approx 2.787694\) 対 \(M_9 = 2\) & 任意の素数冪環サイズ \(N\) 上の校正整除検査のもとで CHSH \(> 2\) が観測されること、または \(\mathcal{C}_W\) トレース距離限界~\eqref{eq:calib_bound} の破れ \\
+    浮上金属微小球 & \(F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p\) & 異常運動量加熱 \(D_p < F_{\mathrm{diss}}^2 / \Gamma_{\mathrm{tot}}\) を伴う収縮誘導重力の観測 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \section{結論}
 
-二重時空理論は常圧固体の日常的な冶金を改変しない。そのパラメータなしの電荷尺度 \(\ell_Q\) が、精密な原子および凝縮系データとの完全な両立を保証する。金属物理におけるその科学的価値は、殻閉包、パウリ遮断、および相対論的重金属力学を一つの代数構造の内部で統一すること、ならびに強場天体物理、超重原子物理、メゾスコピック量子輸送、および浮上ナノ共振器干渉法の前線において四つの具体的で反証可能な予言を生成することにある。
+二重時空理論は、通常の室温金属の精密試験されたクーロン静電気学を改変せず、金属固体を孤立した現象論的セクターとしても扱わない。パラメータなし電荷時空尺度をライスナー--ノルドシュトロム長 \(\ell_Q = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}\) に固定し、正規化に依存しない三つのスペクトル排除定理を確立することは、常圧固体基準を同一に回復しつつ、すべての重金属およびアクチノイドの相対論的安定性を保証する。同一の \(\mathrm{Cl}(3,1)\) および \(\mathrm{SU}(2)\) 構造の内部で、DST は主殻収容数 \(2n^2\)、\(\mathrm{Li}\)--\(\mathrm{Cr}\) にわたるパラメータなし金属凝集（完全な第三周期金属--非金属転移および \(\mathrm{Sc}\)--\(\mathrm{Cr}\) にわたる定量的 \(3d\) バンド共有結合凝集分離を含む）、結晶対称性制約、\(H_\Omega\) のもとでの重元素相対論的力学、および黒体放射を統一する。金属系を四つの極端前線——静的重力時間反転障壁、超重核電荷（\(Z \approx 137.31\)）、離散メゾスコピック環（\(4 \nmid N\)）、および卓上量子重力ナノ共振器——へ延長することは、枠組みを決定的に試験し反証しうる鋭い定量的予言を露わにする。
 
 \end{document}
