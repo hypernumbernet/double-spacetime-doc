@@ -14,65 +14,70 @@
 \title{二重時空理論における楕円曲線構造：\\
 双曲・楕円セクターの橋渡し、ヤコビ二重周期軌道、および有限体双対格子}
 \author{https://github.com/hypernumbernet}
-\date{2026年12月13日}
+\date{2026年12月25日}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-二重時空理論（Double Spacetime Theory: DST）では、各質量粒子が十六実次元の双四元数代数 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$ の内部に、非コンパクトで双曲的な「通常時空」とコンパクトで楕円的な「双対時空」の対を内在的に運ぶ。本稿は、この双曲セクター（双曲線・双曲面）と楕円セクター（円・球面）のペアを単一の線形条件で橋渡しするとき、一般の位置にあるかぎり単なる円錐曲線（種数 $0$）ではなく厳密な\textbf{楕円曲線（種数 $g = 1$）}が立ち現れることを代数幾何学的に検証し、さらにDST自身の基本運動学公式である有効ローレンツ因子 $\gamma_{\mathrm{eff}}(\alpha, \theta) = \cosh\alpha - \sinh\alpha\sin\theta = g$ の等高線が、そのままルジャンドル標準形に直結する楕円曲線 $E_g : s^2 = t(t-g)(gt-1)$ をなすことを示す。
+二重時空理論（Double Spacetime Theory: DST）では、各質量粒子が十六実次元の双四元数代数 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$ の内部に、非コンパクトで双曲的な「通常時空」とコンパクトで楕円的な「双対時空」の対を内在的に運ぶ。本稿は、この双曲セクター（双曲線・双曲面）と楕円セクター（円・球面）のペアを単一の線形条件で橋渡しするとき、一般の位置にあるかぎり単なる円錐曲線（種数 $0$）ではなく厳密な\textbf{楕円曲線（種数 $g_{\mathrm{genus}} = 1$）}が立ち現れることを代数幾何学的に検証し、さらにDST自身の基本運動学公式である有効ローレンツ因子 $\gamma_{\mathrm{eff}}(\alpha, \theta) = \cosh\alpha - \sinh\alpha\sin\theta = g$ の等高線が、励起準位 $g > 0,\; g \neq 1$ に対してルジャンドル標準形およびヴァイエルシュトラス標準形に直結する楕円曲線 $E_g : s^2 = t(t-g)(gt-1)$ をなすことを示す。あわせて、曲線族 $E_g$ がクライン四元群 $\{g, -g, g^{-1}, -g^{-1}\}$ の下で同型対称性を持ち、かつ等高線全体で共役ノルムが厳密な上限 $|\cos\theta| \le \gamma_{\mathrm{eff}}(\alpha, \theta) = g$ を満たすことを証明する。
 
-連続体上では、$E_g$ を母数 $k = \min(g, 1/g) = e^{-|\ln g|}$ のヤコビ楕円関数で厳密に解くことにより、実周期 $2K(k)$ が単一ブースト分枝内での通常ブーストと双対回転の同期（折り返し点でのヌル点 $\cos\theta = 0$ 通過と共役ノルムの符号反転）を担う。正負のブースト分枝は、2等分点 $(0,0)$ による平行移動が $\alpha \mapsto -\alpha$、$\theta \mapsto -\theta$ で結ぶ。共役ノルム $\cos\theta$ の符号は、この平行移動では保たれ、折り返し点で反転する。さらに特殊相対論境界 $g \to 1$（$k \to 1$）では、軌道は双対 $S^3$ 対数図のジャニベコフ・セパラトリクスと同型の $\tanh/\mathrm{sech}$ 解へ退化する。一方、コンパクト双対格子 $\mathbb{Z}/N\mathbb{Z}$ を素数 $N = p$ の有限体 $\mathbb{F}_p$ へ昇格させると、$p \equiv 3 \pmod 4$ のときにのみ $\sqrt{-1} \notin \mathbb{F}_p$ によって双曲線（点数 $p-1$）と円（点数 $p+1$）の幾何学的対立が厳密に保存され、$E_g(\mathbb{F}_p)$ は完全2等分点群による「4の倍数則」、ハッセの定理による $\pm 2\sqrt{p}$ のスペクトル揺らぎ、および離散ワイル交換関係を二重周期へ拡張するヴェイユ対（Weil pairing）を備える。最後に、連続ローレンツ対称性や重力場角 $\beta$ との区別を含む理論的境界を台帳として明示する。
+連続体上では、楕円曲線 $E_g$ を母数 $k = \min(g, 1/g) = e^{-|\ln g|}$ のヤコビ楕円関数で厳密に解くことにより、実周期 $2K(k)$ が単一ブースト分枝内での通常ブーストと双対回転の同期（折り返し点 $u = K$ でのヌル点 $\cos\theta = 0$ 通過と共役ノルムの符号反転）を担うことを明らかにする。特に時間短縮領域 $0 < g < 1$ では、四分周期 $u = K/2, 3K/2$ が $\cosh\alpha = 1/g$、$\sin\theta = -\sqrt{1-g^2}$、$\cos\theta = \mp g$ を厳密にとり、空間成分の消失と共役ノルムの上限 $|\cos\theta| = g$ の達成点を与える。さらに2等分点群 $E_g[2]$ の平行移動作用を完全に決定し、$(0,0)$ による平行移動が虚半周期 $u \mapsto u + iK'(k)$ として正負のブースト分枝を $\alpha \mapsto -\alpha$、$\theta \mapsto -\theta$（$\cos\theta$ の符号保存）で結ぶ一方、$(1/k, 0)$ による平行移動が実半周期 $u \mapsto u + K(k)$ として各ブースト分枝を自身へ写すことを示す。特殊相対論境界 $g \to 1$（$k \to 1$）では、双対角そのものが $(\cos\theta, \sin\theta) = (-\tanh 2u, -\mathrm{sech}\,2u)$ となり、双対 $S^3$ 対数図のジャニベコフ・セパラトリクスと同一の双曲線関数形へ退化する。一方、コンパクト双対格子 $\mathbb{Z}/N\mathbb{Z}$ を奇素数 $N = p$ の有限体 $\mathbb{F}_p$ へ昇格させると、$p \equiv 3 \pmod 4$ のときにのみ $\sqrt{-1} \notin \mathbb{F}_p$ によって双曲線（点数 $p-1$）と円（点数 $p+1$）の幾何学的対立が厳密に保存される。さらに $E_g(\mathbb{F}_p)$ は、完全2等分点群による4の倍数則を強化する\textbf{普遍的「8の倍数則」}（すべての奇素数 $p \ge 5$ と許容 $g$ で $8 \mid \#E_g(\mathbb{F}_p)$）、4等分点の分岐二分法（$p \equiv 3 \pmod 4$ では $(0,0) \notin 2E_g(\mathbb{F}_p)$ である一方、$p \equiv 1 \pmod 4$ では $(0,0) \in 2E_g(\mathbb{F}_p)$ であり $1 - g^2$ が平方なら $16 \mid \#E_g(\mathbb{F}_p)$）、ハッセの定理による $\pm 2\sqrt{p}$ のスペクトル揺らぎ、および奇数 $m$ に対する対称ヴェイユ対テンソルと有限ワイル代数構造テンソルの厳密なコバウンダリ同型を備える。本稿の代数的・解析的・数論的命題は Lean 4 による形式証明と Python による記号・高精度数値検証の両面で確認済みである。最後に、連続ローレンツ対称性や重力場角 $\beta$ との区別を含む理論的境界を台帳として明示する。
 \end{abstract}
 
-\section{序論（Introduction）}
+\section{序論}
 
-二重時空理論（DST）は、自律的な曲がった時空連続体を原始的対象とすることを拒み、時空の自由度を物質に内在する代数構造として定式化する~\cite{dst-main, dst-qg}。その最小の代数的舞台である十六実次元双四元数代数 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$ のグレード2には六つのバイベクトルが存在し、クリフォード平方の符号によって真っ二つに分岐する。
+二重時空理論（DST）は、自律的な曲がった時空連続体を原始的対象とすることを拒み、時空の自由度を物質に内在する代数構造として定式化する~\cite{dst-main, dst-qg}。DSTの最小の代数的舞台である十六実次元双四元数代数 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong \mathrm{Cl}(3,1)$ のグレード2には六つのバイベクトルが存在し、それらのバイベクトルはクリフォード平方の符号によって次の二つのセクターへ真っ二つに分岐する。
 \begin{itemize}
-    \item \textbf{通常セクター（双曲的・非コンパクト）}：ブースト生成子 $B_a^+ = e_0 e_a = i\Gamma_a$（$(B_a^+)^2 = +1$）が生成し、双曲線関数 $(\cosh, \sinh)$ と非コンパクトなラピディティ空間 $\mathbb{R}^3$ を与える。
-    \item \textbf{双対セクター（楕円的・コンパクト）}：回転生成子 $B_a^- = \Gamma_a \in \{I, J, K\}$（$(B_a^-)^2 = -1$）が生成し、三角関数 $(\cos, \sin)$ とコンパクトな三次元球面 $S^3 \cong \mathrm{SU}(2)$ を与える。
+    \item \textbf{通常セクター（双曲的・非コンパクト）}：ブースト生成子 $B_a^+ = e_0 e_a = i\Gamma_a$（$(B_a^+)^2 = +1$）がこのセクターを生成し、双曲線関数 $(\cosh, \sinh)$ と非コンパクトなラピディティ空間 $\mathbb{R}^3$ を与える。
+    \item \textbf{双対セクター（楕円的・コンパクト）}：回転生成子 $B_a^- = \Gamma_a \in \{I, J, K\}$（$(B_a^-)^2 = -1$）がこのセクターを生成し、三角関数 $(\cos, \sin)$ とコンパクトな三次元球面 $S^3 \cong \mathrm{SU}(2)$ を与える。
 \end{itemize}
 
-ここで自然な幾何学的直感が湧く。「通常セクターの双曲線（あるいは三次元的な双曲面）と、双対セクターの円（あるいは球面）のペアに、一つの平面を橋渡ししたら、そこには楕円曲線が現れるのではないか」という問いである。本稿はこの直感を厳密に検証し、単なる幾何学的アナロジーを超えて、DSTの運動学（有効ローレンツ因子 $\gamma_{\mathrm{eff}}$）と離散双対格子（$\mathbb{Z}/N\mathbb{Z}$）の双方に楕円曲線と二重周期構造が本質的に内在していることを明らかにする。
+ここで自然な幾何学的直感が湧く。「通常セクターの双曲線（あるいは三次元的な双曲面）と、双対セクターの円（あるいは球面）のペアに、一つの線形な平面を橋渡ししたら、その交線上には楕円曲線が現れるのではないか」という問いである。本稿はこの幾何学的直感を厳密に検証し、単なる幾何学的アナロジーを超えて、DSTの運動学（有効ローレンツ因子 $\gamma_{\mathrm{eff}}$）と離散双対格子（$\mathbb{Z}/N\mathbb{Z}$）の双方に楕円曲線と二重周期構造が本質的に内在していることを明らかにする。
 
-本稿の構成は以下の通りである。第2節では、双曲線と円のペアに線形な橋渡し（平面）を課したときの代数幾何学的条件と、三次元的な双曲面・球面における次元勘定を検証する。第3節では、DSTの単一軸有効ローレンツ因子 $\gamma_{\mathrm{eff}}(\alpha, \theta) = g$ の等高線から直接に楕円曲線 $E_g$ を導出する。第4節では、$E_g$ をヤコビ楕円関数で厳密に解き、実周期と2等分点の平行移動が担う役割、および極限の振る舞いを解析する。第5節では、離散双対格子 $\mathbb{Z}/N\mathbb{Z}$ を有限体 $\mathbb{F}_p$ 上の楕円曲線 $E_g(\mathbb{F}_p)$ へ接続し、$p \equiv 3 \pmod 4$ の特殊性、ヴェイユ対、および多層ねじれ星の情報スクランブリングとの対応を考察する。第6節では、本考察の導出結果とDST本来の存在論的境界を台帳に整理して結論とする。
+本稿の構成は以下の通りである。第2節では、双曲線と円のペアに線形な橋渡し（超平面）を課したときの代数幾何学的条件・実卵形線の分岐構造と、三次元的な双曲面・球面における次元勘定および対称性の破れを検証する。第3節では、DSTの単一軸有効ローレンツ因子 $\gamma_{\mathrm{eff}}(\alpha, \theta) = g$ の等高線から直接に楕円曲線 $E_g$、そのヴァイエルシュトラス標準形・$j$ 不変量、クライン四元群同型対称性、および共役ノルムの厳密上限 $|\cos\theta| \le g$ を導出する。第4節では、曲線 $E_g$ をヤコビ楕円関数で厳密に解き、実周期 $2K(k)$ の四分周期点（$g > 1$ と $0 < g < 1$ の双方での厳密値）、2等分点群 $E_g[2]$ の平行移動作用、および両極限（$g \to 1$ と $k \to 0$）の振る舞いを解析する。第5節では、離散双対格子 $\mathbb{Z}/N\mathbb{Z}$ を奇素数 $N = p$ の有限体 $\mathbb{F}_p$ 上の楕円曲線 $E_g(\mathbb{F}_p)$ へ接続し、$p \equiv 3 \pmod 4$ の特殊性、普遍的8の倍数則と4等分点の分岐二分法、クライン四元群軌道による点数不変性、ヴェイユ対と有限ワイル代数のコバウンダリ同型、および多層ねじれ星の情報スクランブリングとの対応を考察する。第6節では、本考察の導出結果とDST本来の存在論的境界を台帳に整理し、第7節で結論を述べる。
 
 \section{双曲線と円のペアへの平面橋渡し：代数幾何学的検証}
 
-\subsection{単一軸ペアへの線形橋渡しと判別式}
+\subsection{単一軸ペアへの線形橋渡しと判別式・実枝分類}
 
 まず単一軸上のスライスとして、通常セクターの双曲線と双対セクターの円のペアを四次元空間 $(x, y, u, v) \in \mathbb{R}^4$ 内に置く。
 \begin{align}
     x^2 - y^2 &= 1 \qquad (x = \cosh\alpha,\; y = \sinh\alpha), \\
     u^2 + v^2 &= 1 \qquad (u = \cos\theta,\; v = \sin\theta).
 \end{align}
-この二つの二次方程式が定める二次元曲面に対し、一つの線形な橋渡し（超平面）、もっとも単純な形として
+この二つの二次方程式が定める二次元曲面に対し、一つの線形な橋渡し（超平面）として、もっとも単純な形である
 \begin{equation}
     x - u = k \qquad (k \text{ は実定数})
 \end{equation}
-を課す。自由度は $4 - 3 = 1$ 次元の代数曲線となる。双曲線を $t = e^\alpha$ によって有理パラメータ化
+を課す。このとき残る自由度は $4 - 3 = 1$ 次元の代数曲線となる。双曲線 $x^2 - y^2 = 1$ を $t = e^\alpha$ によって有理パラメータ化
 \begin{equation}
     x = \frac{t^2 + 1}{2t}, \qquad y = \frac{t^2 - 1}{2t}
 \end{equation}
-し、橋渡し条件 $u = x - k$ を円の式 $v^2 = 1 - u^2$ に代入して $Y = 2tv$ とおくと、元の空間曲線と双有理同型な四次方程式が得られる。
+し（ここで物理的な通常ブースト枝 $x = \cosh\alpha \ge 1$ は $t > 0$ に、代数的な負枝 $x \le -1$ は $t < 0$ に対応する）、橋渡し条件 $u = x - k$ を円の式 $v^2 = 1 - u^2$ に代入して $Y = 2tv$ とおくと、元の空間曲線と双有理同型な四次方程式が得られる。
 \begin{equation}
     Y^2 = 4t^2 - (t^2 - 2kt + 1)^2 = -\bigl(t^2 - 2(k+1)t + 1\bigr)\bigl(t^2 - 2(k-1)t + 1\bigr).
     \label{eq:bridge_quartic}
 \end{equation}
-右辺の四次多項式の判別式を計算すると、
+式~\eqref{eq:bridge_quartic} の右辺の四次多項式 $f_k(t)$ について判別式を計算すると、
 \begin{equation}
     \Delta_{\mathrm{bridge}} = 4096\,k^2(k - 2)(k + 2)
 \end{equation}
-となる。ここから直ちに次の幾何学的分類が確定する。
+となる。さらに $t = 1$（$\alpha = 0$）での値が $f_k(1) = 4k(2 - k)$ であること、および $k < 0,\; t > 0$ で $t^2 - 2kt + 1 > 2t$ より $f_k(t) < 0$ であることを合わせると、実パラメータ $k$ に対する幾何学的・実枝分類が次のように完全に確定する。
 \begin{itemize}
-    \item \textbf{一般の位置（$k \neq 0, \pm 2$）}：右辺は重根を持たない。式~\eqref{eq:bridge_quartic} の平面射影閉包そのものは無限遠で特異である。無平方なこの四次式の非特異完備モデルは\textbf{種数 $g_{\mathrm{genus}} = 1$ の楕円曲線}である（実数解も $k > 0,\; k \neq 2$ などで空でない実楕円曲線をなす）。
-    \item \textbf{退化配置（$k = 0$ または $k = \pm 2$）}：中心が完全に一致する配置（$k = 0$）や接する配置（$k = \pm 2$）では判別式が $0$ となる。具体的には $k = 0$ で $(t-1)^2(t+1)^2$、$k = 2$ で平方因子 $(t-1)^2$、$k = -2$ で平方因子 $(t+1)^2$ が現れ、曲線は\textbf{種数 $0$ の有理曲線へ退化}して楕円曲線ではなくなる。
+    \item \textbf{一般の位置（$k \neq 0, \pm 2$）}：右辺の四次多項式 $f_k(t)$ は重根を持たない。式~\eqref{eq:bridge_quartic} の平面射影閉包そのものは無限遠点で特異であるが、無平方なこの四次式の非特異完備モデルは\textbf{種数 $g_{\mathrm{genus}} = 1$ の楕円曲線}をなす。物理枝 $t > 0$（$x = \cosh\alpha \ge 1$）上の実数解の構造は $k$ の範囲に応じて次のように分かれる。
+    \begin{itemize}
+        \item $0 < k < 2$ のとき：$f_k(1) = 4k(2-k) > 0$ であり、実根は $t^2 - 2(k+1)t + 1 = 0$ の二正根のみであるため、実軌跡は $\alpha = 0$（$t = 1$）をまたぐ\textbf{単一のコンパクトな実卵形線}をなす。
+        \item $k > 2$ のとき：$f_k(1) = 4k(2-k) < 0$ となり四根すべてが正の実根 $0 < r_1 < r_2 < 1 < r_3 < r_4$ となるため、実軌跡は $|\alpha| \ge \operatorname{arccosh}(k-1)$ を満たす\textbf{正負二つの互いに素なブースト卵形線}へ分離する。
+        \item $k < 0$ のとき：$x = \cosh\alpha \ge 1$ に対して $u = x - k > 1$ となるため、物理枝 $t > 0$ 上には実数解が存在しない（代数的な負枝 $t < 0$ すなわち $x \le -1$ 上には非空の実卵形線が存在する）。
+    \end{itemize}
+    \item \textbf{退化配置（$k = 0$ または $k = \pm 2$）}：中心が完全に一致する配置（$k = 0$）や接する配置（$k = \pm 2$）では判別式が $\Delta_{\mathrm{bridge}} = 0$ となる。具体的には $k = 0$ で $f_0(t) = -(t-1)^2(t+1)^2$（実数解は孤立点 $t = \pm 1$ のみ）、$k = 2$ で $f_2(t) = -(t-1)^2(t^2 - 6t + 1)$、$k = -2$ で $f_{-2}(t) = -(t+1)^2(t^2 + 6t + 1)$ となり、曲線はいずれも\textbf{種数 $0$ の有理曲線へ退化}して楕円曲線ではなくなる。
 \end{itemize}
 
-\subsection{三次元的な双曲面と球面における次元勘定}
+\subsection{三次元的な双曲面と球面における次元勘定と対称性の破れ}
 
-「三次元的な双曲面（双曲空間 $H^3$）と球面（三次元球面 $S^3$）」のペアにそのまま一つの平面を橋渡しする場合は、空間の埋め込み方による次元勘定が本質的となる（表~\ref{tab:dim_count}）。
+「三次元的な双曲面（双曲空間 $H^3$）と球面（三次元球面 $S^3$）」のペアに一つの平面を橋渡しする場合は、周囲空間への埋め込み方による次元勘定が本質的となる（表~\ref{tab:dim_count}）。
 
 \begin{table}[htbp]
     \centering
@@ -90,31 +95,44 @@
     \end{tabular}
 \end{table}
 
-代数幾何学の基本定理として、三次元射影空間 $\mathbb{P}^3$ における二つの非退化な二次曲面（例えば二葉双曲面と球面）の完全交叉は、一般の位置にあるかぎり必ず次数 $2 \times 2 = 4$、種数 $g_{\mathrm{genus}} = 1$ の楕円曲線となる。単一の双曲面や球面を平面で切るだけでは種数 $0$ の円錐曲線（楕円・双曲線）に留まるが、\textbf{双曲面と球面のペアを同一の三次元断面上で交差させること}で初めてトポロジーが球面からトーラス（種数 $1$）へ跳躍する。ただしここでも、中心と対称軸が完全に一致した配置（例：$t^2 - x^2 - y^2 = 1$ と $t^2 + x^2 + y^2 = R^2$）では $t = \pm\sqrt{(R^2+1)/2}$ の二つの円（種数 $0$）へ分解するため、\textbf{わずかなズレや傾き（対称性の破れ）}が楕円曲線を生む鍵となる。
+代数幾何学の基本定理として、三次元射影空間 $\mathbb{P}^3$ における二つの非退化な二次曲面（たとえば二葉双曲面と球面）の滑らかな完全交叉は、必ず次数 $2 \times 2 = 4$、種数 $g_{\mathrm{genus}} = 1$ の楕円曲線となる。単一の双曲面や球面を平面で切るだけでは種数 $0$ の円錐曲線（楕円・双曲線）に留まるが、\textbf{双曲面と球面のペアを同一の三次元断面上で交差させること}で初めて位相が球面（種数 $0$）からトーラス（種数 $1$）へ跳躍する。
 
-\section{有効ローレンツ因子 $\gamma_{\mathrm{eff}}(\alpha, \theta) = g$ に内在する楕円曲線}
-
-外部から人為的に平面を橋渡しするまでもなく、DST自身の基本運動学公式にすでに楕円曲線が内在している。DSTにおいて、単一軸上の通常ブースト（ラピディティ $\alpha \in \mathbb{R}$）と粒子自身の双対回転（双対角 $\theta$）が純時間ベクトル $X = ct\,j$ に作用するとき、有効ローレンツ因子と共役ノルムは次式で与えられる~\cite{dst-main}。
+ただしここでも、対称軸周りの回転対称性を保つ配置では曲線が円へ分解する。たとえば中心と対称軸が完全に一致した $t^2 - x^2 - y^2 = 1$ と $t^2 + x^2 + y^2 = R^2$ の交差は、和と差をとることで $t = \pm\sqrt{(R^2+1)/2}$ かつ $x^2 + y^2 = (R^2 - 1)/2$ を満たす二つの円（$R > 1$ で実円、種数 $0$）へ分解し、$t$ 軸方向だけの平行移動 $(t - \delta)^2 + x^2 + y^2 = R^2$ でも依然として円へ分解する。これに対して $x$ 軸方向へ横ずれ $a \neq 0$ を入れた配置
 \begin{equation}
-    \gamma_{\mathrm{eff}}(\alpha, \theta) = \cosh\alpha - \sinh\alpha\sin\theta, \qquad s^2 - b^2 = \cos\theta.
+    t^2 - x^2 - y^2 = 1, \qquad t^2 + (x - a)^2 + y^2 = R^2
+\end{equation}
+では、両式の和から $x = (2t^2 + a^2 - R^2 - 1)/(2a)$ が定まり、$y^2 = t^2 - 1 - x^2$ へ代入することで
+\begin{equation}
+    (2ay)^2 = 4a^2(t^2 - 1) - (2t^2 + a^2 - R^2 - 1)^2
+\end{equation}
+という $t$ の四次曲線が得られる。この四次式の判別式は一般の $(R, a)$（たとえば $R = 2, a = 1$）で非ゼロとなる。したがって三次元断面においても、\textbf{軸対称性を破るわずかな横ずれや傾き}が種数 $1$ の楕円曲線を生む鍵となる。
+
+\section{有効ローレンツ因子 \texorpdfstring{$\gamma_{\mathrm{eff}}(\alpha, \theta) = g$}{gamma\_eff(alpha, theta) = g} に内在する楕円曲線}
+
+\subsection{等高線からの導出、ヴァイエルシュトラス標準形、および \texorpdfstring{$j$}{j} 不変量}
+
+外部から人為的に平面を橋渡しするまでもなく、DST自身の基本運動学公式にすでに楕円曲線が内在している。DSTにおいて、単一軸上の通常ブースト（ラピディティ $\alpha \in \mathbb{R}$）と粒子自身の双対回転（双対角 $\theta$）が純時間ベクトル $X = ct\,j$ に作用するとき、合成ローターのスカラー成分 $s_{\mathrm{rot}}(\alpha, \theta)$ とバイベクトル係数 $b_{\mathrm{rot}}(\alpha, \theta)$ は有効ローレンツ因子および共役ノルムを次式で与える~\cite{dst-main}。
+\begin{equation}
+    \gamma_{\mathrm{eff}}(\alpha, \theta) = s_{\mathrm{rot}}^2 + b_{\mathrm{rot}}^2 = \cosh\alpha - \sinh\alpha\sin\theta, \qquad
+    s_{\mathrm{rot}}^2 - b_{\mathrm{rot}}^2 = \cos\theta.
     \label{eq:gamma_eff}
 \end{equation}
-ここで $|\sin\theta| \le 1$ より $\gamma_{\mathrm{eff}}(\alpha, \theta) \ge e^{-|\alpha|} > 0$ であるから、実軌跡が存在する等高線レベルは必ず $g > 0$ に限られる。
+ここで $|\sin\theta| \le 1$ より $\gamma_{\mathrm{eff}}(\alpha, \theta) \ge e^{-|\alpha|} > 0$ がすべての $(\alpha, \theta) \in \mathbb{R}^2$ に対して成り立つから、実軌跡が存在する等高線レベルは必ず $g > 0$ に限られる。
 
-第2節と同様に $x = \cosh\alpha,\; y = \sinh\alpha,\; u = \cos\theta,\; v = \sin\theta$ とおき、有効ローレンツ因子が一定値 $g$ をとる条件
+第2節と同様に $x = \cosh\alpha,\; y = \sinh\alpha,\; u = \cos\theta,\; v = \sin\theta$ とおき、有効ローレンツ因子が一定値 $g$ をとる等高線条件
 \begin{equation}
     x - yv = g
 \end{equation}
-を双曲線 $x^2 - y^2 = 1$ および円 $u^2 + v^2 = 1$ と連立させる。$t = e^\alpha > 0$ を導入すると $x = (t^2+1)/(2t),\; y = (t^2-1)/(2t)$ となり、$v = \sin\theta$ は $t$ の有理関数として直ちに解ける。
+を双曲線 $x^2 - y^2 = 1$ および円 $u^2 + v^2 = 1$ と連立させる。$\alpha = 0$（すなわち $t = e^\alpha = 1$）のときは $\gamma_{\mathrm{eff}}(0, \theta) = 1$ が $\theta$ によらず成立するため、$g \neq 1$ の等高線上では自動的に $t \neq 1$（$t^2 - 1 \neq 0$）が保証される。$t = e^\alpha > 0$ を導入すると $x = (t^2+1)/(2t),\; y = (t^2-1)/(2t)$ となり、$v = \sin\theta$ は $t$ の有理関数として直ちに解ける。
 \begin{equation}
     \sin\theta = \frac{t^2 - 2gt + 1}{t^2 - 1}.
     \label{eq:sin_theta_t}
 \end{equation}
-これを $u^2 = \cos^2\theta = 1 - \sin^2\theta$ に代入して整理すると、
+式~\eqref{eq:sin_theta_t} を $u^2 = \cos^2\theta = 1 - \sin^2\theta$ に代入して整理すると、
 \begin{equation}
     \cos^2\theta = \frac{(t^2 - 1)^2 - (t^2 - 2gt + 1)^2}{(t^2 - 1)^2} = \frac{4t(t - g)(gt - 1)}{(t^2 - 1)^2}
 \end{equation}
-を得る。したがって新たな変数 $s \equiv \frac{1}{2}(t^2 - 1)\cos\theta = uyt$ を定義すれば、双対角の余弦は
+を得る。ここで合成ローターのスカラー成分 $s_{\mathrm{rot}}$ とは別の曲線座標として新たな変数 $s \equiv \frac{1}{2}(t^2 - 1)\cos\theta = uyt$ を定義すれば、双対角の余弦は
 \begin{equation}
     \cos\theta = \frac{2s}{t^2 - 1}
     \label{eq:cos_theta_t}
@@ -124,21 +142,57 @@
     E_g : \quad s^2 = t(t - g)(gt - 1).
     \label{eq:Eg}
 \end{equation}
-
-この三次多項式の判別式は
+さらに座標のスケール変換 $(X, Y) = (gt, gs)$ を施すと、曲線 $E_g$ はルジャンドル形に直結するモニックなヴァイエルシュトラス標準形
 \begin{equation}
-    \Delta(E_g) = g^2(g - 1)^2(g + 1)^2
+    \widetilde{E}_g : \quad Y^2 = X(X - 1)(X - g^2) = X^3 - (1 + g^2)X^2 + g^2 X
+    \label{eq:Eg_weierstrass}
 \end{equation}
-である。
+へ移る。式~\eqref{eq:Eg} 右辺の三次多項式の判別式、式~\eqref{eq:Eg_weierstrass} のヴァイエルシュトラス判別式、および $j$ 不変量はそれぞれ次式で与えられる。
+\begin{align}
+    \Delta_{\mathrm{poly}}(E_g) &= g^2(g - 1)^2(g + 1)^2, \\
+    \Delta_W(\widetilde{E}_g) &= 16\,g^4(g^2 - 1)^2, \qquad
+    j(E_g) = 256\,\frac{(g^4 - g^2 + 1)^3}{g^4(g^2 - 1)^2}.
+    \label{eq:Eg_invariants}
+\end{align}
+ここから次の分類が直ちに確定する。
 \begin{itemize}
-    \item \textbf{$g = \pm 1$ および $g = 0$（退化境界）}：特に $g = 1$ は特殊相対論の非励起・静止状態（$\alpha = 0, \theta = 0$）を含む境界であり、判別式が $0$ となって種数 $0$ に退化する。
-    \item \textbf{$g > 0,\; g \neq 1$（一般の双対励起状態）}：右辺の三根 $t = 0,\; 1/g,\; g$ はすべて相異なり、軌跡は\textbf{厳密に種数 $1$ の非特異楕円曲線}となる。
+    \item \textbf{退化境界（$g = 0$ および $g = \pm 1$）}：これらの値では判別式が $0$ となり種数 $0$ へ退化する。特に特殊相対論の静止・非励起状態 $(\alpha = 0, \theta = 0)$ を含む $g = 1$ では、等高線方程式そのものが
+    \begin{equation}
+        \gamma_{\mathrm{eff}}(\alpha, \theta) - 1 = 2\sinh\!\frac{\alpha}{2}\left(\sinh\!\frac{\alpha}{2} - \cosh\!\frac{\alpha}{2}\sin\theta\right) = 0
+    \end{equation}
+    と因数分解され、静止直線 $\alpha = 0$ とセパラトリクス枝 $\sin\theta = \tanh(\alpha/2)$ の二成分へ分裂する。
+    \item \textbf{一般の双対励起状態（$g > 0,\; g \neq 1$）}：右辺の三根 $t = 0,\; 1/g,\; g$ はすべて相異なり、等高線の完備モデルは\textbf{厳密に種数 $1$ の非特異楕円曲線}となる。
 \end{itemize}
+
+\subsection{クライン四元群同型対称性と共役ノルムの厳密上限 \texorpdfstring{$|\cos\theta| \le g$}{|cos theta| <= g}}
+
+楕円曲線族 $E_g$ には、以降の解析および有限体論の双方を貫く二つの厳密な代数構造が備わっている。
+
+第一に、標数が $2$ でない任意の体上で、曲線 $E_g$ はパラメータ変換 $g \mapsto g^{-1}$ および $g \mapsto -g$ の下で厳密な体上同型を持つ。
+\begin{align}
+    E_g \xrightarrow{\;\sim\;} E_{g^{-1}} &: \quad (t, s) \longmapsto (t,\; s/g), \\
+    E_g \xrightarrow{\;\sim\;} E_{-g} &: \quad (t, s) \longmapsto (-t,\; s).
+    \label{eq:klein_iso}
+\end{align}
+したがって、クライン四元群の軌道 $\{g, -g, g^{-1}, -g^{-1}\}$ に属するパラメータはすべて基礎体上で互いに同型な楕円曲線を与え、式~\eqref{eq:Eg_invariants} の $j(E_g)$ もこの変換群の下で不変である。実数上で時間遅延領域（$g > 1$）と時間短縮領域（$0 < g < 1$）が同一の母数 $k = \min(g, 1/g)$ を共有する代数的根拠も、まさにこの $E_g \cong E_{g^{-1}}$ 同型にある。
+
+第二に、式~\eqref{eq:Eg} の右辺に対して次の厳密な平方和恒等式が成り立つ。
+\begin{equation}
+    g^2(t^2 - 1)^2 - 4t(t - g)(gt - 1) = (gt^2 - 2t + g)^2.
+    \label{eq:sos_bound}
+\end{equation}
+両辺を $(t^2 - 1)^2$ で割れば $\cos^2\theta = g^2 - \bigl((gt^2 - 2t + g)/(t^2 - 1)\bigr)^2$ を得る。これは合成ローターの恒等式 $(s_{\mathrm{rot}}^2 + b_{\mathrm{rot}}^2)^2 - (s_{\mathrm{rot}}^2 - b_{\mathrm{rot}}^2)^2 = (2s_{\mathrm{rot}}b_{\mathrm{rot}})^2$ に一致しており、純時間ベクトル $ct\,j$ の像の空間成分が $|2s_{\mathrm{rot}}b_{\mathrm{rot}}| = |gt^2 - 2t + g|/|t^2 - 1|$ であることを意味する。したがって、すべての $(\alpha, \theta) \in \mathbb{R}^2$ に対して共役ノルムの大きさは有効ローレンツ因子を超えられない。
+\begin{equation}
+    |s_{\mathrm{rot}}^2 - b_{\mathrm{rot}}^2| = |\cos\theta| \le \gamma_{\mathrm{eff}}(\alpha, \theta) = g.
+    \label{eq:cos_bound}
+\end{equation}
+特に時間短縮領域 $0 < g < 1$ においては、式~\eqref{eq:cos_bound} は自明な三角関数の上限 $1$ より真に厳しい上限 $|\cos\theta| \le g < 1$ を等高線全体に課す。
+
 関数論的に見れば、楕円曲線を一意化するヤコビ楕円関数は実軸方向に円（三角関数）の周期、虚軸方向に双曲線（双曲線関数）の周期を持つ二重周期関数である。非コンパクトな双曲セクターとコンパクトな円セクターを対にして干渉させるDSTの基本式~\eqref{eq:gamma_eff} から楕円曲線 $E_g$ が立ち現れるのは、数学的に極めて必然的な帰結である。
 
 \section{ヤコビ楕円関数による厳密解と二重周期軌道}
 
-\subsection{母数 $k = e^{-|\ln g|}$ による閉じた厳密解}
+\subsection{母数 \texorpdfstring{$k = e^{-|\ln g|}$}{k = exp(-|ln g|)} による閉じた厳密解}
 
 $g > 0,\; g \neq 1$ に対し、楕円母数（モジュラス）を統一的に
 \begin{equation}
@@ -159,15 +213,28 @@ $g > 0,\; g \neq 1$ に対し、楕円母数（モジュラス）を統一的に
 \end{equation}
 となるから、$t(t-g)(gt-1) = g\,t(t-k)(t-1/k) = gk\,\mathrm{sn}^2 u\,\mathrm{cn}^2 u\,\mathrm{dn}^2 u = s^2$ が恒等的に成立する。
 
-\subsection{実周期 $2K(k)$：通常ブーストと双対回転の同期}
+\subsection{実周期 \texorpdfstring{$2K(k)$}{2K(k)}：通常ブーストと双対回転の同期および四分周期点の厳密値}
 
-実パラメータ $u$ を $0$ から実周期 $2K(k)$（第1種完全楕円積分 $K(k)$ の2倍）まで動かすと、半周期公式 $\mathrm{sn}(u+2K) = -\mathrm{sn}\,u,\; \mathrm{cn}(u+2K) = -\mathrm{cn}\,u,\; \mathrm{dn}(u+2K) = \mathrm{dn}\,u$ により $t(u)$ と $s(u)$ はともに元の値へ戻る。表~\ref{tab:real_period} の各行は、まず対応する代数点 $t$ でのラピディティ $\alpha = \ln t$ と双対角 $\theta$ の値である。$u \to 0^+$ と $u \to 2K^-$ は $t \to 0$、$u = K$ は折り返し点 $t = k$、$g > 1$ の $u = K/2$ と $u = 3K/2$ は $t = g - \sqrt{g^2 - 1} = k/(1+k')$ である。これらの $t$ が、ヤコビパラメータ $u$ の四分周期に対応する。
+実パラメータ $u$ を $0$ から実周期 $2K(k)$（第1種完全楕円積分 $K(k)$ の2倍）まで動かすと、半周期公式 $\mathrm{sn}(u+2K) = -\mathrm{sn}\,u,\; \mathrm{cn}(u+2K) = -\mathrm{cn}\,u,\; \mathrm{dn}(u+2K) = \mathrm{dn}\,u$ により $t(u)$ と $s(u)$ はともに元の値へ戻る。負のブースト分枝では $0 < t(u) \le k < 1$ により常に $t(u)^2 - 1 < 0$ であるから、式~\eqref{eq:cos_theta_t} より $\cos\theta(u)$ の符号は $s(u)$ の符号と逆になり、区間 $(0, K)$ で $\cos\theta < 0$、折り返し点 $u = K$ で $\cos\theta = 0$、区間 $(K, 2K)$ で $\cos\theta > 0$ となる。
 
-$0 < g < 1$ の負ブースト分枝では、分子 $t^2 - 2gt + 1$ が正で分母 $t^2 - 1$ が負である。したがってこの分枝のすべての点で $\sin\theta < 0$ であり、$\sin\theta = 0$ となる点はこの分枝上に存在しない。
+さらにヤコビ楕円関数の半角公式 $\mathrm{sn}^2(K/2, k) = 1/(1 + k')$（補母数 $k' = \sqrt{1 - k^2}$）を用いると、四分周期 $u = K/2$ および $u = 3K/2$ における座標はいずれの領域でも統一的に
+\begin{equation}
+    t\!\left(\frac{K}{2}\right) = t\!\left(\frac{3K}{2}\right) = \frac{k}{1 + k'}
+\end{equation}
+と表される。この代数点におけるラピディティと双対角の厳密値は、$g > 1$ と $0 < g < 1$ で鮮明な双対構造を示す（表~\ref{tab:real_period}）。
+\begin{itemize}
+    \item \textbf{時間遅延領域 $g > 1$（$k = 1/g$）}：$t = k/(1+k') = g - \sqrt{g^2 - 1}$ は $t^2 - 2gt + 1 = 0$ を満たす。したがって $\cosh\alpha = g$ かつ $\sin\theta = 0$ となり、$u = K/2$ で反位相状態 $\cos\theta = -1$（$\theta = \pi$）、$u = 3K/2$ で特殊相対論の非励起状態 $\cos\theta = +1$（$\theta = 0$）を通過する。
+    \item \textbf{時間短縮領域 $0 < g < 1$（$k = g$）}：負のブースト分枝全体で分子 $t^2 - 2gt + 1 > 0$、分母 $t^2 - 1 < 0$ となるため、$\sin\theta < 0$ が常に成り立ち、$\sin\theta = 0$ の点は存在しない。四分周期点 $t = g/(1 + \sqrt{1 - g^2})$ は式~\eqref{eq:sos_bound} の平方項 $gt^2 - 2t + g = 0$ の根そのものであり、
+    \begin{equation}
+        \cosh\alpha = \frac{1}{g}, \qquad \sin\theta = -k' = -\sqrt{1 - g^2}, \qquad \cos\theta = \mp g
+        \label{eq:quarter_lt}
+    \end{equation}
+    を厳密に満たす（複号は $u = K/2$ で負、$u = 3K/2$ で正）。すなわち、この二点は空間成分 $2s_{\mathrm{rot}}b_{\mathrm{rot}} = 0$（$u = K/2$ で純バイベクトル合成ローター $s_{\mathrm{rot}} = 0$、$u = 3K/2$ で純スカラー合成ローター $b_{\mathrm{rot}} = 0$）を与え、同時に式~\eqref{eq:cos_bound} の厳密上限 $|\cos\theta| = g$（および $\sin\theta$ の最大値 $-\sqrt{1-g^2}$）を達成する極値点である。
+\end{itemize}
 
 \begin{table}[htbp]
     \centering
-    \caption{実周期 $2K(k)$ に沿う負ブースト分枝の軌道と、時間遅延領域（$g > 1$）・時間短縮領域（$0 < g < 1$）の対比。補母数は $k' = \sqrt{1-k^2}$。}
+    \caption{実周期 $2K(k)$ に沿う負ブースト分枝の軌道と、時間遅延領域（$g > 1$）・時間短縮領域（$0 < g < 1$）の厳密値の対比。補母数は $k' = \sqrt{1-k^2}$。}
     \label{tab:real_period}
     \small
     \setlength{\tabcolsep}{4pt}
@@ -176,97 +243,137 @@ $0 < g < 1$ の負ブースト分枝では、分子 $t^2 - 2gt + 1$ が正で分
         パラメータ $u$ & 通常ブースト $\alpha(u)$ & $g > 1$（時間遅延領域） & $0 < g < 1$（時間短縮領域） \\
         \midrule
         $u \to 0^+$ & $\alpha \to -\infty$（光速極限） & $\sin\theta \to -1,\; \cos\theta \to 0^-$ & $\sin\theta \to -1,\; \cos\theta \to 0^-$ \\
-        $u = \frac{1}{2}K$ & $\alpha = \ln\!\bigl(\frac{k}{1+k'}\bigr)$ & $\sin\theta = 0,\; \cos\theta = -1$（$\theta = \pi$） & $\sin\theta < 0,\; \cos\theta < 0$ \\
+        $u = \frac{1}{2}K$ & $\alpha = \ln\!\bigl(\frac{k}{1+k'}\bigr)$ & $\sin\theta = 0,\; \cos\theta = -1$（$\theta = \pi$） & $\sin\theta = -k',\; \cos\theta = -g$（$s_{\mathrm{rot}} = 0$） \\
         $u = K$ & $\alpha = -|\ln g|$（折り返し点） & $\sin\theta = +1,\; \cos\theta = 0$（ヌル点） & $\sin\theta = -1,\; \cos\theta = 0$（ヌル点） \\
-        $u = \frac{3}{2}K$ & $\alpha = \ln\!\bigl(\frac{k}{1+k'}\bigr)$ & $\sin\theta = 0,\; \cos\theta = +1$（$\theta = 0$） & $\sin\theta < 0,\; \cos\theta > 0$ \\
+        $u = \frac{3}{2}K$ & $\alpha = \ln\!\bigl(\frac{k}{1+k'}\bigr)$ & $\sin\theta = 0,\; \cos\theta = +1$（$\theta = 0$） & $\sin\theta = -k',\; \cos\theta = +g$（$b_{\mathrm{rot}} = 0$） \\
         $u \to 2K^-$ & $\alpha \to -\infty$（光速極限） & $\sin\theta \to -1,\; \cos\theta \to 0^+$ & $\sin\theta \to -1,\; \cos\theta \to 0^+$ \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-ここから二つの物理的特徴が読み取れる。
+ここから二つの物理的特徴が明確に読み取れる。
 \begin{enumerate}
-    \item \textbf{折り返し点 $u = K$ におけるヌル点通過と共役ノルムの符号反転}：ブーストの大きさが最小（$|\alpha| = |\ln g|$）に達する折り返し点 $u = K$ で、軌道は必ず $\cos\theta = 0$ を横切る。共役ノルム $s^2 - b^2 = \cos\theta$ はこのヌル点で負から正へ滑らかに符号を反転させ、軌道は減速から再加速へと転じる。
-    \item \textbf{$g > 1$ と $0 < g < 1$ のトポロジカルな分離}：$g > 1$（時間遅延領域）では、$u = \frac{3}{2}K$ で $t = g - \sqrt{g^2-1}$ となって特殊相対論の非励起状態（$\theta = 0,\; \cosh\alpha = g$）を通過し、$u = \frac{1}{2}K$ でその反位相対（$\theta = \pi,\; \cos\theta = -1$）を通過する。一方、$0 < g < 1$（時間短縮領域）では非励起状態で常に $\cosh\alpha \ge 1$ であるため、軌道は一度も $\theta = 0, \pi$ に触れることができず（常に $\sin\theta < 0$）、通常ブーストと双対回転の負の干渉によってのみ維持される純粋双対励起領域に閉じ込められる。
+    \item \textbf{折り返し点 $u = K$ におけるヌル点通過と共役ノルムの符号反転}：ブーストの大きさが最小値 $|\alpha| = |\ln g|$ に達する折り返し点 $u = K$ で、軌道は必ず $\cos\theta = 0$ を横切る。共役ノルム $s_{\mathrm{rot}}^2 - b_{\mathrm{rot}}^2 = \cos\theta$ はこのヌル点で負から正へ滑らかに符号を反転させ、粒子軌道は減速から再加速へと転じる。
+    \item \textbf{$g > 1$ と $0 < g < 1$ の位相的分離と四分周期の双対性}：$g > 1$ では、四分周期点が $\cosh\alpha = g$ かつ $|\cos\theta| = 1$ の特殊相対論的非励起状態（$\theta = 0$）とその反位相状態（$\theta = \pi$）を与える。一方、$0 < g < 1$ では非励起状態が常に $\cosh\alpha \ge 1$ であるため軌道は一度も $\theta = 0, \pi$ に触れることができず（常に $\sin\theta \le -\sqrt{1-g^2} < 0$ かつ $|\cos\theta| \le g < 1$）、四分周期点が純時間像（空間成分 $2s_{\mathrm{rot}}b_{\mathrm{rot}} = 0$）と共役ノルム上限 $|\cos\theta| = g$ の達成点を与える。
 \end{enumerate}
 
-\subsection{2等分点 $(0,0)$ の平行移動：正負ブースト分枝の橋渡し}
+\subsection{2等分点群 \texorpdfstring{$E_g[2]$}{Eg[2]} の平行移動作用と半周期シフト}
 
-曲線 $E_g : s^2 = t(t-g)(gt-1)$ 上の点 $(0,0)$ は2等分点である。群法則によるこの点の平行移動は
-\begin{equation}
-    (t,\, s) \longmapsto \bigl(t^{-1},\; -s/t^{2}\bigr)
-    \label{eq:torsion_translate}
-\end{equation}
-である。$t = e^{\alpha}$ であるから、この写像はラピディティを $\alpha \mapsto -\alpha$ へ送る。式~\eqref{eq:sin_theta_t} と式~\eqref{eq:cos_theta_t} に代入すると $\sin\theta \mapsto -\sin\theta$ かつ $\cos\theta \mapsto \cos\theta$ となるので、双対角は $\theta \mapsto -\theta$ である。共役ノルム $\cos\theta$ の符号は、この平行移動では変わらない。同じ平行移動を二度行うと $(\alpha, \theta)$ は元の値に戻る。$0 < t \le k$ の負ブースト分枝と $t \ge 1/k$ の正ブースト分枝は、この写像で互いに移る。
-
-共役ノルムの符号反転は、実分枝の折り返し点 $t = k$ で起きる。この点では $\cos\theta = 0$ であり、軌道は減速から再加速へ転じるときにヌル点を横切る。
-
-\subsection{両極限とジャニベコフ・セパラトリクスとの共鳴}
-
-母数 $k = e^{-|\ln g|}$ の両極限は、DST内の既存構造と鮮やかに接続する。
+楕円曲線 $E_g : s^2 = t(t-g)(gt-1)$ の無限遠点 $\mathcal{O}$ はヤコビパラメータ $u = iK'(k)$（ここで $K'(k) = K(k')$）に対応し、三つの非自明な2等分点は $(0,0)$（$u = 0$）、$(k,0)$（$u = K$）、$(1/k, 0)$（$u = K + iK'$）として配置される。楕円曲線の群法則による三つの2等分点の平行移動は、$(t, s)$ 座標で次の有理対合として明示的に書かれる。
+\begin{align}
+    (t,\, s) + (0,\, 0) &= \left(\frac{1}{t},\; -\frac{s}{t^2}\right),
+    \label{eq:torsion_translate} \\
+    (t,\, s) + (g^{-1},\, 0) &= \left(\frac{g - t}{1 - gt},\; -\frac{(1 - g^2)\,s}{(1 - gt)^2}\right),
+    \label{eq:torsion_unit} \\
+    (t,\, s) + (g,\, 0) &= \left(\frac{1 - gt}{g - t},\; -\frac{(g^2 - 1)\,s}{(g - t)^2}\right).
+    \label{eq:torsion_square}
+\end{align}
+これらの平行移動は、ヤコビ楕円関数の半周期シフトおよび物理変数の変換と一対一に対応する。
 \begin{itemize}
-    \item \textbf{特殊相対論境界 $g \to 1$（$k \to 1$）}：実周期 $2K(k) \to \infty$ が発散する。このときパラメータ $u$ に対して
+    \item \textbf{$(0,0)$ による平行移動（虚半周期シフト $u \mapsto u + iK'(k)$）}：$t = e^\alpha$ より式~\eqref{eq:torsion_translate} はラピディティを $\alpha \mapsto -\alpha$ へ送る。式~\eqref{eq:sin_theta_t} と式~\eqref{eq:cos_theta_t} に代入すると $\sin\theta \mapsto -\sin\theta$ かつ $\cos\theta \mapsto \cos\theta$ となるため、双対角は $\theta \mapsto -\theta$ へ移り、共役ノルム $\cos\theta$ の符号は保たれる。この対合は負ブースト分枝 $0 < t \le k$ と正ブースト分枝 $t \ge 1/k$ を互いに交換する。
+    \item \textbf{$(1/k, 0)$ による平行移動（実半周期シフト $u \mapsto u + K(k)$）}：式~\eqref{eq:torsion_unit}（$0 < g < 1$ のとき）または式~\eqref{eq:torsion_square}（$g > 1$ のとき）は統一的に $t \mapsto (k - t)/(1 - kt)$ を与え、各ブースト分枝を自身の上へ写す。この変換は光速極限 $t = 0$ と折り返し点 $t = k$ を交換し、四分周期点 $t = k/(1+k')$ を不動に保ちつつ $s \mapsto -s$ と符号反転させるため、$u = K/2$ と $u = 3K/2$（すなわち $\cos\theta$ の符号が逆の対）を交換する。
+    \item \textbf{$(k, 0)$ による平行移動（対角半周期シフト $u \mapsto u + K(k) + iK'(k)$）}：上記二つの合成であり、$t \mapsto (1 - kt)/(k - t)$ によって正負ブースト分枝を交換しつつ実半周期シフトを重ねる。
+\end{itemize}
+共役ノルム $\cos\theta$ の符号反転そのものは、連続軌道上では実分枝の折り返し点 $t = k$（$\cos\theta = 0$）を通過するときに起き、離散的な群作用としては実半周期シフト $+(1/k, 0)$ による四分周期点間の交換として現れる。
+
+\subsection{両極限とジャニベコフ・セパラトリクスとの厳密一致}
+
+母数 $k = e^{-|\ln g|}$ の両極限は、DST内の既存構造および二つの異なる運動学的振動モードへ接続する。
+\begin{itemize}
+    \item \textbf{特殊相対論境界 $g \to 1$（$k \to 1$）}：実周期 $2K(k) \to \infty$ が発散し、$\mathrm{sn}(u, 1) = \tanh u$、$\mathrm{cn}(u, 1) = \mathrm{dn}(u, 1) = \mathrm{sech}\,u$ により
     \begin{equation}
         t = \tanh^{2} u, \qquad s = \tanh u\,\mathrm{sech}^{2} u
     \end{equation}
-    は特異曲線 $s^2 = t(t-1)^2$ を満たす。同じ $t$ と $s$ は、双曲線関数 $\mathrm{sn}(u, 1) = \tanh u$、$\;\mathrm{cn}(u, 1) = \mathrm{dn}(u, 1) = \mathrm{sech}\,u$ による退化とも一致する。DST主論文の第10.3節では、コンパクトな双対三次元球面 $S^3$ の対数図上での剛体回転として $\mathrm{sech}$ と $\tanh$ からなるジャニベコフ・セパラトリクスが導出されている~\cite{dst-main}。等高線 $\gamma_{\mathrm{eff}} = g$ の $g \to 1$ 退化は、そのセパラトリクスと同じ双曲線関数で書かれる。
-    \item \textbf{極限干渉 $g \to \infty$ または $g \to 0$（$k \to 0$）}：実周期は $2K(0) = \pi$ へ収束する。同じ代数関係で $t = k\sin^{2} u$ となり、$\mathrm{sn} \to \sin,\; \mathrm{cn} \to \cos,\; \mathrm{dn} \to 1$ の三角関数振動へ退化する。
+    が特異曲線 $s^2 = t(t-1)^2$ を満たす。さらに、この $(t, s)$ を式~\eqref{eq:sin_theta_t} および式~\eqref{eq:cos_theta_t} に代入して整理すると、物理的な双対角の三角関数そのものがすべての実数 $u$ に対して次の厳密な双曲線関数表示に従う。
+    \begin{equation}
+        \sin\theta(u) = -\mathrm{sech}(2u), \qquad \cos\theta(u) = -\tanh(2u).
+        \label{eq:separatrix_angles}
+    \end{equation}
+    DST主論文の第10.3節では、コンパクトな双対三次元球面 $S^3$ の対数図上でのトルクなし剛体回転として、中間軸成分が $\tanh$、他二軸成分が $\mathrm{sech}$ に従うジャニベコフ・セパラトリクスが導出されている~\cite{dst-main}。式~\eqref{eq:separatrix_angles} は、等高線 $\gamma_{\mathrm{eff}} = g$ の $g \to 1$ 極限が補助変数 $(t, s)$ の段階に留まらず、共役ノルム $\cos\theta = -\tanh(2u)$ と干渉因子 $\sin\theta = -\mathrm{sech}(2u)$ の対そのものとしてジャニベコフ・セパラトリクスと同一の双曲線関数形をとることを示している。
+    \item \textbf{極限干渉 $k \to 0$（$g \to \infty$ と $g \to 0^+$ の対比）}：いずれの極限でも実周期は $2K(0) = \pi$ へ収束し、$\mathrm{sn} \to \sin,\; \mathrm{cn} \to \cos,\; \mathrm{dn} \to 1$ より $t \approx k\sin^{2} u$ となる。しかし物理変数 $(\cos\theta, \sin\theta)$ の挙動は二つの極限で明確に分かれる。$g \to \infty$（$k = 1/g \to 0$、$\sqrt{gk} = 1$）では
+    \begin{equation}
+        \cos\theta(u) \longrightarrow -\sin(2u), \qquad \sin\theta(u) \longrightarrow -\cos(2u)
+    \end{equation}
+    となり双対角 $\theta$ は周期 $\pi$ の等速全周回転を行う。これに対し $g \to 0^+$（$k = g \to 0$、$\sqrt{gk} = g$）では上限式~\eqref{eq:cos_bound} に拘束されて $\sin\theta(u) \to -1$、$\cos\theta(u) \approx -g\sin(2u)$ となり、軌道は $\theta = -\pi/2$ 近傍での微小振幅 $g$ の調和振動へ閉じ込められる。
 \end{itemize}
 
-\section{離散双対格子 $\mathbb{Z}/N\mathbb{Z}$ と有限体上の楕円曲線 $E_g(\mathbb{F}_p)$}
+\section{離散双対格子 \texorpdfstring{$\mathbb{Z}/N\mathbb{Z}$}{Z/NZ} と有限体上の楕円曲線 \texorpdfstring{$E_g(\mathbb{F}_p)$}{Eg(Fp)}}
 
-DSTでは、コンパクトな双対角を離散格子 $\theta, \beta \in (2\pi/N)\mathbb{Z}$ ($N > 4$) に置くことで、時間反転障壁のヌル点（$\cos\beta = 0$）を排除し、すべての層にわたって正の時計下限 $|\Omega| \ge \sin\delta_N > 0$ を保証している~\cite{dst-main, dst-qg}。ここで格子環 $\mathbb{Z}/N\mathbb{Z}$ を素数 $N = p$ の有限体 $\mathbb{F}_p$ へ昇格させ、DST楕円曲線 $E_g$ を $\mathbb{F}_p$ 上で考察すると、DSTの既存構造と深く共鳴する数論的性質が現れる。
+DSTでは、コンパクトな双対角を離散格子 $\theta, \beta \in (2\pi/N)\mathbb{Z}$（$N > 4$）に置くことで、時間反転障壁のヌル点（$\cos\beta = 0$）を排除し、すべての層にわたって正の時計下限 $|\Omega| \ge \sin\delta_N > 0$ を保証している~\cite{dst-main, dst-qg}。ここで格子環 $\mathbb{Z}/N\mathbb{Z}$ を素数 $N = p$ の有限体 $\mathbb{F}_p$ へ昇格させ、DST楕円曲線 $E_g$ を $\mathbb{F}_p$ 上で考察すると、DSTの既存構造と深く共鳴する数論的性質が現れる。
 
-\subsection{なぜ奇素数 $p \equiv 3 \pmod 4$ が特別なのか}
+\subsection{なぜ奇素数 \texorpdfstring{$p \equiv 3 \pmod 4$}{p = 3 (mod 4)} が特別なのか}
 
 \begin{enumerate}
-    \item \textbf{ヌル点の自動回避と中心化指標}：格子数 $N$ が奇素数 $p$ であるとき、方程式 $(2\pi/p)k = \pi/2 + m\pi$（すなわち $4k = p(1+2m)$）は整数解を持たないため、すべての格子点が自動的に非ヌル点（$\delta_p = \pi/(2p),\; |\Omega| \ge \sin(\pi/2p) > 0$）となる~\cite{dst-main}。また、ディリクレ核 $D_N(\theta)$ の中心化周波数が $\mathbb{Z}/N\mathbb{Z}$ の群指標をなすのも $N$ が奇数のときに限られる。
-    \item \textbf{双曲線と円の幾何学的対立の保存}：有限体 $\mathbb{F}_p$ 上で双曲線 $x^2 - y^2 = 1$ と円 $u^2 + v^2 = 1$ を比較する。$p \equiv 1 \pmod 4$ のときは $\mathbb{F}_p$ 内に虚数単位 $\sqrt{-1}$ が存在するため、$(u, v) \mapsto (u, \sqrt{-1}\,v)$ によって双曲線と円は完全に同型となり、点数もともに $p - 1$ 個で区別がつかなくなる。これに対し、\textbf{$p \equiv 3 \pmod 4$} のときは $\sqrt{-1} \notin \mathbb{F}_p$ であるため、有限体上でも双曲線（点数 $p - 1$）と円（点数 $p + 1$）の区別――すなわちDSTの根幹である「通常セクター（平方 $+1$）と双対セクター（平方 $-1$）の分離」――が厳密に保存される。
+    \item \textbf{ヌル点の自動回避と中心化指標}：格子数 $N$ が奇素数 $p$ であるとき、方程式 $(2\pi/p)k = \pi/2 + m\pi$（すなわち $4k = p(1+2m)$）は左辺が偶数で右辺が奇数となるため整数解を持たない。その結果、すべての格子点が自動的に非ヌル点となり、最小距離 $\delta_p = \pi/(2p)$ と時計下限 $|\Omega| \ge \sin(\pi/2p) > 0$ が成り立つ~\cite{dst-main}。また、ディリクレ核 $D_N(\theta)$ の中心化周波数 $k - (N-1)/2$ が整数剰余となって $\mathbb{Z}/N\mathbb{Z}$ の群指標をなすのも $N$ が奇数のときに限られる。
+    \item \textbf{双曲線と円の幾何学的対立の保存}：有限体 $\mathbb{F}_p$ 上で双曲線 $x^2 - y^2 = 1$ と円 $u^2 + v^2 = 1$ の点数を比較する。双曲線はすべての奇素数 $p$ に対して $(x, y) \mapsto x - y \in \mathbb{F}_p^\times$ により常に $p - 1$ 個の点を持つ。$p \equiv 1 \pmod 4$ のときは $\mathbb{F}_p$ 内に虚数単位 $\sqrt{-1}$ が存在するため、写像 $(u, v) \mapsto (u, \sqrt{-1}\,v)$ によって円と双曲線は完全に同型となり、円の点数も $p - 1$ 個となって両者の幾何学的区別が消失する。これに対し、\textbf{$p \equiv 3 \pmod 4$} のときは $\sqrt{-1} \notin \mathbb{F}_p$ であるため、有限体上でも双曲線（点数 $p - 1$）と円（点数 $p + 1$）の区別――すなわちDSTの根幹である「通常セクター（平方 $+1$）と双対セクター（平方 $-1$）の分離」――が厳密に保存される。
 \end{enumerate}
 
-\subsection{完全2等分点群、「4の倍数則」、およびハッセのスペクトル揺らぎ}
+\subsection{完全2等分点群、普遍的「8の倍数則」、4等分点分岐二分法、およびハッセの揺らぎ}
 
-$p \ge 5$ かつ $g \in \mathbb{F}_p \setminus \{0, 1, -1\}$ のとき、$E_g(\mathbb{F}_p) : s^2 = t(t-g)(gt-1)$ は $\mathbb{F}_p$ 上の非特異楕円曲線となる。右辺が $\mathbb{F}_p$ 上で三つの一次式に完全分解しているため、無限遠点 $\mathcal{O}$ を加えた2等分点群は常に
+$p \ge 5$ かつ $g \in \mathbb{F}_p \setminus \{0, 1, -1\}$ のとき（$p = 3$ では $\mathbb{F}_3 \setminus \{0, \pm 1\} = \emptyset$ となるため $p \ge 5$ が必要である）、曲線 $E_g(\mathbb{F}_p) : s^2 = t(t-g)(gt-1)$ はヴァイエルシュトラス標準形 $\widetilde{E}_g(\mathbb{F}_p) : Y^2 = X(X-1)(X-g^2)$ と同型な非特異楕円曲線となる。右辺が $\mathbb{F}_p$ 上で三つの一次式に完全分解しているため、無限遠点 $\mathcal{O}$ を加えた2等分点群は常に
 \begin{equation}
     E_g[2](\mathbb{F}_p) = \{\mathcal{O},\; (0,0),\; (g,0),\; (g^{-1}, 0)\} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}
 \end{equation}
-となる。ラグランジュの定理より、点の総数 $\#E_g(\mathbb{F}_p)$ は\textbf{必ず $4$ の倍数}になる（表~\ref{tab:fp_counts}）。これはDSTの質量殻における「時間符号反転（$\Omega \to -\Omega$）× エネルギー2分枝（$\sigma_E = \pm 1$）」や、双対ローターの $4\pi$ 周期性・符号反転といった $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$ 対称性と構造的に共鳴する。
+となる。ラグランジュの定理より、まず点の総数 $\#E_g(\mathbb{F}_p)$ が $4$ の倍数になることは直ちに従う。これはDSTの質量殻における「時間符号反転（$\Omega \to -\Omega$）× エネルギー2分枝（$\sigma_E = \pm 1$）」や、双対ローターの $4\pi$ 周期性・符号反転といった $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$ 対称性と構造的に共鳴する。
+
+さらに本稿の形式検証により、この4の倍数則はすべての奇素数にわたる\textbf{普遍的「8の倍数則」}と\textbf{4等分点の分岐二分法}へ厳密に強化されることが判明した。2等分点が $2P$ の形（有理4等分点の2倍）で表されるための条件を $\widetilde{E}_g(\mathbb{F}_p)$ 上で直接解くと、次の三つの定理が得られる。
+\begin{enumerate}
+    \item \textbf{普遍的「8の倍数則」}：すべての奇素数 $p \ge 5$（$p \equiv 1 \pmod 4$ と $p \equiv 3 \pmod 4$ の両方）およびすべての許容パラメータ $g \in \mathbb{F}_p \setminus \{0, 1, -1\}$ に対して、$E_g(\mathbb{F}_p)$ は必ず少なくとも一つの有理4等分点を含み、点の総数は常に $8$ の倍数となる。
+    \begin{equation}
+        8 \;\big|\; \#E_g(\mathbb{F}_p).
+        \label{eq:eight_div}
+    \end{equation}
+    \item \textbf{4等分点の分岐二分法}：三つの非自明な2等分点 $(0,0)$、$(g^{-1}, 0)$、$(g, 0)$ のどれが $2E_g(\mathbb{F}_p)$ に属するかは、$-1$ および $1 - g^2$ の平方剰余性によって次のように厳密に分岐する。
+    \begin{itemize}
+        \item \textbf{$p \equiv 3 \pmod 4$（$\sqrt{-1} \notin \mathbb{F}_p$）}：正負ブースト分枝を交換する2等分点 $(0,0)$ は、どのような許容 $g$ を選んでも決して $2E_g(\mathbb{F}_p)$ に入らない（$(0,0) \notin 2E_g(\mathbb{F}_p)$）。一方、ルジャンドル記号 $\left(\frac{-1}{p}\right) = -1$ より $1 - g^2$ と $g^2 - 1 = -(1 - g^2)$ のちょうど一方が $\mathbb{F}_p$ の平方元となるため、$1 - g^2 = u^2$ のときは $(g^{-1}, 0)$ が有理4等分点 $(g^{-1}(1+u),\, g^{-1}u(1+u))$ の2倍となり、$g^2 - 1 = v^2$ のときは $(g, 0)$ が有理4等分点 $(g + v,\, v(g+v))$ の2倍となる。よって $E_g[4](\mathbb{F}_p) \cong \mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$（位数 $8$）が常に成り立つ。
+        \item \textbf{$p \equiv 1 \pmod 4$（$\sqrt{-1} \in \mathbb{F}_p$）}：$i^2 = -1$ を満たす $i \in \mathbb{F}_p$ を用いて $(0,0)$ が常に有理4等分点 $(t, s) = (1,\; i(g-1))$ の2倍となる（$(0,0) \in 2E_g(\mathbb{F}_p)$）。さらに $1 - g^2$ も $\mathbb{F}_p$ の平方元である場合には、三つの2等分点すべてが2倍像に入り、完全4等分点群 $E_g[4](\mathbb{F}_p) \cong \mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/4\mathbb{Z}$（位数 $16$）が $\mathbb{F}_p$-有理となるため、$16 \mid \#E_g(\mathbb{F}_p)$ が成立する。
+    \end{itemize}
+    \item \textbf{クライン四元群軌道による点数不変性}：式~\eqref{eq:klein_iso} の同型により、$\#E_g(\mathbb{F}_p) = \#E_{-g}(\mathbb{F}_p) = \#E_{g^{-1}}(\mathbb{F}_p) = \#E_{-g^{-1}}(\mathbb{F}_p)$ がすべての許容 $g$ で成り立つ。$p \equiv 3 \pmod 4$ のときは $g^2 = -1$ が解を持たないため、$p - 3$ 個の許容パラメータはすべて位数 $4$ の軌道へ分割され、互いに非同型になり得る軌道数はちょうど $(p - 3)/4$ 個に制限される。
+\end{enumerate}
 
 \begin{table}[htbp]
     \centering
-    \caption{$p \equiv 3 \pmod 4$ における円・双曲線の点数と、DST楕円曲線 $E_g(\mathbb{F}_p)$ の点数の比較。}
+    \caption{$p \equiv 3 \pmod 4$ における円・双曲線の点数、クライン四元群軌道数 $(p-3)/4$、およびDST楕円曲線 $E_g(\mathbb{F}_p)$ の点数の比較。すべての許容 $g$ で $8 \mid \#E_g(\mathbb{F}_p)$ かつ $\#E_g[4](\mathbb{F}_p) = 8$ が成り立つ。}
     \label{tab:fp_counts}
-    \begin{tabular}{@{}llll@{}}
+    \small
+    \begin{tabular}{@{}lllll@{}}
         \toprule
-        素数 $p$ & 円の点数 ($p+1$) & 双曲線の点数 ($p-1$) & $\#E_g(\mathbb{F}_p)$ の取り得る値（$g \in \mathbb{F}_p \setminus \{0, \pm 1\}$） \\
+        素数 $p$ & 円 ($p+1$) & 双曲線 ($p-1$) & 軌道数 $(p-3)/4$ & $\#E_g(\mathbb{F}_p)$ の取り得る値（$g \in \mathbb{F}_p \setminus \{0, \pm 1\}$） \\
         \midrule
-        $p = 7$ & $8$ & $6$ & $8$（全 $g$） \\
-        $p = 11$ & $12$ & $10$ & $8$ または $16$ \\
-        $p = 19$ & $20$ & $18$ & $16$ または $24$ \\
-        $p = 23$ & $24$ & $22$ & $16, 24, 32$ \\
+        $p = 7$ & $8$ & $6$ & $1$ & $8$（全 $g$ が単一軌道 $\{2, 3, 4, 5\}$） \\
+        $p = 11$ & $12$ & $10$ & $2$ & $8,\; 16$ \\
+        $p = 19$ & $20$ & $18$ & $4$ & $16,\; 24$ \\
+        $p = 23$ & $24$ & $22$ & $5$ & $16,\; 24,\; 32$ \\
+        $p = 31$ & $32$ & $30$ & $7$ & $24,\; 32,\; 40$ \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-さらに、単なる円（点数 $p+1$）や双曲線（点数 $p-1$）の点数が定数であるのに対し、両者を橋渡しした $E_g(\mathbb{F}_p)$ の点数はハッセの定理
+この三つの定理は、表~\ref{tab:fp_counts} に現れる数論的特徴を余すところなく説明する。第一に、$p = 7$ で全許容値 $g \in \{2, 3, 4, 5\}$ が一様に $\#E_g(\mathbb{F}_7) = 8$ となる理由は、四つの値すべてが単一のクライン四元群軌道をなし互いに $\mathbb{F}_7$-同型であるためである。第二に、単なる円（点数 $p+1$）や双曲線（点数 $p-1$）の点数が定数であるのに対し、両者を橋渡しした $E_g(\mathbb{F}_p)$ の点数はハッセの定理
 \begin{equation}
     \bigl|\#E_g(\mathbb{F}_p) - (p + 1)\bigr| \le 2\sqrt{p}
 \end{equation}
-の範囲内でフロベニウス跡 $a_p(g) = p + 1 - \#E_g(\mathbb{F}_p)$ だけ揺らぐ。ハッセ区間そのものには、たとえば $p = 23$ に対する $20$ と $28$ も入る。しかし族 $E_g$（$g \in \mathbb{F}_{23} \setminus \{0, \pm 1\}$）が実際にとる点数は $16, 24, 32$ だけである。通常セクターと双対セクターの非自明な干渉（$g \neq 0, \pm 1$）が、状態数に $\pm 2\sqrt{p}$ スケールの数論的なスペクトル揺らぎをもたらす。
+の範囲内でフロベニウス跡 $a_p(g) = p + 1 - \#E_g(\mathbb{F}_p)$ だけ揺らぐ。ハッセ区間そのものには、たとえば $p = 23$ に対する4の倍数 $20$ と $28$ も含まれるが、族 $E_g$（$g \in \mathbb{F}_{23} \setminus \{0, \pm 1\}$）が実際にとる点数は $16, 24, 32$ だけである。$20$ と $28$ が除外される理由は、両者が $20 \equiv 28 \equiv 4 \pmod 8$ であり普遍的8の倍数則~\eqref{eq:eight_div} によって厳密に禁止されているからである。通常セクターと双対セクターの非自明な干渉（$g \neq 0, \pm 1$）は、普遍的な8の倍数格子の上で $\pm 2\sqrt{p}$ スケールの数論的スペクトル揺らぎを生み出す。
 
-\subsection{有限ワイル交換関係、ヴェイユ対、および情報スクランブリング}
+\subsection{有限ワイル交換関係、ヴェイユ対のコバウンダリ同型、および情報スクランブリング}
 
-DSTの離散双対円 $\mathbb{Z}/N\mathbb{Z}$ 上では、角並進 $S_s$ と巻き数乗算 $M_r$ が有限ワイル交換関係
+DSTの離散双対円 $\mathbb{Z}/N\mathbb{Z}$ 上では、角並進演算子 $S_s$ と巻き数乗算演算子 $M_r$ が有限ワイル交換関係
 \begin{equation}
     M_r S_s = e^{-2\pi i\, rs / N}\, S_s M_r
 \end{equation}
-および離散不確定性関係 $AB \ge N$ を満たしている~\cite{dst-main, dst-qg}。一方、楕円曲線の $m$-等分点群 $E[m] \cong \mathbb{Z}/m\mathbb{Z} \times \mathbb{Z}/m\mathbb{Z}$ 上には、非退化な交代双線形形式である\textbf{ヴェイユ対（Weil pairing）}
+および離散不確定性関係 $AB \ge N$ を満たしている~\cite{dst-main, dst-qg}。一方、楕円曲線 $E$ の $m$-等分点群 $E[m]$ は、基礎体の標数が $m$ を割らないとき（$\gcd(m, \mathrm{char}\,K) = 1$）に代数閉包上で $E[m] \cong \mathbb{Z}/m\mathbb{Z} \times \mathbb{Z}/m\mathbb{Z}$ となり、非退化な交代双線形形式である\textbf{ヴェイユ対（Weil pairing）}
 \begin{equation}
     e_m : E[m] \times E[m] \longrightarrow \mu_m \qquad (\text{1の } m \text{ 乗根})
 \end{equation}
-が存在する。このヴェイユ対の交代性と双線形性は、有限ハイゼンベルク＝ワイル群の交換位相 $e^{-2\pi i\, rs / m}$ と数理的に同型である。すなわち、DSTが双対円 $\mathbb{Z}/N\mathbb{Z}$ 上に導入した有限ワイル双対性は、楕円曲線の等分点格子 $E[m]$ 上へ持ち上げることで、通常セクターと双対セクターの二重周期を同時に束ねるシンプレクティック構造へと自然に一般化される。
+を備える（有限体 $\mathbb{F}_p$ 上で $E[m]$ 全体が有理点となるためには、$e_m$ の値域 $\mu_m \subset \mathbb{F}_p^\times$ より $m \mid (p - 1)$ が必要であり、特に $m = 2$ は $E_g[2](\mathbb{F}_p)$ 上で常に実現されて $e_2((0,0), (g,0)) = -1$ を与える）。
 
-また物理学的アナロジーとして、地平線を排除したDSTの多層ねじれ星では、内部に入った情報は最終的に有限時間でユニタリに帰還する~\cite{dst-main, dst-qg}。もし多層障壁をまたぐ離散位相の合成則が、円 $\mathbb{Z}/p\mathbb{Z}$ 上の線形加算ではなく有限体楕円曲線 $E(\mathbb{F}_p)$ の群演算（スカラー倍 $kP$）のような非線形構造に従うならば、情報は厳密に可逆（ユニタリ）に保存されつつも、外部観測者が初期状態を逆算する操作は楕円曲線離散対数問題（ECDLP）と同等の計算困難性（高効率な情報スクランブリング）を持つことになる。
+さらに、ワイル演算子基底 $W(r, s) = M_r S_s$ の積則 $W(r_1, s_1)W(r_2, s_2) = \zeta_m^{s_1 r_2} W(r_1+r_2, s_1+s_2)$（$\zeta_m = e^{2\pi i / m}$）が定める構造テンソル $T_{\mathrm{Weyl}, m}$ と、任意の奇数 $m$ に対してヴェイユ対の平方根コサイクル $e_m(P, Q)^{1/2} = \zeta_m^{2^{-1}(s_1 r_2 - r_1 s_2)}$ が定める対称ヴェイユ対構造テンソル $T_{\mathrm{Weil}, m}$ を比較すると、可逆な対角コバウンダリ位相 $D(r, s) = \zeta_m^{2^{-1} r s}$ によって
+\begin{equation}
+    D(r_1, s_1)\,D(r_2, s_2)\,D(r_1+r_2, s_1+s_2)^{-1}\,(T_{\mathrm{Weyl}, m})_{(r_1, s_1),(r_2, s_2),(r_3, s_3)} = (T_{\mathrm{Weil}, m})_{(r_1, s_1),(r_2, s_2),(r_3, s_3)}
+\end{equation}
+が恒等的に成り立ち、両テンソルはいずれも $m \times m$ 行列乗算テンソル $\langle m, m, m \rangle$ と厳密に同型である。すなわち、DSTが双対円 $\mathbb{Z}/N\mathbb{Z}$ 上に導入した有限ワイル双対性は、楕円曲線の等分点格子 $E[m]$ 上へ持ち上げることで、通常セクターと双対セクターの二重周期を同時に束ねるシンプレクティック構造へと厳密なコバウンダリ同型のもとに一般化される。
+
+また物理学的アナロジーとして、地平線を排除したDSTの多層ねじれ星では、内部に入った情報は最終的に有限時間でユニタリに帰還する~\cite{dst-main, dst-qg}。もし多層障壁をまたぐ離散位相の合成則が、円 $\mathbb{Z}/p\mathbb{Z}$ 上の線形加算ではなく有限体楕円曲線 $E(\mathbb{F}_p)$ の群演算（スカラー倍 $kP$）のような非線形構造に従うならば、情報発展は厳密に可逆（ユニタリ）に保存されつつも、外部観測者が初期状態を逆算する操作は楕円曲線離散対数問題（ECDLP）と同等の計算困難性（高効率な情報スクランブリング）を持つことになる。
 
 \section{DSTの枠組みにおける位置づけと境界台帳}
 
@@ -287,12 +394,12 @@ DSTの離散双対円 $\mathbb{Z}/N\mathbb{Z}$ 上では、角並進 $S_s$ と�
         分類 & 内容 \\
         \midrule
         代数的・解析的導出 &
-        双曲線と円の線形橋渡し（$k \neq 0, \pm 2$）および $\mathbb{P}^3$ 内の二次曲面完全交叉からの種数 $1$ 楕円曲線の出現；
-        有効ローレンツ因子等高線 $\gamma_{\mathrm{eff}}(\alpha,\theta) = g$（$g > 0,\; g \neq 1$）と $E_g : s^2 = t(t-g)(gt-1)$ の双有理同型；
-        母数 $k = e^{-|\ln g|}$ によるヤコビ楕円関数厳密解 $t(u) = k\,\mathrm{sn}^2(u, k)$；
-        実周期 $2K(k)$（折り返し点 $t = k$ でのヌル点 $\cos\theta = 0$ 通過と共役ノルムの符号反転、$0 < g < 1$ の負ブースト分枝全体での $\sin\theta < 0$、$g > 1$ と $0 < g < 1$ の分離）および2等分点 $(0,0)$ の平行移動（$\alpha \mapsto -\alpha,\; \theta \mapsto -\theta$、共役ノルムの符号は保たれる）；
-        $g \to 1$ での $\tanh/\mathrm{sech}$ セパラトリクス退化；
-        $\mathbb{F}_p$（$p \equiv 3 \pmod 4$）での双曲線・円分離の保存、完全2等分点群と4の倍数則、ハッセの揺らぎ $\pm 2\sqrt{p}$、ヴェイユ対と有限ワイル交換関係の同型性。 \\
+        双曲線と円の線形橋渡し（$k \neq 0, \pm 2$ での種数 $1$ 楕円曲線、$0 < k < 2$ の単一実卵形線、$k > 2$ の二実卵形線、$k < 0$ の物理枝実解不在）および $\mathbb{P}^3$ 内の二次曲面完全交叉における横ずれ対称性の破れ；
+        有効ローレンツ因子等高線 $\gamma_{\mathrm{eff}}(\alpha,\theta) = g$（$g > 0,\; g \neq 1$）と $E_g : s^2 = t(t-g)(gt-1)$・$\widetilde{E}_g : Y^2 = X(X-1)(X-g^2)$ の双有理同型、$j$ 不変量、クライン四元群同型 $E_g \cong E_{-g} \cong E_{g^{-1}} \cong E_{-g^{-1}}$、および厳密上限 $|\cos\theta| \le g$；
+        母数 $k = e^{-|\ln g|}$ によるヤコビ楕円関数厳密解 $t(u) = k\,\mathrm{sn}^2(u, k)$、実周期 $2K(k)$ での折り返し点 $t = k$ のヌル点通過・共役ノルム符号反転、および四分周期 $u = K/2, 3K/2$ の厳密値（$g > 1$ では $\cos\theta = \mp 1$、$0 < g < 1$ では $\cosh\alpha = 1/g,\; \sin\theta = -k',\; \cos\theta = \mp g$ で空間成分消失と上限達成）；
+        2等分点群 $E_g[2]$ の平行移動作用（$(0,0)$ による虚半周期シフト $\alpha \mapsto -\alpha,\; \theta \mapsto -\theta$ と $(1/k, 0)$ による実半周期シフト）；
+        $g \to 1$ での双対角の厳密な $(\cos\theta, \sin\theta) = (-\tanh 2u, -\mathrm{sech}\,2u)$ セパラトリクス退化および $g \to \infty$（等速回転）対 $g \to 0^+$（微小調和振動）の対比；
+        $\mathbb{F}_p$（$p \equiv 3 \pmod 4$）での双曲線・円分離の保存、全奇素数 $p \ge 5$ での普遍的8の倍数則 $8 \mid \#E_g(\mathbb{F}_p)$、4等分点分岐二分法（$p \equiv 3 \pmod 4$ では $(0,0) \notin 2E_g(\mathbb{F}_p)$、$p \equiv 1 \pmod 4$ で $1-g^2$ 平方なら $16 \mid \#E_g(\mathbb{F}_p)$）、クライン四元群軌道不変性、ハッセの揺らぎ $\pm 2\sqrt{p}$、および奇数 $m$ に対する対称ヴェイユ対テンソルと有限ワイル構造テンソルの厳密なコバウンダリ同型。 \\
         \midrule
         入力パラメータ &
         等高線レベル $g > 0$（母数 $k = e^{-|\ln g|}$）、および離散双対格子の素数サイズ $N = p$（特に $p \equiv 3 \pmod 4$）。 \\
@@ -306,9 +413,9 @@ DSTの離散双対円 $\mathbb{Z}/N\mathbb{Z}$ 上では、角並進 $S_s$ と�
 
 \section{結論（Conclusions）}
 
-二重時空理論における「双曲的な通常セクター」と「楕円的な双対セクター」の対は、単なる二つの幾何学の併置ではない。両者を一般の位置の線形条件で橋渡しすれば種数 $1$ の楕円曲線が必然的に現れ、さらにDST自身の基本運動学公式 $\gamma_{\mathrm{eff}}(\alpha, \theta) = g$ の等高線そのものが厳密な楕円曲線 $E_g : s^2 = t(t-g)(gt-1)$ をなしている。
+二重時空理論における「双曲的な通常セクター」と「楕円的な双対セクター」の対は、単なる二つの幾何学の併置ではない。両者を一般の位置の線形条件で橋渡しすれば種数 $1$ の楕円曲線が必然的に現れ、さらにDST自身の基本運動学公式 $\gamma_{\mathrm{eff}}(\alpha, \theta) = g$ の等高線そのものが、クライン四元群対称性 $E_g \cong E_{-g} \cong E_{g^{-1}} \cong E_{-g^{-1}}$ と共役ノルム上限 $|\cos\theta| \le g$ を備えた厳密な楕円曲線 $E_g : s^2 = t(t-g)(gt-1)$ をなしている。
 
-ヤコビ楕円関数による厳密解は、実周期 $2K(k)$ が通常ブーストと双対回転の同期、および折り返し点 $t = k$ での共役ノルムの符号反転を担うことを明らかにする。正負のブースト分枝は、2等分点 $(0,0)$ の平行移動 $(t, s) \mapsto (t^{-1}, -s/t^2)$ が $\alpha \mapsto -\alpha$、$\theta \mapsto -\theta$ で結ぶ。$g \to 1$ の極限では $t = \tanh^2 u$、$s = \tanh u\,\mathrm{sech}^2 u$ が特異曲線 $s^2 = t(t-1)^2$ 上に乗り、双対 $S^3$ 対数図のジャニベコフ・セパラトリクスと同じ双曲線関数で書かれる。離散双対格子を $p \equiv 3 \pmod 4$ の有限体 $\mathbb{F}_p$ へ移すと、双曲線と円の分離、4の倍数則、ハッセのスペクトル揺らぎ、そして有限ワイル双対性を拡張するヴェイユ対が同じ曲線の上に並ぶ。
+ヤコビ楕円関数による厳密解は、実周期 $2K(k)$ が通常ブーストと双対回転の同期、折り返し点 $t = k$ での共役ノルムの符号反転、および四分周期点における時間遅延領域（非励起状態 $|\cos\theta| = 1$）と時間短縮領域（純時間像・上限達成 $|\cos\theta| = g$）の厳密な双対性を担うことを明らかにする。2等分点群 $E_g[2]$ の作用のうち、$(0,0)$ の平行移動 $(t, s) \mapsto (t^{-1}, -s/t^2)$ は虚半周期シフトとして正負ブースト分枝を $\alpha \mapsto -\alpha,\; \theta \mapsto -\theta$ で結び、$(1/k, 0)$ の平行移動は実半周期シフトとして各分枝を自身へ写す。$g \to 1$ の極限では双対角そのものが $(\cos\theta, \sin\theta) = (-\tanh 2u, -\mathrm{sech}\,2u)$ となり、双対 $S^3$ 対数図のジャニベコフ・セパラトリクスと同一の双曲線関数形へ退化する。さらに離散双対格子を奇素数有限体 $\mathbb{F}_p$（特に $p \equiv 3 \pmod 4$）へ移すと、双曲線と円の分離、すべての奇素数にわたる普遍的8の倍数則 $8 \mid \#E_g(\mathbb{F}_p)$、4等分点分岐二分法（$p \equiv 3 \pmod 4$ での $(0,0) \notin 2E_g(\mathbb{F}_p)$）、ハッセのスペクトル揺らぎ、そして有限ワイル構造テンソルと厳密なコバウンダリ同型をなすヴェイユ対が、同じ楕円曲線 $E_g$ の上に一つの整合的構造として並ぶ。
 
 \begin{thebibliography}{9}
 
