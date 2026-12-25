@@ -1,0 +1,519 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\tablename}{表}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{参考文献}
+
+\hypersetup{
+  pdftitle={二重時空理論における原子核物理と核子多体系}
+}
+
+\title{二重時空理論における\\
+原子核物理と核子多体系}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+本稿は、二重時空理論（DST）における原子核物理および核子多体系（陽子数 $Z$、中性子数 $N$、質量数 $A = Z + N$）の定式化を整理し拡張する。DST は十六次元双四元数代数 $\mathrm{Cl}(3,1)$、符号付き時間因子 $\Omega = \cos\beta \in [-1, 1]$、および核特性長 $\ell_{\mathrm{nuc}}$ における双曲構成則 $\sinh^2(\beta/\sqrt{2}) = U$ を適用し、原子核を、強場コンパクト天体（多層ねじれ星）と同一の無次元層比を共有する\emph{原始ねじれ星}として記述する。最外時間反転障壁（無遮蔽チャンネルでは $r_{\mathrm{nuc},0}^{\mathrm{null}} \approx 0.5458\,\ell_{\mathrm{nuc}}$）の内側では、負時間領域（$\Omega < 0$）が動径核力を斥力ハードコアへ反転させ、核密度飽和を駆動する。本定式化は五つの定量的・構造的結果を確立する。(1)~有限到達距離の湯川遮蔽 $u(r) = (\ell_{\mathrm{nuc}}/r)\,e^{-r/\lambda_\pi}$ は、遠方 $1/r$ 尾の赤外発散と過剰なリュードベリ状態を除去し、厳密な動径力則 $F_{\mathrm{nuc}}^{\mathrm{Yuk}}(r) = -\kappa(\beta)(V_0 \ell_{\mathrm{nuc}}/r^2)(1 + r/\lambda_\pi)e^{-r/\lambda_\pi}$ を与え、最外時間反転障壁を内側へ $r_{\mathrm{nuc},0}^{\mathrm{null,Yuk}} = \lambda_\pi W_0\bigl(\ell_{\mathrm{nuc}}/(\lambda_\pi U_{\mathrm{null}})\bigr)$（$\ell_{\mathrm{nuc}} = 1.0\,\mathrm{fm}$、$\lambda_\pi = 1.41\,\mathrm{fm}$ で $\approx 0.4085\,\mathrm{fm}$）へ移す。(2)~集団場の重ね合わせ $U_i = \sum_{j \neq i} u_{ij}$ を展開すると、対ポテンシャル和に対して $O(u^2)$ までのすべての二体項が相殺し、厳密に斥力的な三体核力 $+V_0 \sum_i \sum_{j \neq i}\sum_{k \neq i,\, k \neq j} u_{ij} u_{ik} > 0$ が孤立する。一方、$S$ 波二核子チャンネルでは二重交換積 $(\boldsymbol{\sigma}_1\cdot\boldsymbol{\sigma}_2)(\boldsymbol{\tau}_1\cdot\boldsymbol{\tau}_2)$ が $(S,T) = (1,0)$ と $(0,1)$ の双方で縮退値 $-3$ をとるため、重陽子--一重項分裂には、テンソル演算子 $S_{12}$ とともに、独立なスピン交換項またはアイソスピン交換項が必要である。(3)~一様対称核物質では、$f(U) = 1 - \cos^4\beta(U)$ の厳密な劣線形性が、最近接スケーリング $U \propto \rho^{1/3}$ に対するいかなる正時間飽和解も排除する。これに対し、湯川遮蔽された集団スケーリング $U \propto \rho$ は一意な飽和解を与え、その非相対論的基準（$K_\infty = 179.7\,\mathrm{MeV}$）と相対論的ディラック有効質量極限（$m^* = m_N \Omega$；厳密な相対論的ディラック・フェルミ気体で $K_\infty = 269.7\,\mathrm{MeV}$、非相対論的 $T_0/\Omega$ 極限で $279.3\,\mathrm{MeV}$）が、経験的非圧縮率帯（$220\text{--}260\,\mathrm{MeV}$）を挟む。(4)~重陽子で固定したパラメータ（$V_0 = 155.80\,\mathrm{MeV}$、$E_d = -2.2246\,\mathrm{MeV}$、$r_{\mathrm{rms}} = 2.19\,\mathrm{fm}$）による厳密な重心分離ヤコビ--ガウス変分ベンチマークは、純対和極限（$E_{\min} = -48.34\,\mathrm{MeV}$）と純集団極限（$E_{\min} = -17.51\,\mathrm{MeV}$）が $^{4}\mathrm{He}$（$-28.30\,\mathrm{MeV}$）を挟むことを示し、ハイブリッド重み $\lambda \approx 0.51$（陽子--陽子クーロン斥力を含めると $\lambda \approx 0.48$）で重陽子と $^{4}\mathrm{He}$ の同時再現を与える。(5)~$H_{\mathrm{nuc},V} = c\,\boldsymbol{\alpha}\cdot\mathbf{P} + m_N c^2 \Omega_{\mathrm{nuc}}\beta_D + V_{\mathrm{vec}}$ において、平坦通常図の時空運動演算子を核スカラー質量変調およびベクトル斥力から分離すると、純粋重力演算子 $H_\Omega$ の逆転した測地線符号を回避し、$m^* = m_N \Omega_{\mathrm{nuc}}$ を整合的に与え、$^{16}\mathrm{O}$、$^{40}\mathrm{Ca}$、$^{208}\mathrm{Pb}$ にわたる経験的 $5.2\text{--}6.7\,\mathrm{MeV}$ スピン--軌道分裂を定量的に回復する。
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+\section{はじめに：重力とのスケール相似性と原始ねじれ星}
+
+標準の原子核物理は、中間距離引力と超短距離斥力（斥力ハードコア）を、たとえば中間子交換湯川ポテンシャルの重ね合わせとして、別個のポテンシャル項として構成し、その後、軽核の束縛エネルギーと核密度飽和を再現するために明示的な三核子力（3NF）を導入する。二重時空理論（DST）における原子核物理の特徴は、\textbf{原子核が、ブラックホールに代わる強場コンパクト天体（多層ねじれ星）と同一の双曲構成則および符号付き時間層構造に従う原始ねじれ星として記述される}ことである~\cite{dst-main}。
+
+DST は曲がった背景時空多様体を仮定しない。平坦通常図上で、本枠組みは十六次元双四元数代数 $\mathrm{Cl}(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}$ とコンパクト内部双対空間 $S^3 \cong \mathrm{SU}(2)$ を代数的基盤とする。核相互作用の主要な定性的性質――中間距離引力、有界な短距離斥力芯、創発的多体斥力、および核密度飽和――は、単一の双曲構成則と、符号付き時間因子 $\Omega = \cos\beta$ の符号反転とから直接従う。
+
+\section{単一核子対相互作用：構成則、斥力芯、および有限到達距離遮蔽}
+
+\subsection{核チャンネルの構成則と有界ポテンシャル}
+
+核チャンネルでは核尺度の特性長 $\ell_{\mathrm{nuc}}$ を導入し、重力チャンネル（その特性長は $\ell_G = GM/c^2$）の双曲構成則と有界対ポテンシャルを、同一の関数形で適用する：
+\begin{equation}
+  \sinh^2\!\left(\frac{\beta(r)}{\sqrt{2}}\right) = \frac{\ell_{\mathrm{nuc}}}{r}, \qquad
+  V_{\mathrm{nuc}}(r) = -\frac{V_0}{4}\bigl(1 - \cos^4\beta(r)\bigr).
+  \label{eq:nuc_constitutive}
+\end{equation}
+ここで $V_0 = -k_{\mathrm{pair}}/\ell_{\mathrm{nuc}} > 0$ は核対ポテンシャルの束縛エネルギー尺度を定める正定数であり、$r > 0$ は核子間距離を表す。任意の実角 $\beta(r)$ に対して $0 \le \cos^4\beta(r) \le 1$ であるから、対ポテンシャル $V_{\mathrm{nuc}}(r)$ は至るところ厳密に有界かつ非正である：
+\begin{equation}
+  -\frac{V_0}{4} \le V_{\mathrm{nuc}}(r) \le 0 \qquad (\forall\,r > 0).
+  \label{eq:nuc_pot_bounds}
+\end{equation}
+無遮蔽チャンネル~\eqref{eq:nuc_constitutive} では、重力チャンネルとの唯一の相違は特性長 $\ell$ の値であり、無次元座標 $r/\ell$ で測ったすべての層半径比は、天体物理的ねじれ星と原子核とのあいだで厳密に一致する。対ポテンシャル $V_{\mathrm{nuc}}(r)$ を $r$ について微分すると、動径核力 $F_{\mathrm{nuc}}(r)$ が変調因子 $\kappa(\beta)$ を通じて表される：
+\begin{equation}
+  F_{\mathrm{nuc}}(r) = -\frac{dV_{\mathrm{nuc}}}{dr} = -\kappa(\beta)\,\frac{V_0 \ell_{\mathrm{nuc}}}{r^2}, \qquad
+  \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}.
+  \label{eq:bare_force}
+\end{equation}
+
+\subsection{負時間斥力ハードコアと核密度飽和}
+
+符号付き時間質量殻ハミルトニアン $H = \Omega\sqrt{\Omega^2 c^2 \mathbf{p}^2 + m^2 c^4}$ から導かれる重力放出力学では、普遍的加速度法則
+\begin{equation}
+  a_i = -\Omega^3 c^2 \partial_i \Omega
+\end{equation}
+が符号付き時間因子 $\Omega = \cos\beta$ の\textbf{奇数冪 $\Omega^3$} を含む。\eqref{eq:bare_force} の $F_{\mathrm{nuc}}(r)$ は厳密に同じ因子 $\cos^2\beta\,\sin(2\beta) = 2\Omega^3 \sin\beta$ を担うため、核子間距離 $r$ が最外時間反転障壁を横切ると、二核子間の動径力は自動的に符号を反転する：
+\begin{itemize}
+  \item \textbf{外側正時間領域（$r > r_{\mathrm{nuc},0}^{\mathrm{null}}$、$0 < \beta < \pi/2$）：} 符号付き時間因子は $\Omega > 0$ かつ $\kappa(\beta) > 0$ を満たすので、動径力は厳密に\textbf{引力}（$F_{\mathrm{nuc}}(r) < 0$）であり、核子対を束縛する。
+  \item \textbf{最外時間反転障壁（$r = r_{\mathrm{nuc},0}^{\mathrm{null}} = \ell_{\mathrm{nuc}}/U_{\mathrm{null}} \approx 0.5458\,\ell_{\mathrm{nuc}}$、$\beta = \pi/2$）：} 無次元ポテンシャルは $U_{\mathrm{null}} = \sinh^2(\pi/(2\sqrt{2})) \approx 1.83227$ に達し、符号付き時間因子は消失し（$\Omega = 0$）、動径力は消失し（$F_{\mathrm{nuc}} = 0$）、ポテンシャル $V_{\mathrm{nuc}}(r)$ はその大域的最小値 $-V_0/4$ に達する。
+  \item \textbf{内側負時間斥力芯（$r_{\mathrm{nuc},0}^{\mathrm{eq}} < r < r_{\mathrm{nuc},0}^{\mathrm{null}}$、$\pi/2 < \beta < \pi$）：} 符号付き時間因子は $\Omega < 0$ へ反転し、変調因子は $\kappa(\beta) < 0$ を満たすので、動径力は厳密に外向きの\textbf{斥力}（$F_{\mathrm{nuc}}(r) > 0$）へ切り替わる。この芯の内側では、$V_{\mathrm{nuc}}(r)$ はその最小値 $-V_0/4$ から、第一内側均衡殻 $\beta = \pi$ で $0$ へ滑らかに戻り、そこでは $U_{\mathrm{eq}} = \sinh^2(\pi/\sqrt{2}) \approx 20.758$（無遮蔽半径 $r_{\mathrm{nuc},0}^{\mathrm{eq}} = \ell_{\mathrm{nuc}}/U_{\mathrm{eq}} \approx 0.04817\,\ell_{\mathrm{nuc}}$）である。
+\end{itemize}
+
+核尺度では、最外無遮蔽時間反転障壁は $0.5\,\mathrm{fm} < r_{\mathrm{nuc},0}^{\mathrm{null}} < 1\,\mathrm{fm}$ の範囲にある~\cite{wiringa1995}。金（$Z = 79$）に対する $7.69\,\mathrm{MeV}$ の $\alpha$ 粒子のラザフォード散乱では、古典的正面クーロン転回距離 $d_{\mathrm{lab}} = 2 Z k e^2 / E_\alpha$ は厳密に $(29, 30)\,\mathrm{fm}$（$\approx 29.59\,\mathrm{fm}$）にあり~\cite{rutherford1911}、$r_{\mathrm{nuc},0}^{\mathrm{null}}$ より十分外側で、散乱データと整合する。負時間芯は $r_{\mathrm{nuc},0}^{\mathrm{null}}$ 以下への圧縮に抵抗しつつ特異ではなく有限のままであるため、核子は点へ崩壊せず、\textbf{核密度飽和}が実現できる。
+
+\subsection{遠方 \texorpdfstring{$1/r$}{1/r} 尾の赤外発散と有限到達距離の湯川遮蔽}
+\label{sec:yukawa_screening}
+
+無次元ポテンシャル形状 $f(U) = 1 - \cos^4\beta(U)$ を無次元ポテンシャル変数 $U = \sinh^2(\beta/\sqrt{2})$ の冪で展開すると $\Omega(U) = 1 - U + \frac{1}{2}U^2 - \frac{3}{10}U^3 + O(U^4)$ となり、したがって弱場展開
+\begin{equation}
+  V_{\mathrm{nuc}}(U) = -\frac{V_0}{4} f(U) = V_0\!\left(-U + 2U^2 - \frac{14}{5}U^3 + \frac{113}{35}U^4 + O(U^5)\right).
+  \label{eq:weak_field_V}
+\end{equation}
+が得られる。大距離（$r \to \infty$）における無遮蔽変数 $U = \ell_{\mathrm{nuc}}/r$ では、先頭項 $V_{\mathrm{nuc}}(r) \simeq -V_0 \ell_{\mathrm{nuc}}/r$ が長距離クーロン型 $1/r$ 引力を保持する。この無遮蔽尾は、定量的な核子多体計算において二つの構造的破綻を生む：
+\begin{enumerate}
+  \item \textbf{一様核物質の赤外発散：} 密度 $\rho$ の無限核物質では、体積積分 $\rho \int_0^\infty (\ell_{\mathrm{nuc}}/r)\,4\pi r^2\,dr$ が大 $r$ で二次発散するため、有限な飽和密度 $\rho_0$ を定義できない。
+  \item \textbf{重陽子の偽リュードベリ束縛状態：} $1/r$ 尾は $A = 2$ の陽子--中性子系に無限個の励起束縛状態を支え、重陽子がちょうど一つの束縛状態をもつという実験観測と矛盾する。
+\end{enumerate}
+
+短距離の DST 幾何を保ちつつこれら二つの赤外破綻を除去するため、パイ中間子コンプトン波長 $\lambda_\pi = \hbar/(m_\pi c) \approx 1.41\,\mathrm{fm}$ における\textbf{有限到達距離の湯川遮蔽}を、核チャンネルの無次元ポテンシャル変数へ直接組み込む~\cite{yukawa1935}：
+\begin{equation}
+  u(r) = \frac{\ell_{\mathrm{nuc}}}{r}\,e^{-r/\lambda_\pi}, \qquad
+  \sinh^2\!\left(\frac{\beta(r)}{\sqrt{2}}\right) = u(r), \qquad
+  V_{\mathrm{nuc}}^{\mathrm{Yuk}}(r) = -\frac{V_0}{4}\bigl(1 - \cos^4\beta(r)\bigr).
+  \label{eq:yukawa_constitutive}
+\end{equation}
+\eqref{eq:yukawa_constitutive} を $r$ について微分すると、厳密な湯川遮蔽動径核力が得られる：
+\begin{equation}
+  F_{\mathrm{nuc}}^{\mathrm{Yuk}}(r) = -\frac{dV_{\mathrm{nuc}}^{\mathrm{Yuk}}}{dr}
+  = -\kappa\bigl(\beta(r)\bigr)\,\frac{V_0 \ell_{\mathrm{nuc}}}{r^2}\!\left(1 + \frac{r}{\lambda_\pi}\right)e^{-r/\lambda_\pi}.
+  \label{eq:yukawa_force}
+\end{equation}
+\eqref{eq:yukawa_constitutive}--\eqref{eq:yukawa_force} から直ちに三つの厳密な性質が従う：
+\begin{itemize}
+  \item \textbf{保存される境界と符号反転：} ポテンシャル $V_{\mathrm{nuc}}^{\mathrm{Yuk}}(r)$ はすべての $r > 0$ に対して $-V_0/4 \le V_{\mathrm{nuc}}^{\mathrm{Yuk}}(r) \le 0$ を満たし、動径力 $F_{\mathrm{nuc}}^{\mathrm{Yuk}}(r)$ は $0 < \beta(r) < \pi/2$ で厳密に引力、$\beta(r) = \pi/2$ で零、負時間芯 $\pi/2 < \beta(r) < \pi$ の内側で厳密に斥力のままである。
+  \item \textbf{最外時間反転障壁の厳密な内側移動：} すべての $r > 0$ で $e^{-r/\lambda_\pi} < 1$ であるから、$u(r) = U_{\mathrm{null}}$ を解く湯川遮蔽障壁半径 $r_{\mathrm{nuc},0}^{\mathrm{null,Yuk}}$ は厳密なランベルト $W$ 関係
+  \begin{equation}
+    \frac{r_{\mathrm{nuc},0}^{\mathrm{null,Yuk}}}{\lambda_\pi}\,\exp\!\left(\frac{r_{\mathrm{nuc},0}^{\mathrm{null,Yuk}}}{\lambda_\pi}\right)
+    = \frac{\ell_{\mathrm{nuc}}}{\lambda_\pi U_{\mathrm{null}}}, \qquad
+    r_{\mathrm{nuc},0}^{\mathrm{null,Yuk}} = \lambda_\pi\,W_0\!\left(\frac{\ell_{\mathrm{nuc}}}{\lambda_\pi U_{\mathrm{null}}}\right) < \frac{\ell_{\mathrm{nuc}}}{U_{\mathrm{null}}} = r_{\mathrm{nuc},0}^{\mathrm{null}}.
+    \label{eq:yukawa_barrier_shift}
+  \end{equation}
+  を満たす。二体ベンチマーク・パラメータ $\ell_{\mathrm{nuc}} = 1.0\,\mathrm{fm}$ および $\lambda_\pi = 1.41\,\mathrm{fm}$ では、湯川遮蔽は最外時間反転障壁を無遮蔽値 $r_{\mathrm{nuc},0}^{\mathrm{null}} \approx 0.5458\,\mathrm{fm}$ から $r_{\mathrm{nuc},0}^{\mathrm{null,Yuk}} \approx 0.4085\,\mathrm{fm}$ へ内側に移す。
+  \item \textbf{厳密な赤外有限性：} 遮蔽無次元ポテンシャル $u(r)$ の体積積分は、$\frac{d}{dr}\bigl[-4\pi \ell_{\mathrm{nuc}} \lambda_\pi (r + \lambda_\pi) e^{-r/\lambda_\pi}\bigr] = 4\pi \ell_{\mathrm{nuc}} r\,e^{-r/\lambda_\pi}$ であるから、解析的に $\int_0^\infty u(r)\,4\pi r^2\,dr = 4\pi \ell_{\mathrm{nuc}} \lambda_\pi^2$ へ収束する。
+\end{itemize}
+
+\section{核子多体系における場の重ね合わせと多体核力の創発}
+
+座標 $\mathbf{r}_1, \dots, \mathbf{r}_A$ と対距離 $r_{ij} = |\mathbf{r}_i - \mathbf{r}_j|$ をもつ $A$ 核子系を定式化するため、DST 重力で確立された場の重ね合わせ原理――巻き戻された枠角 $\beta$ ではなく、無次元ポテンシャル変数 $u_{ij} = (\ell_{\mathrm{nuc}}/r_{ij})\,e^{-r_{ij}/\lambda_\pi}$ を双曲構成則の右辺で重ね合わせる――は、対照的な二つの多体ポテンシャル模型へ導く。
+
+\subsection{対ポテンシャル和模型（二体近似）}
+
+二体近似は各核子対 $(i, j)$ に独立な枠角 $\beta_{ij}$ を割り当て、得られる対ポテンシャルを和する：
+\begin{equation}
+  V_{\mathrm{nuc}}^{\mathrm{pair}}(\{\mathbf{r}_i\}) = -\frac{V_0}{4}\sum_{1 \le i < j \le A}\bigl(1 - \cos^4\beta_{ij}\bigr), \qquad
+  \sinh^2\!\left(\frac{\beta_{ij}}{\sqrt{2}}\right) = u_{ij}.
+  \label{eq:pair_sum}
+\end{equation}
+
+\subsection{集団ポテンシャル重ね合わせ模型（非線形多体場）}
+
+集団場定式化は、核子 $i$ が他のすべての核子 $j \neq i$ から受け取る遮蔽無次元ポテンシャルを局所合成変数 $U_i$ へ和し、それが局所枠角 $\beta_i$、局所符号付き時間因子 $\Omega_i = \cos\beta_i$、および単一核子ポテンシャル $V_i$ を定める：
+\begin{equation}
+  U_i(\{\mathbf{r}_k\}) = \sum_{j \neq i} u_{ij}, \qquad
+  \sinh^2\!\left(\frac{\beta_i}{\sqrt{2}}\right) = U_i, \qquad
+  \Omega_i = \cos\beta_i, \qquad
+  V_i = -\frac{V_0}{4}\bigl(1 - \cos^4\beta_i\bigr).
+  \label{eq:collective_U}
+\end{equation}
+$1/2$ の二重計上因子を含めると、全集団相互作用エネルギー
+\begin{equation}
+  V_{\mathrm{nuc}}^{\mathrm{coll}}(\{\mathbf{r}_i\}) = \frac{1}{2}\sum_{i=1}^{A} V_i = -\frac{V_0}{8}\sum_{i=1}^{A}\bigl(1 - \cos^4\beta_i\bigr).
+  \label{eq:collective_V}
+\end{equation}
+が得られる。
+
+弱場展開~\eqref{eq:weak_field_V} を通じて~\eqref{eq:collective_V} の $V_{\mathrm{nuc}}^{\mathrm{coll}}$ と~\eqref{eq:pair_sum} の $V_{\mathrm{nuc}}^{\mathrm{pair}}$ を比較すると、標準の対核力模型が欠く二つの厳密な構造的帰結が確立される：
+\begin{enumerate}
+  \item \textbf{$O(u^2)$ における厳密に斥力的な三体核力の厳密な孤立：} 先頭次数 $O(u)$ では、集団ポテンシャル $\frac{1}{2}\sum_i (-V_0 U_i) = -\frac{V_0}{2}\sum_i \sum_{j \neq i} u_{ij}$ は対ポテンシャル和 $-V_0 \sum_{i < j} u_{ij}$ と恒等的に一致する。二次次数 $O(u^2)$ では、すべての二体軟化項 $+2 V_0 u_{ij}^2$ が $V_{\mathrm{nuc}}^{\mathrm{coll}}$ と $V_{\mathrm{nuc}}^{\mathrm{pair}}$ のあいだで恒等的に相殺し、新たな自由パラメータをもたない純粋な三体相互作用が残る：
+  \begin{equation}
+    V_{\mathrm{3NF}}^{(2)}(\{\mathbf{r}_i\})
+    = \frac{1}{2}\sum_{i=1}^{A}\bigl(2 V_0 U_i^2\bigr) - \frac{1}{2}\sum_{i=1}^{A}\sum_{j \neq i}\bigl(2 V_0 u_{ij}^2\bigr)
+    = +V_0 \sum_{i=1}^{A}\sum_{j \neq i}\sum_{\substack{k \neq i \\ k \neq j}} u_{ij} u_{ik} \ge 0.
+    \label{eq:emergent_3nf}
+  \end{equation}
+  すべての核子対について $V_0 > 0$ かつ $u_{ij} > 0$ であるから、創発三体ポテンシャル $V_{\mathrm{3NF}}^{(2)}$ は $A \ge 3$ のあらゆる系で厳密に\textbf{正（斥力）}である。高次 $O(U_i^n)$（$n \ge 3$）は、交代する $n$ 体遮蔽補正を自動的に生成する。
+  \item \textbf{負時間への集団進入による高密度飽和：} 個々の核子対がすべて二体時間反転障壁の外側にあるとき（すべての $i \neq j$ で $u_{ij} < U_{\mathrm{null}}$）でも、局所核子密度の増加が合成ポテンシャル $U_i$ を窓
+  \begin{equation}
+    U_{\mathrm{null}} = \sinh^2\!\left(\frac{\pi}{2\sqrt{2}}\right) \approx 1.83227
+    \;<\; U_i \;<\;
+    U_{\mathrm{eq}} = \sinh^2\!\left(\frac{\pi}{\sqrt{2}}\right) \approx 20.758
+  \end{equation}
+  へ駆動すると、局所符号付き時間因子は厳密に負（$\Omega_i = \cos\beta_i < 0$）となる。この集団負時間遷移はさらなる高密度化に押し返し、微視的多体重ね合わせを核物質非圧縮率 $K_\infty$ へ直接結びつける。
+\end{enumerate}
+
+\section{核子多体系のエネルギー汎関数、殻構造、およびスピン--アイソスピン構造}
+
+\subsection{平坦通常図上の定常量子釣り合いと全エネルギー汎関数}
+
+電子殻および金属凝集の DST 定式化（$Q + V_E = E$）~\cite{dst-electron}と同様に、原子核は $\mathrm{SU}(2)$ 双対スピノル・パウリ排他、波動関数の運動学的広がり $Q$、および核引力のあいだの釣り合いによって定常量子束縛状態を形成する。静的古典（$\hbar \to 0$）結晶への凍結は起きない。平坦通常図上で、$A$ 核子系（陽子 $Z$、中性子 $N$）の全エネルギー汎関数は五つの競合寄与へ分解される：
+\begin{equation}
+  E_{\mathrm{total}}(A, Z) = E_{\mathrm{kin}}[Q] + E_{\mathrm{nuc}}[V_{\mathrm{nuc}}] + E_{\mathrm{Coul}}[V_E] + E_{\mathrm{SO}}[H_{\mathrm{nuc},V}] + E_{\mathrm{pair}}[\mathrm{SU}(2)].
+  \label{eq:energy_functional}
+\end{equation}
+
+各寄与の物理的内容は次のとおりである：
+\begin{itemize}
+  \item \textbf{量子運動エネルギーとパウリ排他（$E_{\mathrm{kin}}[Q]$）：} 陽子と中性子は独立な $\mathrm{SU}(2)$ 双対スピノル席（各核子種について空間軌道あたり二つのスピン席）を占有する。密度 $\rho$ およびアイソスピン非対称度 $\delta = (N - Z)/A$ の一様フェルミ気体では、核子あたり非相対論的運動エネルギーは $T(\rho, \delta) = \frac{1}{2} T_0(\rho)\bigl[(1 + \delta)^{5/3} + (1 - \delta)^{5/3}\bigr]$（$T_0(\rho) = \frac{3}{5} E_F(\rho) \propto \rho^{2/3}$）としてスケールし、厳密な運動学的対称エネルギー $S_{\mathrm{kin}}(\rho) = \frac{1}{2}\left.\partial^2 T/\partial\delta^2\right|_{\delta=0} = \frac{5}{9} T_0(\rho) = \frac{1}{3} E_F(\rho)$（$\propto (N - Z)^2/A$）を生む。
+  \item \textbf{核力ポテンシャル（$E_{\mathrm{nuc}}[V_{\mathrm{nuc}}]$）：} 正時間引力、負時間斥力芯、および集団 $U_i$ 遮蔽が平衡密度 $\rho_0$ を確立する。
+  \item \textbf{陽子--陽子静電斥力（$E_{\mathrm{Coul}}[V_E]$）：} DST のパラメータなし電荷時空長は $\ell_E = \ell_Q = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}$ である。核距離（$r \sim 1\,\mathrm{fm} = 10^{-15}\,\mathrm{m}$）でも比 $\ell_Q/r \approx 1.38 \times 10^{-21} \ll 1$ が成り立つので、陽子間の DST 静電ポテンシャル $V_E(r)$ は標準クーロン斥力 $k e^2/r$（$k e^2 \approx 1.4400\,\mathrm{MeV\,fm}$）へ厳密に還元される。
+  \item \textbf{相対論的核スカラー--ベクトル平均場とスピン--軌道結合（$E_{\mathrm{SO}}[H_{\mathrm{nuc},V}]$）：} 平坦通常図上の強場重力では、ディラック・フェルミオンは符号付き時間重力ディラック・ハミルトニアン $H_\Omega = \Omega_{\mathrm{grav}} c (\boldsymbol{\alpha}\cdot\mathbf{P})\Omega_{\mathrm{grav}} + m_N c^2 \Omega_{\mathrm{grav}}\beta_D$ に従う~\cite{dst-qg}。しかし実験室の原子核内部では、重力時空因子は $\Omega_{\mathrm{grav}} = 1$ を満たし、核平均場はローレンツ・スカラーのディラック有効質量 $m^*(\mathbf{r}) = m_N \Omega_{\mathrm{nuc}}(\mathbf{r})$（引力スカラーポテンシャル $S_\Omega(\mathbf{r}) = m_N c^2(\Omega_{\mathrm{nuc}}(\mathbf{r}) - 1) < 0$ に対応）および斥力的時間成分ベクトルポテンシャル $V_{\mathrm{vec}}(\mathbf{r}) > 0$ を通じて入る：
+  \begin{equation}
+    H_{\mathrm{nuc},V} = c\,(\boldsymbol{\alpha}\cdot\mathbf{P}) + m_N c^2 \Omega_{\mathrm{nuc}}(\mathbf{r})\,\beta_D + V_{\mathrm{vec}}(\mathbf{r}).
+    \label{eq:dirac_H_nuc}
+  \end{equation}
+  重力チャンネルと核チャンネルの双方が活性な強場コンパクト天体（多層ねじれ星）では、統一ディラック演算子は両因子を $H = \Omega_{\mathrm{grav}} c (\boldsymbol{\alpha}\cdot\mathbf{P})\Omega_{\mathrm{grav}} + m_N c^2 \Omega_{\mathrm{grav}}\Omega_{\mathrm{nuc}}\beta_D + V_{\mathrm{vec}}$ として結合する。第~\ref{sec:so_splitting}~節で確立するように、$H_\Omega$ と $H_{\mathrm{nuc},V}$ のこの区別は数学的に本質的である。$H_{\mathrm{nuc},V}$ は、核物質飽和で用いる還元有効質量 $m^* = m_N \Omega_{\mathrm{nuc}}$ と、高 $j$ 侵入軌道を経験的 $\sim 6\,\mathrm{MeV}$ 分裂尺度へ下げる負符号の核スピン--軌道結合とを同時に生む。
+  \item \textbf{$\mathrm{SU}(2)$ 一重項対形成相関（$E_{\mathrm{pair}}$）：} 時間反転した空間軌道にある二つの同一核子は $\mathrm{SU}(2)$ 双対スピノル一重項を形成して全エネルギーを下げ、偶偶核を安定化する奇偶スタッガリングを供給する。
+\end{itemize}
+
+\subsection{魔法数の記帳と可能なカイラル表面モード}
+
+DST 枠組みでは、経験的核魔法数（$2, 8, 20, 28, 50, 82, 126$）は、三次元等方調和振動子閉殻の席数記帳（軌道あたり二つの $\mathrm{SU}(2)$ 双対スピノル席）
+\begin{equation}
+  C(N) = \sum_{k=0}^{N}(k+1)(k+2) = \frac{1}{3}(N+1)(N+2)(N+3) \qquad (N = 0, 1, 2, \dots),
+\end{equation}
+として説明され、$C(0) = 2$、$C(1) = 8$、$C(2) = 20$ を与え、強いスピン--軌道結合によって殻 $N + 1$ から下げられた高 $j$ 侵入副殻の席数 $2(N+2)$ を加えて、$C(2) + 8 = 28$、$C(3) + 10 = 50$、$C(4) + 12 = 82$、$C(5) + 14 = 126$ となる~\cite{dst-main}。
+
+加えて、スカラー質量因子 $\Omega$ が離散時間反転障壁をまたいで符号を変えるときはいつでも、ディラック質量項 $m_N c^2 \Omega\,\beta_D$ は\textbf{ジャッキウ--レビ・カイラル表面モード}（面積則に従うギャップ内状態）を支える~\cite{jackiw-rebbi1976,dst-qg}。この機構は、多層ねじれ星の高密度負時間境界における界面励起モードへ自然に拡張される。
+
+\subsection{二核子チャンネルにおけるアイソスピン依存性とテンソル力}
+\label{sec:isospin_tensor}
+
+陽子--中性子対が重陽子（$^{3}S_1$--$^{3}D_1$、$E_d = -2.2246\,\mathrm{MeV}$）で束縛する一方、陽子--陽子対も中性子--中性子対も束縛状態を形成しない（$^{1}S_0$ チャンネルを非束縛仮想状態として残す）という実験事実は、$\mathrm{SU}(2)$ スピン--アイソスピン代数と二核子スピン--スピン結合から二段階で構造化される。
+
+\begin{enumerate}
+  \item \textbf{$S$ 波スピン--アイソスピン縮退と中心交換分裂：} 空間対称 $S$ 波（$L = 0$）では、パウリ反対称性が二核子の全スピン $S$ と全アイソスピン $T$ を二つのチャンネル $(S, T) = (1, 0)$（$pn$ 三重項、$\boldsymbol{\sigma}_1\cdot\boldsymbol{\sigma}_2 = +1$ かつ $\boldsymbol{\tau}_1\cdot\boldsymbol{\tau}_2 = -3$）および $(S, T) = (0, 1)$（$pp$、$nn$、$pn$ 一重項、$\boldsymbol{\sigma}_1\cdot\boldsymbol{\sigma}_2 = -3$ かつ $\boldsymbol{\tau}_1\cdot\boldsymbol{\tau}_2 = +1$）へ制限する。二重交換積が\textbf{同一の値}
+  \begin{equation}
+    (\boldsymbol{\sigma}_1\cdot\boldsymbol{\sigma}_2)(\boldsymbol{\tau}_1\cdot\boldsymbol{\tau}_2) = -3
+    \qquad \text{両チャンネル } (S,T) = (1,0) \text{ および } (S,T) = (0,1) \text{ 上で},
+  \end{equation}
+  をとるため、純粋な $(\boldsymbol{\sigma}_1\cdot\boldsymbol{\sigma}_2)(\boldsymbol{\tau}_1\cdot\boldsymbol{\tau}_2)$ 項は重陽子三重項を $pp/nn$ 一重項から分裂させられない（代わりに偶数 $L$ チャンネルを奇数 $L$ チャンネルから分裂させる）。$(1,0)$ を $(0,1)$ から分離するには、一般の中心ウィグナー--バートレット--ハイゼンベルク--マヨラナ深さ
+  \begin{equation}
+    V_0(S, T) = V_0^{(c)} + V_0^{(\sigma)}(\boldsymbol{\sigma}_1 \cdot \boldsymbol{\sigma}_2) + V_0^{(\tau)}(\boldsymbol{\tau}_1 \cdot \boldsymbol{\tau}_2) + V_0^{(\sigma\tau)}(\boldsymbol{\sigma}_1 \cdot \boldsymbol{\sigma}_2)(\boldsymbol{\tau}_1 \cdot \boldsymbol{\tau}_2).
+    \label{eq:isospin_V0}
+  \end{equation}
+  が必要である。\eqref{eq:isospin_V0} を二つの $S$ 波チャンネルで評価すると、厳密なチャンネル分裂
+  \begin{equation}
+    V_0(1, 0) - V_0(0, 1) = 4\bigl(V_0^{(\sigma)} - V_0^{(\tau)}\bigr),
+    \label{eq:isospin_splitting}
+  \end{equation}
+  が得られ、$V_0^{(\sigma\tau)}$ に依存しない。したがって正の交換組合せ $V_0^{(\sigma)} - V_0^{(\tau)} > 0$ は、$(0,1)$ の $pp/nn$ 一重項に対して $(1,0)$ の $pn$ 三重項チャンネルを深くし、重陽子を束縛しつつ $^{1}S_0$ 一重項を束縛閾値のすぐ下に保つ。
+  \item \textbf{テンソル力と厳密な $S_{12}$ 代数：} $\mathrm{Cl}(3,1)$ における空間バイベクトル交換（一パイ中間子交換に類似）が担う二核子スピン--スピン相互作用の非相対論的（フォルディ--ウートハウゼン／ブライト型）還元は、\textbf{テンソル力}を生成する~\cite{foldy-wouthuysen1950}：
+  \begin{equation}
+    V_T(r)\,S_{12}(\hat{\mathbf{r}}) = V_T(r)\Bigl[3(\boldsymbol{\sigma}_1 \cdot \hat{\mathbf{r}})(\boldsymbol{\sigma}_2 \cdot \hat{\mathbf{r}}) - \boldsymbol{\sigma}_1 \cdot \boldsymbol{\sigma}_2\Bigr].
+    \label{eq:tensor_force}
+  \end{equation}
+  任意の単位間隔ベクトル $\hat{\mathbf{r}}$ に対し、演算子 $S_{12}(\hat{\mathbf{r}})$ は四次元二核子スピン空間上で二つの厳密な代数恒等式に従う。(i)~$S_{12}(\hat{\mathbf{r}})\lvert S = 0\rangle = 0$ が恒等的に成り立つので、テンソル力はすべての $pp$、$nn$、$pn$ 一重項状態で消失する。(ii)~$S_{12}(\hat{\mathbf{r}})^2 = 6I + 2(\boldsymbol{\sigma}_1\cdot\boldsymbol{\sigma}_2) - 2 S_{12}(\hat{\mathbf{r}})$ であり、$S = 1$ 三重項部分空間（$\boldsymbol{\sigma}_1\cdot\boldsymbol{\sigma}_2 = +1$）では最小多項式 $(S_{12} - 2)(S_{12} + 4) = 0$ へ還元される。結合 $(^{3}S_1, ^{3}D_1)$ 重陽子チャンネル（$J = 1$）では、$S_{12}$ は固有値 $+2$ および $-4$ をもつ $2 \times 2$ 行列形 $\bigl(\begin{smallmatrix} 0 & \sqrt{8} \\ \sqrt{8} & -2 \end{smallmatrix}\bigr)$ をとり、$S$ 波と $D$ 波を混合し、重陽子束縛エネルギーを下げ、その非零電気四重極モーメントを生成する。
+\end{enumerate}
+
+\section{束縛エネルギー曲線、核反応、および超重極限}
+
+エネルギー汎関数~\eqref{eq:energy_functional} を半径 $R = r_0 A^{1/3}$ の核密度分布上で評価すると、短距離で飽和する $V_{\mathrm{nuc}}$ と長距離静電斥力 $V_E$ の競合を通じて、原子核物理の巨視的現象が整理される（表~\ref{tab:phenomena}）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{DST における主要な核現象と $V_{\mathrm{nuc}}$ および $V_E$ の競合。}
+  \label{tab:phenomena}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l Y@{}}
+    \toprule
+    \textbf{物理現象} & \textbf{DST 機構（$V_{\mathrm{nuc}}$ と $V_E$ の競合）} \\
+    \midrule
+    体積項と飽和密度 & 負時間斥力芯（$r < r_{\mathrm{nuc},0}^{\mathrm{null,Yuk}}$）と集団 $U_i$ 飽和が各核子の有効配位数を上限づけるため、全核束縛は $A^2$ の二次ではなく $A$ に線形にスケールする（体積項 $\propto A$）。 \\
+    表面項 & 核表面（$r \approx R$）の核子は外側隣接核子を欠くため、$U(\mathbf{r})$ が急峻に低下し、表面積に比例する束縛欠損（$\propto -A^{2/3}$）を生む。 \\
+    鉄付近の極大と核分裂 & $V_{\mathrm{nuc}}$ が短距離で飽和する一方、$\ell_Q \ll 1\,\mathrm{fm}$ をもつ陽子--陽子静電ポテンシャル $V_E$ は核全体にわたる長距離斥力のままである（$\propto Z(Z-1)/A^{1/3}$）。$A \approx 56$ を超えるとクーロン増大が表面張力を上回り、重い核では変形が核分裂を駆動する。 \\
+    融合障壁 & 二つの軽核が接近すると、長距離の $V_E > 0$ がクーロン障壁を形成する。量子トンネルが対を数 $\mathrm{fm}$ 以内へ運ぶと、核は引力的正時間井戸 $V_{\mathrm{nuc}} < 0$ へ入り、束縛エネルギー差を放出する。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+超重元素付近（$Z \approx 137$）における原子核物理と内殻原子構造の界面では、$\ell_E = \ell_Q$ をもつ有界電荷チャンネル・ポテンシャル $V_E(r)$ が、有限核サイズを呼び出す前に点電荷ディラック--クーロン・ハミルトニアンを $H^1(\mathbb{R}^3;\mathbb{C}^4)$ 上で本質的自己共役にし、すべての $Z \le 137$ に対してあらゆるギャップ固有値を $m_e c^2 \sqrt{1 - (Z\alpha)^2}$ より上に有界化し、超臨界 $1s_{1/2}$ 降下を理論固有の点電荷参照閾値~\cite{dst-electron}
+\begin{equation}
+  Z_{\mathrm{crit}}\alpha = 1.0020 \qquad \Longleftrightarrow \qquad Z_{\mathrm{crit}} = 137.31.
+\end{equation}
+へ移す。
+
+\section{数値結果：核物質状態方程式、軽核ベンチマーク、およびスピン--軌道分裂}
+\label{sec:numerical_results}
+
+湯川遮蔽核チャンネル~\eqref{eq:yukawa_constitutive}（$\lambda_\pi = 1.41\,\mathrm{fm}$）のもとで、本節は三つの中核領域に対する定量的数値ベンチマークを報告する。(1)~一様対称核物質とその純中性子物質への拡張、(2)~厳密な重心分離による重陽子（$A = 2$）と $^{4}\mathrm{He}$（$A = 4$）の同時再現、および (3)~$H_{\mathrm{nuc},V}$ による二重魔法核のスピン--軌道分裂を、重力演算子 $H_\Omega$ と直接対比する。
+
+\subsection{核物質状態方程式：最近接不可能性、ディラック有効質量 \texorpdfstring{$m^* = m_N\Omega$}{m* = mN Omega}、およびフォック交換}
+
+核子密度 $\rho$ の一様対称核物質（スピン--アイソスピン縮退度 $g = 4$、フェルミ波数 $k_F = (3\pi^2\rho/2)^{1/3}$）では、核子あたり非相対論的フェルミ気体運動エネルギーは $T_{\mathrm{NR}}(\rho) = \frac{3}{5}\frac{\hbar^2 k_F^2}{2 m_N}$ である。経験的飽和密度 $\rho_0 = 0.16\,\mathrm{fm}^{-3}$（$k_{F0} = 1.3330\,\mathrm{fm}^{-1}$、平均核子質量 $m_N = 938.92\,\mathrm{MeV}/c^2$）では、基準運動エネルギーは $T_0 = 22.11\,\mathrm{MeV}$、フェルミ・エネルギーは $E_{F0} = 36.85\,\mathrm{MeV}$、運動学的対称エネルギーは $S_{\mathrm{kin}}(\rho_0) = \frac{1}{3} E_{F0} = \frac{5}{9} T_0 = 12.28\,\mathrm{MeV}$ である。
+
+湯川遮蔽集団模型~\eqref{eq:collective_U} では、一様無次元ポテンシャルは解析的に閉じる：
+\begin{equation}
+  U_{\mathrm{eff}}(\rho) = \rho \int_0^\infty \frac{\ell_{\mathrm{nuc}}}{r}\,e^{-r/\lambda_\pi}\,4\pi r^2\,dr
+  = 4\pi \ell_{\mathrm{nuc}} \lambda_\pi^2\,\rho = U_0\,x, \qquad x \equiv \frac{\rho}{\rho_0}.
+  \label{eq:U_eff_uniform}
+\end{equation}
+$W \equiv V_0/4$ および $f(U) = 1 - \cos^4\beta(U)$ と書くと、核子あたりエネルギーは
+\begin{equation}
+  \frac{E}{A}(x) = T_{\mathrm{kin}}\bigl(\rho_0 x,\, m^*(\rho_0 x)\bigr)
+  - W\,f(U_0 x)\Bigl[1 - \frac{\zeta_{\mathrm{F}}}{4}\,F_{\mathrm{ex}}\bigl(\eta_0 x^{1/3}\bigr)\Bigr],
+  \label{eq:nm_eos}
+\end{equation}
+の形をとり、ここで $\zeta_{\mathrm{F}} \in \{0, 1\}$ は湯川核 $e^{-r/\lambda_\pi}/r$ に対するウィグナー型フォック交換寄与を切り替え、$\eta = k_F \lambda_\pi$（$\rho_0$ で $\eta_0 = k_{F0}\lambda_\pi = 1.8796$）であり、厳密な閉形式交換因子は
+\begin{align}
+  F_{\mathrm{ex}}(\eta) &= 24 \int_0^1 \frac{t^2\bigl(1 - \frac{3}{2}t + \frac{1}{2}t^3\bigr)}{1 + 4\eta^2 t^2}\,dt \nonumber \\
+  &= \frac{3}{32\eta^6}\Bigl[24\eta^4 - 4\eta^2 - 32\eta^3 \arctan(2\eta) + (12\eta^2 + 1)\ln(1 + 4\eta^2)\Bigr].
+  \label{eq:fock_closed}
+\end{align}
+である。$[0, 1]$ 上で $1 - \frac{3}{2}t + \frac{1}{2}t^3 = (1 - t)^2(1 + t/2) \ge 0$ かつ $\int_0^1 24 t^2(1 - \frac{3}{2}t + \frac{1}{2}t^3)\,dt = 1$ であるから、交換因子はすべての $\eta > 0$ に対して $0 < F_{\mathrm{ex}}(\eta) < 1$ に従い、$F_{\mathrm{ex}}(0^+) = 1$ および $F_{\mathrm{ex}}(\eta_0) = 0.2653$ である。
+
+\eqref{eq:nm_eos} を数値評価する前に、鋭い解析的制約が、最近接スケーリング $U(x) = U_0 x^{1/3}$ が飽和に失敗する理由を説明する。正時間枝全体 $0 < U \le U_{\mathrm{null}}$ 上で、ポテンシャル形状 $f(U) = 1 - \cos^4\beta(U)$ は $f'(U) = 4\kappa(\beta(U))$ を満たし、したがって
+\begin{equation}
+  U f'(U) = 2\sqrt{2}\,\cos^3\beta\,\sin\beta\,\tanh\!\left(\frac{\beta}{\sqrt{2}}\right) < \sin^2\beta\,(1 + \cos^2\beta) = f(U),
+  \label{eq:strict_sublinear}
+\end{equation}
+である。なぜならすべての $\beta \in (0, \pi/2)$ に対して $\tanh(\beta/\sqrt{2}) < \beta/\sqrt{2}$、$2\cos^2\beta \le 1 + \cos^2\beta$、および $\beta\cos\beta < \sin\beta$ だからである。ゆえに $0 < U \le U_{\mathrm{null}}$ の全体で $U f'(U)/f(U) < 1$ が厳密に成り立つ。最近接スケーリング $U(x) = U_0 x^{1/3}$ では、$E/A(1) = E_{\mathrm{sat}} < 0$ および $\partial(E/A)/\partial x|_{x=1} = 0$ を課すと $U_0 f'(U_0)/f(U_0) = 2 T_0/(T_0 - E_{\mathrm{sat}})$ が必要である。$T_0 > |E_{\mathrm{sat}}|$ のときはいつでも（ここでは $2 T_0/(T_0 - E_{\mathrm{sat}}) = 1.1603 > 1$）、\textbf{正時間飽和解は存在しない}。これに対し、湯川体積積分からの線形密度スケーリング $U(x) = U_0 x$ は、基準飽和目標を因子 $3$ だけ $\frac{2}{3} T_0/(T_0 - E_{\mathrm{sat}}) = 0.3868 \in (0, 2/3)$ へ下げ、これは $U f'(U)/f(U)$ の範囲 $(0, 1)$ の厳密に内側にあり、一意な飽和点を与える。
+
+飽和点（$E/A(\rho_0) = -16.0\,\mathrm{MeV}$、$\left.\partial(E/A)/\partial\rho\right|_{\rho_0} = 0$）および核物質非圧縮率 $K_\infty = 9\rho_0^2 \left.\partial^2(E/A)/\partial\rho^2\right|_{\rho_0}$ に対する相対論効果と交換効果を試験するため、表~\ref{tab:nuclear_matter} で五つの運動エネルギー／交換処方を比較する。非相対論的基準（$T_{\mathrm{kin}} = T_0 x^{2/3}$）、非相対論的プラス・フォック交換、フォック交換あり・なしの非相対論的ディラック有効質量近似（$T_{\mathrm{kin}} = T_0 x^{2/3}/\Omega$）、および $m^*(\rho) = m_N \Omega(\rho)$ をもつ\textbf{厳密な相対論的ディラック・フェルミ気体}
+\begin{equation}
+  T_{\mathrm{rel}}(\rho, m^*) = \frac{3 m^* c^2}{8 \xi^3}\Bigl[\xi(2\xi^2 + 1)\sqrt{\xi^2 + 1} - \operatorname{arsinh}\xi\Bigr] - m^* c^2,
+  \qquad \xi \equiv \frac{\hbar k_F}{m^* c}.
+  \label{eq:rel_dirac_fg}
+\end{equation}
+である。
+
+\begin{table}[htbp]
+  \centering
+  \caption{一様対称核物質（$\rho_0 = 0.16\,\mathrm{fm}^{-3}$、$E/A = -16.0\,\mathrm{MeV}$）の飽和解、非圧縮率 $K_\infty$、および集団負時間開始密度 $\rho_{\mathrm{null}}/\rho_0 = U_{\mathrm{null}}/U_0$。}
+  \label{tab:nuclear_matter}
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{3pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}Y c c c c c@{}}
+    \toprule
+    \tabhead{模型\\（運動エネルギー／交換処方）} & \tabhead{飽和\\解} & \tabhead{飽和 $U_0$\\（$\Omega_0$）} & \tabhead{井戸深さ\\$V_0/4$（$V_0$）} & \tabhead{非圧縮率\\$K_\infty$} & \tabhead{開始\\$\rho_{\mathrm{null}}/\rho_0$} \\
+    \midrule
+    最近接（$U \propto \rho^{1/3}$） & なし & --- & --- & --- & --- \\
+    基準（非相対論的、フォックなし） & 一意 & $0.4257$（$0.6469$） & $46.20\,\mathrm{MeV}$（$184.8\,\mathrm{MeV}$） & $179.7\,\mathrm{MeV}$ & $4.30$ \\
+    非相対論的 $+$ フォック交換 & 一意 & $0.4569$（$0.6256$） & $48.20\,\mathrm{MeV}$（$192.8\,\mathrm{MeV}$） & $184.4\,\mathrm{MeV}$ & $4.01$ \\
+    厳密相対論的ディラック・フェルミ気体（$m^* = m_N\Omega$、フォックなし） & 一意 & $0.2588$（$0.7703$） & $67.99\,\mathrm{MeV}$（$272.0\,\mathrm{MeV}$） & $269.7\,\mathrm{MeV}$ & $7.08$ \\
+    ディラック $m^* = m_N\Omega$（$T_0/\Omega$、フォックなし） & 一意 & $0.2491$（$0.7780$） & $70.09\,\mathrm{MeV}$（$280.4\,\mathrm{MeV}$） & $279.3\,\mathrm{MeV}$ & $7.36$ \\
+    ディラック $m^* = m_N\Omega$（$T_0/\Omega$ $+$ フォック） & 一意 & $0.2623$（$0.7675$） & $73.48\,\mathrm{MeV}$（$293.9\,\mathrm{MeV}$） & $296.0\,\mathrm{MeV}$ & $6.99$ \\
+    経験値（対称核物質） & 存在 & --- & $45\text{--}50\,\mathrm{MeV}$ & $220\text{--}260\,\mathrm{MeV}$ & --- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+表~\ref{tab:nuclear_matter} から三つの定量的結論が現れる。第一に、非相対論的基準（$K_\infty = 179.7\,\mathrm{MeV}$）と厳密な相対論的ディラック・フェルミ気体極限（$K_\infty = 269.7\,\mathrm{MeV}$、$T_0/\Omega$ 近似では $279.3\,\mathrm{MeV}$）は、\textbf{経験的非圧縮率帯（$220\text{--}260\,\mathrm{MeV}$）を下と上から緊密に挟む}。第二に、非相対論的有効質量運動近似 $T_0 x^{2/3}/\Omega$ を厳密な相対論的ディラック・フェルミ気体運動エネルギー~\eqref{eq:rel_dirac_fg} で置き換えると、$\Omega \to 0^+$ における人為的な $1/\Omega$ 極が除去される。集団負時間閾値 $U = U_{\mathrm{null}}$（$\Omega = 0$）では、運動エネルギー~\eqref{eq:rel_dirac_fg} は厳密に有限のままで、超相対論的フェルミ極限 $\frac{3}{4}\hbar c k_F$ へ滑らかに収束する。この状態方程式を純中性子物質（縮退度 $g = 2$、多層ねじれ星内部に関連）へ拡張すると、フェルミ波数は $k_{Fn} = 2^{1/3} k_F$ へ上がり、非相対論的運動エネルギーは厳密因子 $(2^{1/3})^2 = 2^{2/3} \approx 1.5874$ だけ増え、$U_{\mathrm{eff}}(\rho)$ を超核密度（非相対論模型で $\rho_{\mathrm{null}} \approx 4.0\text{--}4.3\,\rho_0$、ディラック有効質量模型で $\approx 7.0\text{--}7.4\,\rho_0$）で $U_{\mathrm{null}} \approx 1.832$ を越えさせ、負時間領域への集団進入を開始する。第三に、$\rho_0 = 0.16\,\mathrm{fm}^{-3}$ および $\lambda_\pi = 1.41\,\mathrm{fm}$（$4\pi \lambda_\pi^2 \rho_0 = 3.997\,\mathrm{fm}^{-1}$）で~\eqref{eq:U_eff_uniform} を逆に解くと、媒質中一様平均場長 $\ell_{\mathrm{nuc}}^{\mathrm{eff}} = U_0/(4\pi\lambda_\pi^2\rho_0) \approx 0.062\text{--}0.114\,\mathrm{fm}$ が含意され、以下で用いる孤立二核子尺度 $\ell_{\mathrm{nuc}} = 1.0\,\mathrm{fm}$ よりおよそ一桁小さい。この媒質中くりこみを橋渡しするには、一様物質積分における短距離二体相関（$r = 0$ 付近の $g(r)$ ホール）が必要である。
+
+\subsection{厳密な重心分離による重陽子 \texorpdfstring{($A=2$)}{(A=2)} と \texorpdfstring{$^{4}\mathrm{He}$}{4He} \texorpdfstring{($A=4$)}{(A=4)} の同時ベンチマーク}
+
+無遮蔽時間反転障壁範囲 $0.5\,\mathrm{fm} < r_{\mathrm{nuc},0}^{\mathrm{null}} < 1\,\mathrm{fm}$ に導かれ、孤立二体特性長を $\ell_{\mathrm{nuc}} = 1.0\,\mathrm{fm}$ に置く（無遮蔽 $r_{\mathrm{nuc},0}^{\mathrm{null}} = 0.5458\,\mathrm{fm}$、および $\lambda_\pi = 1.41\,\mathrm{fm}$ での湯川遮蔽障壁 $r_{\mathrm{nuc},0}^{\mathrm{null,Yuk}} = 0.4085\,\mathrm{fm}$ を与える）。$S$ 波二体動径シュレーディンガー方程式（換算質量 $\mu_{pn} = m_p m_n / (m_p + m_n) = 469.46\,\mathrm{MeV}/c^2$ で $r_{\max} = 50\,\mathrm{fm}$ 上に収束）を解くと、$V_0 = 155.80\,\mathrm{MeV}$（$V_0/4 = 38.95\,\mathrm{MeV}$）で重陽子基底状態エネルギー $E_d = -2.2246\,\mathrm{MeV}$ が再現され、束縛状態はちょうど一つ（$n_{\mathrm{bound}} = 1$）、点核子物質二乗平均平方根半径は $r_{\mathrm{rms}} = 2.19\,\mathrm{fm}$（経験値 $\approx 1.96\,\mathrm{fm}$）である。
+
+四核子系（$^{4}\mathrm{He}$）では、並進不変試行波動関数
+\begin{equation}
+  \Psi(\mathbf{r}_1,\dots,\mathbf{r}_4) = \exp\!\left(-\frac{\alpha}{2}\sum_{1 \le i < j \le 4} r_{ij}^2\right)\prod_{1 \le i < j \le 4}\bigl(1 - c\,e^{-\gamma r_{ij}^2}\bigr),
+  \label{eq:jastrow_wf}
+\end{equation}
+および、対ポテンシャル和~\eqref{eq:pair_sum} と集団重ね合わせポテンシャル~\eqref{eq:collective_V} のあいだを補間するハイブリッド多体ポテンシャル
+\begin{equation}
+  V_{\mathrm{hyb}}(\{\mathbf{r}_i\}) = (1 - \lambda)\,V_{\mathrm{nuc}}^{\mathrm{pair}} + \lambda\,V_{\mathrm{nuc}}^{\mathrm{coll}} \qquad (\lambda \in [0, 1]).
+  \label{eq:hybrid_pot}
+\end{equation}
+を用いることにより、重心運動は恒等的に消去される。四体対和は厳密恒等式 $\sum_{1 \le i < j \le 4}|\mathbf{r}_i - \mathbf{r}_j|^2 = 4\sum_{i=1}^{4}|\mathbf{r}_i - \mathbf{R}_{\mathrm{CM}}|^2$ に従うので、$\mathbf{R}_{\mathrm{CM}} = \mathbf{0}$ をもつ直交ヤコビ座標 $(\mathbf{x}_1, \mathbf{x}_2, \mathbf{x}_3)$ へ切り替えると $\sum_{i=1}^{4}|\mathbf{r}_i|^2 = |\mathbf{x}_1|^2 + |\mathbf{x}_2|^2 + |\mathbf{x}_3|^2$ が恒等的に成り立つ。純粋な並進不変ガウス（$c = 0$）では、$\Psi = \exp\bigl(-2\alpha(|\mathbf{x}_1|^2 + |\mathbf{x}_2|^2 + |\mathbf{x}_3|^2)\bigr)$ は九つの独立な相対デカルト自由度を張り、厳密な解析的運動エネルギーと点核子半径
+\begin{equation}
+  \langle T_{\mathrm{rel}} \rangle = 18\alpha\,\frac{\hbar^2}{2 m_N}, \qquad
+  r_{\mathrm{rms}} = \sqrt{\frac{9}{32\alpha}}, \qquad
+  E_{\mathrm{Coul}}^{(pp)} = k e^2\sqrt{\frac{8\alpha}{\pi}},
+  \label{eq:he4_exact_gauss}
+\end{equation}
+をもち、ポテンシャル期待値の自己相関ゼロ独立モンテカルロ標本抽出を許す。
+
+決定的な変分性質は、DST 核ポテンシャルの大域的有界性~\eqref{eq:nuc_pot_bounds}（$-V_0/4 \le V_{\mathrm{nuc}} \le 0$）から直接従う。短距離で正に発散する特異ハードコア・ポテンシャルとは異なり、DST 芯は高々 $0\,\mathrm{MeV}$ までしか上がらない。したがって、\eqref{eq:jastrow_wf} に強い短距離ヤストロウ・ホール（$c > 0$）を課すと、ポテンシャルエネルギーの救済は小さく大きな運動エネルギー罰則を招き、変分的に最適でない（たとえば $\lambda = 0$ で $c = 0.75$、$\gamma = 1.8\,\mathrm{fm}^{-2}$ と置くと $\langle H \rangle$ は人為的に $-28.0\,\mathrm{MeV}$ へ上がる一方、$c = 0$ の変分上界は $-48.34\,\mathrm{MeV}$ に達する。同様に、$\lambda = 0.51$ および $\alpha = 0.12\,\mathrm{fm}^{-2}$ では、$c$ を $0$ から $0.20$ へ増やすと $\langle H \rangle$ は $-28.21$ から $-27.38\,\mathrm{MeV}$ へ単調に上がる）。すべてのパラメータ $(\ell_{\mathrm{nuc}}, \lambda_\pi, V_0)$ を重陽子値（$1.0\,\mathrm{fm}$、$1.41\,\mathrm{fm}$、$155.80\,\mathrm{MeV}$）に厳密に保ったまま $c = 0$ で $\alpha$ を最適化すると、表~\ref{tab:he4_vmc} の変分基底状態上界が得られる。
+
+\begin{table}[htbp]
+  \centering
+  \caption{厳密な重心分離と重陽子固定パラメータ（$\ell_{\mathrm{nuc}} = 1.0\,\mathrm{fm}$、$\lambda_\pi = 1.41\,\mathrm{fm}$、$V_0 = 155.80\,\mathrm{MeV}$）による $^{4}\mathrm{He}$ の変分基底状態ベンチマーク。}
+  \label{tab:he4_vmc}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \begin{tabularx}{\textwidth}{@{}Y c c c c@{}}
+    \toprule
+    \textbf{ポテンシャル模型} & \tabhead{最適 $\alpha$\\$[\mathrm{fm}^{-2}]$} & \tabhead{束縛エネルギー\\$E_{\min}$ [MeV]} & \tabhead{点核子\\$r_{\mathrm{rms}}$ [fm]} & \textbf{評価} \\
+    \midrule
+    純対和（$\lambda = 0$） & $0.180$ & $-48.34 \pm 0.06$ & $1.25$ & 強い二体過剰束縛 \\
+    ハイブリッド（$\lambda = 0.15$） & $0.160$ & $-41.35 \pm 0.06$ & $1.33$ & 残存過剰束縛 \\
+    ハイブリッド（$\lambda = 0.51$、核のみ） & $0.115$ & $-28.26 \pm 0.04$ & $1.56$ & $d$ と $^{4}\mathrm{He}$ の同時適合 \\
+    ハイブリッド（$\lambda = 0.483$、$pp$ クーロンあり） & $0.115$ & $-28.30 \pm 0.04$ & $1.56$ & 同時適合（$E_{\mathrm{Coul}} = +0.78\,\mathrm{MeV}$） \\
+    純集団（$\lambda = 1$） & $0.075$ & $-17.51 \pm 0.03$ & $1.94$ & 集団遮蔽が強すぎる \\
+    実験 $^{4}\mathrm{He}$ & --- & $-28.30$ & $\approx 1.45$ & 目標ベンチマーク \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+表~\ref{tab:he4_vmc} はきれいな物理的挟み込みを示す。純対和極限（$\lambda = 0$、$E_{\min} = -48.34\,\mathrm{MeV}$、$r_{\mathrm{rms}} = 1.25\,\mathrm{fm}$）は、$^{4}\mathrm{He}$ を強く過剰束縛する。なぜなら重陽子 $^{3}S_1$ 対深さを六つの核子対すべてに等しく適用すると、$^{1}S_0$ 弱化と斥力三体遮蔽の双方が省かれるからである。逆に、純集団極限（$\lambda = 1$、$E_{\min} = -17.51\,\mathrm{MeV}$、$r_{\mathrm{rms}} = 1.94\,\mathrm{fm}$）は束縛のままであるが、$^{4}\mathrm{He}$ を過小束縛する。なぜなら創発三体斥力~\eqref{eq:emergent_3nf} が四核子クラスターで強く働きすぎるからである。二つの DST 極限が実験 $\alpha$ 粒子エネルギー $-28.30\,\mathrm{MeV}$ を下と上から挟むため、ハイブリッド・ポテンシャル~\eqref{eq:hybrid_pot} は、クーロン斥力なしでは $\lambda \approx 0.51$、厳密な陽子--陽子クーロンエネルギー $E_{\mathrm{Coul}} = +0.78\,\mathrm{MeV}$ を含めると $\lambda \approx 0.483$ で、重陽子と $^{4}\mathrm{He}$ の同時再現を達成する。
+
+\subsection{二重魔法核におけるスピン--軌道分裂：重力 \texorpdfstring{$H_\Omega$}{H Omega} 対核 \texorpdfstring{$H_{\mathrm{nuc},V}$}{H nuc,V}}
+\label{sec:so_splitting}
+
+下側ディラック・スピノル成分を消去すると、純粋重力符号付き時間演算子 $H_\Omega = \Omega c (\boldsymbol{\alpha}\cdot\mathbf{P})\Omega + m_N c^2 \Omega \beta_D$ と、\eqref{eq:dirac_H_nuc} の核スカラー--ベクトル・ディラック・ハミルトニアン $H_{\mathrm{nuc},V} = c (\boldsymbol{\alpha}\cdot\mathbf{P}) + m_N c^2 \Omega_{\mathrm{nuc}}(r)\beta_D + V_{\mathrm{vec}}(r)$ とのあいだの根本的な数学的区別が明らかになる：
+\begin{enumerate}
+  \item \textbf{重力 $H_\Omega$ の有効質量とスピン--軌道符号：} 分散関係 $E(p) = \Omega\sqrt{\Omega^2 c^2 p^2 + m_N^2 c^4}$ は $E(p) = m_N c^2 \Omega + \frac{\Omega^3 p^2}{2 m_N} + O(p^4)$ を与え、$0 < \Omega < 1$ に対して\emph{増大した}運動質量 $m^*_{\mathrm{kin}} = m_N/\Omega^3 > m_N$ に対応する。さらに、運動サンドイッチ $\Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega$ が大成分還元核 $f_\Omega(r) = c^2 \Omega(r)^2/(E + m_N c^2 \Omega(r))$ の分子に $\Omega^2$ を置くため、$E = m_N c^2 \Omega$ で $f_\Omega(r)$ を微分すると\textbf{正}のド・ジッター測地線スピン--軌道ポテンシャル
+  \begin{equation}
+    V_{\mathrm{SO}}^{\mathrm{grav}}(r) = +\frac{3\hbar^2 \Omega(r)^2}{2 m_N r}\,\frac{d\Omega}{dr}\,(\mathbf{L}\cdot\mathbf{S}).
+    \label{eq:so_grav}
+  \end{equation}
+  が生成される。$\Omega(r)$ が内側の $\Omega_0 < 1$ から外側の $1$ へ上がる核表面（$d\Omega/dr > 0$）では、$V_{\mathrm{SO}}^{\mathrm{grav}}(r)$ は高 $j$ 軌道 $j = l + 1/2$ を $j = l - 1/2$ より上へ上げ、経験的核殻順序を逆転させる。
+  \item \textbf{核 $H_{\mathrm{nuc},V}$ の有効質量と負符号スピン--軌道結合：} 平坦核図（$\Omega_{\mathrm{grav}} = 1$）上で、\eqref{eq:dirac_H_nuc} の核ハミルトニアン $H_{\mathrm{nuc},V}$ は分散関係 $E(p) = \sqrt{c^2 p^2 + (m_N c^2 \Omega_{\mathrm{nuc}})^2} + V_{\mathrm{vec}} = m_N c^2 \Omega_{\mathrm{nuc}} + V_{\mathrm{vec}} + \frac{p^2}{2 m_N \Omega_{\mathrm{nuc}}} + O(p^4)$ をもち、表~\ref{tab:nuclear_matter} で用いる還元ディラック有効質量 $m^* = m_N \Omega_{\mathrm{nuc}} < m_N$ を与える。下側スピノル成分を消去すると大成分核 $f_{\mathrm{nuc},V}(r) = c^2 / \bigl(E + m_N c^2 \Omega_{\mathrm{nuc}}(r) - V_{\mathrm{vec}}(r)\bigr)$ が生成され、その厳密な動径微分は核スピン--軌道ポテンシャル
+  \begin{equation}
+    V_{\mathrm{SO}}(r) = -\frac{2\hbar^2 c^2}{r\bigl(E + m_N c^2 \Omega_{\mathrm{nuc}}(r) - V_{\mathrm{vec}}(r)\bigr)^2}
+    \!\left(m_N c^2 \frac{d\Omega_{\mathrm{nuc}}}{dr} - \frac{dV_{\mathrm{vec}}}{dr}\right)(\mathbf{L}\cdot\mathbf{S}).
+    \label{eq:so_rmf_exact}
+  \end{equation}
+  を与える。
+\end{enumerate}
+$V_{\mathrm{vec}} = 0$ および $E \simeq m_N c^2 \Omega_{\mathrm{nuc}}$ では、式~\eqref{eq:so_rmf_exact} は裸のスカラー核極限
+\begin{equation}
+  V_{\mathrm{SO}}^{\mathrm{scalar}}(r) = -\frac{\hbar^2}{2 m_N \Omega_{\mathrm{nuc}}(r)^2 r}\,\frac{d\Omega_{\mathrm{nuc}}}{dr}\,(\mathbf{L}\cdot\mathbf{S}),
+  \label{eq:so_scalar_limit}
+\end{equation}
+へ恒等的に還元され、これは $j = l + 1/2$ 侵入軌道を下げるのに必要な負符号を自動的に担う。さらに、引力スカラー場 $S_\Omega(r) = m_N c^2(\Omega_{\mathrm{nuc}}(r) - 1) < 0$ が表面で上がり（$d\Omega_{\mathrm{nuc}}/dr > 0$）、斥力ベクトル場 $V_{\mathrm{vec}}(r) > 0$ が表面で下がる（$dV_{\mathrm{vec}}/dr < 0$）ため、$V_{\mathrm{vec}}(r) > 0$ を加えると、分子（$m_N c^2 d\Omega_{\mathrm{nuc}}/dr - dV_{\mathrm{vec}}/dr > m_N c^2 d\Omega_{\mathrm{nuc}}/dr$）と分母（$E + m_N c^2 \Omega_{\mathrm{nuc}} - V_{\mathrm{vec}} < E + m_N c^2 \Omega_{\mathrm{nuc}}$）の双方でスピン--軌道強度が\textbf{厳密に増強}され、浅い中心井戸 $S_\Omega + V_{\mathrm{vec}} \approx -50\text{ から }-55\,\mathrm{MeV}$ は保たれる。
+
+二重魔法核（$^{16}\mathrm{O}$、$^{40}\mathrm{Ca}$、$^{208}\mathrm{Pb}$）における定量的殻閉包を試験するため、二重項分裂 $\Delta E_{\mathrm{SO}} = E(j = l - 1/2) - E(j = l + 1/2)$（その角運動量因子は $\langle \mathbf{L}\cdot\mathbf{S}\rangle_{l+1/2} - \langle \mathbf{L}\cdot\mathbf{S}\rangle_{l-1/2} = (2l + 1)/2$）を、ウッズ--サクソン分布 $f_{\mathrm{WS}}(r) = \bigl[1 + \exp((r - R)/a)\bigr]^{-1}$（$R = 1.20\,A^{1/3}\,\mathrm{fm}$、$a = 0.55\,\mathrm{fm}$、$\Omega_{\mathrm{nuc}}(r) = 1 - (1 - \Omega_0) f_{\mathrm{WS}}(r)$、$V_{\mathrm{vec}}(r) = V_{\mathrm{vec},0} f_{\mathrm{WS}}(r)$）上で、調和振動子表面軌道（$n = 0, l$；$\hbar\omega = 41\,A^{-1/3}\,\mathrm{MeV}$）を用いて評価する。表~\ref{tab:so_splittings} は、裸のスカラー極限~\eqref{eq:so_scalar_limit} を完全なスカラー--ベクトル表式~\eqref{eq:so_rmf_exact}（典型的束縛 $E = m_N c^2 - 15\,\mathrm{MeV}$、中心井戸深さ $S_\Omega(0) + V_{\mathrm{vec},0} = -55\,\mathrm{MeV}$ で評価）と比較する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{裸のスカラー核極限 $H_{\mathrm{nuc},0}$ およびスカラー--ベクトル・ディラック・ハミルトニアン $H_{\mathrm{nuc},V}$（$\Omega_0 = 0.58$、$S_0 = 394.3\,\mathrm{MeV}$、$V_{\mathrm{vec},0} = 339.3\,\mathrm{MeV}$、中心井戸 $-55\,\mathrm{MeV}$）による二重魔法核のスピン--軌道分裂 $\Delta E_{\mathrm{SO}} = E(l-1/2) - E(l+1/2)$ と実験との比較。}
+  \label{tab:so_splittings}
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{3.5pt}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l Y c c c c@{}}
+    \toprule
+    \textbf{核} & \textbf{軌道二重項} & \tabhead{裸 $H_{\mathrm{nuc},0}$\\（$\Omega_0 = 0.78$）} & \tabhead{裸 $H_{\mathrm{nuc},0}$\\（$\Omega_0 = 0.65$）} & \tabhead{スカラー--ベクトル $H_{\mathrm{nuc},V}$\\（$\Omega_0 = 0.58$）} & \tabhead{経験的\\分裂} \\
+    \midrule
+    $^{16}\mathrm{O}$  & $1p_{3/2} - 1p_{1/2}$ & $1.07\,\mathrm{MeV}$ & $2.15\,\mathrm{MeV}$ & $5.33\,\mathrm{MeV}$ & $6.18\,\mathrm{MeV}$（中性子） \\
+    $^{40}\mathrm{Ca}$ & $1d_{5/2} - 1d_{3/2}$ & $1.10\,\mathrm{MeV}$ & $2.22\,\mathrm{MeV}$ & $5.50\,\mathrm{MeV}$ & $6.0\text{--}7.0\,\mathrm{MeV}$ \\
+    $^{208}\mathrm{Pb}$ & $1h_{11/2} - 1h_{9/2}$ & $1.06\,\mathrm{MeV}$ & $2.11\,\mathrm{MeV}$ & $5.23\,\mathrm{MeV}$ & $5.5\,\mathrm{MeV}$（陽子） \\
+    $^{208}\mathrm{Pb}$ & $1i_{13/2} - 1i_{11/2}$ & $1.40\,\mathrm{MeV}$ & $2.74\,\mathrm{MeV}$ & $6.73\,\mathrm{MeV}$ & $5.8\,\mathrm{MeV}$（中性子） \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+表~\ref{tab:so_splittings} が示すように、裸のスカラー核演算子 $H_{\mathrm{nuc},0}$ はすでに正しい符号と、$^{16}\mathrm{O}$ から $^{208}\mathrm{Pb}$ までのほぼ質量非依存な MeV スケーリングを、経験的大きさのおよそ $1/2.5$ から $1/3$ で生成する。$H_{\mathrm{nuc},V}$ に斥力的時間成分ベクトル場 $V_{\mathrm{vec}}(r)$ を含めると（たとえば $\Omega_0 = 0.65$、$V_{\mathrm{vec},0} = 278.6\,\mathrm{MeV}$ では分裂は直ちに $3.79\text{--}4.94\,\mathrm{MeV}$ へ跳ね上がり、$\Omega_0 = 0.58$、$V_{\mathrm{vec},0} = 339.3\,\mathrm{MeV}$ では $5.23\text{--}6.73\,\mathrm{MeV}$ に達する）、経験的 $\sim 6\,\mathrm{MeV}$ 分裂尺度と魔法数殻閉包（$28, 50, 82, 126$）が定量的に回復する。
+
+\section{理論的規律と次段階精密化ロードマップ}
+
+\subsection{代数的導出と観測入力の境界}
+
+DST 原子核物理の規律ある評価は、代数的・幾何学的構造から直接導かれる帰結と、現在観測データに対して較正されている境界条件（台帳項目）とを分離することを要する（表~\ref{tab:discipline}）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{DST 原子核物理における理論的導出と観測入力の区分。}
+  \label{tab:discipline}
+  \renewcommand{\arraystretch}{1.3}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+    \toprule
+    \textbf{区分} & \textbf{具体項目} & \textbf{位置づけ} \\
+    \midrule
+    理論と代数から導出 & 双曲構成則；有界非正ポテンシャル形状 $-V_0/4 \le V_{\mathrm{nuc}} \le 0$；時間反転障壁比（$r_{\mathrm{nuc},0}^{\mathrm{null}}/\ell_{\mathrm{nuc}} \approx 0.5458$、湯川内側移動）；斥力芯と正の創発三体力 $V_{\mathrm{3NF}}^{(2)} > 0$；最近接核物質不可能性定理；$(\boldsymbol{\sigma}_1\cdot\boldsymbol{\sigma}_2)(\boldsymbol{\tau}_1\cdot\boldsymbol{\tau}_2)$ の $S$ 波スピン--アイソスピン縮退と $S_{12}$ テンソル代数；魔法数席数記帳；$H_\Omega$ と $H_{\mathrm{nuc},V}$ のあいだの有効質量およびスピン--軌道符号分離 & 天体物理重力および電磁気と共有する $\mathrm{Cl}(3,1)$、$\Omega = \cos\beta$、および $\mathrm{SU}(2)$ 構造の厳密な帰結 \\
+    観測入力（台帳） & 二体尺度 $\ell_{\mathrm{nuc}}$ と媒質中くりこみ $\ell_{\mathrm{nuc}}^{\mathrm{eff}}$；パイ中間子遮蔽距離 $\lambda_\pi$；中心交換深さ $V_0^{(c)}, V_0^{(\sigma)}, V_0^{(\tau)}, V_0^{(\sigma\tau)}$；ハイブリッド混合重み $\lambda$ とベクトル結合 $V_{\mathrm{vec}}$；自由核子質量差 $m_n - m_p$；精密核質量とスピン & 純粋代数からはまだ導出されず、観測データから固定される境界条件 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{次段階精密実装ロードマップ}
+
+第~\ref{sec:numerical_results}~節で確立した湯川遮蔽力則、創発的正三体力、相対論／フォック核物質非圧縮率の挟み込み、厳密な重心分離重陽子および $^{4}\mathrm{He}$ 変分ベンチマーク、およびスカラー--ベクトル $H_{\mathrm{nuc},V}$ スピン--軌道分裂のもとで、次段階の精密数値作業は二つの自己無撞着プログラムに集中する：
+\begin{enumerate}
+  \item \textbf{二重魔法核および開殻核にわたる $H_{\mathrm{nuc},V}$ の自己無撞着相対論的ハートリー--フォック--ボゴリューボフ（RHFB）計算：} $^{16}\mathrm{O}$、$^{40}\mathrm{Ca}$、$^{90}\mathrm{Zr}$、および $^{208}\mathrm{Pb}$ に対する結合ディラック--湯川方程式を二体相関ホール $g(r)$ とともに解き、孤立二体尺度 $\ell_{\mathrm{nuc}}$ を一様物質尺度 $\ell_{\mathrm{nuc}}^{\mathrm{eff}}$ と整合させ、荷電半径、束縛エネルギー、スピン--軌道二重項、および魔法数ギャップを同時に検証する。
+  \item \textbf{中性子物質状態方程式と多層ねじれ星の質量--半径関係：} 厳密な相対論的ディラック・フェルミ気体状態方程式（$m^* = m_N\Omega_{\mathrm{nuc}}$ $+$ フォック $+$ $V_{\mathrm{vec}}$）を、$U_{\mathrm{null}} \approx 1.832$ をまたぐ $\beta$ 平衡中性子星物質へ拡張し（重力因子 $\Omega_{\mathrm{grav}}$ と結合）、NICER および重力波観測との直接比較のため、多層ねじれ星の巨視的質量--半径曲線と潮汐変形能を計算する。
+\end{enumerate}
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-electron}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{rutherford1911}
+E.~Rutherford,
+``The scattering of $\alpha$ and $\beta$ particles by matter and the structure of the atom,''
+\textit{Philos.\ Mag.} \textbf{21}, 669--688 (1911).
+\url{https://doi.org/10.1080/14786440508637080}.
+
+\bibitem{wiringa1995}
+R.~B.~Wiringa, V.~G.~J.~Stoks, and R.~Schiavilla,
+``Accurate nucleon-nucleon potential with charge-independence breaking,''
+\textit{Phys.\ Rev.\ C} \textbf{51}, 38--51 (1995).
+\url{https://doi.org/10.1103/PhysRevC.51.38}.
+
+\bibitem{yukawa1935}
+H.~Yukawa,
+``On the interaction of elementary particles. I,''
+\textit{Proc.\ Phys.-Math.\ Soc.\ Japan} \textbf{17}, 48--57 (1935).
+
+\bibitem{foldy-wouthuysen1950}
+L.~L.~Foldy and S.~A.~Wouthuysen,
+``On the Dirac theory of spin $1/2$ particles and its non-relativistic limit,''
+\textit{Phys.\ Rev.} \textbf{78}, 29--36 (1950).
+\url{https://doi.org/10.1103/PhysRev.78.29}.
+
+\bibitem{jackiw-rebbi1976}
+R.~Jackiw and C.~Rebbi,
+``Solitons with fermion number $1/2$,''
+\textit{Phys.\ Rev.\ D} \textbf{13}, 3398--3409 (1976).
+
+\end{thebibliography}
+
+\end{document}
