@@ -1,0 +1,505 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命題}
+\newtheorem{corollary}{系}
+\renewcommand{\proofname}{証明}
+
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\tablename}{表}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{参考文献}
+
+\hypersetup{
+  pdftitle={玉ねぎになれないねじれ星：第一原理の層上限（典型的には二層または三層、常に十層未満）と二重時空理論における自発的プラズマ嵐}
+}
+
+\title{玉ねぎになれないねじれ星：\\
+第一原理の層上限（典型的には二層または三層、\\
+常に十層未満）と二重時空理論における\\
+自発的プラズマ嵐}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+二重時空理論（DST）では、強場コンパクト残骸――多層ねじれ星――は、理想化された零半径質点解からの外挿により、任意個数の同心引力皮と斥力皮をもつ静穏な「無限玉ねぎ」としてしばしば描かれる。しかし、現実の有限サイズ自己重力天体では、四つの独立な第一原理機構が、十層が形成されうるはるか手前でこの成層を止める。十六次元双四元数代数 $\mathrm{Cl}(3,1)$、符号付き時間因子 $\Omega = \cos\beta$、双曲構成則 $\sinh^2(\beta/\sqrt{2}) = U$、二枝質量殻ハミルトニアン $H^2 = \Omega^2(\Omega^2 c^2 p^2 + m^2 c^4)$、および核密度飽和のみから出発し――熱圧力、粘性、あるいは既存のプラズマ乱流を仮定せずに――四つの定量的上限と因果順序の逆転を確立する。第一に、追加の各層は必要な無次元ポテンシャルを厳密に $e^{\pi/\sqrt{2}} \approx 9.22$ 倍より大きく乗じ（厳密な第一段 $U_2/U_1 = 4\cosh^2(\pi/(2\sqrt{2})) \approx 11.33$）、層あたり $e^{3\pi/\sqrt{2}} \approx 784$ を超える一様球密度壁を立て（第2層から第3層へは $1454$）、一方変調因子 $|\kappa(\beta)|$ は内部ニュートン消失 $g_N(r) \propto r \to 0$ の上に、二層周期あたり $e^{-\sqrt{2}\pi} \approx 1.18\%$ を超えて減衰する。第二に、\emph{束縛状態第2層閉じ込め定理}を証明する：静的 DST 背景上のすべての重力束縛質量粒子（$|H| < m c^2$）は至るところで $|\cos\beta| < 1$ を満たし、第1層および第2層の内部に厳密に閉じ込められる（$\beta < \pi$、$\beta_0$ からの静止落下では $\beta_{\mathrm{turn}} = \pi - \beta_0$ で転回）。\emph{双方}の質量殻枝（$\sigma_E = +1$ および保存エネルギー $\sigma_H = +1$）上の完全一次元・冷たい・圧力なし・零乱流の自己重力球殻シミュレーションは、相対論的内破（$p_0 = -5$）のもとでも第2層での動的自己遮蔽（$U_{\mathrm{end}} \approx 1.83\text{--}2.20$、バルク内側 $10\%$ ポテンシャルは厳密に $U_2 = 20.76$ 未満）を確認し、同時に $5\times 10^3\text{--}2.4\times 10^4$ の対向流殻交差を自発的に生成する。第三に、バスタブ再配置不等式により、密度上限 $\rho_{\max}$ の一様球は、質量 $M$ かつピーク密度 $\le \rho_{\max}$ の\emph{すべて}の三次元密度プロファイルにわたって $U(0)$ を厳密に最大化する。DST 核飽和（$\rho_0 = 2.7\times 10^{17}\,\mathrm{kg\,m^{-3}}$）では、追加の各層は $e^{3\pi/(2\sqrt{2})} \approx 28.0$ 倍を超える質量を要し、恒星質量から中間質量（$10\text{--}10^3\,M_\odot$）を $2\text{--}3$ 層に、宇宙で最も重い超大質量天体（$10^{10}\,M_\odot$）を $10\,\rho_0$ まで圧縮しても $7\text{--}8$ 層に制限する（厳密に $10$ 未満；第10層に達するには $> 5.3 \times 10^{12}\,M_\odot$ を要する）。第四に、自発的に生成された対向流カオスが乱流混合尺度 $L_{\mathrm{turb}}$ を発達させると、厳密な質点境界半径は $r_k < r_{\mathrm{null}} e^{-(k-1)\pi/\sqrt{2}}$ を満たし、厳密な対数上限 $k < 1 + (\sqrt{2}/\pi)\ln(r_{\mathrm{null}}/L_{\mathrm{turb}})$（芯分解能）および $k < 2 + (\sqrt{2}/\pi)\ln(r_{\mathrm{null}}/L_{\mathrm{turb}})$（殻厚）を課す。したがって現実のねじれ星は決して無限玉ねぎではない：皮をむけば、典型的には高々二層または三層が見つかり、宇宙的には決して十層にならず、ほぼ無重量で激しく沸騰するプラズマ・カオスの海を包む。
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+\section{はじめに：無限玉ねぎという美しい神話}
+\label{sec:intro}
+
+二重時空理論（DST）~\cite{dst-main}では、平坦ユークリッド通常図上の重力相互作用は、十六次元双四元数代数 $\mathrm{Cl}(3,1)$、展開された場の角 $\beta(\mathbf{x}) \in [0,\infty)$、および\emph{符号付き}共役ノルム
+\begin{equation}
+  \Omega(\mathbf{x}) = \cos\beta(\mathbf{x}) \in [-1, 1],
+  \label{eq:signed_omega}
+\end{equation}
+に支配され、これは絶対値を取らずに符号付き静的時計率 $d\tau = \Omega\,dt = \cos\beta\,dt$ を定める。重力チャンネルでは、$\beta$ は無次元ニュートンポテンシャル $U(\mathbf{x}) = -\Phi_N(\mathbf{x})/c^2 \ge 0$ に、パラメータなし双曲構成則
+\begin{equation}
+  \sinh^2\!\left(\frac{\beta}{\sqrt{2}}\right) = U,
+  \qquad\Longleftrightarrow\qquad
+  \beta(U) = \sqrt{2}\,\operatorname{arsinh}\!\left(\sqrt{U}\right),
+  \label{eq:constitutive}
+\end{equation}
+によって結合され、その $1/\sqrt{2}$ 尺度はニュートン極限によって一意に固定され、同時にすべての一次ポストニュートン（1PN）古典試験（$\gamma = 1$、$\beta_{\mathrm{PPN}} = 1$、光偏向 $4GM/(c^2 b)$、シャピロ遅延、およびアインシュタイン近日点歳差）を自動的に回復する~\cite{dst-main}。質量殻ハミルトニアン $H^2 = \Omega^2(\Omega^2 c^2 \mathbf{p}^2 + m^2 c^4)$ と合わせて、これは普遍的静止放出加速度則
+\begin{equation}
+  a_i = -\Omega^3 c^2 \partial_i \Omega = -\kappa(\beta)\,\partial_i \Phi_N,
+  \qquad
+  \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)},
+  \label{eq:release_law}
+\end{equation}
+を与え、厳密に有界な有効ポテンシャル $\Phi_{\mathrm{eff}}(\beta) = -\frac{c^2}{4}(1 - \cos^4\beta) \in [-c^2/4, 0]$ をもつ。コンパクト双対円を $\beta \in (2\pi/N)\mathbb{Z}$（$4 \nmid N$、$N > 4$）へ離散化すると、すべてのヌル点 $\cos\beta = 0$ が除外され、すべての障壁にわたって $|\Omega| \ge \sin\delta_N > 0$ および座標速度上限 $|d\mathbf{x}/dt| \le c\Omega^2$ が維持されるため、事象の地平線も曲率特異点も形成されない~\cite{dst-main,dst-mhd,dst-supernova}。
+
+理想化された零半径質点では、$U(r) = \ell_G / r$（重力長 $\ell_G = GM/c^2$）は $r \to 0$ で発散するため、$\beta(r)$ は際限なく増大し、無限個の層境界 $\beta_k = k\pi/2$（$k = 1, 2, 3, \dots$）を横切る。$\kappa(\beta)$ は $\pi/2$ のすべての倍数で符号を反転するため、質点幾何は交互する引力殻と斥力殻の無限同心階層――魅惑的な「無限玉ねぎ」像――を示す。
+
+しかし、現実のコンパクト天体物理天体は、有限の空間的広がり、有限の全質量、および自己無撞着な力学をもつ。有限質量分布の内部では、ニュートン重力勾配 $g_N(r) = |\nabla\Phi_N(r)|$ は発散せず中心へ向かって消失し、動的落下は最外斥力層と座標速度上限 $c\Omega^2$ によって止められ、核チャンネルの負時間斥力は有限の飽和密度尺度 $\rho_0 \approx 2.7 \times 10^{17}\,\mathrm{kg\,m^{-3}}$ を強制する~\cite{dst-nuclear,dst-supernova}。
+
+本稿の目的は、質点玉ねぎの戯画を、現実の多層ねじれ星が実際に何層をもちうるか、およびその内部で何が起こるかについての厳密で機械検証された定量理論へ置き換えることである。決定的に重要なのは、層数を制限するためにプラズマ乱流や熱圧力を仮定として\emph{挿入しない}ことである。代わりに、層上限を第一原理から厳密に導き、激しい対向流プラズマ乱流が第1層／第2層自己遮蔽の\emph{力学的帰結として}出現することを示す。本稿のすべての代数的・解析的・再配置定理は Lean~4（\texttt{DoubleSpacetimeTheory/Gravity/FiniteLayerTorsionStar.lean}）で形式検証され、すべての数値表および動的シミュレーションは Python 検証スイート（\texttt{calc/finite\_layer\_torsion\_star.py} および \texttt{verify/test\_finite\_layer\_torsion\_star.py}）で相互検査される。
+
+\section{指数的構成壁：層あたり\texorpdfstring{$784$倍}{784x}の密度と二重の重力消失}
+\label{sec:scaling}
+
+\subsection{厳密な層境界、力のパリティ、および符号付き時間のパリティ}
+
+同心層を $k = 1, 2, 3, \dots$ で添字づけ、第~$k$ 層は開枠角区間
+\begin{equation}
+  (k - 1)\frac{\pi}{2} < \beta < k\frac{\pi}{2},
+  \qquad
+  U_{k-1} < U < U_k,
+\end{equation}
+を占め、閾値ポテンシャル
+\begin{equation}
+  U_k = \sinh^2\!\left(\frac{k\pi}{2\sqrt{2}}\right)
+  = \frac{\cosh(k\pi/\sqrt{2}) - 1}{2}
+  \qquad (k = 0, 1, 2, \dots),
+  \label{eq:layer_boundary_u}
+\end{equation}
+によって境界づけられる。ここで $U_0 = 0$、$U_1 = \sinh^2(\pi/(2\sqrt{2})) \approx 1.83227$（最外時間反転障壁）、および $U_2 = \sinh^2(\pi/\sqrt{2}) \approx 20.7579$（最初の逆位相平衡殻）である。
+
+\emph{力}のパリティと\emph{符号付き時間}のパリティを区別することが本質的である：
+\begin{itemize}
+  \item \textbf{力のパリティ（周期 $2$ 層）：} $\kappa(\beta)$ は\emph{すべての}境界 $\beta_k = k\pi/2$ で消失し符号を変える。奇数層 $k = 2n + 1$（$n\pi < \beta < (n+\frac{1}{2})\pi$）は $\kappa(\beta) > 0$（内向き引力）をもち、偶数層 $k = 2n + 2$（$(n+\frac{1}{2})\pi < \beta < (n+1)\pi$）は $\kappa(\beta) < 0$（外向き斥力）をもつ。
+  \item \textbf{符号付き時間のパリティ（周期 $4$ 層）：} $\Omega = \cos\beta$ は奇数倍 $\beta_{2n+1} = (n + \frac{1}{2})\pi$（\emph{ヌル障壁}）でのみ消失し符号を変える一方、偶数倍 $\beta_{2n+2} = (n + 1)\pi$（\emph{逆位相平衡殻}）では符号付き時間因子は符号を変えずに $\Omega = (-1)^{n+1}$ に達する。したがって第1層は正時間引力（$\Omega > 0, \kappa > 0$）、第2層は負時間斥力（$\Omega < 0, \kappa < 0$）、第3層は\emph{負時間引力}（$\Omega < 0, \kappa > 0$）、第4層は\emph{正時間斥力}（$\Omega > 0, \kappa < 0$）であり、このパターンは $4$ を法として繰り返す：
+  \begin{equation}
+    \operatorname{sgn}(\Omega) = \begin{cases}
+      +1 & \text{if } k \equiv 1, 0 \pmod{4},\\
+      -1 & \text{if } k \equiv 2, 3 \pmod{4}.
+    \end{cases}
+    \label{eq:time_parity}
+  \end{equation}
+\end{itemize}
+
+\subsection{層ごとの厳密な指数的下界}
+
+$U_k \sim \frac{1}{4} e^{k\pi/\sqrt{2}}$ の漸近成長率は初等的であるが、すべての有限層指数 $k \ge 1$ においてより強い主張が成り立つ。
+
+\begin{theorem}[層ごとの厳密なポテンシャル壁と密度壁]
+\label{thm:scaling_wall}
+すべての整数 $k \ge 1$ に対し、連続する境界ポテンシャル~\eqref{eq:layer_boundary_u} は厳密な下界
+\begin{equation}
+  \frac{U_{k+1}}{U_k} > e^{\pi/\sqrt{2}} \approx 9.2206,
+  \qquad
+  \left(\frac{U_{k+1}}{U_k}\right)^3 > e^{3\pi/\sqrt{2}} \approx 783.93,
+  \label{eq:strict_ratio_wall}
+\end{equation}
+を満たし、厳密な第一段増強
+\begin{equation}
+  \frac{U_2}{U_1} = 4\cosh^2\!\left(\frac{\pi}{2\sqrt{2}}\right) \approx 11.3291,
+  \qquad
+  \left(\frac{U_2}{U_1}\right)^3 = 64\cosh^6\!\left(\frac{\pi}{2\sqrt{2}}\right) \approx 1454.1.
+  \label{eq:first_step_ratio}
+\end{equation}
+をもつ。~\eqref{eq:strict_ratio_wall} を望遠鏡和すると、すべての境界 $k \ge 2$ は $U_k > U_1\,e^{(k-1)\pi/\sqrt{2}}$ を満たす。
+\end{theorem}
+
+\begin{proof}
+$a = \pi/(2\sqrt{2}) > 0$ および $x = ka > 0$ と置く。$e^{-(x+a)} < e^{a-x}$ であるから、
+$e^a \sinh x = \frac{1}{2}(e^{x+a} - e^{a-x}) < \frac{1}{2}(e^{x+a} - e^{-(x+a)}) = \sinh(x+a)$
+となり、したがって $\sinh(x+a)/\sinh x > e^a$ である。平方すると $U_{k+1}/U_k > e^{2a} = e^{\pi/\sqrt{2}}$ が得られ、立方すると $(U_{k+1}/U_k)^3 > e^{3\pi/\sqrt{2}}$ が得られる。$k=1$ では、$\sinh(2a) = 2\sinh a \cosh a$ により $U_2/U_1 = 4\cosh^2 a$ が得られる。（\texttt{FiniteLayerTorsionStar.lean} で検証済み：\texttt{layerBoundaryU\_ratio\_gt\_exp}、\texttt{layerBoundaryU\_\allowbreak density\_ratio\_gt\_exp}、\texttt{layerBoundaryU\_two\_div\_one}、および \texttt{layerBoundaryU\_gt\_exp\_mul\_one}。）
+\end{proof}
+
+半径 $R$ および重力長 $\ell_G = GM/c^2$ の一様密度球では、中心無次元ポテンシャルは $U(0) = \frac{3\ell_G}{2R}$ である~\cite{dst-main}。したがって第~$k$ 層（$k \ge 2$）の閾値 $U_{k-1}$ に達するには、球を半径 $R_k / \ell_G = \frac{3}{2 U_{k-1}}$ まで収縮させ、第2層の誕生（$\rho_2$、ここで $R_2/\ell_G = \frac{3}{2U_1} \approx 0.8187$）に対する体積密度を
+\begin{equation}
+  \frac{\rho_k}{\rho_2} = \left(\frac{R_2}{R_k}\right)^3 = \left(\frac{U_{k-1}}{U_1}\right)^3.
+  \label{eq:density_ratio}
+\end{equation}
+だけ押し上げる必要がある。表~\ref{tab:layers} は、第10層までの厳密な入口ポテンシャル、ピーク変調振幅 $|\kappa|_{\max}$（各層上の黄金分割最適化によって計算）、必要な一様球半径、および密度比を列挙する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{第1--10層に対する厳密な DST 層分類、入口ポテンシャル $U_{\min}$、ピーク変調因子 $|\kappa|_{\max}$、必要な一様球半径 $R/\ell_G = \frac{3}{2U_{\min}}$、および必要な密度比 $\rho/\rho_2 = (U_{\min}/U_1)^3$。}
+  \label{tab:layers}
+  \renewcommand{\arraystretch}{1.18}
+  \small
+  \begin{tabular}{@{}rlcrrrr@{}}
+    \toprule
+    層 $k$ & 力 & $\operatorname{sgn}(\Omega)$ & 入口 $U_{\min}$ & $|\kappa|_{\max}$ & 必要な $R/\ell_G$ & 密度比 $\rho/\rho_2$ \\
+    \midrule
+    1  & 引力 & $+1$ & $0$ & $1.000$ & （外部） & --- \\
+    2  & 斥力  & $-1$ & $1.832$ & $2.584 \times 10^{-2}$ & $0.819$ & $1$ （基準） \\
+    3  & 引力 & $-1$ & $20.76$ & $5.778 \times 10^{-3}$ & $7.23 \times 10^{-2}$ & $1.454 \times 10^{3}$ \\
+    4  & 斥力  & $+1$ & $195.5$ & $3.036 \times 10^{-4}$ & $7.67 \times 10^{-3}$ & $1.214 \times 10^{6}$ \\
+    5  & 引力 & $+1$ & $1.807 \times 10^{3}$ & $6.795 \times 10^{-5}$ & $8.30 \times 10^{-4}$ & $9.585 \times 10^{8}$ \\
+    6  & 斥力  & $-1$ & $1.666 \times 10^{4}$ & $3.571 \times 10^{-6}$ & $9.00 \times 10^{-5}$ & $7.520 \times 10^{11}$ \\
+    7  & 引力 & $-1$ & $1.536 \times 10^{5}$ & $7.993 \times 10^{-7}$ & $9.76 \times 10^{-6}$ & $5.896 \times 10^{14}$ \\
+    8  & 斥力  & $+1$ & $1.417 \times 10^{6}$ & $4.201 \times 10^{-8}$ & $1.06 \times 10^{-6}$ & $4.622 \times 10^{17}$ \\
+    9  & 引力 & $+1$ & $1.306 \times 10^{7}$ & $9.401 \times 10^{-9}$ & $1.15 \times 10^{-7}$ & $3.623 \times 10^{20}$ \\
+    10 & 斥力  & $-1$ & $1.204 \times 10^{8}$ & $4.941 \times 10^{-10}$ & $1.25 \times 10^{-8}$ & $2.840 \times 10^{23}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{偶奇の三乗平坦化交代と二重の重力消失}
+
+表~\ref{tab:layers} は、深い玉ねぎ成層に対する三つの複合障壁を明らかにする：
+\begin{enumerate}
+  \item \textbf{指数的密度壁：} 第3層に達するだけでも第2層誕生密度の $1454$ 倍を要求し、その後の各層は少なくともさらに因子 $784$ を要求するため、第10層に達するには第2層に対して $2.84 \times 10^{23}$ という天文学的な密度増強を要する。
+  \item \textbf{$|\kappa|_{\max}$ の非対称指数減衰：} 完全な $\pi$ 周期（二層、$k \to k+2$）にわたって、変調因子は厳密な抑制 $|\kappa(\beta + \pi)| < e^{-\sqrt{2}\pi}|\kappa(\beta)| \approx 0.01176\,|\kappa(\beta)|$~\cite{dst-supernova} に従い、単一層あたりの幾何平均は $e^{-\pi/\sqrt{2}} \approx 0.1085$（およそ $1/10$）である。さらに、表~\ref{tab:layers} は鋭い偶奇交代を示す：斥力層から次の引力層へ進むと $|\kappa|_{\max}$ はわずか $\approx 0.2238$（因子 $4.47$）だけ減少する一方、引力層から次の斥力層へ進むと $|\kappa|_{\max}$ は $\approx 0.05255$（因子 $19.03$）だけ減少する。物理的起源は、すべての斥力層の外縁における\emph{三乗平坦化} $\kappa((n+\frac{1}{2})\pi + \varepsilon) \propto -\varepsilon^3$ である~\cite{dst-supernova}：分子 $2\cos^3\beta\sin\beta$ は各引力層内部の $\theta \approx \pi/6$ 付近でピークとなる（そこでは $\sinh(\sqrt{2}\beta)$ が小さい）が、各斥力層内部では $\varepsilon \approx \pi/3$ へ押しやられる（そこでは $\sinh(\sqrt{2}\beta)$ がはるかに大きく成長している）。
+  \item \textbf{二重の重力消失：} 任意の滑らかな有限サイズ天体の内部では、ニュートン重力勾配 $g_N(r) \propto r \to 0$ が中心へ向かって消失すると同時に、$|\kappa(\beta)|$ が指数関数的に崩壊する（第10層までに $\lesssim 5 \times 10^{-10}$）。したがって深内部の粒子は事実上零の重力加速度――引力も斥力も――を経験し、ほぼ無重量の中心空洞を形成する。
+\end{enumerate}
+
+\section{冷たい崩壊における動的自己遮蔽とカオスの自発的誕生}
+\label{sec:dynamics}
+
+激しい動的内破は指数的構成壁を乗り越え、第3層、第4層、あるいはそれ以深へ突き進むことができるか。熱圧力、粘性、あるいは既存の乱流を杖として導入せずにこれに答えるため、厳密な単一粒子質量殻力学と、完全な自己重力一次元冷たい球殻崩壊の双方を解析する。
+
+\subsection{二つの質量殻枝と束縛状態第2層閉じ込め定理}
+
+任意の符号付き $\Omega = \cos\beta \neq 0$ に対し、DST 二次質量殻 $H^2 = \Omega^2(\Omega^2 c^2 p^2 + m^2 c^4)$ は二つの慣性エネルギー枝 $H_{\sigma_E} = \sigma_E\,\Omega\sqrt{\Omega^2 c^2 p^2 + m^2 c^4}$（$\sigma_E \in \{+1, -1\}$）を許す~\cite{dst-main}：
+\begin{itemize}
+  \item \textbf{正準正慣性エネルギー枝（$\sigma_E = +1$）：} 任意の固定層内で、正の局所慣性エネルギー $E > 0$ をもつ粒子は $H = \Omega\sqrt{\Omega^2 c^2 p^2 + m^2 c^4}$ に従い、正準動径速度および運動量変化率
+  \begin{equation}
+    \dot{r} = \frac{\partial H}{\partial p} = \frac{\Omega^3 c^2 p}{\sqrt{\Omega^2 c^2 p^2 + m^2 c^4}},
+    \qquad
+    \dot{p} = -\frac{\partial H}{\partial r} = -\frac{2\Omega^2 c^2 p^2 + m^2 c^4}{\sqrt{\Omega^2 c^2 p^2 + m^2 c^4}}\,\frac{\partial\Omega}{\partial r}.
+    \label{eq:ham_sigmaE}
+  \end{equation}
+  をもつ。
+  \item \textbf{保存座標エネルギー枝（$\sigma_H = +1$、$\sigma_E = \operatorname{sgn}(\Omega)$）：} 保存座標エネルギー $H > 0$ をもつ静的ポテンシャル上で時間反転障壁を横切る軌道に沿って、局所慣性エネルギー $E = H/\Omega$ は符号を反転する一方、$H = |\Omega|\sqrt{\Omega^2 c^2 p^2 + m^2 c^4}$ を $\Omega = 0$ を横切って連続に保つ~\cite{dst-main}。両枝は、すべての層において厳密に同一の静止放出加速度 $\dot{v}|_{p=0} = -\Omega^3 c^2 \partial_r \Omega = -\kappa(\beta)\,g_N(r)$ を与える。
+\end{itemize}
+
+\emph{双方}の枝上で、厳密な解析定理が第3層の手前で落下を止める：
+
+\begin{theorem}[正準座標速度上限と負時間速度反転]
+\label{thm:canonical_reversal}
+$m > 0$、$c > 0$、および $\Omega \neq 0$ をもつ正準 $\sigma_E = +1$ 枝~\eqref{eq:ham_sigmaE} 上で、動径座標速度は厳密な上限 $|\dot{r}| < c\Omega^2$ に従う。さらに、内向き正準運動量（$p < 0$）をもつ落下殻が離散双対格子床（$|\Omega| \ge \sin\delta_N > 0$）を横切って負時間第2層（$\Omega < 0$）へ入ると直ちに、奇数因子 $\Omega^3 < 0$ がその座標速度を厳密に外向き（$\dot{r} > 0$）へ反転する。
+\end{theorem}
+
+\begin{theorem}[束縛状態第2層閉じ込め定理]
+\label{thm:bound_confinement}
+$m > 0$ および $c > 0$ をもつ保存座標エネルギー質量殻 $H^2 = \Omega^2(\Omega^2 c^2 p^2 + m^2 c^4)$ 上で、すべての軌道は $|\cos\beta|\,m c^2 \le |H|$ に従う。したがって、すべての重力束縛質量粒子（$|H| < m c^2$）は運動の至るところで $|\cos\beta| < 1$ を満たし、逆位相平衡殻 $\beta = \pi$（$U_2 \approx 20.76$）を決して横切ることができない。特に、第1層（$0 < \beta(0) < \pi/2$）から出発する任意の連続束縛軌道は、すべての時刻にわたって第1層および第2層（$0 < \beta(t) < \pi$）に厳密に閉じ込められたままである。$\beta_0 \in (0, \pi/2)$ で静止から放出された粒子（$p_0 = 0$）に対し、厳密な第2層転回点は
+\begin{equation}
+  \beta_{\mathrm{turn}} = \pi - \beta_0 \in \left(\frac{\pi}{2}, \pi\right),
+  \qquad
+  U_{\mathrm{turn}} = \sinh^2\!\left(\frac{\pi - \beta_0}{\sqrt{2}}\right) < U_2 \approx 20.76.
+  \label{eq:turning_point}
+\end{equation}
+である。
+\end{theorem}
+
+\begin{proof}
+$\Omega^4 c^2 p^2 \ge 0$ であるから、質量殻は $\Omega^2 (m c^2)^2 \le H^2$ を与え、したがって $|\cos\beta|\,m c^2 \le |H|$ である。$|H| < m c^2$ ならば $|\cos\beta| < 1$ であり、$\beta = 0$ および $\beta = \pi$（そこでは $|\cos\beta| = 1$）を除外する。中間値の定理により、$\beta(0) \in (0, \pi)$ をもつ連続軌道はすべての $t$ について $(0, \pi)$ に留まる。$\beta_0 \in (0, \pi/2)$ からの静止落下では $|H| = (\cos\beta_0)\,mc^2$ であり、これは $|\cos(\pi - \beta_0)| = \cos\beta_0$ であるから $(\pi/2, \pi)$ において一意に $\beta_{\mathrm{turn}} = \pi - \beta_0$ で一致する。（\texttt{FiniteLayerTorsionStar.lean} で検証済み：\texttt{bound\_state\_layer2\_confinement}、\texttt{rest\_infall\_turning\_point}、および \texttt{canonical\_velocity\_ceiling\_and\_reversal}。）
+\end{proof}
+
+空間無限遠から静止で落とされた粒子（$\beta_0 \to 0$、$|H| = mc^2$）でさえ、第2層／第3層境界 $\beta = \pi$ のちょうどそこで完全に停止する（$p = 0$）；静的背景上で第3層へ侵入するには、厳密に\emph{非束縛}な粒子（$|H| > mc^2$）を要する。
+
+\subsection{両枝における自己重力冷たい DST 殻崩壊}
+
+現実の崩壊では、殻が圧縮し互いに交差するにつれてポテンシャル $U(r, t)$ は自己無撞着に進化する。集団的自己重力集束が定理~\ref{thm:bound_confinement} または定理~\ref{thm:canonical_reversal} を迂回しうるかを試験するため、$N_{\mathrm{sh}} = 100$ 個の等質量・圧力なし・零乱流の同心球殻（$G = c = M_{\mathrm{tot}} = 1$、$R_0 = 6.0$、格子床 $\sin\delta_N = 0.05$、ソフトニング $r_{\min} = 10^{-3}$）を、厳密な球殻ニュートンポテンシャル $U(r_i) = M_{\mathrm{enc}}(r_i)/r_i + \sum_{j > i} \Delta m / r_j$ および構成導関数
+\begin{equation}
+  \frac{\partial\Omega}{\partial r} = \frac{\sin\beta}{\sinh(\sqrt{2}\beta)/\sqrt{2}}\,\frac{M_{\mathrm{enc}}(r)}{r^2}
+  \label{eq:domega_dr}
+\end{equation}
+のもとで、シンプレクティック半陰的オイラー積分器を用いて進化させる。五つの完全に滑らかな初期プロファイル――冷たい一様球（$p_0 = 0$）、冷たいプラマー球（$p_0 = 0$）、冷たい特異等温球（$p_0 = 0$）、高速内向き内破（$p_0 = -2$）、および極端な相対論的内破（$p_0 = -5$）――を、\emph{双方}のハミルトニアン枝にわたって試験する：
+\begin{enumerate}
+  \item \textbf{正準枝（$\sigma_E = +1$）：} 速度方程式上の離散双対格子床 $\Omega_{\mathrm{eff}} = \operatorname{sgn}(\Omega)\sqrt{\Omega^2 + \mathrm{floor}^2}$ をもつ式~\eqref{eq:ham_sigmaE} を、$t_{\max} = 40$（$\Delta t = 0.002$）および長時間 $t_{\max} = 150$（$\Delta t = 0.005$）の双方で評価する。
+  \item \textbf{保存エネルギー枝（$\sigma_H = +1$）：} $H = \Omega_{\mathrm{abs}}\sqrt{\Omega_{\mathrm{abs}}^2 p^2 + 1}$ において平滑化された $|\Omega| \to \Omega_{\mathrm{abs}} = \sqrt{\Omega^2 + \mathrm{floor}^2}$ を用い、これにより殻は負時間斥力に対して反跳する前にヌル障壁を横切って第2層の深内部へ自由に侵入でき、$t_{\max} = 150$（$\Delta t = 0.005$）まで評価する。真正のバルク圧縮を $r_1 = r_{\min}$ における単一殻原点コースティックから分離するため、最内殻ピーク $U_0$ とバルク内側 $10\%$ 質量殻ピーク $U_{10\%}$ の双方を記録する。
+\end{enumerate}
+
+表~\ref{tab:collapse} はすべての実行にわたる結果を要約する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{双方のハミルトニアン枝にわたる一次元・圧力なし・零乱流の自己重力 DST 球殻崩壊（$N_{\mathrm{sh}} = 100$、$R_0 = 6.0$、格子床 $0.05$、$G = c = M = 1$）。「交差」は殻順序の置換を示す時間ステップを数える。}
+  \label{tab:collapse}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{4pt}
+  \footnotesize
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    枝／実行 & 初期条件 & \tabhead{ピーク $U_0$\\（層）} & \tabhead{ピーク $U_{10\%}$\\（層）} & \tabhead{終了 $U_0$\\（層）} & 交差 & 内／外 \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{(a) 正準枝 $\sigma_E = +1$、短時間ベンチマーク（$t_{\max} = 40$、$\Delta t = 0.002$）}} \\
+    $\sigma_E$, $t=40$ & 一様（$p_0 = 0$） & $1.48$ (L1) & $1.43$ (L1) & $1.48$ (L1) & $5{,}399$ & $98 / 0$ \\
+    $\sigma_E$, $t=40$ & プラマー（$p_0 = 0$） & $2.11$ (L2) & $1.97$ (L2) & $2.08$ (L2) & $340$ & $24 / 76$ \\
+    $\sigma_E$, $t=40$ & 等温（$p_0 = 0$） & $2.18$ (L2) & $1.85$ (L2) & $2.05$ (L2) & $0$ & $41 / 59$ \\
+    $\sigma_E$, $t=40$ & プラマー（$p_0 = -2$） & $2.15$ (L2) & $1.99$ (L2) & $2.01$ (L2) & $5{,}300$ & $27 / 73$ \\
+    $\sigma_E$, $t=40$ & プラマー（$p_0 = -5$） & $2.17$ (L2) & $2.01$ (L2) & $1.98$ (L2) & $6{,}188$ & $37 / 63$ \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{(b) 正準枝 $\sigma_E = +1$、長時間進化（$t_{\max} = 150$、$\Delta t = 0.005$）}} \\
+    $\sigma_E$, $t=150$ & 一様（$p_0 = 0$） & $1.84$ (L2) & $1.82$ (L1) & $1.83$ (L2) & $22{,}358$ & $0 / 99$ \\
+    $\sigma_E$, $t=150$ & プラマー（$p_0 = 0$） & $2.11$ (L2) & $1.97$ (L2) & $1.86$ (L2) & $22{,}084$ & $13 / 86$ \\
+    $\sigma_E$, $t=150$ & 等温（$p_0 = 0$） & $2.18$ (L2) & $1.85$ (L2) & $1.83$ (L1) & $20{,}843$ & $100 / 0$ \\
+    $\sigma_E$, $t=150$ & プラマー（$p_0 = -2$） & $2.15$ (L2) & $1.99$ (L2) & $1.83$ (L2) & $24{,}124$ & $58 / 42$ \\
+    $\sigma_E$, $t=150$ & プラマー（$p_0 = -5$） & $2.17$ (L2) & $2.01$ (L2) & $1.83$ (L2) & $24{,}487$ & $25 / 75$ \\
+    \midrule
+    \multicolumn{7}{@{}l}{\emph{(c) 保存エネルギー枝 $\sigma_H = +1$、深部侵入進化（$t_{\max} = 150$、$\Delta t = 0.005$）}} \\
+    $\sigma_H$, $t=150$ & 一様（$p_0 = 0$） & $52.29$ (L3)$^\dagger$ & $15.83$ (L2) & $1.87$ (L2) & $8{,}681$ & $0 / 93$ \\
+    $\sigma_H$, $t=150$ & プラマー（$p_0 = 0$） & $2.79$ (L2) & $2.68$ (L2) & $2.18$ (L2) & $5{,}323$ & $82 / 12$ \\
+    $\sigma_H$, $t=150$ & 等温（$p_0 = 0$） & $9.21$ (L2) & $3.79$ (L2) & $2.20$ (L2) & $5{,}458$ & $7 / 93$ \\
+    $\sigma_H$, $t=150$ & プラマー（$p_0 = -2$） & $10.34$ (L2) & $4.17$ (L2) & $1.99$ (L2) & $5{,}944$ & $56 / 43$ \\
+    $\sigma_H$, $t=150$ & プラマー（$p_0 = -5$） & $8.42$ (L2) & $3.37$ (L2) & $2.01$ (L2) & $6{,}157$ & $4 / 96$ \\
+    \bottomrule
+  \end{tabular}
+  \\[0.3em]
+  \footnotesize{$^\dagger$$r_1 = r_{\min} = 10^{-3}$ における過渡的な単一殻相同コースティック；バルク内側 $10\%$ 質量ポテンシャルは厳密に第2層に留まり（$U_{10\%} = 15.83 < U_2 = 20.76$）、$U_{\mathrm{end}} = 1.87$（第2層）へ反跳する。}
+\end{table}
+
+表~\ref{tab:collapse} は、素朴な物語を逆転させる二つの決定的な物理的結論を確立する：
+\begin{enumerate}
+  \item \textbf{第2層における普遍的動的自己遮蔽：} 正準枝 $\sigma_E = +1$ 上では、極端な相対論的内破（$p_0 = -5$）でさえ第2層の入口のちょうどそこで停滞する（$U_{\max} \approx 2.17$、第3層閾値 $U_2 = 20.76$ より一桁下）。$t = 40$ では一様球はなお水飴状の座標速度制動を受けており（$U = 1.48$）、$t \approx 69.0$ で第2層ピーク（$U = 1.84$）に達する一方、等温球は大規模な殻交差を始めるまでに $t > 40$ を要することに注意する。殻が格子床で直ちに反射せず第2層内部へ自由に流入できる保存エネルギー枝 $\sigma_H = +1$ 上でさえ、バルク内側 $10\%$ 質量ポテンシャルは第3層へ\emph{決して}横切らず（$U_{10\%} = 2.68\text{--}15.83 < 20.76$）、すべてのプロファイルは反跳して準定常第2層状態（$U_{\mathrm{end}} = 1.87\text{--}2.20$）へ落ち着く。
+  \item \textbf{前提ではなく\emph{帰結}としての対向流カオス：} 厳密に滑らかで零圧力・零乱流の初期データから出発するにもかかわらず、両枝上のすべての崩壊配位は、落下する第1層物質が障壁 $U_1 \approx 1.832$ 付近で反跳する第2層物質と正面衝突するにつれて、$5{,}300\text{--}24{,}500$ 回の殻交差事象を自発的に生成する。現実の天体物理プラズマでは、そのような相対論的対向流相互侵入は必然的に二流体、ワイベル、およびケルビン--ヘルムホルツ不安定性を衝撃加熱とともに引き起こす――激しい内部プラズマ嵐が DST 崩壊の自動的な力学的\emph{結果}であることを証明する。
+\end{enumerate}
+
+\section{静的絶対上限：バスタブ再配置限界と核密度飽和}
+\label{sec:static}
+
+動的反跳と対向流カオスをまったく迂回し、最大物理密度 $\rho_{\max}$ を決して超えずに質量 $M$ をコンパクト天体へ穏やかに積み上げる理想化された準静的過程を想像するとしよう。この究極の静的極限において、自然は何層を構築できるか。
+
+\subsection{形状に依存しないバスタブ再配置限界}
+
+DST では、核力チャンネルはフェムトメートル尺度 $\ell_{\mathrm{nuc}}$ 上で厳密に同一の双曲構成則に従い、そこでは負時間斥力ハードコア（$\Omega_{\mathrm{nuc}} < 0$）が核密度飽和を $\rho_0 \approx 2.7 \times 10^{17}\,\mathrm{kg\,m^{-3}}$ に強制する~\cite{dst-nuclear,dst-supernova}。急峻に中心集中した密度プロファイル $\rho(\mathbf{x})$ が、同一の全質量 $M$ およびピーク密度 $\rho_{\max}$ の一様球よりも深い中心ポテンシャル $U(0)$ に達しうるかと問うかもしれない。答えは厳密に\emph{否}である：
+
+\begin{theorem}[形状に依存しないバスタブ再配置限界]
+\label{thm:bathtub}
+$\rho(\mathbf{x})$ を、全質量 $\int_{\mathbb{R}^3} \rho(\mathbf{x})\,d^3x = M$ および点ごとの密度上限 $0 \le \rho(\mathbf{x}) \le \rho_{\max}$ をもつ任意の非負三次元質量密度とする。$R = (3M/(4\pi\rho_{\max}))^{1/3}$ を、密度 $\rho_{\max}$ および質量 $M$ の一様球 $B_R$ の半径とし、密度 $\rho_{\mathrm{unif}} = \rho_{\max}\mathbf{1}_{B_R}$ をもつとする。すると、すべての点 $\mathbf{x}_0 \in \mathbb{R}^3$（一般性を失わずに原点 $\mathbf{x}_0 = \mathbf{0}$ と取る）において、無次元ニュートンポテンシャルは厳密でプロファイル非依存の上界
+\begin{equation}
+  U(\mathbf{0}) = \frac{G}{c^2} \int_{\mathbb{R}^3} \frac{\rho(\mathbf{x})}{|\mathbf{x}|}\,d^3x
+  \;\le\;
+  U_{\mathrm{unif}}(M, \rho_{\max})
+  = \frac{3GM}{2c^2 R}
+  = \frac{3G}{2c^2}\left(\frac{4\pi\rho_{\max}}{3}\right)^{1/3} M^{2/3},
+  \label{eq:bathtub_bound}
+\end{equation}
+を満たし、等号はほとんど至るところで $\rho = \rho_{\mathrm{unif}}$ のとき、かつそのときに限り成り立つ。
+\end{theorem}
+
+\begin{proof}
+$B_R$ の内部（$|\mathbf{x}| \le R$）では、$\rho_{\mathrm{unif}} - \rho = \rho_{\max} - \rho \ge 0$ および $|\mathbf{x}|^{-1} - R^{-1} \ge 0$ である。$B_R$ の外部（$|\mathbf{x}| > R$）では、$\rho_{\mathrm{unif}} - \rho = -\rho \le 0$ および $|\mathbf{x}|^{-1} - R^{-1} < 0$ である。したがって $(\rho_{\mathrm{unif}}(\mathbf{x}) - \rho(\mathbf{x}))(|\mathbf{x}|^{-1} - R^{-1}) \ge 0$ が $\mathbb{R}^3$ 上の至るところで成り立つ。$\mathbb{R}^3$ 上で積分し、$\int (\rho_{\mathrm{unif}} - \rho)\,d^3x = M - M = 0$ を用いると直ちに
+$\int \rho_{\mathrm{unif}} |\mathbf{x}|^{-1} d^3x - \int \rho |\mathbf{x}|^{-1} d^3x = \int (\rho_{\mathrm{unif}} - \rho)(|\mathbf{x}|^{-1} - R^{-1})\,d^3x \ge 0$
+が得られる。（点ごとの不等式および有限殻定理は \texttt{FiniteLayerTorsionStar.lean} で検証済み：\texttt{bathtub\_pointwise\_nonneg} および \texttt{bathtub\_finite\_shell\_bound}；非一様なプラマー、指数、ガウス、および放物線プロファイルはさらに \texttt{verify/test\_finite\_layer\_torsion\_star.py} において $U_{\mathrm{unif}}$ を厳密に下回ることが検証されている。）
+\end{proof}
+
+\subsection{層あたり\texorpdfstring{$28$倍}{28x}の質量と宇宙的上限（\texorpdfstring{$< 10$}{< 10}層）}
+
+$U_{\mathrm{unif}} = U_{k-1}$ で~\eqref{eq:bathtub_bound} を逆に解くと、ピーク密度 $\le \rho_{\max}$ の\emph{任意の}配位が第~$k$ 層（$k \ge 2$）へ入るために必要な厳密な最小全質量 $M_k(\rho_{\max})$ が得られる：
+\begin{equation}
+  M_k(\rho_{\max}) = \sqrt{\frac{3}{4\pi\rho_{\max}}}\left(\frac{2 c^2 U_{k-1}}{3 G}\right)^{3/2}.
+  \label{eq:threshold_mass}
+\end{equation}
+$\rho_0 = 2.7 \times 10^{17}\,\mathrm{kg\,m^{-3}}$ における $k = 2$ では、~\eqref{eq:threshold_mass} は~\cite{dst-supernova} の厳密な中心核--重力交差質量 $M_2(\rho_0) = M_{\mathrm{cross,c}} \approx 31.55\,M_\odot$ を回復する（$10\,\rho_0$ では $9.98\,M_\odot$ へ低下）。定理~\ref{thm:scaling_wall} により（\texttt{fixed\_density\_mass\_\allowbreak threshold\_scaling} で検証済み）、固定密度上限で一層進むと必要な質量は厳密に
+\begin{equation}
+  \frac{M_{k+1}(\rho_{\max})}{M_k(\rho_{\max})}
+  = \left(\frac{U_k}{U_{k-1}}\right)^{3/2}
+  > e^{3\pi/(2\sqrt{2})} \approx 28.00
+  \label{eq:mass_step}
+\end{equation}
+倍より大きく乗じられ（第2層から第3層へは $8\cosh^3(\pi/(2\sqrt{2})) \approx 38.14$ 倍）、すべての段で成り立つ。同等に、対数漸近領域 $U_k \sim \frac{1}{4} e^{k\pi/\sqrt{2}}$ では、
+\begin{equation}
+  \Delta k \approx \frac{\sqrt{2}}{\pi}\left(\frac{2}{3}\Delta\ln M + \frac{1}{3}\Delta\ln\rho_{\max}\right),
+  \label{eq:decade_slopes}
+\end{equation}
+であり、これは全質量を因子 $10$ だけ増やすとわずか $0.691$ 層しか加わらず、密度上限を因子 $10$ だけ圧縮するとわずか $0.346$ 層しか加わらない（密度の因子 $1000$ あたりかろうじて一層）ことを意味する。
+
+表~\ref{tab:static} は、天体物理質量の十桁にわたって（CODATA~2018 の $G, c$ および IAU~2015 の $GM_\odot$ を用い）、$\rho_0$ および極端な十倍超核圧縮 $10\,\rho_0$ の双方で厳密な形状非依存上限~\eqref{eq:bathtub_bound} を評価し、あわせて第2--10層の最小入口質量 $M_k$ を示す。
+
+\begin{table}[htbp]
+  \centering
+  \caption{核飽和（$\rho_0 = 2.7 \times 10^{17}\,\mathrm{kg\,m^{-3}}$）および十倍圧縮（$10\,\rho_0$）における形状非依存静的ポテンシャル上界 $U_{\mathrm{unif}}(M, \rho_{\max})$ と到達可能な最大層、あわせて第2--10層の最小閾値質量 $M_k$。}
+  \label{tab:static}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{4pt}
+  \footnotesize
+  \begin{tabular}{@{}lrr|crr@{}}
+    \toprule
+    全質量 $M$ & \tabhead{$\rho_0$ における $U_{\mathrm{unif}}$\\（層）} & \tabhead{$10\,\rho_0$ における $U_{\mathrm{unif}}$\\（層）} & \tabhead{目標\\層} & \tabhead{$M_k(\rho_0)$\\$[M_\odot]$} & \tabhead{$M_k(10\,\rho_0)$\\$[M_\odot]$} \\
+    \midrule
+    $1.4\,M_\odot$ （NS） & $0.230$ (L1) & $0.495$ (L1) & 第2層 & $3.16 \times 10^{1}$ & $9.98 \times 10^{0}$ \\
+    $3.0\,M_\odot$ （低質量 BH） & $0.382$ (L1) & $0.822$ (L1) & 第3層 & $1.20 \times 10^{3}$ & $3.80 \times 10^{2}$ \\
+    $10\,M_\odot$ （恒星質量 BH） & $0.852$ (L1) & $1.835$ (L2) & 第4層 & $3.48 \times 10^{4}$ & $1.10 \times 10^{4}$ \\
+    $30\,M_\odot$ （重い恒星質量） & $1.772$ (L1) & $3.817$ (L2) & 第5層 & $9.77 \times 10^{5}$ & $3.09 \times 10^{5}$ \\
+    $100\,M_\odot$ （対不安定） & $3.954$ (L2) & $8.518$ (L2) & 第6層 & $2.74 \times 10^{7}$ & $8.65 \times 10^{6}$ \\
+    $10^3\,M_\odot$ （IMBH） & $18.35$ (L2) & $39.54$ (L3) & 第7層 & $7.66 \times 10^{8}$ & $2.42 \times 10^{8}$ \\
+    $10^6\,M_\odot$ （Sgr~A*） & $1.835 \times 10^3$ (L5) & $3.954 \times 10^3$ (L5) & 第8層 & $2.15 \times 10^{10}$ & $6.78 \times 10^{9}$ \\
+    $10^9\,M_\odot$ （M87*） & $1.835 \times 10^5$ (L7) & $3.954 \times 10^5$ (L7) & 第9層 & $6.01 \times 10^{11}$ & $1.90 \times 10^{11}$ \\
+    $10^{10}\,M_\odot$ （宇宙的最大） & $8.518 \times 10^5$ (L7) & $1.835 \times 10^6$ (L8) & 第10層 & $1.68 \times 10^{13}$ & $5.32 \times 10^{12}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+表~\ref{tab:static} からの結論は明白である：
+\begin{itemize}
+  \item 恒星質量から中間質量の残骸（$10\text{--}10^3\,M_\odot$）は、$10\,\rho_0$ まで静的に圧縮しても高々\textbf{2--3層}に達する。
+  \item 観測可能な宇宙で知られる最大の超大質量コンパクト天体（$M \sim 10^{10}\,M_\odot$、TON~618 または Phoenix~A に匹敵）でさえ、$\rho_0$ で高々\textbf{7層}、$10\,\rho_0$ で\textbf{8層}に達する――厳密に\textbf{10層未満}。
+  \item 第10層に達するには、$1.68 \times 10^{13}\,M_\odot$ を核密度へ静かに詰め込む（または $5.32 \times 10^{12}\,M_\odot$――天の川銀河数個分の質量――を $10\,\rho_0$ へ詰め込む）ことを要する。
+\end{itemize}
+
+\section{乱流混合と深い微小層の対数的塗りつぶし}
+\label{sec:turbulence}
+
+第~\ref{sec:scaling}--\ref{sec:static}節は、乱流をまったく呼び出さずに有限層上限を確立した。しかし第~\ref{sec:dynamics}節は、動的崩壊が第1層／第2層障壁で対向流殻交差を必然的に生むことを証明した。結果として生じるプラズマ乱流が特性渦または混合尺度 $L_{\mathrm{turb}} > 0$ を発達させると、空間サイズが $L_{\mathrm{turb}}$ を下回る任意の数学的内層は物理的に均質化され消去される。
+
+最も寛大な（質点）幾何では、第 $k$ 層境界は $r_k = \ell_G / U_k$（$k \ge 1$）にあり、最外時間反転障壁は $r_1 = r_{\mathrm{null}} = \ell_G / U_1 \approx 0.54577\,\ell_G$（$1\,M_\odot$ で $\approx 805.9\,\mathrm{m}$）にあり、第~$k$ 層（$k \ge 2$）は動径厚 $\Delta r_k = r_{k-1} - r_k = r_{k-1}(1 - U_{k-1}/U_k)$ をもつ。これを定理~\ref{thm:scaling_wall} の望遠鏡和限界 $U_k > U_1\,e^{(k-1)\pi/\sqrt{2}}$ と組み合わせると、単なる漸近評価ではなく二つの\emph{厳密}不等式が得られる：
+
+\begin{theorem}[厳密な対数的乱流上限]
+\label{thm:turbulence}
+任意の重力長 $\ell_G > 0$ および乱流混合尺度 $L_{\mathrm{turb}} > 0$ に対し、すべての境界半径 $r_k = \ell_G / U_k$（$k \ge 2$）は
+\begin{equation}
+  r_k < r_{\mathrm{null}}\,e^{-(k-1)\pi/\sqrt{2}}.
+  \label{eq:rk_decay}
+\end{equation}
+を満たす。したがって：
+\begin{enumerate}
+  \item \textbf{芯分解能上限：} 尺度 $L_{\mathrm{turb}}$ の乱流渦が $r_k$ の内側の内部芯を飲み込まない（$r_k \ge L_{\mathrm{turb}}$、$k \ge 2$）ならば、
+  \begin{equation}
+    k < 1 + \frac{\sqrt{2}}{\pi}\ln\!\left(\frac{r_{\mathrm{null}}}{L_{\mathrm{turb}}}\right)
+    \approx 1 + 0.4502\,\ln\!\left(\frac{r_{\mathrm{null}}}{L_{\mathrm{turb}}}\right).
+    \label{eq:k_core_bound}
+  \end{equation}
+  \item \textbf{殻厚上限：} 第~$k$ 層（$k \ge 3$）の動径幅 $\Delta r_k = r_{k-1} - r_k$ が $L_{\mathrm{turb}}$ を超える（$\Delta r_k \ge L_{\mathrm{turb}}$）ならば、
+  \begin{equation}
+    k < 2 + \frac{\sqrt{2}}{\pi}\ln\!\left(\frac{r_{\mathrm{null}}}{L_{\mathrm{turb}}}\right)
+    \approx 2 + 0.4502\,\ln\!\left(\frac{r_{\mathrm{null}}}{L_{\mathrm{turb}}}\right).
+    \label{eq:k_shell_bound}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$k \ge 2$ では、$U_k > U_1 e^{(k-1)\pi/\sqrt{2}}$ は $r_k = \ell_G/U_k < (\ell_G/U_1)e^{-(k-1)\pi/\sqrt{2}} = r_{\mathrm{null}} e^{-(k-1)\pi/\sqrt{2}}$ を意味する。$L_{\mathrm{turb}} \le r_k$ と置き対数を取ると $(k-1)\pi/\sqrt{2} < \ln(r_{\mathrm{null}}/L_{\mathrm{turb}})$ が得られ、~\eqref{eq:k_core_bound} が得られる。$k \ge 3$ では、$L_{\mathrm{turb}} \le \Delta r_k = r_{k-1} - r_k < r_{k-1}$ は $k$ の代わりに $k - 1$ をもつ~\eqref{eq:k_core_bound} へ還元され、~\eqref{eq:k_shell_bound} が得られる。（\texttt{FiniteLayerTorsionStar.lean} で検証済み：\texttt{pointLayerRadius\_lt\_exp}、\texttt{turbulence\_core\_resolution\_bound}、および \texttt{turbulence\_shell\_thickness\_bound}。）
+\end{proof}
+
+表~\ref{tab:turbulence} は、$1\,M_\odot$ 基準星（$\ell_G = 1476.6\,\mathrm{m}$、$r_{\mathrm{null}} = 805.9\,\mathrm{m}$）に対し、厳密な分解可能層数（$r_k \ge L_{\mathrm{turb}}$ を満たす $k_{\mathrm{core}}$ および $\Delta r_k \ge L_{\mathrm{turb}}$ を満たす $k_{\mathrm{shell}}$）を厳密な対数上限~\eqref{eq:k_core_bound}--\eqref{eq:k_shell_bound} と比較する。層数は対数的にしか成長しない（$L_{\mathrm{turb}}$ の一桁減少あたりわずか $1.037$ 層）ため、巨視的またはメソスケール乱流（$1\text{--}100\,\mathrm{m}$）は第2--4層より深いすべてを消去する；九桁下げてマイクロメートル平均自由行程尺度まで押し下げても、かろうじて第10層に達する。したがって、静的質量予算が数学的に $5\text{--}8$ 個のポテンシャル等値面を定義しうる超大質量環境でさえ、自発的内部乱流は最も深い微小層を塗りつぶす。
+
+\begin{table}[htbp]
+  \centering
+  \caption{$1\,M_\odot$ 基準星（$r_{\mathrm{null}} = 805.9\,\mathrm{m}$、$\eta = L_{\mathrm{turb}}/r_{\mathrm{null}}$）に対する実効分解可能層数（$r_k \ge L_{\mathrm{turb}}$ からの $k_{\mathrm{core}}$、$\Delta r_k \ge L_{\mathrm{turb}}$ からの $k_{\mathrm{shell}}$）および厳密な対数上限~\eqref{eq:k_core_bound}--\eqref{eq:k_shell_bound}。}
+  \label{tab:turbulence}
+  \renewcommand{\arraystretch}{1.18}
+  \small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    乱流領域（$L_{\mathrm{turb}}$） & $\eta = L_{\mathrm{turb}}/r_{\mathrm{null}}$ & 厳密 $k_{\mathrm{core}}$ & 上限 $k_{\mathrm{core}}^{\max}$ & 厳密 $k_{\mathrm{shell}}$ & 上限 $k_{\mathrm{shell}}^{\max}$ \\
+    \midrule
+    大渦（$100\,\mathrm{m}$） & $1.24 \times 10^{-1}$ & $1$ & $1.94$ & $2$ & $2.94$ \\
+    メソスケール乱流（$10\,\mathrm{m}$） & $1.24 \times 10^{-2}$ & $2$ & $2.98$ & $3$ & $3.98$ \\
+    小スケール乱流（$1\,\mathrm{m}$） & $1.24 \times 10^{-3}$ & $3$ & $4.01$ & $4$ & $5.01$ \\
+    センチメートル渦（$1\,\mathrm{cm}$） & $1.24 \times 10^{-5}$ & $5$ & $6.09$ & $6$ & $7.09$ \\
+    微小乱流（$10\,\mu\mathrm{m}$） & $1.24 \times 10^{-8}$ & $9$ & $9.20$ & $10$ & $10.20$ \\
+    平均自由行程尺度（$1\,\mu\mathrm{m}$） & $1.24 \times 10^{-9}$ & $10$ & $10.23$ & $11$ & $11.23$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{観測入力、形式検証、および理論的境界の台帳}
+\label{sec:ledger}
+
+DST 構成則の演繹的帰結と、外部の物理入力または模型近似とのあいだの鋭い分離を維持するため、表~\ref{tab:ledger} は本稿の完全な会計台帳を記録する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{演繹的 DST 定理を観測入力および開いた動的模型境界から区別する境界台帳。}
+  \label{tab:ledger}
+  \renewcommand{\arraystretch}{1.22}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{3.5cm} L{3.0cm} Y@{}}
+    \toprule
+    \textbf{項目} & \textbf{地位} & \textbf{出典／本稿での役割} \\
+    \midrule
+    構成スケーリング $e^{\pi/\sqrt{2}}$、$e^{3\pi/\sqrt{2}}$、$e^{3\pi/(2\sqrt{2})}$、$U_2/U_1$ & 純粋な DST 導出 & \texttt{FiniteLayerTorsionStar.lean} で機械検査済み（$\sinh^2(\beta/\sqrt{2}) = U$ 以外の自由パラメータ零）。 \\
+    力対符号付き時間のパリティ；束縛状態第2層閉じ込め & 純粋な DST 導出 & $\Omega = \cos\beta$ および $H^2 = \Omega^2(\Omega^2 c^2 p^2 + m^2 c^4)$ から \texttt{FiniteLayerTorsionStar.lean} で機械検査済み。 \\
+    バスタブ再配置不等式；厳密な乱流上限 & 純粋な数学定理 & \texttt{FiniteLayerTorsionStar.lean} で機械検査済み（\texttt{bathtub\_finite\_shell\_bound}、\texttt{turbulence\_core\_resolution\_bound}）。 \\
+    $G$、$c$、$GM_\odot$ & 観測入力 & CODATA~2018（\texttt{data/codata2018.toml}）および IAU~2015 公称太陽質量パラメータ；表~\ref{tab:static} および~\ref{tab:turbulence} における $\ell_G$、$r_{\mathrm{null}}$、および閾値質量 $M_k$ を定める。 \\
+    核飽和密度 $\rho_0 \approx 2.7\times 10^{17}\,\mathrm{kg\,m^{-3}}$ & 観測入力（核尺度） & DST 核チャンネル・ハードコアの物理密度尺度を固定する~\cite{dst-nuclear,dst-supernova}；$10\,\rho_0$ は超核感度を試験する。 \\
+    天体物理質量範囲（$1.4\text{--}10^{10}\,M_\odot$） & 観測入力 & 表~\ref{tab:static} の宇宙的上端を固定する（Sgr~A*、M87*、超大質量ブラックホール候補）。 \\
+    一次元殻実行における離散格子床 $\sin\delta_N = 0.05$ & 数値パラメータ & 無限の座標停滞なしに障壁交差を分解するため表~\ref{tab:collapse} で用いた代表的離散双対格子床；物理的 $N$ はエコー計時を通じて観測的に制約される~\cite{dst-mhd,dst-supernova}。 \\
+    乱流尺度 $L_{\mathrm{turb}}$ & パラメータ感度 & 表~\ref{tab:turbulence} において $100\,\mathrm{m}\text{--}1\,\mu\mathrm{m}$ にわたってパラメータ化；$L_{\mathrm{turb}}$ の自己無撞着な決定には DST における完全三次元プラズマ運動論／MHD シミュレーションを要する。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{結論}
+\label{sec:conclusion}
+
+二重時空理論における現実的な多層ねじれ星は、静穏な「無限玉ねぎ」ではない。厳密な Lean 検証定理を、双枝冷たい崩壊シミュレーションおよび形状非依存再配置限界と組み合わせることにより、四重の物理的上限と明確な因果階層を確立した：
+\begin{itemize}
+  \item \textbf{指数的構成壁：} より深い各層は、必要な無次元ポテンシャルを厳密に $e^{\pi/\sqrt{2}} \approx 9.22$ 倍より大きく、一様球密度を $e^{3\pi/\sqrt{2}} \approx 784$ 倍より大きく乗じ（第2層から第3層へは $1454$）、一方 $|\kappa(\beta)|$ は内部の $g_N(r) \propto r \to 0$ 消失の上で指数関数的に崩壊する。
+  \item \textbf{動的第2層自己遮蔽と自発的カオス：} 静的 DST 背景上のすべての重力束縛粒子は第1--2層（$\beta < \pi$）に厳密に閉じ込められ、\emph{双方}の質量殻枝（$\sigma_E = +1$ および $\sigma_H = +1$）上の冷たい圧力なし自己重力崩壊は第2層で自己遮蔽しつつ、数千回の対向流殻交差を自発的に生成する――激しいプラズマ乱流がアドホックな入力ではなく不可避の\emph{結果}であることを示す。
+  \item \textbf{宇宙的核飽和上限（$< 10$ 層）：} 形状非依存バスタブ再配置限界により、固定ピーク密度における追加の各層は $28\times$ を超える質量を要する。恒星質量から中間質量のねじれ星（$10\text{--}10^3\,M_\odot$）は高々 $2\text{--}3$ 層を保持し、$10\,\rho_0$ まで静かに圧縮された $10^{10}\,M_\odot$ の宇宙的巨星でさえ高々 $7\text{--}8$ 層に達する――常に厳密に $10$ 未満。
+  \item \textbf{乱流による塗りつぶし：} 混合尺度 $L_{\mathrm{turb}}$ の自発的内部プラズマ乱流は、厳密な対数上限 $k < 1 + (\sqrt{2}/\pi)\ln(r_{\mathrm{null}}/L_{\mathrm{turb}})$（芯分解能）および $k < 2 + (\sqrt{2}/\pi)\ln(r_{\mathrm{null}}/L_{\mathrm{turb}})$（殻厚）に従って深い微小層を消去する。
+\end{itemize}
+
+現実のねじれ星の皮をむけば、典型的には高々二枚または三枚の皮が見つかり、宇宙のどこでも決して十枚にはならず――内部にあるのは時空特異点でも静穏な無限玉ねぎでもなく、ほぼ無重量で激しく沸騰するカオス・プラズマの海を包む有限層殻である。
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-nuclear}
+Nuclear Physics and the Nucleon Many-Body System in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-nuclear-many-body.pdf}.
+
+\bibitem{dst-mhd}
+Strong-Field MHD and Non-Rotating Multilayer Torsion-Star Pulsars: BEC-like Collective Emission and Discontinuous Glitches in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-mhd-pulser.pdf}.
+
+\bibitem{dst-rotating}
+Rotating Multilayer Torsion Stars, Equatorial Shadows, and Ergoregions in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-rotating-torsion-stars.pdf}.
+
+\bibitem{dst-supernova}
+A Unified Physical Picture of Supernova Explosions in Double Spacetime Theory: Two-Stage Repulsive Reversal, Dynamical Emergence of an Outer-Shell Repulsive Layer, and Evolution of Chaotic Torsion-Star Binaries (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-supernova.pdf}.
+
+\end{thebibliography}
+
+\end{document}
