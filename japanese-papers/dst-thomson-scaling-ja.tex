@@ -7,7 +7,6 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{geometry}
-\usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 
 \geometry{margin=25mm}
@@ -460,7 +459,7 @@ m_0(N)=\left\lfloor\frac{N-2}{\pi}\arcsin\!\left(\frac{r_{E,0}^{\mathrm{null}}}{
 \;\sim\;
 0.09287\,N
 \qquad
-(\Delta N\approx 10.77\text{ per shell}),
+(\Delta N\approx 10.77\text{（殻あたり）}),
 \end{equation}
 を生み、表~\ref{tab:bipyramid-ladder} に要約される。注目すべきことに、\(m_0=1,2,3\) 閾値は P（\(15\)）、Co（\(27\)）、および Kr（\(36\)、第4周期を閉じる）の厳密なマイルストーンを再現し、\(m_0=5\) は Xe（\(54\)、第5周期を閉じる）に正確に着地し、\(m_0=11\) は \(N=119\)（オガネソン \(Z=118\) の直後）で生じ、\textbf{最初の第二層反転}（\(\beta_1>\pi\)、\(d_1x_*<r_{E,0}^{\mathrm{eq}}=0.048175\)、そこで \(\kappa\) が零を横切って斥力へ戻る）は \(N=124\)（\(d_1x_*=0.048096\)、\(\beta_1=3.142719>\pi\)）で生じる。
 
@@ -469,6 +468,7 @@ m_0(N)=\left\lfloor\frac{N-2}{\pi}\arcsin\!\left(\frac{r_{E,0}^{\mathrm{null}}}{
 \caption{\(N=15\text{--}130\) にわたる \(D_{(N-2)h}\) の厳密な負時間殻突破上昇梯子、および \(N=124\) における最初の \(\beta_1>\pi\) 内側均衡突破と \(N=491\) におけるクーロン遠方非束縛閾値。}
 \label{tab:bipyramid-ladder}
 \small
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}rrrrrrrr@{}}
 \toprule
 殻 \(m_0\) & 最初の \(N\)（元素） & 突破対 & \(x_*\) & \(d_{m_0}x_*\) & \(d_1x_*\) & \(\eta_1\) & \(\mathcal{K}=\mathcal{V}''/N^{2}\) \\
@@ -486,7 +486,7 @@ m_0(N)=\left\lfloor\frac{N-2}{\pi}\arcsin\!\left(\frac{r_{E,0}^{\mathrm{null}}}{
 11 & 119 (---)& 1287 & 0.93135 & 0.542209 & 0.050010 & \(+90.84\%\) & 0.025071 \\
 12 & 130 (---)& 1536 & 0.93685 & 0.543908 & 0.045983 & \(+91.57\%\) & 0.025688 \\
 \midrule
-\(m_{\mathrm{eq}}=1\) & 124（最初の \(\beta_1>\pi\)） & 1342（122 eq.） & 0.93398 & --- & 0.048096 & \(+91.19\%\) & 0.025376 \\
+\(m_{\mathrm{eq}}=1\) & 124（最初の \(\beta_1>\pi\)） & 1342（122 赤道） & 0.93398 & --- & 0.048096 & \(+91.19\%\) & 0.025376 \\
 \(C_{\mathrm{far}}>N\) & 491（クーロン非束縛） & 21{,}960 & 0.95340 & --- & 0.012246 & \(+97.76\%\) & 0.026172 \\
 \bottomrule
 \end{tabular}

@@ -1370,6 +1370,7 @@ DST のパラメータなしブライト--パウリ／ブルーム--ワトソン
   \(A_{\rm M1}=2.785\,\mathrm{s}^{-1}\) がわずか
   \(\tau_{\rm M1}^{\rm obs}=\mathbf{0.3591\,\mathrm{s}}\)（DST \(0.4538\,\mathrm{s}\)）の放射寿命を与え、
   \(\mathrm{Ar}\,\mathrm{II}\) の \(18.96\,\mathrm{s}\) に対する。
+  摂動的ブライト--パウリ打ち切りを、自己無撞着なフォッカー直接作用ブライト演算子をもつ DST の共通四分（および厳密二分、X2C）ディラック--ハートリー--フォック求解器~\cite{dst-dhf} へ置き換えると、その \(-7.5\%\) の相対論的不足は適合パラメータなしに閉じる。全次数の \(4p_{1/2}\) ディラック--クーロン収縮は \(\mathrm{Kr}\,\mathrm{II}\) の \(\Delta\mathrm{SCF}\) 二重項を \(5466.53\,\mathrm{cm}^{-1}\)（\(+1.80\%\)）へ上げ、フォッカー・ブライト遮蔽（ガウント \(-99.74\,\mathrm{cm}^{-1}\) と遅延／ゲージ \(-0.10\,\mathrm{cm}^{-1}\)）はそれを直接 \(\mathbf{5366.69\,\mathrm{cm}^{-1}}\)（NIST \(5370.10\,\mathrm{cm}^{-1}\) に対し \(\mathbf{-0.06\%}\)。ガウス有限核では \(5366.67\,\mathrm{cm}^{-1}\)）へ下げる。同じパラメータなし四分 DCB の足場で、塩素様 \([\mathrm{Kr}\,\mathrm{XX}]\) は \(85472.78\)（\(-2.2\%\)）から \(\mathbf{88147.39\,\mathrm{cm}^{-1}}\)（\(87360\,\mathrm{cm}^{-1}\) に対し \(+0.90\%\)）へ移り、銅様 \(\mathrm{Kr}\,\mathrm{VIII}\) は \(8771.98\)（\(-10.6\%\)）から \(\mathbf{9498.80\,\mathrm{cm}^{-1}}\)（\(9814\,\mathrm{cm}^{-1}\) に対し \(-3.21\%\)）へ移る。
   \item \textbf{中性 \(\mathrm{Kr}\,\mathrm{I}\;(4p^6\;{}^1S_0)\) の真空紫外
   \(4p^5 5s\) 多様体、極端な \(jK\) 結合、歴史的な \(^{86}\mathrm{Kr}\)
   メートル、および \(248\,\mathrm{nm}\) \(\mathrm{KrF}^{*}\) エキシマーレーザー。}
@@ -2245,13 +2246,7 @@ fcc 固体 \(\mathrm{Kr}\) 格子定数 \(a\) & \(5.646\times 10^{-10}\) & 最�
 および \(\mathrm{HKrF}\) の分光
 定数~\cite{ha2003,khriachtchev2000}、ならびに fcc 固体クリプトンおよび
 超高圧金属化の測定／計算~\cite{losee1968,kwon1995}
-は、観測および文献の基準である。非相対論的
-RHF／UHF と五チャンネル対 CI とを超える明示的な四分ディラック--フォック収縮と結合クラスター相関（\(\mathrm{Kr}\,\mathrm{II}\) 微細構造に残る \(-7.5\%\)
-の相対論的不足を閉じ、非結合変分分極率 \(25.23\,a_0^3\) を
-相関した \(16.78\,a_0^3\) 値へ下げるために必要）、ならびに \(\mathrm{KrF}_2\) の生成エンタルピー、
-\(\mathrm{KrF}^{*}\) エキシマー動力学、および fcc／hcp 固体クリプトンの \(\sim 310\,\mathrm{GPa}\)
-バンド重なり金属化圧の第一原理多中心
-電子構造計算は、現在研究中の仮定である。
+は、観測および文献の基準である。自己無撞着なフォッカー・ブライト演算子をもつ DST の共通四分（および厳密二分、X2C）ディラック--ハートリー--フォック求解器~\cite{dst-dhf} は、いまや \(\mathrm{Kr}\,\mathrm{II}\) 微細構造の \(-7.5\%\) 非相対論的不足を \(-0.06\%\)（\(5366.69\) 対 \(5370.10\,\mathrm{cm}^{-1}\)）まで閉じ、\([\mathrm{Kr}\,\mathrm{XX}]\) を \(+0.90\%\) へ鋭くする一方、単一行列式 DHF と五チャンネル対 CI を超える相対論的結合クラスター／多配置相関（\(\mathrm{Kr}\,\mathrm{VIII}\) に残る \(-3.2\%\) の \(3d^{10}\) 芯分極残差を閉じ、非結合変分分極率 \(25.23\,a_0^3\) を相関した \(16.78\,a_0^3\) 値へ下げるために必要）、ならびに \(\mathrm{KrF}_2\) の生成エンタルピー、\(\mathrm{KrF}^{*}\) エキシマー動力学、および fcc／hcp 固体クリプトンの \(\sim 310\,\mathrm{GPa}\) バンド重なり金属化圧の第一原理多中心電子構造計算は、現在研究中の仮定である。
 
 \clearpage
 \begin{thebibliography}{45}
@@ -2268,6 +2263,10 @@ Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Cov
 \bibitem{dst-qg}
 Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
 \url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-dhf}
+Four-Component and Exact Two-Component Dirac--Hartree--Fock Electronic Structure from the Fokker Direct Action in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-dirac-hartree-fock.pdf}.
 
 \bibitem{dst-metals}
 Metallic Matter in Double Spacetime Theory: Unifying Explanations, Rigorous Spectral Bounds, and Falsifiable Predictions Across Extreme Regimes (2026).
