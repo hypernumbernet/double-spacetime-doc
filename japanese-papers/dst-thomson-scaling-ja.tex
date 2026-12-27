@@ -1,0 +1,569 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命題}
+\newtheorem{corollary}{系}
+
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\tablename}{表}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{参考文献}
+
+\hypersetup{
+  pdftitle={二重時空理論における全元素にわたるトムソン点対称魔法系列、負時間貫通、および呼吸モード曲率のスケーリング則}
+}
+
+\title{二重時空理論における全元素にわたる\\
+トムソン点対称魔法系列、負時間貫通、\\
+および呼吸モード曲率のスケーリング則}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+二重時空理論（DST）の元素ごとの原子系列において、符号付き静電核 \(v(r)=\frac14(1-\cos^{4}\beta(r))\)、\(\sinh^{2}(\beta(r)/\sqrt{2})=1/r\) の上の古典的 \(N\) 電荷球面多面体は、短距離エネルギーの繰り返し反転、負時間障壁の突破（\(\Omega_E=\cos\beta<0\)）、および呼吸モード曲率の低下を示す。これらの特徴を元素ごとに扱うのではなく、周期表全体にわたるすべての \(N\ge 2\) および \(N\to\infty\) を支配する統一的な元素横断の数学的法則を確立し、Lean~4（\texttt{DoubleSpacetimeTheory.ElectronShell.ThomsonScaling}）で機械検査し、Python（\texttt{calc/thomson\_scaling.py}、\texttt{verify/test\_thomson\_scaling.py}）で数値検証する。六つの普遍定理が現れる。
+(i)~\textbf{逆距離凹性とジェンセン・エネルギー反転則：} \(u=1/r\) で見ると、\(g(u)=v(1/u)\) は \(g'(u)=\kappa(\beta(u))\)、\(0\le g(u)\le\frac14\)、\(g(u)<u\)、および \([0,U_0^{\mathrm{null}}]\) 上の狭義凹性を満たす。ジェンセンの不等式は、遠方クーロン和 \(C_{\mathrm{far}}\) を固定したとき弦長分散が DST 対エネルギーを厳密に下げ、周期表全体にわたる普遍的な短距離順序反転を駆動することを証明する。
+(ii)~\textbf{厳密な零積分二次元連続体ビリアル--曲率定理：} 等分布二次元球面配置（大域トムソン最小化配置の \(N\to\infty\) 極限）に対して、動径エネルギーと呼吸曲率は厳密な \(N^{2}\) 示量的スケーリングに従い、その連続体積分は均衡で恒等的に相殺し、中性（\(\gamma=Z/N=1\)）定数 \(x_\infty^{(2\mathrm{D})}=1.070825\)、\(\mathcal{U}_\infty^{(2\mathrm{D})}=-0.129625\)、\(\mathcal{K}_\infty^{(2\mathrm{D})}=0.030317\)、および負時間対分率 \(f_{\mathrm{br}}^{(2\mathrm{D})}=(r_{E,0}^{\mathrm{null}}/(2x_\infty^{(2\mathrm{D})}))^{2}=6.494\%\) を固定する。
+(iii)~\textbf{一次元環の紫外有限性と次元エネルギー反転：} 厳密な因数分解 \(\kappa(\beta(r))/r=\cos^{3}\beta\sin\beta/(\sqrt{2}\sqrt{1+r})\) は一様紫外上界 \(|\kappa(\beta(r))/r|<3\sqrt{3}/(16\sqrt{2})=0.22964\) を強制し、クーロンの \(1/r\) が対数発散する場所で DST の一次元赤道環連続体力を厳密に可積分にする。得られる一次元双錐極限（\(x_\infty^{(1\mathrm{D})}=0.948738\)、\(\mathcal{U}_\infty^{(1\mathrm{D})}=-0.133504\)、\(\mathcal{K}_\infty^{(1\mathrm{D})}=0.025881\)、\(f_{\mathrm{br}}^{(1\mathrm{D})}=18.574\%\)）は二次元球面を厳密に下回る（\(\mathcal{U}_\infty^{(1\mathrm{D})}<\mathcal{U}_\infty^{(2\mathrm{D})}\)）。
+(iv)~\textbf{古典遠方二分法の破綻と準安定相図：} \(c_{\min}<1\) になると、\(Z<C_{\mathrm{far}}\) はもはや外側井戸束縛を禁じない。\(D_{(N-2)h}\) では \(C_{\mathrm{far}}/N\) が調和的に発散し、厳密に \(N=491\) で \(1\) を横切るが、DST は脱出から外側障壁（\(x_{\mathrm{esc}}^{(1\mathrm{D})}=946.21\)）で隔てられた安定な準安定外側井戸を保ち、二次元球面は \(\gamma_{\min}^{(2\mathrm{D})}=0.426480<\frac12\)（\(N/Z=2.3448\)）まで準安定超陰イオン閉じ込めを支え、\(\gamma_{\max}^{(2\mathrm{D})}=33.591\) に内側陽イオン崩壊上限をもつ。
+(v)~\textbf{トムソン魔法数遮蔽とオイラー三角分割ロックイン：} 高対称プラトン（\(4\,T_d, 6\,O_h, 12\,I_h\)）、キラル八面体（\(24\,O, 48\,O\)）、およびカスパー--クルーク二十面体（\(N=10T+2\)：\(12, 32, 42, 72, 92, 122\)）配置は \(d_{\min}\sqrt{N}\) 遮蔽スパイクを生む。\(Z=48\)（Cd）のキラル \(O\) は最短弦を \(r_{E,0}^{\mathrm{null}}\) の外側へ押し戻し（\(-3.26\%\)）、その直後の \(Z=49\)（In）が大域トムソン最小化配置が負時間を突破する最初の元素となり（\(+1.17\%\)、\(9\) 対）、\(Z=72\)（Hf、\(T=7\)）のキラル \(I\) が厳密なオイラー三角分割ロックイン \(M_{\mathrm{br}}=3N-6\)（\(210\) 対、\(N=132\) まで持続）を開始する。
+(vi)~\textbf{障壁近傍三次立ち上がりと普遍的曲率低下--回復則：} \(r_{E,0}^{\mathrm{null}}\) では \(\Omega_E\sim -c_\Omega\eta\)、\(\kappa\sim -c_\kappa\eta^{3}\)、\(\Delta v\sim -c_v\eta^{4}\) であり、\(v''(r)\) は \(r_{\mathrm{soft}}^{\min}=0.11512\) で \(-22.780\) まで急降下したのち、\(r_{\mathrm{infl}}^{\mathrm{inner}}=0.08145\) を横切って大きく正へ反転する。この単一の核プロファイルが、三つの幾何学的類すべてにわたる普遍的な呼吸曲率の峰--谷--回復周期（\(D_{(N-2)h}\) で \(N=57\)、\(D_{md}\) で \(N=84\)、二次元トムソンで \(N\sim 360\) の谷）と、線形な双錐殻突破梯子（\(m_0=1\text{--}12\) は \(N=15, 27, 36, 45, 54, \dots\) から始まり、最初の \(\beta>\pi\) 突破は \(N=124\)）を駆動する。すべての \(\ell_E\) 尺度の古典配置は、DST の相対論的運動エネルギー上限とヘルブスト--ザルペーター下界により、定常量子原子スペクトルから厳密に排除される。
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+% ============================================================================
+\section{はじめにおよび範囲}
+\label{sec:intro}
+% ============================================================================
+
+二重時空理論（DST）~\cite{dst-main,dst-qg,dst-shell}では、すべての荷電粒子は \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) の内部に通常枠と双対枠の対を運ぶ。双曲構成則のもとでの符号付き共役ノルム \(\Omega_E(r)=\cos\beta_E(r)\)（絶対値を取らない）
+\begin{equation}
+\label{eq:constitutive}
+\sinh^{2}\!\left(\frac{\beta_E(r)}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+\qquad
+\Omega_E(r)=\cos\beta_E(r),
+\qquad
+V_E(r)=\frac{k q_1 q_2}{4\ell_E}\bigl(1-\Omega_E(r)^{4}\bigr)
+\end{equation}
+は特異なクーロンポテンシャルを、動径力 \(F_E(r)=\kappa(\beta_E(r))\,k q_1 q_2/r^{2}\) が
+\begin{equation}
+\label{eq:kappa}
+\kappa(\beta)=\frac{\cos^{2}\beta\,\sin(2\beta)}{\sqrt{2}\,\sinh(\sqrt{2}\beta)}
+=\frac{2\cos^{3}\beta\,\sin\beta}{\sqrt{2}\,\sinh(\sqrt{2}\beta)}.
+\end{equation}
+によって変調される滑らかで有界な相互作用へ置き換える。
+無次元の電荷長座標 \(x=R/\ell_E\) および \(v(r)=\ell_E V_1(\ell_E r)=\frac14(1-\cos^{4}\beta(r))\) へ移ると、第一時間反転障壁と内側均衡殻は厳密なスケール不変半径
+\begin{align}
+\label{eq:landmarks-basic}
+r_{E,0}^{\mathrm{null}}&=\frac{1}{\sinh^{2}(\pi/(2\sqrt{2}))}=0.54577220,
+\qquad
+r_{E,0}^{\mathrm{eq}}=\frac{1}{\sinh^{2}(\pi/\sqrt{2})}=0.04817451,\\
+r_{E,1}^{\mathrm{null}}&=\frac{1}{\sinh^{2}(3\pi/(2\sqrt{2}))}=0.00511552.\nonumber
+\end{align}
+に位置する。
+\(r_{E,0}^{\mathrm{null}}\) の外側（\(0<\beta<\pi/2\)、\(\Omega_E>0\)）では同符号電荷は退け合い（\(\kappa>0\)）、異符号電荷は引き合う。第一負時間層 \((r_{E,0}^{\mathrm{eq}},r_{E,0}^{\mathrm{null}})\)（\(\pi/2<\beta<\pi\)、\(\Omega_E<0\)）の内側では固有時が逆行し、力は符号を反転する。同符号電荷は引き合い（\(\kappa<0\)）、異符号電荷は退け合う。
+
+電荷 \(+Z=\gamma N\) の中心核のまわりの共通球面半径 \(x=R/\ell_E\) に拘束された \(N\) 個の古典単位電荷電子について、単位球面角配置 \(\mathcal{C}=\{\hat{\mathbf{u}}_1,\ldots,\hat{\mathbf{u}}_N\}\subset S^{2}\) および対弦 \(d_{ij}=\|\hat{\mathbf{u}}_i-\hat{\mathbf{u}}_j\|\in(0,2]\) をもつとき、無次元ポテンシャルエネルギー、電子あたりの遠方クーロン斥力係数、および外側井戸の動径呼吸釣り合いは
+\begin{equation}
+\label{eq:poly-energy}
+\mathcal{V}_{N,\mathcal{C}}(x;\gamma)
+=-\gamma N^{2}v(x)+\sum_{1\le i<j\le N}v(d_{ij}x),
+\qquad
+C_{\mathrm{far}}=\frac{1}{N}\sum_{1\le i<j\le N}\frac{1}{d_{ij}},
+\end{equation}
+\begin{equation}
+\label{eq:poly-balance}
+\mathcal{V}'_{N,\mathcal{C}}(x_*;\gamma)=0
+\iff
+\gamma\,\kappa(\beta(x_*))=\frac{1}{N^{2}}\sum_{1\le i<j\le N}\frac{\kappa(\beta(d_{ij}x_*))}{d_{ij}}.
+\end{equation}
+である。
+中性原子系列（\(Z=N\)、\(\gamma=1\)）では、水素からクリプトン（\(Z=1\text{--}36\)）までの個別元素研究が、短距離マイルストーンの顕著な系列を明らかにした。すなわち \(Z=15\)（P）における \(D_{13h}\) の最初の赤道負時間突破、\(Z=22\)（Ti）における \(D_{11d}\) の最初の非双錐突破、\(Z=27\)（Co）における最初の第二近接突破、\(Z=24,28,29\) におけるキラル点対称反転、\(Z=32\)（Ge）における二十面体 \(I_h\) ペンタキス十二面体の二重再入交差と \(>20\%\) の呼吸曲率軟化、および \(Z=36\)（Kr）における最初の三重殻（\(102\) 対）突破と \(-27.44\%\) の軟化である。
+
+元素ごとに残すと、こうしたマイルストーンは孤立した偶然の目録として現れる。本稿の目的は、それらを周期表全体（\(Z=1\text{--}118\)）にわたるすべての \(N\ge 2\) および厳密な \(N\to\infty\) 連続体極限で成り立つ、単一の予測的な元素横断理論へ持ち上げることである。すべての構造定理は Lean~4（\texttt{DoubleSpacetimeTheory/ElectronShell/ThomsonScaling.lean}）で形式証明され、すべての数値ベンチマーク、連続体極限、相境界、および周期表走査は \texttt{calc/thomson\_scaling.py} および \texttt{verify/test\_thomson\_scaling.py} で検証される。
+
+本稿を通じて、\(V_E\) の古典的 \(\hbar\to 0\) 臨界点と定常量子状態との DST の厳密な分離を保つ~\cite{dst-shell}。パラメータなしの電荷長 \(\ell_E=\ell_Q=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\) のもとで、相対論的運動エネルギー上限（\(4/(Z\alpha)\)）、ヘルブスト--ザルペーター下界（\(Z\le 87\)）、ディラック min--max 床（\(Z\le 137\)）、および零束縛状態の孤立溝定理は、あらゆる \(\ell_E\) 尺度の多面体を実原子の定常量子スペクトルから厳密に排除する。ここで確立する法則は、すべての電荷数 \(N\) にわたる DST の符号付き時間静電核の厳密な構造不変量である。
+
+% ============================================================================
+\section{逆距離凹性とジェンセン・エネルギー反転則}
+\label{sec:concavity}
+% ============================================================================
+
+原子系列の基礎的な謎は、\emph{より高い}古典クーロンエネルギー \(C_{\mathrm{far}}\) をもつ配置（赤道双錐 \(D_{(N-2)h}\) や反角柱 \(D_{md}\) など）が、\(x\approx 1\) の DST 外側井戸において大域クーロン・トムソン最小化配置を一貫して下回り、しばしばいかなる弦も \(r_{E,0}^{\mathrm{null}}\) を貫通する\emph{前}にさえそうなる（すでに \(N=8\) で、\(D_{6h}\) はトムソン最小化配置 \(D_{4d}\) を下回り、両者とも厳密に \(r_{E,0}^{\mathrm{null}}\) の外側にある）理由である。対ポテンシャルを逆間隔 \(u=1/r\ge 0\) で書き直すと、
+\begin{equation}
+\label{eq:inv-pot}
+g(u):=v(1/u)=\frac{1-\cos^{4}\beta(u)}{4},
+\qquad
+\beta(u)=\sqrt{2}\,\operatorname{arsinh}\sqrt{u},
+\end{equation}
+この現象が狭義凹性の直接的かつパラメータなしの帰結であることが明らかになる。
+
+\begin{theorem}[逆距離凹性と大域クーロン劣線形性；Lean~4]
+\label{thm:concavity}
+\(U_0^{\mathrm{null}}=\sinh^{2}(\pi/(2\sqrt{2}))=1/r_{E,0}^{\mathrm{null}}\approx 1.832266\) とする。このとき：
+\begin{enumerate}
+  \item \textbf{厳密な導関数：} すべての \(u>0\) に対して、正時間層および負時間層のすべてにわたって \(g'(u)=\kappa(\beta(u))\) が恒等的に成り立つ（\texttt{hasDerivAt\_invPotential}）。
+  \item \textbf{大域有界性とクーロン劣線形性：} すべての \(u\in\mathbb{R}\) に対して \(0\le g(u)\le\frac14\)、およびすべての \(u>0\) に対して \(g(u)<u\)（\texttt{invPotential\_bounds}、\texttt{invPotential\_lt\_id}）。
+  \item \textbf{外側井戸上の狭義凹性：} \(u\mapsto\kappa(\beta(u))\) は \((0,U_0^{\mathrm{null}}]\) 上で狭義減少するので、\(g\) は閉区間 \([0,U_0^{\mathrm{null}}]\) 上で狭義凹である（\texttt{invKappa\_strictAntiOn\_outer}、\texttt{invPotential\_strictConcaveOn\_outer}）。
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[ジェンセン弦分散エネルギー反転則；Lean~4]
+\label{cor:jensen}
+\(\mathcal{C}\) を、すべてのスケール付き逆弦 \(u_i=1/(d_i x)\) が外側井戸 \([0,U_0^{\mathrm{null}}]\) にあるような、\(M=\binom{N}{2}\) 対（正の重複度 \(w_i\)、\(\sum_i w_i=M\) でまとめる）をもつ任意の \(N\) 電荷球面配置とする。平均逆弦を \(\bar{u}=\frac{1}{M}\sum_i w_i u_i=\frac{2 C_{\mathrm{far}}}{(N-1)x}\) と書くと、DST 対エネルギーは
+\begin{equation}
+\label{eq:jensen}
+\sum_i w_i\,v(d_i x)
+=\sum_i w_i\,g(u_i)
+\;\le\;
+M\,g(\bar{u}),
+\end{equation}
+を満たし、少なくとも二つの弦が異なるときは\textbf{狭義不等式}となる（\texttt{jensen\_chord\_dispersion\_bound}、\texttt{jensen\_chord\_dispersion\_strict}）。
+\end{corollary}
+
+古典クーロン静電気学では \(g_{\mathrm{Coul}}(u)=u\) は厳密に線形なので、対エネルギーは平均 \(\bar{u}=2C_{\mathrm{far}}/((N-1)x)\) のみに依存し、弦分散には盲目である。DST では狭義凹性 \(g''(u)<0\)（および大域飽和 \(g(u)\le\frac14\) に続く \(u>U_0^{\mathrm{null}}\) での負時間折り返し \(g'(u)<0\)）が均一な弦分布を罰し、分散を報いる。大域トムソン最小化配置は、最近接弦を可能な限り均一にすること（\(u_i\) の最小分散）によってまさに \(C_{\mathrm{far}}\) を最小化するのに対し、異方的積層と赤道双錐は大きな逆弦を凹／飽和および負時間領域へ集中させる。したがって大きな \(x\)（そこで \(g(u)=u-2u^{2}+O(u^{3})\)）ではトムソン最小化配置が \(C_{\mathrm{far}}\) によって勝ち、\(x\sim 1\) では弦分散と負時間飽和がエネルギー階層を反転する。\eqref{eq:jensen} の等号はすべての \(\binom{N}{2}\) 弦が等しいときにのみ生じる。すなわち \(N=2\)（直径）、\(N=3\)（正三角形）、および \(N=4\)（正四面体）に限られる。
+
+% ============================================================================
+\section{厳密な連続体極限、零積分ビリアル--曲率則、および紫外有限性}
+\label{sec:continuum}
+% ============================================================================
+
+\eqref{eq:poly-energy}--\eqref{eq:poly-balance} を \(N^{2}\) で割ると、経験的対弦長分布が \((0,2]\) 上の確率測度 \(\mu\) へ弱収束する \(N\) 電荷球面配置の任意の族が、\emph{厳密な \(N^{2}\) 示量的スケーリング則}を満たすことが示される：
+\begin{equation}
+\label{eq:extensive}
+\frac{\mathcal{V}_{N,\mathcal{C}}(x;\gamma)}{N^{2}}
+\;\longrightarrow\;
+\mathcal{U}_{\mu}(x;\gamma)
+=-\gamma v(x)+\frac{1}{2}\int_{0}^{2}v(dx)\,d\mu(d),
+\qquad
+\frac{\mathcal{V}''_{N,\mathcal{C}}(x_*;\gamma)}{N^{2}}
+\;\longrightarrow\;
+\mathcal{K}_{\mu}(\gamma)
+=\mathcal{U}''_{\mu}(x_\infty;\gamma).
+\end{equation}
+二つの標準的連続体極限が周期表全体を支える。一様二次元球面（\([0,2]\) 上で \(d\mu_{2\mathrm{D}}(d)=\frac{d}{2}\,dd\)、大域トムソン最小化配置の \(N\to\infty\) 極限）と、一様一次元赤道円（\(\theta\sim\mathrm{Unif}[0,\pi]\) で \(d=2\sin(\theta/2)\)、双錐 \(D_{(N-2)h}\) の \(N\to\infty\) 極限）である。
+
+\subsection{厳密な零積分二次元球面ビリアル--曲率定理}
+\label{subsec:2d-continuum}
+
+単位球面 \(S^{2}\) 上の二つの独立な一様点に対して、弦長 \(d=\|\hat{\mathbf{u}}_1-\hat{\mathbf{u}}_2\|\) は \([0,2]\) 上で厳密密度 \(\frac{d}{2}\,dd\) をもつので、\(N^{2}\) あたりの連続体エネルギーは
+\begin{equation}
+\label{eq:u2d}
+\mathcal{U}_{2\mathrm{D}}(x;\gamma)
+=-\gamma v(x)+\frac{1}{4x^{2}}\int_{0}^{2x}r\,v(r)\,dr.
+\end{equation}
+である。\(G(r)=\int_{0}^{r}\kappa(\beta(t))\,dt\) を \(0\) で消失する \(\kappa(\beta(t))\) の厳密な原始関数とする（\(|\kappa(\beta(t))|\le 1\) なので定義される）。注目すべきことに、部分積分は均衡エネルギーと呼吸モード曲率の\emph{双方}から \(G\) を消去する。
+
+\begin{theorem}[厳密な零積分二次元球面連続体エネルギーおよび曲率；Lean~4]
+\label{thm:2d-continuum}
+\(G:\mathbb{R}\to\mathbb{R}\) が \(r>0\) で \(G'(r)=\kappa(\beta(r))\) を満たし \(G(0)=0\) とする。このとき：
+\begin{enumerate}
+  \item \textbf{部分積分の原始関数：} \(r>0\) で \(\frac{d}{dr}\!\left[\frac{r^{2}}{2}v(r)+\frac12 G(r)\right]=r\,v(r)\) が恒等的に成り立つので（\texttt{sphere\_chord\_ibp\_deriv}）、\(\mathcal{U}_{2\mathrm{D}}(x;\gamma)=-\gamma v(x)+\frac12 v(2x)+\frac{G(2x)}{8x^{2}}\)。
+  \item \textbf{厳密な動径力：} すべての \(x>0\) に対して（\texttt{hasDerivAt\_sphereContinuumEnergy}）、
+  \begin{equation}
+  \label{eq:f2d}
+  \mathcal{U}'_{2\mathrm{D}}(x;\gamma)
+  =\frac{1}{x^{2}}\!\left[\gamma\,\kappa(\beta(x))-\mathcal{I}_{2\mathrm{D}}(x)\right],
+  \qquad
+  \mathcal{I}_{2\mathrm{D}}(x)=\frac{G(2x)}{4x}=\frac{1}{4x}\int_{0}^{2x}\kappa(\beta(r))\,dr.
+  \end{equation}
+  \item \textbf{零積分均衡エネルギー：} \(\gamma\,\kappa(\beta(x_*))=\mathcal{I}_{2\mathrm{D}}(x_*)\) となる任意の定常半径 \(x_*>0\) で、積分は恒等的に相殺する（\texttt{sphere\_continuum\_zero\_integral\_energy}）：
+  \begin{equation}
+  \label{eq:u2d-zero}
+  \mathcal{U}_{2\mathrm{D}}(x_*;\gamma)
+  =-\gamma\,v(x_*)+\frac{1}{2}v(2x_*)+\frac{\gamma\,\kappa(\beta(x_*))}{2x_*}.
+  \end{equation}
+  \item \textbf{零積分呼吸モード曲率：} 同じ定常半径 \(x_*\) で、積分は二次導関数からも恒等的に相殺する（\texttt{sphere\_continuum\_zero\_integral\_curvature}）：
+  \begin{equation}
+  \label{eq:k2d-zero}
+  \mathcal{K}_{2\mathrm{D}}(\gamma)
+  =\mathcal{U}''_{2\mathrm{D}}(x_*;\gamma)
+  =\frac{1}{x_*^{2}}\!\left[\gamma\left.\frac{d}{dx}\kappa(\beta(x))\right|_{x_*}
+    +\frac{2\gamma\,\kappa(\beta(x_*))-\kappa(\beta(2x_*))}{2x_*}\right].
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+中性原子（\(\gamma=1\)）に対して、\eqref{eq:f2d}--\eqref{eq:k2d-zero} の数値評価は直接求積とエネルギーで \(10^{-11}\)、曲率で \(10^{-8}\) まで一致し、普遍的な二次元 DST 定数を確立する：
+\begin{align}
+\label{eq:2d-constants}
+x_\infty^{(2\mathrm{D})}&=1.07082501,
+&
+\mathcal{U}_\infty^{(2\mathrm{D})}&=-0.12962530,\\
+\mathcal{K}_\infty^{(2\mathrm{D})}&=0.03031748,
+&
+f_{\mathrm{br}}^{(2\mathrm{D})}&=\left(\frac{r_{E,0}^{\mathrm{null}}}{2x_\infty^{(2\mathrm{D})}}\right)^{2}=6.4942\%.\nonumber
+\end{align}
+したがって、等分布球面殻の熱力学極限では、すべての電子対のちょうど \(6.494\%\) が DST の負時間層の内側に存在する。
+
+\subsection{一次元赤道環の厳密な紫外有限性と次元エネルギー反転}
+\label{subsec:1d-continuum}
+
+古典クーロン静電気学では、\(N\) 電荷の一様一次元円は非可積分特異である。赤道対和は \(\frac{1}{N^{2}}\sum_{i<j}\frac{1}{d_{ij}}\sim\frac{1}{2\pi}\ln N\to\infty\) として発散する。DST では、符号付き時間核がこの紫外発散を完全に除去する。
+
+\begin{theorem}[DST の一次元環核の厳密な紫外有限性；Lean~4]
+\label{thm:uv-ring}
+すべての \(r>0\) に対して、距離あたりの力の被積分関数は厳密な代数的因数分解を許す（\texttt{kappa\_div\_r\_exact}）
+\begin{equation}
+\label{eq:kappa-div-r}
+\frac{\kappa(\beta(r))}{r}
+=\frac{\cos^{3}\beta(r)\,\sin\beta(r)}{\sqrt{2}\,\sqrt{1+r}}.
+\end{equation}
+すべての \(\beta\in\mathbb{R}\) に対して \(|\cos^{3}\beta\,\sin\beta|\le\frac{3\sqrt{3}}{16}\) であるので（\(\cos^{2}\beta=\frac34\)、\(\sin^{2}\beta=\frac14\) で達成；\texttt{abs\_cos\_cube\_sin\_le}）、一次元環の被積分関数はすべての \(r>0\) にわたって一様に有界である（\texttt{kappa\_div\_r\_uniform\_uv\_bound}）：
+\begin{equation}
+\label{eq:uv-bound}
+\left|\frac{\kappa(\beta(r))}{r}\right|
+\;\le\;
+\frac{3\sqrt{3}}{16\sqrt{2}\,\sqrt{1+r}}
+\;<\;
+\frac{3\sqrt{3}}{16\sqrt{2}}
+=0.22963966.
+\end{equation}
+\end{theorem}
+
+したがって、一次元赤道環の連続体エネルギーと力積分
+\begin{equation}
+\label{eq:u1d}
+\mathcal{U}_{1\mathrm{D}}(x;\gamma)
+=-\gamma v(x)+\frac{1}{2\pi}\int_{0}^{\pi}v\!\left(2x\sin\frac{\theta}{2}\right)d\theta,
+\qquad
+\mathcal{I}_{1\mathrm{D}}(x)
+=\frac{1}{2\pi}\int_{0}^{\pi}\frac{\kappa(\beta(2x\sin(\theta/2)))}{2\sin(\theta/2)}\,d\theta
+\end{equation}
+はすべての \(x>0\) で有限かつ滑らかである。\(\gamma=1\) で~\eqref{eq:u1d} を評価すると、表~\ref{tab:continuum} に列挙した普遍的な一次元環定数が得られる：
+\begin{align}
+\label{eq:1d-constants}
+x_\infty^{(1\mathrm{D})}&=0.948738,
+&
+\mathcal{U}_\infty^{(1\mathrm{D})}&=-0.133504,\\
+\mathcal{K}_\infty^{(1\mathrm{D})}&=0.025881,
+&
+f_{\mathrm{br}}^{(1\mathrm{D})}&=\frac{2}{\pi}\arcsin\!\left(\frac{r_{E,0}^{\mathrm{null}}}{2x_\infty^{(1\mathrm{D})}}\right)=18.574\%.\nonumber
+\end{align}
+\eqref{eq:2d-constants} と~\eqref{eq:1d-constants} を比較すると、DST の\textbf{次元エネルギー反転則}が確立される。二次元一様球面が遠方クーロンエネルギーを厳密に最小化し、一次元環が対数的に紫外発散するにもかかわらず、DST の外側符号付き井戸では一次元環が二次元球面を \(\mathcal{U}_\infty^{(1\mathrm{D})}-\mathcal{U}_\infty^{(2\mathrm{D})}=-0.003879\)（\(N^{2}\) あたり \(-2.99\%\) 深い）だけ厳密に下回り、負時間対を \(2.86\times\) 多く運び（\(18.574\%\) 対 \(6.494\%\)、さらに \(r_{E,0}^{\mathrm{eq}}\) の内側に \(f_{\mathrm{eq}}^{(1\mathrm{D})}=1.616\%\)）、漸近呼吸曲率を \(\mathcal{K}_\infty^{(1\mathrm{D})}/\mathcal{K}_\infty^{(2\mathrm{D})}=0.8537\)（\(-14.63\%\)）だけ軟化する。
+
+\begin{table}[ht]
+\centering
+\caption{DST の二次元一様球面（トムソン極限）および一次元赤道環（双錐極限）に対する厳密な中性（\(\gamma=1\)）連続体定数と \(\gamma=Z/N\) 相境界。\texttt{verify/test\_thomson\_scaling.py} で検証。}
+\label{tab:continuum}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+量 & 二次元球面 & 一次元環 & 比／差 & クーロン \\
+\midrule
+均衡半径 \(x_\infty\)（\(\gamma=1\)） & 1.070825 & 0.948738 & \(-11.40\%\) & なし \\
+示量的エネルギー \(\mathcal{U}_\infty=\mathcal{V}/N^{2}\) & \(-0.129625\) & \(-0.133504\) & \(-0.003879\)（\(-2.99\%\)） & \(-\infty\) / \(+\infty\) \\
+曲率 \(\mathcal{K}_\infty=\mathcal{V}''/N^{2}\) & 0.030317 & 0.025881 & \(0.8537\)（\(-14.63\%\)） & --- \\
+突破分率 \(f_{\mathrm{br}}\)（\(r<r_{E,0}^{\mathrm{null}}\)） & \(6.494\%\) & \(18.574\%\) & \(2.860\times\) & \(0\%\) \\
+内側分率 \(f_{\mathrm{eq}}\)（\(r<r_{E,0}^{\mathrm{eq}}\)） & \(0.0506\%\) & \(1.616\%\) & \(31.9\times\) & \(0\%\) \\
+自己力零点 \(x_0\)（\(\mathcal{I}(x_0)=0\)） & 0.563508 & 0.638072 & \(+0.07456\) & なし \\
+陰イオン鞍点--結節点 \(\gamma_{\min}\)（\(x_c\)） & 0.426480（\(7.436\)） & 0.383996（\(4.772\)） & \(<0.500\) & \(0.500\) / \(+\infty\) \\
+陽イオン崩壊 \(\gamma_{\max}\)（\(x_m\)） & 33.591（\(0.5728\)） & 1.88520（\(0.6976\)） & \(17.82\times\) & \(+\infty\) \\
+脱出障壁 \(x_{\mathrm{esc}}\)（\(\gamma=1\)） & \(\infty\)（大域） & 946.21（準安定） & 有限障壁 & 非束縛（\(N\ge 491\)） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{古典遠方二分法の破綻と準安定閉じ込め}
+\label{sec:phase}
+% ============================================================================
+
+~\cite{dst-shell}（\texttt{MultiBodyAndCovalent.lean}、\texttt{polyhedron\_outer\_well\_dichotomy}）では、すべての弦が殻半径を厳密に超える任意の対称図形（\(c_i>1\)、\(N=2,3,4,6,8,12\) で成立）に対して、外側井戸均衡が存在する\emph{必要十分条件}は \(C_{\mathrm{far}}<Z\) であることが証明された。\(Z\le C_{\mathrm{far}}\) のときはいつでも、外向き力 \(F_{\mathrm{out}}(R)\) は \((r_{E,0}^{\mathrm{null}},\infty)\) 全体で厳密に正である。しかし \(c_{\min}<1\) をもつすべての \(N\ge 7\) 多面体に対して、この古典二分法は根本的に破綻する。
+
+\begin{theorem}[準安定符号付き時間閉じ込めと双錐調和発散；Lean~4]
+\label{thm:metastable}
+次の二つの構造的性質が一般の球面弦配置に対して成り立つ：
+\begin{enumerate}
+  \item \textbf{\(C_{\mathrm{far}}>Z\) を超える外側脱出障壁：} \(\mathcal{C}\) が \(Z<C_{\mathrm{far}}\) をもつ任意の正の弦（\(c_i\le 1\) を許す）をもつとする。このとき十分大きなすべての \(R\) に対して \(F_{\mathrm{out}}(R)>0\)（古典的に無限遠で非束縛）。符号付き時間遮蔽が \(F_{\mathrm{out}}(R_1)<0\) となる任意の半径 \(R_1>r_{E,0}^{\mathrm{null}}\) を生むならば、\(F_{\mathrm{out}}(R_{\mathrm{esc}})=0\) となる外側脱出障壁 \(R_{\mathrm{esc}}>R_1\) が存在する（\texttt{metastable\_escape\_barrier\_of\_Cfar\_gt\_Z}）。
+  \item \textbf{\(D_{mh}\) の調和発散：} \(m\) 角双錐（\(N=m+2\)）は厳密な対の個数 \(1+2m+m(m-1)/2=(m+2)(m+1)/2\) をもち（\texttt{bipyramid\_pair\_count}）、\(2k<m\) を満たすすべての \(k\) に対してその赤道クーロン和は（\texttt{bipyramid\_harmonic\_lower\_bound}）
+  \begin{equation}
+  \label{eq:bip-harmonic}
+  \sum_{j=1}^{k}\frac{1}{2\sin(j\pi/m)}
+  \;\ge\;
+  \frac{m}{2\pi}\sum_{j=1}^{k}\frac{1}{j}.
+  \end{equation}
+  を満たす。したがって \(N\to\infty\) のとき \(C_{\mathrm{far}}(D_{(N-2)h})/N\to\infty\) が対数的に成り立ち、有限の \(N\) より上で古典遠方束縛が失敗することを保証する。
+\end{enumerate}
+\end{theorem}
+
+数値的には、\(C_{\mathrm{far}}(D_{(N-2)h})\) は厳密な整数閾値
+\begin{equation}
+\label{eq:n491}
+N_{\mathrm{unbind}}^{\mathrm{Coul}}=491
+\qquad
+\bigl(C_{\mathrm{far}}(D_{488h})/490=0.999902<1,
+\quad
+C_{\mathrm{far}}(D_{489h})/491=1.000236>1\bigr).
+\end{equation}
+で \(N\) を横切る。
+それでも DST では、\(D_{489h}\)（\(N=491\)）、\(D_{598h}\)（\(N=600\)、\(C_{\mathrm{far}}/N=1.0330\)）、および \(D_{998h}\)（\(N=1000\)、\(C_{\mathrm{far}}/N=1.1160\)）はすべて \(x_*\approx 0.953\)、\(\mathcal{U}\approx -0.1336\)、\(\mathcal{K}\approx 0.0262>0\) で深く安定に閉じ込められたままであり、有限外側障壁 \(x_{\mathrm{esc}}\to 946.21\) によって無限遠の脱出から隔てられる。
+
+より一般に、\(x>r_{E,0}^{\mathrm{null}}\) にわたって定常電荷比 \(\gamma(x)=\mathcal{I}(x)/\kappa(\beta(x))\) を描くと、完全な DST 連続体相図（表~\ref{tab:continuum}）が写される：
+\begin{itemize}
+  \item \textbf{零核自己引力帯（\(r_{E,0}^{\mathrm{null}}<x<x_0\)）：} 負時間対が内向きに引くため、\(x<x_0^{(2\mathrm{D})}=0.563508\) で \(\mathcal{I}_{2\mathrm{D}}(x)<0\)、\(x<x_0^{(1\mathrm{D})}=0.638072\) で \(\mathcal{I}_{1\mathrm{D}}(x)<0\)。
+  \item \textbf{超陰イオン準安定窓（二次元で \(\gamma_{\min}<\gamma\le\frac12\)）：} \(x\to\infty\) のとき \(\mathcal{I}_{2\mathrm{D}}(x)/\kappa(\beta(x))\to\frac12\) が\emph{下}から近づくので（\(\frac12-\frac{\ln x}{x}\) 対 \(\frac12-\frac{2}{x}\)）、二次元球面は古典クーロン非束縛線 \(\gamma=\frac12\)（\(N=2Z\)）を超えても、\(x_c^{(2\mathrm{D})}=7.4361\) における鞍点--結節点カタストロフ \(\gamma_{\min}^{(2\mathrm{D})}=0.426480\)（\(N_{\max}/Z=2.3448\)）まで準安定束縛外側井戸を保持する。
+  \item \textbf{上側陽イオン内側崩壊境界（\(\gamma>\gamma_{\max}\)）：} \(\gamma(x)\) が \(x_0\) 近傍で有限最大値をとるので、十分強い中心引力（一次元環では \(\gamma>\gamma_{\max}^{(1\mathrm{D})}=1.88520\)、二次元球面では \(\gamma>\gamma_{\max}^{(2\mathrm{D})}=33.591\)）が内側正時間障壁を圧倒し、負時間層への内側鞍点--結節点崩壊によって外側井戸を消去する。
+\end{itemize}
+
+% ============================================================================
+\section{トムソン点対称魔法系列、負時間遮蔽、およびオイラー・ロックイン}
+\label{sec:magic}
+% ============================================================================
+
+連続体極限から周期表全体（\(N=2\text{--}122\)）にわたる有限 \(N\) へ移ると、離散球面点対称群が DST の負時間立ち上がりをどう変調するかが明らかになる。\(S^{2}\) 上の大域クーロン・トムソン最小化配置では、最近接間隔は二次元三角格子スケーリング \(d_{\min}(N)\propto N^{-1/2}\) に従い、フェイェシュ・トートの充填定数 \(\sqrt{8\pi/\sqrt{3}}=3.8092\) によって漸近的に上から抑えられる~\cite{wales2006}。高対称魔法数多面体——プラトン立体（\(4\,T_d\)、\(6\,O_h\)、\(12\,I_h\)）、キラル八面体充填（\(24\,O\)、\(44\,O\)、\(48\,O\)）、黄鉄鉱型 \(78\,T_h\)、およびカスパー--クルーク／ゴールドバーグ二十面体族 \(N=10T+2\)——は、無次元充填積 \(d_{\min}\sqrt{N}\) の鋭い局所最大として際立つ。
+
+\begin{theorem}[カスパー--クルーク／ゴールドバーグ魔法トポロジーおよび \(N=32\) ペンタキス十二面体；Lean~4]
+\label{thm:caspar-klug}
+三角分割数 \(T=h^{2}+hk+k^{2}\) をもつ非負整数のすべての対 \((h,k)\) に対して、\(V=10T+2\) 頂点、\(E=30T\) 辺、および \(F=20T\) 三角面をもつ二十面体測地多面体はオイラー不変量 \(V+F=E+2\) と厳密な三角分割辺則 \(E=3V-6\) を満たし（\texttt{casparKlug\_euler\_and\_magic\_sequence}）、周期表の二十面体魔法系列
+\begin{equation}
+\label{eq:ck-seq}
+N = 10T+2 \in \{12\,(\mathrm{Mg}),\; 32\,(\mathrm{Ge}),\; 42\,(\mathrm{Mo}),\; 72\,(\mathrm{Hf}),\; 92\,(\mathrm{U}),\; 122,\; 132,\;\ldots\}.
+\end{equation}
+を生成する。
+\(N=32\)（\(T=3\)、\(I_h\) ペンタキス十二面体 \(12+20\)）では、すべての \(496=\binom{32}{2}\) 対が \(11\) 個の代数的弦殻へ潰れ、厳密な最短弦 \(c_{\min}=\sqrt{2-2\sqrt{(5+2\sqrt{5})/15}}\in(0.64,0.65)\subset(0,1)\) をもつ（\texttt{pentakis32\_pair\_count\_and\_min\_chord}）。
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{DST の外側符号付き井戸（\(\gamma=1\)）における周期表全体（\(N=4\text{--}122\)）の大域トムソン最小化配置と点対称魔法数。魔法数 \(d_{\min}\sqrt{N}\) スパイクは負時間貫通に対して遮蔽する。\(Z=48\)（Cd）のキラル \(O\) は \(d_{\min}x_*\) を \(r_{E,0}^{\mathrm{null}}\) の外側へ押し戻し、その後 \(Z=49\)（In）が最初の大域トムソン突破を開始し、\(Z=72\)（Hf）のキラル \(I\) が厳密なオイラー三角分割ロックイン \(M_{\mathrm{br}}=3N-6\) を開始する。}
+\label{tab:magic}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rllrrrrrrr@{}}
+\toprule
+\(N\) & 元素 & 群 & \(E_{\mathrm{Coul}}\) & \(x_*\) & \(\mathcal{V}/N^{2}\) & \(\mathcal{K}\) & \(d_{\min}\sqrt{N}\) & \(d_{\min}x_*\)（\(\eta_1\)） & \(M_{\mathrm{br}}\)（\(3N{-}6\)） \\
+\midrule
+4   & Be & \(T_d\)（プラトン） & 3.67423 & 1.13479 & \(-0.161183\) & 0.035733 & \textbf{3.2660} & 1.85311（\(-239.5\%\)） & 0（6） \\
+6   & C  & \(O_h\)（プラトン） & 9.98528 & 1.13401 & \(-0.150280\) & 0.032538 & \textbf{3.4641} & 1.60373（\(-193.8\%\)） & 0（12） \\
+12  & Mg & \(I_h\)（\(T=1\)） & 49.16525 & 1.10661 & \(-0.139519\) & 0.031280 & \textbf{3.6424} & 1.16355（\(-113.2\%\)） & 0（30） \\
+20  & Ca & \(D_{3h}\)（大域） & 150.88157 & 1.09794 & \(-0.135356\) & 0.032123 & 3.5015 & 0.85964（\(-57.5\%\)） & 0（54） \\
+24  & Cr & \(O\)（キラル） & 223.34707 & 1.09739 & \(-0.134324\) & 0.032405 & \textbf{3.5165} & 0.78771（\(-44.3\%\)） & 0（66） \\
+32  & Ge & \(I_h\)（\(T=3\)） & 412.26127 & 1.09806 & \(-0.133036\) & 0.032714 & \textbf{3.6252} & 0.70369（\(-28.9\%\)） & 0（90） \\
+40  & Zr & \(D_{2}\)（峰 \(\mathcal{K}\)） & 660.67528 & 1.09915 & \(-0.132259\) & \textbf{0.032781} & 3.4777 & 0.60439（\(-10.7\%\)） & 0（114） \\
+47  & Ag & \(C_s\)（前遮蔽） & 927.05927 & 1.09977 & \(-0.131794\) & 0.032739 & 3.4084 & 0.54677（\(-0.18\%\)） & 0（135） \\
+\textbf{48} & \textbf{Cd} & \textbf{\(O\)（遮蔽！）} & \textbf{968.71346} & 1.09985 & \(-0.131738\) & 0.032738 & \textbf{3.5500} & \textbf{0.56357（\(-3.26\%\)）} & \textbf{0}（138） \\
+\textbf{49} & \textbf{In} & \textbf{\(C_3\)（初突破！）} & \textbf{1011.55718} & 1.09989 & \(-0.131685\) & 0.032720 & 3.4327 & \textbf{0.53937（\(+1.17\%\)）} & \textbf{9}（141） \\
+50  & Sn & \(D_{6d}\)（跳ね返り） & 1055.18231 & 1.09995 & \(-0.131634\) & 0.032712 & 3.5064 & 0.54545（\(+0.06\%\)） & 12（144） \\
+60  & Nd & \(D_{3}\)（峰 \(x_*\)） & 1543.83040 & \textbf{1.10016} & \(-0.131216\) & 0.032562 & 3.4793 & 0.49417（\(+9.45\%\)） & 123（174） \\
+\textbf{72} & \textbf{Hf} & \textbf{\(I\)（\(T=7\)、ロック！）} & \textbf{2255.00119} & 1.09985 & \(-0.130867\) & 0.032351 & \textbf{3.5996} & 0.46657（\(+14.51\%\)） & \textbf{210}（210） \\
+78  & Pt & \(T_h\) & 2662.04721 & 1.09950 & \(-0.130734\) & 0.032237 & \textbf{3.5487} & 0.44179（\(+19.05\%\)） & \textbf{228}（228） \\
+92  & U  & \(D_{4d}/I_h\) & 3745.29164 & 1.09840 & \(-0.130492\) & 0.031984 & 3.5001 & 0.40082（\(+26.56\%\)） & \textbf{270}（270） \\
+118 & Og & \(C_2\) & 6254.93469 & 1.09586 & \(-0.130203\) & 0.031570 & 3.4538 & 0.34843（\(+36.16\%\)） & 350（348） \\
+\textbf{122} & --- & \textbf{\(I_h\)（\(T=12\)）} & \textbf{6698.37450} & 1.09549 & \(-0.130169\) & 0.031517 & \textbf{3.5722} & 0.35429（\(+35.08\%\)） & \textbf{360}（360） \\
+\(\infty\) & --- & \(S^{2}\) 連続体 & \(\frac12 N^{2}\) & 1.07083 & \(-0.129625\) & 0.030317 & \(\le 3.809\) & \(0\)（\(+100\%\)） & \(6.494\%\binom{N}{2}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:magic} は DST に固有の三つの顕著な元素横断現象を明らかにする：
+\begin{enumerate}
+  \item \textbf{\(Z=48\)（Cd）における魔法数負時間遮蔽と \(Z=49\)（In）における最初の大域トムソン突破：} \(N\) が第5周期を登るにつれ、\(d_{\min}x_*\) は \(Z=47\)（Ag）で \(0.54677\) まで下がり——\(r_{E,0}^{\mathrm{null}}=0.545772\) のわずか \(0.18\%\) 外側である。\(Z=48\)（Cd）では、キラル八面体魔法群 \(O\)（位数~\(24\)）が鋭い充填跳躍（\(d_{\min}\sqrt{N}: 3.408\to 3.550\)）を生み、\(d_{\min}x_*\) を\emph{再び外側へ} \(0.56357\)（\(-3.26\%\)）まで押し、Cd を負時間突破から完全に遮蔽する。一歩後の \(Z=49\)（In、\(C_3\)）では、\(d_{\min}x_*=0.53937\) が \(r_{E,0}^{\mathrm{null}}\) を下回り（\(+1.17\%\)、\(9\) 突破対）、インジウムを、拘束なしの大域トムソン最小化配置が DST の負時間層を突破する周期表の厳密に最初の元素として確立する（続いて \(Z=50\) Sn で部分的な \(D_{6d}\) 跳ね返り、\(+0.06\%\)、\(12\) 対）。
+  \item \textbf{オイラー三角分割ロックイン高原 \(M_{\mathrm{br}}=3N-6\)：} キラル二十面体 \(Z=72\)（Hf、\(I\)、\(T=7\)）に達すると、その高い均一性は峰貫通を抑え（\(+14.51\%\) 対 \(Z=74\) の \(+19.77\%\)）、同時に球面三角分割の\emph{すべての最近接辺}を \(r_{E,0}^{\mathrm{null}}\) の内側へ同時にロックする：\(M_{\mathrm{br}}=210=3(72)-6\)。この厳密なトポロジー高原 \(M_{\mathrm{br}}=3N-6\) は高対称重充填にわたって持続し（\(78\,T_h\)：\(228\)；\(92\)：\(270\)；\(100\)：\(294\)；\(110\)：\(324\)；\(122\,I_h\)：\(360\)；\(132\,I\)：\(390\)）、二次元三角格子の第二近接殻（\(d_2\approx\sqrt{3}\,d_1\)）が \(N=162\) 付近で突破を始めるまで続く（\(T=16\)、\(M_{\mathrm{br}}=600>480\)）。
+  \item \textbf{有限 \(N\) の \(O(N^{-1})\) 収束：} DST の核 \(v(r)\le\frac14\) が \(1/r\) 対角自己エネルギー特異点を除去するので、\(\mathcal{V}/N^{2}-\mathcal{U}_\infty^{(2\mathrm{D})}\) はクーロンの \(O(N^{-1/2})\) ではなく \(O(N^{-1})\) で減衰する（相関孔前置因子は \(-\frac{1}{2}\langle v\rangle=-\frac{5}{64}=-0.0781\) 付近で、\(N=92\) における \(N(\mathcal{V}/N^{2}-\mathcal{U}_\infty)=-0.0798\) と一致）。
+\end{enumerate}
+
+% ============================================================================
+\section{障壁近傍貫通スケーリングと普遍的曲率低下--回復則}
+\label{sec:curvature}
+% ============================================================================
+
+呼吸モード曲率 \(\mathcal{K}(N)=\mathcal{V}''(x_*)/N^{2}\) が負時間突破の直前に峰へ上がり、深い谷へ急降下し、その後あらゆる幾何学的類にわたって上方へ\emph{回復}する理由を理解するために、DST の厳密な障壁近傍漸近と \(v''(r)\) の符号変化解剖を組み合わせる。
+
+\begin{theorem}[障壁近傍の線形 \(\Omega\)、三次 \(\kappa\)、四次 \(v\) 立ち上がり；Lean~4]
+\label{thm:near-barrier}
+第一時間反転障壁 \(r_0=r_{E,0}^{\mathrm{null}}\) で \(\beta'_0=\beta'(r_0)=-\sqrt{2}/(r_0^{2}\sinh(\pi/\sqrt{2}))=-1.042079\) とし、\(\eta=(r_0-r)/r_0>0\) を分数負時間貫通とする。\(r\to r_0\)（\(r\neq r_0\)）のとき：
+\begin{align}
+\frac{\Omega_E(r)}{r-r_0} &\longrightarrow -\beta'_0 > 0
+  \qquad\Longrightarrow\qquad
+  \Omega_E(r) \sim -c_\Omega\,\eta \quad (c_\Omega = -r_0\beta'_0 = 0.568738),
+  \label{eq:onset-omega}\\
+\frac{\kappa(\beta(r))}{(r-r_0)^{3}} &\longrightarrow \frac{2(-\beta'_0)^{3}}{\sqrt{2}\sinh(\pi/\sqrt{2})}
+  \qquad\Longrightarrow\qquad
+  \kappa(\beta(r)) \sim -c_\kappa\,\eta^{3} \quad (c_\kappa = 0.057103),
+  \label{eq:onset-kappa}\\
+\frac{v(r)-\frac14}{(r-r_0)^{4}} &\longrightarrow -\frac{(\beta'_0)^{4}}{4}
+  \qquad\Longrightarrow\qquad
+  v(r)-\frac14 \sim -c_v\,\eta^{4} \quad (c_v = 0.026157),
+  \label{eq:onset-v}
+\end{align}
+Lean~4 で形式証明されている（\texttt{near\_barrier\_linear\_omega}、\\
+\texttt{near\_barrier\_cubic\_kappa}、および \texttt{quartic\_barrier\_groove\_limit}）。
+\end{theorem}
+
+\eqref{eq:poly-energy} を二回微分すると、厳密な正規化呼吸モード曲率分解
+\begin{equation}
+\label{eq:curv-decomp}
+\mathcal{K}_{N,\mathcal{C}}
+=\frac{\mathcal{V}''_{N,\mathcal{C}}(x_*)}{N^{2}}
+=-v''(x_*)+\frac{1}{N^{2}}\sum_{1\le i<j\le N}d_{ij}^{2}\,v''(d_{ij}x_*).
+\end{equation}
+が得られる。
+\(v'(r)=-\kappa(\beta(r))/r^{2}\) の厳密な微分は、動径軸 \((r_{E,0}^{\mathrm{eq}},\infty)\) を \(v''(r)\) の三つの普遍的曲率帯へ分ける：
+\begin{enumerate}
+  \item \textbf{外側クーロン凸尾（\(r>r_{\mathrm{infl}}^{\mathrm{outer}}=2.008537\)）：} \(v''(r)>0\) であり、\(\mathcal{K}\) を硬化する。
+  \item \textbf{広い負曲率帯（\(r_{\mathrm{infl}}^{\mathrm{inner}}=0.081451<r<r_{\mathrm{infl}}^{\mathrm{outer}}=2.008537\)）：} 至るところで \(v''(r)\le 0\) であり、四次平坦点 \(r_{E,0}^{\mathrm{null}}=0.545772\) でのみ消失する。\(r_{E,0}^{\mathrm{null}}\) の外側では \(v''(r)\) は穏やかに負（\(r=0.909355\) で最小 \(-0.048714\)）であり、これが \(x_*\approx 1.07\) における核項 \(-v''(x_*)>0\) を外側井戸の主要な復元剛性にする。しかし \(r_{E,0}^{\mathrm{null}}\) の内側では \(v''(r)\sim -12c_v r_0^{-2}\eta^{2}\) が鋭く負へ転じ、\(r_{\mathrm{soft}}^{\min}=0.115121\) で\textbf{深い軟化井戸} \(v''_{\min}=-22.7804\) まで急降下する——外側最小より \(468\times\) 深い（一方 \(\kappa\) は \(r_{\kappa,\min}=0.137128\) で大域最小 \(\kappa_{\min}=-0.025841\) に達する）。
+  \item \textbf{内側硬化壁（\(r_{E,0}^{\mathrm{eq}}=0.048175<r<r_{\mathrm{infl}}^{\mathrm{inner}}=0.081451\)）：} \(r_{\mathrm{infl}}^{\mathrm{inner}}\)（\(\beta=2.781466\)、\(\Omega_E=-0.935852\)）を横切ると、\(v''(r)\) は\emph{大きく正}へ符号反転する（\(r_{E,0}^{\mathrm{eq}}\) へ近づくと \(+204.24\)）。
+\end{enumerate}
+
+この単一の普遍的 \(v''(r)\) プロファイルが、すべての元素にわたる\textbf{三類曲率低下--回復則}を支配する：
+\begin{itemize}
+  \item \textbf{突破前硬化峰：} ある族の最短弦が上から \(r_{E,0}^{\mathrm{null}}\) へ近づくにつれ、それらの負の外側帯寄与 \(d_{\min}^{2}v''(d_{\min}x_*)<0\) は四次平坦点 \(r_{E,0}^{\mathrm{null}}\) で消失し、\(\mathcal{K}(N)\) を\emph{突破直前の局所最大}へ駆動する。\(D_{(N-2)h}\) では \(N=14\)（\(\mathcal{K}=0.034124\)）、\(D_{md}\) では \(N=20\)（\(\mathcal{K}=0.032808\)）、二次元トムソン最小化配置では \(N=40\)（\(\mathcal{K}=0.032781\)）。
+  \item \textbf{負時間軟化谷：} 最短弦が \(r_{E,0}^{\mathrm{null}}\) を横切り \(r_{\mathrm{soft}}^{\min}=0.1151\) 付近の \(-22.78\) 軟化井戸へ入ると、\(\mathcal{K}(N)\) は鋭い大域最小へ急降下する：
+    \begin{itemize}
+      \item \emph{第III類（\(D_{(N-2)h}\) 双錐、\(d_1\sim 2\pi/N\)）：} \(N=57\)（La、\(\mathcal{K}_{\min}=0.017722\)、その \(N=14\) 峰からの \(-48.07\%\) 低下；\(x_*\) は \(N=66\) Dy で谷、\(x_{\min}=0.898861\)）。
+      \item \emph{第II類（\(D_{md}\) 反角柱、\(N=2m\)、\(d_1\sim 4\pi\rho/N\)）：} \(N=22\)（Ti、\(+0.52\%\)）で最初の突破、\(N=84\)（Po、\(m=42\)、\(\mathcal{K}_{\min}=0.026687\)）で谷。
+      \item \emph{第I類（二次元トムソン／カスパー--クルーク、\(d_1\sim c_{2\mathrm{D}}N^{-1/2}\)）：} \(N=49\)（In）で最初の突破、\(N=49\text{--}122\) にわたる滑らかな低下、\(d_1x_*\approx 0.155\) が軟化井戸へ入るとき \(N=362\) 付近で \(\mathcal{K}_\infty^{(2\mathrm{D})}=0.030317\) を下回る（\(\mathcal{K}=0.030164\)）。
+    \end{itemize}
+  \item \textbf{内側壁から連続体漸近への回復：} \(d_1x_*\) が \(r_{\mathrm{infl}}^{\mathrm{inner}}=0.081451\) より下へ通過すると、\(v''(d_1x_*)\) は強く正へ反転し、\(\mathcal{K}(N)\) を再び上方へ駆動する（\(N=118\) \(D_{116h}\)：\(0.025005\)；\(N=200\)：\(0.026893\)；\(N\to\infty\)：\(0.025881\)）。
+\end{itemize}
+
+最後に、閉形式双錐族 \(D_{(N-2)h}\) では、\(2\sin(j\pi/(N-2))x_*(N)<r_{E,0}^{\mathrm{null}}\) のときいつでも第 \(j\) 赤道殻が \(r_{E,0}^{\mathrm{null}}\) を突破し、厳密な線形\textbf{突破殻上昇則}
+\begin{equation}
+\label{eq:shell-ladder}
+m_0(N)=\left\lfloor\frac{N-2}{\pi}\arcsin\!\left(\frac{r_{E,0}^{\mathrm{null}}}{2x_*(N)}\right)\right\rfloor
+\;\sim\;
+0.09287\,N
+\qquad
+(\Delta N\approx 10.77\text{ per shell}),
+\end{equation}
+を生み、表~\ref{tab:bipyramid-ladder} に要約される。注目すべきことに、\(m_0=1,2,3\) 閾値は P（\(15\)）、Co（\(27\)）、および Kr（\(36\)、第4周期を閉じる）の厳密なマイルストーンを再現し、\(m_0=5\) は Xe（\(54\)、第5周期を閉じる）に正確に着地し、\(m_0=11\) は \(N=119\)（オガネソン \(Z=118\) の直後）で生じ、\textbf{最初の第二層反転}（\(\beta_1>\pi\)、\(d_1x_*<r_{E,0}^{\mathrm{eq}}=0.048175\)、そこで \(\kappa\) が零を横切って斥力へ戻る）は \(N=124\)（\(d_1x_*=0.048096\)、\(\beta_1=3.142719>\pi\)）で生じる。
+
+\begin{table}[ht]
+\centering
+\caption{\(N=15\text{--}130\) にわたる \(D_{(N-2)h}\) の厳密な負時間殻突破上昇梯子、および \(N=124\) における最初の \(\beta_1>\pi\) 内側均衡突破と \(N=491\) におけるクーロン遠方非束縛閾値。}
+\label{tab:bipyramid-ladder}
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+殻 \(m_0\) & 最初の \(N\)（元素） & 突破対 & \(x_*\) & \(d_{m_0}x_*\) & \(d_1x_*\) & \(\eta_1\) & \(\mathcal{K}=\mathcal{V}''/N^{2}\) \\
+\midrule
+1  & 15 (P)   & 13   & 1.09995 & 0.526472 & 0.526472 & \(+3.54\%\)  & 0.034064 \\
+2  & 27 (Co)  & 50   & 1.04918 & 0.521843 & 0.262995 & \(+51.81\%\) & 0.028784 \\
+3  & 36 (Kr)  & 102  & 0.98898 & 0.541295 & 0.182503 & \(+66.56\%\) & 0.023771 \\
+4  & 45 (Rh)  & 172  & 0.93895 & 0.541021 & 0.137078 & \(+74.88\%\) & 0.019784 \\
+5  & 54 (Xe)  & 260  & 0.90977 & 0.541316 & 0.109861 & \(+79.87\%\) & 0.017862 \\
+6  & 64 (Gd)  & 372  & 0.89915 & 0.538345 & 0.091083 & \(+83.31\%\) & 0.018121 \\
+7  & 74 (W)   & 504  & 0.90105 & 0.541900 & 0.078606 & \(+85.60\%\) & 0.019603 \\
+8  & 85 (At)  & 664  & 0.90825 & 0.541678 & 0.068739 & \(+87.41\%\) & 0.021415 \\
+9  & 96 (Cm)  & 846  & 0.91647 & 0.543057 & 0.061248 & \(+88.78\%\) & 0.022948 \\
+10 & 107 (Bh) & 1050 & 0.92414 & 0.544790 & 0.055292 & \(+89.87\%\) & 0.024131 \\
+11 & 119 (---)& 1287 & 0.93135 & 0.542209 & 0.050010 & \(+90.84\%\) & 0.025071 \\
+12 & 130 (---)& 1536 & 0.93685 & 0.543908 & 0.045983 & \(+91.57\%\) & 0.025688 \\
+\midrule
+\(m_{\mathrm{eq}}=1\) & 124（最初の \(\beta_1>\pi\)） & 1342（122 eq.） & 0.93398 & --- & 0.048096 & \(+91.19\%\) & 0.025376 \\
+\(C_{\mathrm{far}}>N\) & 491（クーロン非束縛） & 21{,}960 & 0.95340 & --- & 0.012246 & \(+97.76\%\) & 0.026172 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{結論および認識論的台帳}
+\label{sec:ledger}
+% ============================================================================
+
+逆距離狭義凹性、厳密な零積分連続体ビリアル計算、\(\kappa(\beta(r))/r\) の紫外有限性、離散球面対称群トポロジー、および \(v''(r)\) の符号変化解剖を組み合わせることにより、DST の \(Z=1\text{--}36\) 元素系列の散在する古典多面体観測は、すべての \(N\ge 2\) および \(N\to\infty\) にわたって成り立つ単一の予測的枠組みへ統一される。表~\ref{tab:ledger} は、機械検査された演繹、検証済み数値結果、参照入力、および DST の量子排除境界のあいだの厳密な境界を記録する。
+
+\begin{table}[ht]
+\centering
+\caption{元素横断トムソン対称群、負時間貫通、および呼吸モード曲率スケーリング則の認識論的台帳。}
+\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{}L{0.24\textwidth}L{0.70\textwidth}@{}}
+\toprule
+区分 & 内容 \\
+\midrule
+導出および機械検査（Lean~4） &
+\texttt{DoubleSpacetimeTheory.ElectronShell.ThomsonScaling}：厳密な逆距離導関数 \(g'(u)=\kappa(\beta(u))\)、大域有界性 \(0\le g(u)\le\frac14\)、狭義劣線形性 \(g(u)<u\)、\([0,U_0^{\mathrm{null}}]\) 上の狭義凹性、およびジェンセン弦分散エネルギー反転不等式；厳密な紫外環核因数分解 \(\kappa(\beta(r))/r=\cos^{3}\beta\sin\beta/(\sqrt{2}\sqrt{1+r})\) と鋭い一様上界 \(<3\sqrt{3}/(16\sqrt{2})\)；厳密な零積分二次元球面連続体均衡エネルギーおよび呼吸モード曲率恒等式；\(Z<C_{\mathrm{far}}\) のときの外側脱出障壁存在および双錐調和発散による古典 \(c_i>1\) 二分法の破綻；カスパー--クルーク・オイラー不変量 \(V+F=E+2\)、\(E=3V-6\)、および \(N=32\) ペンタキス十二面体の厳密最短弦；障壁近傍の線形 \(\Omega\)、三次 \(\kappa\)（\(\propto -\eta^{3}\)）、および四次 \(v\)（\(\propto -\eta^{4}\)）スケーリング極限。 \\
+数値検証（Python） &
+\texttt{calc/thomson\_scaling.py} \& \texttt{verify/test\_thomson\_scaling.py}：厳密な二次元および一次元中性連続体定数と次元反転 \(\mathcal{U}_\infty^{(1\mathrm{D})}<\mathcal{U}_\infty^{(2\mathrm{D})}\)；\(\gamma=Z/N\) 相図（\(\gamma_{\min}^{(2\mathrm{D})}=0.426480\)、\(\gamma_{\max}^{(2\mathrm{D})}=33.591\)、\(\gamma_{\min}^{(1\mathrm{D})}=0.383996\)、\(\gamma_{\max}^{(1\mathrm{D})}=1.88520\)、\(x_{\mathrm{esc}}^{(1\mathrm{D})}=946.21\)）；厳密な \(v''(r)\) 標点（\(r_{\mathrm{infl}}^{\mathrm{inner}}=0.081451\)、\(r_{\mathrm{soft}}^{\min}=0.115121\)、\(v''_{\min}=-22.7804\)、\(r_{\mathrm{infl}}^{\mathrm{outer}}=2.008537\)）；\(Z=48\)（Cd、\(O\)）遮蔽、\(Z=49\)（In）最初の大域トムソン突破、および \(Z=72\)（Hf、\(I\)）オイラー \(3N-6\) ロックインを確立する周期表トムソン走査；普遍的曲率谷（\(D_{(N-2)h}\) で \(N=57\)、\(D_{md}\) で \(N=84\)）、\(D_{(N-2)h}\) 殻梯子 \(m_0=1\text{--}12\)、\(N=124\) における最初の \(\beta>\pi\) 突破、および \(N=491\) におけるクーロン非束縛。 \\
+参照／外部入力 &
+\(S^{2}\) 上の標準大域クーロン・トムソン・ベンチマーク~\cite{wales2006}（バルジライ--ボルウェイン降下により独立に再最適化）；\(\ell_E=\ell_Q=\sqrt{\alpha}\,\ell_P\) を物理 SI 尺度へ変換するときにのみ用いる CODATA~2018 定数（\(G,\alpha,\hbar,c,m_e\)）。 \\
+量子排除および開いた境界 &
+あらゆる \(\ell_E\) 尺度の古典球面多面体は \(V_E\) の \(\hbar\to 0\) 臨界点であり、DST の相対論的運動エネルギー上限 \(4/(Z\alpha)\)、ヘルブスト--ザルペーター下界、ディラック min--max 床、および孤立溝零束縛状態定理~\cite{dst-shell} により実原子の定常量子スペクトルから厳密に排除される。実原子殻は定常量子曲率 \(Q+V_E=E\) に支配される。負時間層内部の多殻（非共通半径）古典充填の完全な \(3N\) 次元接線＋動径ヘッセ安定性は、開いた古典力学的拡張として残る。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{10}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-shell}
+Signed Electrostatic Force, Spherical Grooves, Stationary Quantum Curvature, Covalent Bonds, and Crystals in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-electron-shell.pdf}.
+
+\bibitem{thomson1904}
+J.~J.~Thomson,
+``On the Structure of the Atom: an Investigation of the Stability and Periods of Oscillation of a number of Corpuscles arranged at equal intervals around the Circumference of a Circle; with Application of the Results to the Theory of Atomic Structure,''
+\textit{Phil.\ Mag.\ Ser.\ 6} \textbf{7}, 237--265 (1904).
+
+\bibitem{caspar1962}
+D.~L.~D.~Caspar and A.~Klug,
+``Physical Principles in the Construction of Regular Viruses,''
+\textit{Cold Spring Harbor Symp.\ Quant.\ Biol.} \textbf{27}, 1--24 (1962).
+
+\bibitem{fejestoth1943}
+L.~Fejes~T\'oth,
+``\"Uber eine Absch\"atzung des k\"urzesten Abstandes zweier Punkte eines auf einer Kugelfl\"ache liegenden Punktsystems,''
+\textit{Jber.\ Deutsch.\ Math.-Verein.} \textbf{53}, 66--68 (1943).
+
+\bibitem{wales2006}
+D.~J.~Wales and S.~Ulker,
+``Structure and dynamics of spherical crystals characterized for the Thomson problem,''
+\textit{Phys.\ Rev.\ E} \textbf{74}, 026112 (2006);
+D.~J.~Wales, H.~McKay, and E.~L.~Altschuler,
+``Defect motifs for spherical topologies,''
+\textit{Phys.\ Rev.\ B} \textbf{79}, 224115 (2009).
+
+\bibitem{bowick2002}
+M.~Bowick, A.~Cacciuto, D.~R.~Nelson, and A.~Travesset,
+``Crystalline Order on a Sphere and the Generalized Thomson Problem,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{89}, 185502 (2002).
+
+\end{thebibliography}
+
+\end{document}
