@@ -1,0 +1,489 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命題}
+\newtheorem{corollary}{系}
+
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\tablename}{表}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{参考文献}
+
+\hypersetup{
+  pdftitle={二重時空理論におけるフォッカー直接作用からの符号付き時間グリーン関数、放射反作用、および放射自己エネルギー}
+}
+
+\title{二重時空理論におけるフォッカー直接作用からの\\
+符号付き時間グリーン関数、放射反作用、\\
+および放射自己エネルギー}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+二重時空理論（DST）の原子系列では、準静的な四分および厳密二分（X2C）ディラック--ハートリー--フォック（DHF）基盤が、分布論的 \(\delta^{3}\) 接触を構成することなく時間対称フォッカー・ブライト演算子を評価し、放射 \(O(m\alpha^{5})\) QED チャンネル——放射反作用、自発放出、ラム・シフト、および \(g-2\) 異常——を直接作用台帳の明示的な外側に残す。本稿では、DST の符号付き時間グリーン関数構造（遅延 \(+\) 先進）から直接、形式検証され数値的に試験された放射自己エネルギー基盤を確立する。すべての中核代数および解析定理は Lean~4（\texttt{DoubleSpacetimeTheory.Electromagnetism.RadiativeSelfEnergy}）で機械検査されている。すなわち (i) 孤立した時間対称フォッカー核 \(G_{\mathrm{sym}}=\frac12(G_{\mathrm{ret}}+G_{\mathrm{adv}})\) は双対時間反転のもとで厳密に偶であり、奇の放射反作用を恒等的に零として運ぶ（孤立 No-Go）一方、完全吸収体（\(\eta=+1\)）との結合は純粋な遅延伝播 \(G_{\mathrm{ret}}=G_{\mathrm{sym}}+G_{\mathrm{rad}}\) を回復する（および負時間双対反転 \(\eta=-1\) のもとで \(G_{\mathrm{adv}}\) へ反転し、\(\Omega=\cos\beta<0\) の減衰反転と一致する）；(ii) 反対称放射モード \(\sin(\omega r/c)/r\) は \(1/r\) 特異点を恒等的に相殺し（\(|\sin(\omega r/c)/r|\le|\omega|/c\)）、三次元横断射影子平均 \(1-\frac13=\frac23\) と結合して紫外有限なアブラハム--ローレンツ--ディラック（ALD）係数を固定する；(iii) 量子揺動散逸定理（FDT、\(\coth(\hbar\omega/(2k_B T))\to\operatorname{sgn}(\omega)\)）を通じて零温度完全吸収体を積分消去すると、奇の散逸スペクトルが偶の質量殻アダマール核 \(G_H^{(T=0)}=\operatorname{sgn}(\omega)^{2}A=A\) へ転じ、独立な自由場真空零点和を用いることなく厳密なファインマン伝播関数 \(D_F=G_{\mathrm{sym}}+i G_H^{(T=0)}=\theta(\omega)G_{\mathrm{ret}}+\theta(-\omega)G_{\mathrm{adv}}\) が得られる；(iv) ダリバール--デュポン--ロック--コーエン--タヌージ（DDC）分解は遷移率を等しい \(\frac12+\frac12\) の放射反作用（RR）および吸収体揺らぎ（AF）チャンネルへ分裂し（下方へアインシュタインの \(A_{2p\to 1s}=6.2649\times 10^{8}\,\mathrm{s}^{-1}\) を、絶対的基底状態安定性のため上方へ厳密な零を与える）、クラマース質量減算ののち AF が低エネルギー・ベーテ対数の \(100\%\) を担い、RR は紫外有限であり \(\Lambda\to\infty\) で消失することを証明する。数値的には（\texttt{calc/radiative\_qed.py}、\texttt{verify/test\_radiative\_qed.py} で検証）、厳密に非負のクーロン--ストゥルミアン・シュワルツ積分エンジンが、すべての \(n\le 3\) に対する第一原理ベーテ対数 \(\ln(k_0(n,\ell)/(Z^{2}\mathrm{Ry}))\) をドレイク--スウェインソンに対して \(<2\times 10^{-7}\) まで計算し、水素 \(2s_{1/2}-2p_{1/2}\)（\(1057.958\) 対 \(1057.845\,\mathrm{MHz}\)、\(+0.011\%\)）、水素 \(1s_{1/2}\)（\(8173.959\) 対 \(8172.837\,\mathrm{MHz}\)、\(+0.014\%\)）、および \(\mathrm{He}^{+}\) \(2s_{1/2}-2p_{1/2}\)（\(14057.35\) 対 \(14041.13\,\mathrm{MHz}\)、\(+0.12\%\)）のラム・シフトを再現し、ベーテ総和則における \(\delta^{3}(\mathbf{r})\) を、厳密なガウス保存 \(Q_{\mathrm{enc}}(R)=Z\kappa(\beta_E(R))\to Z\) を満たす DST の滑らかな有効核密度 \(\rho_{\mathrm{eff}}(r)=\nabla^{2}V_E/(4\pi)\) で置き換え、厳密な一ループ・ユーリング真空偏極および滑らかで \(\delta^{3}\) を用いない四分シュウィンガー異常磁気モーメント（\(g-2\)）演算子 \(\langle\Delta H_{\mathrm{AMM}}\rangle=-(a_e/c)\int P Q V'_{\mathrm{eff}}\,dr\) を DST の 4c DHF スピノル上へ直接積分する——水素において \(+\frac12\)、\(-\frac16\)、\(+\frac1{12}\)、および \(-\frac{4}{15}+\frac{5\pi}{48}\alpha\) を再現し、第2--4周期にわたって普遍的な \(+0.25\%\)（\(2a_e\)）の QED 微細構造増強を与える（NIST に対し \(\mathrm{B}\,\mathrm{I}\) \(-0.35\%\)、\(\mathrm{Ar}\,\mathrm{II}\) \(+0.11\%\)、\(\mathrm{Br}\,\mathrm{I}\) \(-0.19\%\)、\(\mathrm{Kr}\,\mathrm{II}\) \(+0.20\%\)）。
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+% ============================================================================
+\section{はじめにおよび範囲}
+\label{sec:intro}
+% ============================================================================
+
+二重時空理論（DST）~\cite{dst-main,dst-qg,dst-dhf}では、すべての粒子が \(\mathbb{H}\otimes_{\mathbb{R}}\mathbb{H}\cong\mathrm{Cl}(3,1)\) の内部に対になった通常枠と双対枠を運ぶ。擬スカラーによる右乗法 \(X\mapsto Xi\) は、時間向きを反転しつつミンコフスキー平方 \(X^{2}=-(ct)^{2}+\|\mathbf{x}\|^{2}\) を保ち、双曲構成則 \(\sinh^{2}(\beta/\sqrt{2})=\ell/r\) のもとでの符号付き共役ノルム \(\Omega=\cos\beta\) が、有界重力、原子核コア、および符号付き静電ポテンシャル
+\begin{equation}
+\label{eq:ve}
+\sinh^{2}\!\left(\frac{\beta_E(r)}{\sqrt{2}}\right)=\frac{\ell_E}{r},
+\qquad
+\Omega_E(r)=\cos\beta_E(r),
+\qquad
+V_E(r)=\frac{k q_1 q_2}{4\ell_E}\bigl(1-\Omega_E(r)^{4}\bigr),
+\end{equation}
+を支配する。ここでパラメータなし電荷時空長は \(\ell_E=\ell_Q=\sqrt{\alpha}\,\ell_P\approx 1.381\times 10^{-36}\,\mathrm{m}\) である。時間対称フォッカー直接作用核 \(\delta((x_a-x_b)^{2})=\frac12\frac{\delta(t-r/c)}{r}+\frac12\frac{\delta(t+r/c)}{r}\)~\cite{fokker1929,wheeler-feynman1945} を保存ディラック空間電流と縮約すると、付随する四分（4c）および厳密二分（X2C）ディラック--ハートリー--フォック（DHF）基盤~\cite{dst-dhf} において分布論的 \(\delta^{3}\) 接触なしに評価される準静的ブライト演算子 \(H_{\mathrm{B}}=H_{\mathrm{Gaunt}}+H_{\mathrm{Gauge}}\) が得られる。
+
+原子系列台帳に記録された中心的な未解決問題が残っていた：\emph{独立な量子化場振動子、あるいは連続体真空零点エネルギー和 \(\sum\frac12\hbar\omega\) を導入することなく、放射反作用、自発放出、および \(O(m\alpha^{5})\) 放射自己エネルギー（ラム・シフトおよび \(g-2\)）は、DST の符号付き時間（遅延 \(+\) 先進）グリーン関数からどのように生じるか？}
+
+本稿はその構造的境界を、明確かつ誠実に解決する：
+\begin{enumerate}
+  \item Lean~4（\texttt{DoubleSpacetimeTheory/Electromagnetism/RadiativeSelfEnergy.lean}）において、孤立した時間対称フォッカー核がなぜ奇の放射反作用を生成できないか、およびホイーラー--ファインマン完全吸収体境界条件（\(\eta=+1\)）と零温度量子揺動散逸定理（FDT）~\cite{wheeler-feynman1945,feynman-vernon1963,hoyle-narlikar1969,davies1970,ddc1982} を付け加えることが、\(G_{\mathrm{rad}}\)、アブラハム--ローレンツ--ディラック係数 \(2/3\)、厳密なファインマン伝播関数 \(D_F=\theta(\omega)G_{\mathrm{ret}}+\theta(-\omega)G_{\mathrm{adv}}\)、絶対的基底状態安定性を伴う自発放出、および厳密なベーテ質量くりこみと DDC シフト分解をどのように再構成するかを厳密に証明する。
+  \item 第一原理クーロン--ストゥルミアン・ベーテ対数、DST の滑らかで \(\delta^{3}\) を用いない有効核密度 \(\rho_{\mathrm{eff}}(r)=\nabla^{2}V_E/(4\pi)\)、水素様一ループ・ラム・シフト、および 4c DHF スピノル上で直接評価される厳密な四分ユーリング真空偏極と滑らかな四分シュウィンガー \(g-2\) 演算子を提供する、再利用可能な純 NumPy 放射 QED 基盤（\texttt{calc/radiative\_qed.py}、\texttt{verify/test\_radiative\_qed.py} で検証）を実装する。
+  \item 形式的に証明された演繹を、明示的な宇宙論的／力学的境界条件（フォッカー核および完全吸収体／FDT 条件）およびより高次の束縛状態 QED 項から分離する、厳密な認識論的台帳を維持する。
+\end{enumerate}
+
+% ============================================================================
+\section{符号付き時間グリーン関数分裂、孤立 No-Go、および光円錐紫外有限性}
+\label{sec:green}
+% ============================================================================
+
+\(G_{\mathrm{ret}}\) および \(G_{\mathrm{adv}}\) を、光円錐不変量 \((x-x')^{2}=0\) に付随する遅延（時間前方）および先進（双対時間反転）グリーン関数とする。それらの対称平均、反対称半差~\cite{dirac1938}、および吸収体重み付き有効核を定義する：
+\begin{equation}
+\label{eq:green-split}
+G_{\mathrm{sym}}=\frac{G_{\mathrm{ret}}+G_{\mathrm{adv}}}{2},
+\qquad
+G_{\mathrm{rad}}=\frac{G_{\mathrm{ret}}-G_{\mathrm{adv}}}{2},
+\qquad
+G_{\mathrm{eff}}(\eta)=G_{\mathrm{sym}}+\eta\,G_{\mathrm{rad}}.
+\end{equation}
+
+\begin{theorem}[符号付き時間グリーン分裂、孤立 No-Go、および双対反転；Lean~4]
+\label{thm:green-split}
+すべての実数 \(G_{\mathrm{ret}}, G_{\mathrm{adv}}, \eta\) に対して：
+\begin{enumerate}
+  \item \(G_{\mathrm{ret}}=G_{\mathrm{sym}}+G_{\mathrm{rad}}\) および \(G_{\mathrm{adv}}=G_{\mathrm{sym}}-G_{\mathrm{rad}}\)。
+  \item 双対時間反転 \(G_{\mathrm{ret}}\leftrightarrow G_{\mathrm{adv}}\) のもとで、\(G_{\mathrm{sym}}\) は厳密に偶であり、\(G_{\mathrm{rad}}\) は厳密に奇である。
+  \item \textbf{孤立 No-Go：} 吸収体応答が零（\(\eta=0\)）のとき、\(G_{\mathrm{eff}}(0)=G_{\mathrm{sym}}\) は奇の放射チャンネルを恒等的に零として運ぶ。
+  \item \textbf{完全吸収体および双対符号反転：} \(\eta=+1\)（正時間完全吸収体）では \(G_{\mathrm{eff}}(+1)=G_{\mathrm{ret}}\)；\(\eta=-1\)（負時間双対反転）では \(G_{\mathrm{eff}}(-1)=G_{\mathrm{adv}}\)。\(\eta\mapsto -\eta\) の反転は \(G_{\mathrm{ret}}\leftrightarrow G_{\mathrm{adv}}\) の反転と代数的に同一であり、同時反転は \(G_{\mathrm{eff}}\) を不変に保つ。
+\end{enumerate}
+\end{theorem}
+
+周波数空間では、三次元球面ヘルムホルツ伝播関数は \(\widetilde{G}_{\mathrm{ret}}(\omega,r)=\frac{\mathrm{e}^{+i\omega r/c}}{4\pi r}\) および \(\widetilde{G}_{\mathrm{adv}}(\omega,r)=\frac{\mathrm{e}^{-i\omega r/c}}{4\pi r}\) であるから、
+\begin{align}
+\widetilde{G}_{\mathrm{sym}}(\omega,r)&=\frac{\cos(\omega r/c)}{4\pi r}
+=\frac{1}{4\pi r}-\frac{\omega^{2}r}{8\pi c^{2}}+\frac{\omega^{4}r^{3}}{96\pi c^{4}}-\cdots,
+\label{eq:gsym-series}\\
+\widetilde{G}_{\mathrm{rad}}(\omega,r)&=\frac{i\sin(\omega r/c)}{4\pi r}
+=i\left(\frac{\omega}{4\pi c}-\frac{\omega^{3}r^{2}}{24\pi c^{3}}+\frac{\omega^{5}r^{4}}{480\pi c^{5}}-\cdots\right).
+\label{eq:grad-series}
+\end{align}
+式~\eqref{eq:gsym-series} は DST 電磁気学の保存的階層全体を組織する：\(O(\omega^{0})\) は静的クーロン・チャンネル（\(V_E(r)\) により \(\ell_E\) で正則化）、\(O(\omega^{2})\) は準静的フォッカー・ブライト遅延演算子 \(H_{\mathrm{Gauge}}=-\frac12(\boldsymbol{\alpha}_1\cdot\nabla_1)(\boldsymbol{\alpha}_2\cdot\nabla_2)r_{12}\)~\cite{dst-dhf}、および \(O(\omega^{4})\) はブライトを超える遅延展開である。これに対し~\eqref{eq:grad-series} は \(\omega\) について奇であり、\(1/r\) クーロン特異点を完全に免れている。
+
+\begin{theorem}[ディラック光円錐紫外有限性、ALD 係数 \(2/3\)、および符号付き時間減衰反転；Lean~4]
+\label{thm:ald}
+\(\operatorname{symMode}(\omega,r,c)=\cos(\omega r/c)/r\) および \(\operatorname{radMode}(\omega,r,c)=\sin(\omega r/c)/r\) を定義する。このとき：
+\begin{enumerate}
+  \item \(\operatorname{symMode}\) は \(\omega\) について偶である；\(\operatorname{radMode}\) は \(\omega\) について奇であり、\(\omega=0\) で消失し、一様な紫外有限上界
+  \begin{equation}
+  \label{eq:uv-finite}
+  \bigl|\operatorname{radMode}(\omega,r,c)\bigr|\le\frac{|\omega|}{c}
+  \qquad\forall\,r>0,\;c>0.
+  \end{equation}
+  を満たす。
+  \item \(O(\omega^{1})\) 単極子項 \(\omega/(4\pi c)\) は空間勾配が零（電荷保存）である一方、\(O(\omega^{3})\) 双極子核を三次元横断角射影子平均 \(1-\langle n_i n_j\rangle_{ii}=1-\frac13=\frac23\)（\texttt{Breit.lean} で証明）と結合すると、紫外有限なアブラハム--ローレンツ--ディラック（ALD）放射反作用力 \(\mathbf{F}_{\mathrm{ALD}}=\frac{2e^{2}}{3c^{3}}\dddot{\mathbf{x}}\) およびラーモア出力 \(P=\frac{2e^{2}}{3c^{3}}|\mathbf{a}|^{2}\) が固定される。
+  \item \(\Omega=\cos\beta\) をもつ DST の符号付き固有時計 \(d\tau=\Omega\,dt\) のもとで、座標放射減衰率 \(\Gamma_{\mathrm{coord}}(\Omega)=\Omega\,\Gamma_0\)（\(\Gamma_0>0\)）は正時間層（\(\Omega>0\)）で厳密に正であり、連続体ヌル障壁（\(\Omega=0\)）で消失し、負時間層（\(\Omega<0\)）で符号を反転し（\(\Gamma_{\mathrm{coord}}<0\)、時間反転帰還）、双対反転 \(\eta\mapsto -\eta\) と一致する。
+\end{enumerate}
+\end{theorem}
+
+% ============================================================================
+\section{零温度量子 FDT、\texorpdfstring{\(D_F\)}{D\_F} の創発、および DDC 分解}
+\label{sec:fdt}
+% ============================================================================
+
+運動量--周波数空間では、因果的な遅延および先進伝播はソホツキー--プレメリ恒等式
+\begin{equation}
+\label{eq:sp}
+\widetilde{G}_{\mathrm{ret}}(\omega,\mathbf{k})=S(\omega,\mathbf{k})+i\operatorname{sgn}(\omega)\,A(\omega,\mathbf{k}),
+\qquad
+\widetilde{G}_{\mathrm{adv}}(\omega,\mathbf{k})=S(\omega,\mathbf{k})-i\operatorname{sgn}(\omega)\,A(\omega,\mathbf{k}),
+\end{equation}
+に従う。ここで \(S=\mathcal{P}(\mathbf{k}^{2}-\omega^{2}/c^{2})^{-1}\) は実の時間対称フォッカー核であり、\(A=\pi\,\delta(\mathbf{k}^{2}-\omega^{2}/c^{2})\ge 0\) は質量殻光円錐スペクトル重みである。
+
+閉時間経路（ファインマン--ヴァーノン）影響汎関数~\cite{feynman-vernon1963,hoyle-narlikar1969,davies1970} では、温度 \(T\) の熱的完全吸収体を積分消去すると、源は遅延散逸核 \(\operatorname{Im}\widetilde{G}_{\mathrm{ret}}=\operatorname{sgn}(\omega)A\) と、量子揺動散逸定理によって固定された実対称揺らぎ（雑音）核 \(\widetilde{G}_H^{(T)}\) の双方へ結合する：
+\begin{equation}
+\label{eq:fdt}
+\widetilde{G}_H^{(T)}(\omega,\mathbf{k})
+=\coth\!\left(\frac{\hbar\omega}{2k_B T}\right)\operatorname{Im}\widetilde{G}_{\mathrm{ret}}(\omega,\mathbf{k})
+\xrightarrow{T\to 0^{+}}
+\operatorname{sgn}(\omega)\cdot\bigl(\operatorname{sgn}(\omega)A\bigr)
+=A(\omega,\mathbf{k})
+\qquad(\omega\neq 0).
+\end{equation}
+
+\begin{theorem}[真空零点和を用いない \(D_F\) の創発；Lean~4]
+\label{thm:feynman}
+\(\theta(\omega)=\frac12(1+\operatorname{sgn}(\omega))\) および \(\widetilde{D}_F=S+i A\) とする。すべての \(\omega\neq 0\) に対して：
+\begin{enumerate}
+  \item 零温度吸収体雑音核は質量殻アダマール重みに等しい：\(\widetilde{G}_H^{(T=0)}(\omega)=A\)。
+  \item 実フォッカー核 \(S\) を \(i\widetilde{G}_H^{(T=0)}\) と結合すると \(\widetilde{D}_F=S+i A\) が恒等的に再現され、独立な量子化場振動子も連続体真空零点エネルギー和 \(\sum\frac12\hbar\omega\) も導入されない。
+  \item \(\widetilde{D}_F=\theta(\omega)\widetilde{G}_{\mathrm{ret}}(\omega)+\theta(-\omega)\widetilde{G}_{\mathrm{adv}}(\omega)\)：正周波数モード（\(\omega>0\)）は遅延伝播し、負周波数（双対時間反転）モード（\(\omega<0\)）は先進伝播する。
+\end{enumerate}
+\end{theorem}
+
+ダリバール、デュポン--ロック、およびコーエン--タヌージ~\cite{ddc1982} に従い、原子自己エネルギーおよび遷移率を放射反作用（RR、\(\operatorname{Im}\widetilde{G}_{\mathrm{ret}}\) に比例）および零温度吸収体揺らぎ（AF、\(\widetilde{G}_H^{(T=0)}\) に比例）へ分解すると、二つの厳密な構造定理が得られる。
+
+\begin{theorem}[DDC \(1/2+1/2\) 自発放出および基底状態安定性；Lean~4]
+\label{thm:ddc-rate}
+周波数 \(\omega_{ab}=(E_a-E_b)/\hbar\) および双極子アインシュタイン率 \(A_{ab}>0\) をもつ遷移 \(a\to b\) に対して、\(\Gamma_{\mathrm{RR}}=\frac12 A_{ab}\operatorname{sgn}(\omega_{ab})\) および \(\Gamma_{\mathrm{AF}}=\frac12 A_{ab}\) とおく。このとき：
+\begin{enumerate}
+  \item 下方遷移（\(\omega_{ab}>0\)）では、\(\Gamma_{\mathrm{RR}}+\Gamma_{\mathrm{AF}}=A_{ab}\)（厳密な自発放出；水素 \(2p\to 1s\) では、\(A_{2p\to 1s}=(2/3)^{8}\alpha^{3}\eta(\mathrm{Ha}/\hbar)=6.26490\times 10^{8}\,\mathrm{s}^{-1}\) 対 NIST \(6.2649\times 10^{8}\,\mathrm{s}^{-1}\)）。
+  \item 上方遷移（\(\omega_{ab}<0\)）では、\(\Gamma_{\mathrm{RR}}+\Gamma_{\mathrm{AF}}=0\) が恒等的に成り立つ（原子基底状態の絶対的安定性）。
+  \item いずれのチャンネルも単独では物理的に成立しない：\(\omega_{ab}<0\) では、\(\Gamma_{\mathrm{RR}}<0\) である一方 \(\Gamma_{\mathrm{AF}}>0\) である。
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[クラマース--ベーテ質量くりこみおよび厳密な RR/AF シフト分裂；Lean~4]
+\label{thm:ddc-shift}
+すべての \(\omega\neq\pm\omega_{ba}\)（\(\omega_{ba}=(E_b-E_a)/\hbar\)）に対して、自由電子自己エネルギー（\(\omega_{ba}=0\)）を減算すると線形紫外発散が恒等的に相殺され、ベーテ被積分関数は \(\omega_{ba}\) について偶の RR 核と \(\omega_{ba}\) について奇の AF 核へ分裂する：
+\begin{equation}
+\label{eq:ddc-split}
+\frac{\omega}{\omega+\omega_{ba}}-1
+=-\frac{\omega_{ba}}{\omega+\omega_{ba}}
+=\underbrace{\frac{\omega_{ba}^{2}}{\omega^{2}-\omega_{ba}^{2}}}_{\text{RR (\(\omega_{ba}\)-even)}}
+\underbrace{-\frac{\omega\,\omega_{ba}}{\omega^{2}-\omega_{ba}^{2}}}_{\text{AF (\(\omega_{ba}\)-odd)}}.
+\end{equation}
+主値で \(\omega\in(0,\Lambda)\) にわたって積分すると
+\begin{align}
+\mathcal{P}\!\int_{0}^{\Lambda}\frac{\omega_{ba}^{2}}{\omega^{2}-\omega_{ba}^{2}}\,d\omega
+&=\frac{|\omega_{ba}|}{2}\ln\!\left|\frac{\Lambda-|\omega_{ba}|}{\Lambda+|\omega_{ba}|}\right|
+\xrightarrow{\Lambda\to\infty}0,
+\\
+\mathcal{P}\!\int_{0}^{\Lambda}\frac{\omega\,\omega_{ba}}{\omega^{2}-\omega_{ba}^{2}}\,d\omega
+&=\frac{\omega_{ba}}{2}\ln\!\left|\frac{\Lambda^{2}-\omega_{ba}^{2}}{\omega_{ba}^{2}}\right|
+=\omega_{ba}\ln\frac{\Lambda}{|\omega_{ba}|}+O(\Lambda^{-2}).
+\end{align}
+したがって放射反作用は \(\Lambda\to\infty\) につれて低エネルギー対数ラム・シフトへ零を寄与し、零温度吸収体揺らぎがベーテ対数の \(100\%\) を担う。
+\end{theorem}
+
+% ============================================================================
+\section{第一原理クーロン--ストゥルミアン・ベーテ対数および滑らかな DST 核密度}
+\label{sec:bethe}
+% ============================================================================
+
+~\eqref{eq:ddc-split} より、水素様準位 \((n,\ell)\) の低エネルギー非相対論的双極子自己エネルギー・シフトは~\cite{bethe1947}
+\begin{equation}
+\label{eq:bethe-shift}
+\Delta E_{n\ell}^{\mathrm{Bethe}}
+=\frac{2\alpha}{3\pi m^{2}c^{2}}\sum_{b}|\langle b|\mathbf{p}|a\rangle|^{2}(E_b-E_a)\ln\frac{\Lambda}{|E_b-E_a|}
+=\frac{4\alpha(Z\alpha)^{4}mc^{2}}{3\pi n^{3}}\left[\delta_{\ell,0}\ln\frac{\Lambda}{Z^{2}\mathrm{Ry}}-\ln\frac{k_0(n,\ell)}{Z^{2}\mathrm{Ry}}\right].
+\end{equation}
+参照表なしに第一原理から \(\ln(k_0(n,\ell)/(Z^{2}\mathrm{Ry}))\) を評価するため、シュワルツのレゾルベント積分~\cite{schwartz1961} を厳密に非負のクーロン--ストゥルミアン展開と結合する。\(J_{n\ell}(k)=\langle n\ell|\mathbf{p}(H-E_n+k)^{-1}\mathbf{p}|n\ell\rangle\) および \(\kappa=\mathrm{Ry}=\frac12\,\mathrm{Ha}\) とおくと、Lean~4 は厳密な代数恒等式
+\begin{equation}
+\label{eq:schwartz}
+\frac{k}{k+\Delta}-1+\frac{\Delta}{k+\kappa}=\frac{\Delta(\Delta-\kappa)}{(k+\Delta)(k+\kappa)},
+\qquad
+\int_{0}^{\infty}\!\left[\frac{k}{k+\Delta}-1+\frac{\Delta}{k+\kappa}\right]dk=\Delta\ln\frac{\Delta}{\kappa},
+\end{equation}
+を検証し、すべての励起成分に対する \(O(k^{-2})\) 減衰を示す。すべての \(k>0\) に対して厳密な対角ストゥルミアン尺度 \(\lambda=\sqrt{2(k-E_n)}>1/n\) を選ぶと、クーロン--ストゥルミアン基底において \((H-E_n+k)\) が厳密に正の固有値 \(\lambda(j+\ell'+1)-Z\) で対角化され（有限個の下極束縛状態は主値で解析的に分離される）、\(q=(\lambda n-1)/(\lambda n+1)\in(0,1)\) をもつ \(q^{j}\) に比例する閉形式ラプラス変換重なりが得られる。厳密に正の項を和すると、壊滅的相殺は完全に除去される。表~\ref{tab:bethe} は、すべての \(n\le 3\) 軌道にわたるドレイク--スウェインソン~\cite{drake1990} との \(7\text{--}8\) 桁の第一原理一致を確認する。
+
+\begin{table}[ht]
+\centering
+\caption{第一原理クーロン--ストゥルミアン・シュワルツ積分ベーテ対数 \(\ln(k_0(n,\ell)/(Z^{2}\mathrm{Ry}))\)（\texttt{calc/radiative\_qed.py}）とドレイクおよびスウェインソン~\cite{drake1990} との比較。}
+\label{tab:bethe}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+状態 \((n,\ell)\) & DST 第一原理 & ドレイク--スウェインソン~\cite{drake1990} & 誤差 \\
+\midrule
+\(1s\;(1,0)\) & \(+2.984128424\) & \(+2.984128556\) & \(-1.32\times 10^{-7}\) \\
+\(2s\;(2,0)\) & \(+2.811769778\) & \(+2.811769893\) & \(-1.15\times 10^{-7}\) \\
+\(2p\;(2,1)\) & \(-0.030016738\) & \(-0.030016709\) & \(-2.98\times 10^{-8}\) \\
+\(3s\;(3,0)\) & \(+2.767663429\) & \(+2.767663612\) & \(-1.83\times 10^{-7}\) \\
+\(3p\;(3,1)\) & \(-0.038190344\) & \(-0.038190229\) & \(-1.14\times 10^{-7}\) \\
+\(3d\;(3,2)\) & \(-0.005232281\) & \(-0.005232148\) & \(-1.33\times 10^{-7}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texorpdfstring{\(\delta^{3}\)}{delta\^{}3} を用いない滑らかな DST 有効核密度 \texorpdfstring{\(\rho_{\mathrm{eff}}(r)\)}{rho\_eff(r)}}
+
+点クーロン・ベーテ総和則 \(\sum_b|\mathbf{p}_{ba}|^{2}(E_b-E_a)=\frac12\langle a|\nabla^{2}V|a\rangle\) では、\(\nabla^{2}(-Z/r)=4\pi Z\delta^{3}(\mathbf{r})\) が再び分布論的 \(\delta^{3}\) を呼び出す。DST の有界符号付きクーロンポテンシャル~\eqref{eq:ve} のもとでは、動径力は \(\kappa(\beta)=\cos^{2}\beta\sin(2\beta)/(\sqrt{2}\sinh(\sqrt{2}\beta))\) をもつ \(r^{2}V_E'(r)=Z\kappa(\beta_E(r))\) を満たし、至るところ滑らかで有界な有効核電荷密度を与える：
+\begin{equation}
+\label{eq:rho-eff}
+\rho_{\mathrm{eff}}(r)=\frac{1}{4\pi}\nabla^{2}V_E(r)
+=\frac{Z}{4\pi r^{2}}\frac{d\kappa}{d\beta}\frac{d\beta}{dr},
+\qquad
+Q_{\mathrm{enc}}(R)=\int_{0}^{R}4\pi r^{2}\rho_{\mathrm{eff}}(r)\,dr=Z\kappa(\beta_E(R))\xrightarrow{R\to\infty}Z.
+\end{equation}
+\(\kappa(0)=1\) および \(\kappa(\infty)=0\) であるから、\(\rho_{\mathrm{eff}}(r)\) が負時間層（\(\beta_E\in(\pi/2,\pi)\)）にわたって符号を交替しても、すべての \(\ell_E>0\) に対してガウス全電荷保存 \(Q_{\mathrm{enc}}(\infty)=Z\) が恒等的に成り立つ。\(\ell_E\to 0\)（とくに \(\ell_E=\ell_Q\)）につれて、\(\frac12\langle 1s|\nabla^{2}V_E|1s\rangle\) は \(\delta^{3}\) を構成することなく厳密なベーテ分母 \(2Z^{4}\) へ滑らかに収束する（\(\ell_E=10^{-6}\,a_0\) で \(10^{-4}\) まで検証）一方、\(Z=10\) 上の除外されたコンプトン尺度 \(\ell_E=\ell_C\) では \(-59.1\%\) だけ崩壊し（\(8181.3\) 対 \(20000\)）、放射総和則において分光的排除を直接確認する。
+
+% ============================================================================
+\section{一ループ・ラム・シフト、滑らかな四分シュウィンガー \texorpdfstring{\(g-2\)}{g-2}、および多電子 DHF ベンチマーク}
+\label{sec:benchmarks}
+% ============================================================================
+
+低エネルギー・ベーテ双極子シフト~\eqref{eq:bethe-shift}（切断 \(\Lambda\) をもつ）を、相対論的一ループ・ディラック電気形状因子勾配 \(F_1'(0)\)、シュウィンガーの異常磁気モーメント \(a_e=\alpha/(2\pi)\)~\cite{schwinger1948}、およびユーリングの電子--陽電子真空偏極~\cite{uehling1935} へ合わせると、\(\Lambda\) が恒等的に相殺され、Lean~4 で形式化された先頭 \(O(\alpha(Z\alpha)^{4}mc^{2}/(\pi n^{3}))\) 放射重みが得られる。
+
+\begin{theorem}[厳密な一ループ \(O(\alpha(Z\alpha)^{4}mc^{2})\) 有理重みおよび \(g-2\) 比；Lean~4]
+\label{thm:one-loop}
+\(\alpha(Z\alpha)^{4}mc^{2}/(\pi n^{3})\) を単位として：
+\begin{enumerate}
+  \item \(s\) 状態（\(\ell=0\)）では、ディラック電気勾配 \(\frac{11}{18}\) にシュウィンガー AMM \(\frac12\) を加えると \(\frac{10}{9}\) に等しい；ユーリング真空偏極 \(\frac{4}{15}\) を減算すると \(\frac{38}{45}=\frac43\cdot\frac{19}{30}\) が得られる。
+  \item \(\ell\ge 1\) の相対論的軌道では、シュウィンガー AMM スピン--軌道重み \(c_{\mathrm{AMM}}(\kappa,\ell)=-\frac{1}{2\kappa(2\ell+1)}\) が \(2p_{1/2}\)（\(\kappa=+1\)）に対して \(-\frac16\)、\(2p_{3/2}\)（\(\kappa=-2\)）に対して \(+\frac{1}{12}\) を与え、恒等的に零の収容数加重二重項重心 \(2\ell\,c_{\mathrm{AMM}}(\ell,\ell)+2(\ell+1)\,c_{\mathrm{AMM}}(-(\ell+1),\ell)=0\) をもち、古典的 \(2s_{1/2}-2p_{1/2}\) 非対数定数を \(\frac{38}{45}-(-\frac16)=\frac{91}{90}\) に固定し、\(2p_{3/2}-2p_{1/2}\) ディラック微細構造分裂を厳密な因子 \(2a_e=\alpha/\pi\) だけ増強する。
+\end{enumerate}
+\end{theorem}
+
+表~\ref{tab:lamb} は、得られた第一原理一ループ・ラム・シフト（\(s\) 状態に対する \(O(\alpha(Z\alpha)^{5})\) 束縛項 \(A_{50}=\pi(\frac{427}{96}-2\ln 2)+\frac{5\pi}{48}\) を含み、CODATA~2018 定数~\cite{codata2018} を用いる）を精密分光と比較する。水素 \(2s_{1/2}-2p_{1/2}\) は \(1057.845\,\mathrm{MHz}\) に対して \(\mathbf{1057.958\,\mathrm{MHz}}\)（\(+0.011\%\)）、水素 \(1s_{1/2}\) は \(8172.837\,\mathrm{MHz}\) に対して \(\mathbf{8173.959\,\mathrm{MHz}}\)（\(+0.014\%\)）、および \(\mathrm{He}^{+}\) \(2s_{1/2}-2p_{1/2}\) は \(14041.13\,\mathrm{MHz}\) に対して \(\mathbf{14057.35\,\mathrm{MHz}}\)（\(+0.12\%\)）に着地し、微小な正の残差は省略された \(O(\alpha(Z\alpha)^{6}\ln^{2}(Z\alpha))\) および二ループ QED 項と一致する。
+
+\begin{table}[ht]
+\centering
+\caption{第一原理ベーテ対数（表~\ref{tab:bethe}）および CODATA~2018 定数を用いた水素様一ループ放射ラム・シフト（MHz）と精密測定~\cite{codata2018,vanwijngaarden2000} との比較。}
+\label{tab:lamb}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+遷移／準位 & \(\mathrm{SE}_{\mathrm{low}}\)（AF） & \(\mathrm{SE}_{\mathrm{hi}}\) & AMM & ユーリング & \(A_{50}\) & 一ループ合計 & 実験 & 相対差 \\
+\midrule
+\(\mathrm{H}\;1s_{1/2}\) & \(+7428.627\) & \(+496.549\) & \(+406.488\) & \(-216.676\) & \(+58.971\) & \(+8173.959\) & \(8172.837\) & \(+0.014\%\) \\
+\(\mathrm{H}\;2s_{1/2}\) & \(+951.920\) & \(+62.069\) & \(+50.811\) & \(-27.084\) & \(+7.371\) & \(+1045.086\) & --- & --- \\
+\(\mathrm{H}\;2p_{1/2}\) & \(+4.065\) & \(0.000\) & \(-16.937\) & \(0.000\) & \(0.000\) & \(-12.872\) & --- & --- \\
+\(\mathrm{H}\;2p_{3/2}\) & \(+4.065\) & \(0.000\) & \(+8.469\) & \(0.000\) & \(0.000\) & \(+12.533\) & --- & --- \\
+\(\mathrm{H}\;2s_{1/2}-2p_{1/2}\) & \(+947.855\) & \(+62.069\) & \(+67.748\) & \(-27.084\) & \(+7.371\) & \(\mathbf{+1057.958}\) & \(1057.845\) & \(+0.011\%\) \\
+\(\mathrm{He}^{+}\;2s_{1/2}-2p_{1/2}\) & \(+12175.90\) & \(+994.31\) & \(+1084.85\) & \(-433.88\) & \(+236.17\) & \(\mathbf{+14057.35}\) & \(14041.13\) & \(+0.116\%\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{DHF スピノル上の滑らかで \texorpdfstring{\(\delta^{3}\)}{delta\^{}3} を用いない四分ユーリングおよびシュウィンガー AMM 演算子}
+
+放射 QED を DST の 4c DHF 求解器~\cite{dst-dhf} 内部の任意の多電子原子へきれいに拡張するため、滑らかな四分動径スピノル \((P_a(r),Q_a(r))\) 上で二つの厳密な一ループ相対論的演算子を直接評価する：
+\begin{enumerate}
+  \item \textbf{厳密な一ループ・ユーリング真空偏極ポテンシャル：}
+  \begin{equation}
+  \label{eq:uehling}
+  V_{\mathrm{Ueh}}(r)=-\frac{2\alpha}{3\pi}\frac{Z}{r}\int_{1}^{\infty}\!\frac{\sqrt{t^{2}-1}}{t^{2}}\!\left(1+\frac{1}{2t^{2}}\right)\mathrm{e}^{-2crt}\,dt,
+  \end{equation}
+  滑らかな置換 \(2cr(t-1)=x^{2}\) および半範囲ガウス--エルミート求積により、有効数字 \(14\) 桁まで評価される。
+  \item \textbf{滑らかで \(\delta^{3}\) を用いない四分シュウィンガー異常磁気モーメント演算子：} 中心有効ポテンシャル \(V_{\mathrm{eff}}(r)\)（ガウス遮蔽された自己相互作用なしの導関数 \(V'_{\mathrm{eff}}(r)=(Z-Q_{\mathrm{enc}}^{\mathrm{other}}(r))/r^{2}\) をもつ）において、パウリ異常磁気モーメント相互作用 \(\Delta H_{\mathrm{AMM}}=-i\frac{a_e}{2c}\beta\boldsymbol{\alpha}\cdot\hat{\mathbf{r}}\,V'_{\mathrm{eff}}(r)\) は球面ディラックスピノル上で単一の滑らかな動径積分
+  \begin{equation}
+  \label{eq:amm-4c}
+  \langle\psi_a|\Delta H_{\mathrm{AMM}}|\psi_a\rangle
+  =-\frac{a_e}{c}\int_{0}^{\infty}P_a(r)\,Q_a(r)\,V'_{\mathrm{eff}}(r)\,dr.
+  \end{equation}
+  へ還元される。
+\end{enumerate}
+非相対論的極限 \(Q\simeq\frac{1}{2c}(P'+\frac{\kappa}{r}P)\) で部分積分すると \(\frac{a_e}{4c^{2}}\langle\nabla^{2}V_{\mathrm{eff}}\rangle-\frac{a_e(\kappa+1)}{2c^{2}}\langle V'_{\mathrm{eff}}/r\rangle\) が得られ、\(\delta^{3}(\mathbf{r})\) を一度も導入することなく、\(s\) 状態接触シフト（\(+\frac12\)）および \(\ell\ge 1\) スピン--軌道シフト（\(-\frac{1}{2\kappa(2\ell+1)}\)）を同時に生成する。
+
+表~\ref{tab:4c-hyd} は、\(Z=1,10,36\) にわたる 4c DHF 水素様イオン上で~\eqref{eq:uehling}--\eqref{eq:amm-4c} を検証する：\(Z=1\) では、~\eqref{eq:amm-4c} が \(+0.500001\)（\(1s_{1/2}\)）、\(+0.500017\)（\(2s_{1/2}\)）、\(-0.166684\)（\(2p_{1/2}\)）、および \(+0.083335\)（\(2p_{3/2}\)）に達する一方、~\eqref{eq:uehling} は \(-\frac{4}{15}+\frac{5\pi}{48}\alpha=-0.26428\) に \(O(\alpha^{2}\ln\alpha)\) を加えたものを回復する；\(Z=36\)（\(\mathrm{Kr}^{35+}\)）では、全次数相対論的スピノル収縮が \(1s_{1/2}\) AMM を \(+11.4\%\)、\(2p_{1/2}\) AMM を \(+15.1\%\) 増強し、その \(s\) 波小成分を通じて有限の負の \(2p_{1/2}\) ユーリング・シフト（\(-0.00493\)）を生む。
+
+\begin{table}[ht]
+\centering
+\caption{水素様イオン上の厳密ユーリング VP~\eqref{eq:uehling} および四分シュウィンガー AMM~\eqref{eq:amm-4c} の滑らかな 4c DHF 期待値。単位は \(\alpha(Z\alpha)^{4}mc^{2}/(\pi n^{3})\)。}
+\label{tab:4c-hyd}
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\(Z=1\)（\(\mathrm{H}\)）} & \multicolumn{2}{c}{\(Z=10\)（\(\mathrm{Ne}^{9+}\)）} & \multicolumn{2}{c}{\(Z=36\)（\(\mathrm{Kr}^{35+}\)）} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+軌道 & ユーリング & 4c AMM & ユーリング & 4c AMM & ユーリング & 4c AMM \\
+\midrule
+\(1s_{1/2}\) & \(-0.264649\) & \(+0.500001\) & \(-0.249725\) & \(+0.503816\) & \(-0.240441\) & \(+0.556938\) \\
+\(2s_{1/2}\) & \(-0.264659\) & \(+0.500017\) & \(-0.250676\) & \(+0.505499\) & \(-0.252516\) & \(+0.582201\) \\
+\(2p_{1/2}\) & \(-0.000003\) & \(-0.166684\) & \(-0.000336\) & \(-0.168419\) & \(-0.004931\) & \(-0.191911\) \\
+\(2p_{3/2}\) & \(-0.000001\) & \(+0.083335\) & \(-0.000069\) & \(+0.083463\) & \(-0.000746\) & \(+0.085044\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:multi-qed} は、同じ \(\delta^{3}\) を用いない四分ユーリングおよびシュウィンガー AMM 演算子を、~\cite{dst-dhf} の収束した第2--4周期多電子 4c DCB 微細構造二重項の上へ直接適用する。\(\mathrm{B}\,\mathrm{I}\) から \(\mathrm{Kr}\,\mathrm{XX}\) までのすべてのイオンにわたって、シュウィンガー \(g-2\) 演算子は普遍的な \(+0.25\%\)--\(0.35\%\) の増強（\(\approx 2a_e\)、ブライト遮蔽によりわずかに持ち上げられる）を与え、\(\mathrm{B}\,\mathrm{I}\) を \(-0.70\%\) から \(-0.35\%\) へ、\(\mathrm{Cl}\,\mathrm{I}\) を \(-0.99\%\) から \(-0.74\%\) へ、\(\mathrm{Br}\,\mathrm{I}\) を \(-0.45\%\) から \(-0.19\%\) へ、および \(\mathrm{Kr}\,\mathrm{VIII}\) を \(-3.21\%\) から \(-2.96\%\) へ引き締めつつ、\(\mathrm{Ar}\,\mathrm{II}\)（\(+0.11\%\)）および \(\mathrm{Kr}\,\mathrm{II}\)（\(+0.20\%\)）を NIST~\cite{nist-asd} に対する \(0.1\text{--}0.2\%\) 前線に保つ。
+
+\begin{table}[ht]
+\centering
+\caption{第2--4周期にわたる多電子 4c DCB \(+\) 四分ユーリング VP \(+\) 四分シュウィンガー AMM 微細構造二重項と NIST~\cite{nist-asd} との比較（間隔は \(\mathrm{cm}^{-1}\)）。}
+\label{tab:multi-qed}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+イオン（殻） & 4c DCB & ユーリング & 4c AMM & DCB\(+\)QED & NIST & DCB 残差 & QED 残差 \\
+\midrule
+\(\mathrm{B}\,\mathrm{I}\;(2p^{1})\) & \(15.18\) & \(-0.00\) & \(+0.05\) & \(15.24\) & \(15.29\) & \(-0.70\%\) & \(-0.35\%\) \\
+\(\mathrm{Al}\,\mathrm{I}\;(3p^{1})\) & \(112.41\) & \(-0.00\) & \(+0.29\) & \(112.70\) & \(112.06\) & \(+0.31\%\) & \(+0.57\%\) \\
+\(\mathrm{Cl}\,\mathrm{I}\;(3p^{5})\) & \(873.61\) & \(+0.00\) & \(+2.25\) & \(875.86\) & \(882.35\) & \(-0.99\%\) & \(-0.74\%\) \\
+\(\mathrm{Ar}\,\mathrm{II}\;(3p^{5})\) & \(1429.51\) & \(+0.00\) & \(+3.64\) & \(1433.15\) & \(1431.58\) & \(-0.14\%\) & \(+0.11\%\) \\
+\(\mathrm{Br}\,\mathrm{I}\;(4p^{5})\) & \(3668.49\) & \(+0.08\) & \(+9.51\) & \(3678.07\) & \(3685.24\) & \(-0.45\%\) & \(-0.19\%\) \\
+\(\mathrm{Kr}\,\mathrm{II}\;(4p^{5})\) & \(5366.69\) & \(+0.15\) & \(+13.87\) & \(5380.71\) & \(5370.10\) & \(-0.06\%\) & \(+0.20\%\) \\
+\(\mathrm{Kr}\,\mathrm{VIII}\;(4p^{1})\) & \(9498.80\) & \(+0.29\) & \(+24.31\) & \(9523.40\) & \(9814.00\) & \(-3.21\%\) & \(-2.96\%\) \\
+\(\mathrm{Kr}\,\mathrm{XX}\;(3p^{5})\) & \(88147.39\) & \(+2.80\) & \(+225.60\) & \(88375.79\) & \(87360.00\) & \(+0.90\%\) & \(+1.16\%\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{結論および認識論的台帳}
+\label{sec:ledger}
+% ============================================================================
+
+ここで確立した符号付き時間グリーン関数および放射自己エネルギー基盤は、DST の準静的フォッカー直接作用と先頭 \(O(m\alpha^{5})\) 放射 QED スペクトルとのあいだの構造的空隙を、独立な自由場真空零点和を導入することなく閉じる。表~\ref{tab:rad-ledger} は、形式的に証明された定理、観測入力、および残る宇宙論的／力学的仮定のあいだの厳密な境界を記録する。
+
+\begin{table}[ht]
+\centering
+\caption{符号付き時間グリーン関数および放射 QED 自己エネルギー基盤の認識論的台帳。}
+\label{tab:rad-ledger}
+\footnotesize
+\begin{tabular}{@{}L{0.24\textwidth}L{0.70\textwidth}@{}}
+\toprule
+区分 & 内容 \\
+\midrule
+導出／検証（Lean~4 および Python） &
+符号付き時間グリーン分裂 \(G_{\mathrm{sym}}/G_{\mathrm{rad}}\)、孤立 No-Go（\(\eta=0\)）、完全吸収体遅延創発（\(\eta=+1\)）および双対反転（\(\eta=-1\)）；ディラック 1938 紫外有限性 \(|\sin(\omega r/c)/r|\le|\omega|/c\) および ALD \(2/3\)；符号付き時間 \(\Omega=\cos\beta\) 減衰反転；真空零点和を用いない \(D_F=G_{\mathrm{sym}}+i G_H^{(T=0)}=\theta(\omega)G_{\mathrm{ret}}+\theta(-\omega)G_{\mathrm{adv}}\) の零温度 FDT 創発；DDC \(1/2+1/2\) 自発放出（\(A_{2p\to 1s}\)）および基底状態安定性；クラマース質量相殺および RR/AF シフト分裂（AF がベーテ対数の \(100\%\) を担う）；シュワルツ被積分関数の \(O(k^{-2})\) 減衰および \(7\text{--}8\) 桁の第一原理クーロン--ストゥルミアン・ベーテ対数（\(n\le 3\)）；厳密なガウス則およびベーテ総和則極限をもつ滑らかで \(\delta^{3}\) を用いない DST 有効核密度 \(\rho_{\mathrm{eff}}=\nabla^{2}V_E/(4\pi)\)；一ループ有理重み（\(38/45\)、\(91/90\)、零 AMM 二重項重心、\(2a_e=\alpha/\pi\)）；H および \(\mathrm{He}^{+}\) ラム・シフトの \(0.01\text{--}0.12\%\) 一致；水素様および第2--4周期多電子 DHF イオン上の滑らかな四分ユーリングおよび四分シュウィンガー AMM ベンチマーク（表~\ref{tab:bethe}--\ref{tab:multi-qed}）。 \\
+観測入力 &
+CODATA~2018 定数（\(G,\alpha,m_e,m_p,c,\hbar,R_\infty,k_B\)）、\({}^{4}\mathrm{He}\) 核質量、および表~\ref{tab:lamb} および~\ref{tab:multi-qed} の NIST／分光参照値。 \\
+仮定および開いた境界 &
+フォッカー直接作用核および宇宙論的完全吸収体／零温度 FDT 境界条件（\(\eta=+1\)、\(T\to 0^{+}\)）は、静的スカラー角 \(\beta_E\) のみの帰結ではなく、明示的な力学的／境界入力である。相対論的一ループ高エネルギー形状因子（\(F_1'(0)\)、シュウィンガー \(a_e\)、ユーリング電子--陽電子ループ）および \(O(\alpha(Z\alpha)^{5})\) 束縛項は、創発した \(D_F\) 上の一ループ摂動論に従う；完全な非局所多電子束縛状態 QED 自己エネルギー、\(O(\alpha(Z\alpha)^{6})\) および二ループ QED 項、ブライトを超える \(O(\omega^{4})\) 交換遅延、および単一配置 DHF を超える動的電子相関は、開いた境界として残る。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{20}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/double-spacetime-theory.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-dhf}
+Four-Component and Exact Two-Component Dirac--Hartree--Fock Electronic Structure from the Fokker Direct Action in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/dst-dirac-hartree-fock.pdf}.
+
+\bibitem{fokker1929}
+A.~D.~Fokker,
+``Ein invarianter Variationssatz f\"ur die Bewegung mehrerer elektrischer Massenteilchen,''
+\textit{Z.\ Phys.} \textbf{58}, 386--393 (1929).
+
+\bibitem{dirac1938}
+P.~A.~M.~Dirac,
+``Classical theory of radiating electrons,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{167}, 148--169 (1938).
+
+\bibitem{wheeler-feynman1945}
+J.~A.~Wheeler and R.~P.~Feynman,
+``Interaction with the Absorber as the Mechanism of Radiation,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{17}, 157--181 (1945);
+``Classical Electrodynamics in Terms of Direct Interparticle Action,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{21}, 425--433 (1949).
+
+\bibitem{uehling1935}
+E.~A.~Uehling,
+``Polarization Effects in the Positron Theory,''
+\textit{Phys.\ Rev.} \textbf{48}, 55--63 (1935).
+
+\bibitem{bethe1947}
+H.~A.~Bethe,
+``The Electromagnetic Shift of Energy Levels,''
+\textit{Phys.\ Rev.} \textbf{72}, 339--341 (1947).
+
+\bibitem{schwinger1948}
+J.~Schwinger,
+``On Quantum-Electrodynamics and the Magnetic Moment of the Electron,''
+\textit{Phys.\ Rev.} \textbf{73}, 416--417 (1948).
+
+\bibitem{schwartz1961}
+C.~Schwartz,
+``Lamb Shift in the Helium Atom,''
+\textit{Phys.\ Rev.} \textbf{123}, 1700--1705 (1961).
+
+\bibitem{feynman-vernon1963}
+R.~P.~Feynman and F.~L.~Vernon, Jr.,
+``The theory of a general quantum system interacting with a linear dissipative system,''
+\textit{Ann.\ Phys.} \textbf{24}, 118--173 (1963).
+
+\bibitem{hoyle-narlikar1969}
+F.~Hoyle and J.~V.~Narlikar,
+``Electrodynamics of direct interparticle action. I. The quantum mechanical response of the universe,''
+\textit{Ann.\ Phys.} \textbf{54}, 207--239 (1969);
+``II. Relativistic treatment of radiative processes,''
+\textit{Ann.\ Phys.} \textbf{62}, 44--97 (1971).
+
+\bibitem{davies1970}
+P.~C.~W.~Davies,
+``A quantum theory of Wheeler--Feynman electrodynamics,''
+\textit{Proc.\ Camb.\ Phil.\ Soc.} \textbf{68}, 751--764 (1970);
+``Extension of Wheeler--Feynman quantum theory to the relativistic domain I--II,''
+\textit{J.\ Phys.\ A} \textbf{4}, 836--845 (1971); \textbf{5}, 1025--1036 (1972).
+
+\bibitem{ddc1982}
+J.~Dalibard, J.~Dupont-Roc, and C.~Cohen-Tannoudji,
+``Vacuum fluctuations and radiation reaction: identification of their respective contributions,''
+\textit{J.\ Physique} \textbf{43}, 1617--1638 (1982).
+
+\bibitem{drake1990}
+G.~W.~F.~Drake and R.~A.~Swainson,
+``Bethe logarithms for hydrogen up to \(n=20\), and approximations for two-electron atoms,''
+\textit{Phys.\ Rev.\ A} \textbf{41}, 1243--1246 (1990).
+
+\bibitem{vanwijngaarden2000}
+A.~van~Wijngaarden, F.~Holuj, and G.~W.~F.~Drake,
+``Lamb shift in \(\mathrm{He}^{+}\): Resolution of a discrepancy between theory and experiment,''
+\textit{Phys.\ Rev.\ A} \textbf{61}, 052509 (2000).
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+
+\bibitem{nist-asd}
+A.~Kramida, Yu.~Ralchenko, J.~Reader, and NIST ASD Team,
+\textit{NIST Atomic Spectra Database (ver.\ 5.11)},
+National Institute of Standards and Technology, Gaithersburg, MD (2024).
+
+\end{thebibliography}
+
+\end{document}
