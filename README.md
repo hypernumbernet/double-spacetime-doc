@@ -34,6 +34,7 @@ latexmk -r latexmkrc double-spacetime-theory-ja.tex
 | `dst-electron-shell-ja.tex` | 符号付き静電力による球面溝、共有結合、金属結合、結晶 |
 | `dst-arithmetic-tensor-geometry-ja.tex` | 数論的テンソル幾何学とDSTの関係的距離・非加法的射影・局所大域構造 |
 | `dst-weak-interaction-ja.tex` | $\Cl(3,1)$ 両側加群のカイラリティ、線形 CPTP 弱チャンネル、コンパクト天体におけるニュートリノの観測的特徴 |
+| `dst-antigravity-ja.tex` | 重力制御と電磁--重力結合、ノーゴー境界、線形 CPTP 散逸推力、定在円偏光ファラデー回転子、および $\mathrm{mod}\,2$ カイラルギャップ迂回 |
 
 ### 元素別
 
