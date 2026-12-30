@@ -8,7 +8,6 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{geometry}
-\usepackage{microtype}
 \usepackage{bm}
 \usepackage[hidelinks]{hyperref}
 
@@ -182,8 +181,20 @@ DST における弱い相互作用の代数埋め込み~\cite{dst-weak}は、低
 \label{prop:cp-rotor}
 $E_0, E_1, E_2 \in \mathbb{R}$ および $s \in \{+1, -1\}$ を右または左円偏光の標識とする。
 \begin{enumerate}
-  \item \textbf{進行波ノーゴー：} 単一の円偏光平面波 $\mathbf{E} = E_0(\cos\phi, s\sin\phi, 0)$ および $\mathbf{B}_{\mathrm{mag}} = (E_0/c)(-s\sin\phi, \cos\phi, 0)$ に対し、バイベクトルはヌルであり、$F^2 = 0$ が恒等的に成り立つ。
-  \item \textbf{鏡反射定在円偏光回転子：} $z=0$ の鏡から円偏光波を反射すると $\mathbf{E}(z,t) = 2E_0\sin(kz)(\sin\omega t, -s\cos\omega t, 0)$ および $\mathbf{B}_{\mathrm{mag}}(z,t) = (2E_0/c)\cos(kz)(-s\sin\omega t, \cos\omega t, 0)$ が得られる。時間位相 $\omega t$ は恒等的に相殺し、$F^2$ を静的空間擬スカラー回転子へ崩壊させる：
+  \item \textbf{進行波ノーゴー：} 単一の円偏光平面波
+  \[
+    \mathbf{E} = E_0(\cos\phi, s\sin\phi, 0), \qquad
+    \mathbf{B}_{\mathrm{mag}} = (E_0/c)(-s\sin\phi, \cos\phi, 0)
+  \]
+  に対し、バイベクトルはヌルであり、$F^2 = 0$ が恒等的に成り立つ。
+  \item \textbf{鏡反射定在円偏光回転子：} $z=0$ の鏡から円偏光波を反射すると
+  \[
+    \mathbf{E}(z,t) = 2E_0\sin(kz)(\sin\omega t, -s\cos\omega t, 0),
+  \]
+  \[
+    \mathbf{B}_{\mathrm{mag}}(z,t) = (2E_0/c)\cos(kz)(-s\sin\omega t, \cos\omega t, 0)
+  \]
+  が得られる。時間位相 $\omega t$ は恒等的に相殺し、$F^2$ を静的空間擬スカラー回転子へ崩壊させる：
   \begin{equation}
     F^2(z) = -\frac{4E_0^2}{c^2}\Bigl(\cos(2kz)\,\mathbf{1} - s\sin(2kz)\,I\Bigr) = -\frac{4E_0^2}{c^2}\exp\!\bigl(-s\,2kz\,I\bigr),
     \label{eq:standing-rotor}
@@ -390,3 +401,440 @@ $2mc^2$ 障壁を解消し、経路~B の電磁回転子を経路~C の $\mathrm
 \end{theorem}
 
 定量的に、地球表面（$U_\oplus \approx 6.961\times 10^{-10}$）では熱力学遮蔽費用は $\Delta E_{\mathrm{shield}}/M = 6.257\times 10^7\,\mathrm{J/kg}$ であり、ニュートン脱出エネルギー $GM_\oplus/R_\oplus$ に $3.1\times 10^{-8}$ まで一致する。地球表面の電子では、四次剛性は $K_4 = 1.423\times 10^{-3}\,\mathrm{eV}$、静的サドルノード閾値は $g_{P,\mathrm{crit}} = 5.477\times 10^{-4}\,\mathrm{eV}$ に座り、静的定在波強度 $I_{\mathrm{crit}} = 1.142\times 10^{23}\,\mathrm{W/m^2}$（現行ペタワット焦点強度のすぐ上）を要する。
+
+\subsection{共鳴同ヘリシティ駆動、ポテンシャル階層、および二光子熱化境界}
+
+静的定在波駆動は、二次的な非共鳴抑制 $\delta\Omega_{\mathrm{DC}} \approx \frac{1}{2}(g_P/\Delta_{\mathrm{vac}})^2$ と、拡張媒質では定在波空間平均境界 $|\mathcal{F}_{\mathrm{geo}}| \le 1/(kL)$（第~\ref{sec:mercury-sc}節）の双方に同時に苦しむ。これら双方の制限は、鏡反射直流駆動を等周波数同ヘリシティ対向伝播回転子~\eqref{eq:cohelicity-uniform} へ置き換えることで同時に解除できる。そこでは任意のバルク厚さにわたって $\mathcal{F}_{\mathrm{geo}} = 1$ が恒等的に成り立ち、擬スカラー不変量は周波数 $\omega_d = 2\omega$ で一様に振動する。
+
+決定的な構造整合性検査が生じるのは、同ヘリシティ回転子~\eqref{eq:cohelicity-uniform} が $\mathcal{I}_P(t) = -2s\varepsilon_0 E_0^2\sin(2\omega t)$ と $90^\circ$ 位相のずれた空間一様スカラー振動 $\mathcal{I}_S(t) = 2\varepsilon_0 E_0^2\cos(2\omega t)$ を担い、$H_{\mathrm{int}}^{(\mathrm{II})} = g_P\sin(2\omega t)(\Gamma_5\otimes X_2)$ と並んで $H_{\mathrm{int}}^{(\mathrm{I})} = g_S\cos(2\omega t)(\beta_D\otimes X_2)$ を励起するためである。$\{H_0, \beta_D\otimes X_2\} = 0$ であるから、あらゆる $+E_p$ 固有状態 $w \in \mathcal{V}_+$ は $H_{\mathrm{int}}^{(\mathrm{I})}$ により厳密に $-E_p$ 固有空間へ写される（$H_0(H_{\mathrm{int}}^{(\mathrm{I})}w) = -E_p\,H_{\mathrm{int}}^{(\mathrm{I})}w$）。したがって共存するスカラー駆動の $\mathcal{V}_+$ 内射影は恒等的に消失する。$\hbar\omega = \Delta_{\mathrm{vac}} \ll mc^2$ では、$2mc^2$ 質量ギャップにわたって非共鳴のままであり、共鳴を損なうことなくカイラル・ラビ力学を $O(g_S^2/(2mc^2)^2)$ でのみ摂動する。
+
+$\mathcal{V}_+$ 部分空間内部では、駆動二準位ハミルトニアン $H_{\mathrm{II}}(t) = E_p\mathbf{1}_2 + \Delta_{\mathrm{vac}}\sigma_z + g_P\sin(2\omega t)\sigma_x$ は $\hbar\omega = \Delta_{\mathrm{vac}}$（$\omega_d = 2\Delta_{\mathrm{vac}}/\hbar$）で厳密なカイラル共鳴に当たり、周波数 $\Omega_R = g_P/\hbar$ のコヒーレント・ラビ振動を駆動する。弱駆動回転波極限を超えると、フロケ準エネルギーの基本共鳴はブロッホ--ジーガート補正 $\omega_{d,\mathrm{res}} = (2\Delta_{\mathrm{vac}}/\hbar)[1 + g_P^2/(16\Delta_{\mathrm{vac}}^2)]$ により上方へシフトし、$(2n+1)\hbar\omega = \Delta_{\mathrm{vac}}$ におけるパリティ選択奇数分数調波共鳴を伴う一方、偶数分数調波は一般化半周期パリティにより禁制のままである。電子の地球重力バイアス・ベンチマーク $\Delta_{\mathrm{vac}} = m_e c^2 U_\oplus \approx 3.557\times 10^{-4}\,\mathrm{eV}$ では、基本共鳴は W 帯ミリ波スペクトルに収まる：
+\begin{equation}
+  \nu_{\mathrm{res}} = \frac{\Delta_{\mathrm{vac}}}{h} = 86.01\,\mathrm{GHz}, \qquad
+  \lambda_{\mathrm{res}} = \frac{c}{\nu_{\mathrm{res}}} = 3.485\,\mathrm{mm}.
+  \label{eq:wband-res}
+\end{equation}
+$\Omega_G$ は累積重力ポテンシャル $U_{\mathrm{tot}}$ に依存するため、平坦空間くりこみバイアスは明確な天体物理階層を張る。地球表面（$U_\oplus = 6.961\times 10^{-10}$）は $86.01\,\mathrm{GHz}$（四次小角剛性 $K_4 \approx 4m_e c^2 U_\oplus$ の下では $344.1\,\mathrm{GHz}$、$\lambda = 0.871\,\mathrm{mm}$）を与え、$1\,\mathrm{AU}$ における太陽ポテンシャル（$U_\odot = 9.871\times 10^{-9}$）は $\Delta_{\mathrm{eff}} = 5.044\,\mathrm{meV}$（$\nu_{\mathrm{res}} = 1.220\,\mathrm{THz}$、または $U_\oplus + U_\odot = 1.057\times 10^{-8}$ で $1.306\,\mathrm{THz}$）に座り、天の川ハローポテンシャル（$v_{\mathrm{esc}} \approx 550\,\mathrm{km/s}$、$U_{\mathrm{MW}} \approx 1.683\times 10^{-6}$）は共鳴を $\Delta_{\mathrm{eff}} = 0.860\,\mathrm{eV}$、$\nu_{\mathrm{res}} = 207.9\,\mathrm{THz}$（$\lambda = 1.442\,\mu\mathrm{m}$、通信近赤外レーザー帯に収まる）へシフトする。太陽ポテンシャルが局所バイアスを支配するときはいつでも、地球軌道離心率（$e_\oplus = 0.0167086$）は明確な年周特徴を刻む。すなわち $\nu_{\mathrm{res}}$ の $3.34\%$ ピークツーピーク季節変動（$40.8\,\mathrm{GHz}$）と、非共鳴二次直流時計シフト $\delta\Omega_{\mathrm{DC}} \propto 1/U^2$ の $6.68\%$（$U_\oplus + U_\odot$ では $6.24\%$）年周変調であり、七月遠日点でピークする。
+
+正時間真空への縦緩和を率 $\Gamma_1 = 1/T_1$、横デフェージングを率 $\Gamma_2 = 1/T_2 = \Gamma_1/2 + \Gamma_\phi$ で含めると、回転波光学ブロッホ方程式は厳密な定常解
+\begin{equation}
+  \langle Z_2 \rangle_{\mathrm{ss}} = \frac{1}{1 + S}, \qquad
+  \delta\Omega_{\mathrm{res}} = 1 - \langle Z_2 \rangle_{\mathrm{ss}} = \frac{S}{1 + S}, \qquad
+  S \equiv \frac{\Omega_R^2}{\Gamma_1 \Gamma_2} = \left(\frac{g_P}{\hbar}\right)^2 T_1 T_2,
+  \label{eq:bloch-ss}
+\end{equation}
+を許し、完全な非回転波近似の時間依存リンドブラッド発展とよく一致する。非飽和領域（$S \ll 1$）では、共鳴同ヘリシティ駆動は静的直流駆動に対して $\delta\Omega$ を二乗コヒーレンス品質因子 $2(\Delta_{\mathrm{vac}}/\hbar)^2 T_1 T_2$ だけ増強し、電子あたりの定常真空緩和熱負荷は $P_{\mathrm{diss}}^{(e)} = \Delta_{\mathrm{vac}}\Gamma_1\,\delta\Omega_{\mathrm{res}}$ である。$\nu_{\mathrm{res}} = 86.01\,\mathrm{GHz}$、$T_1 = T_2 = 1\,\mathrm{ms}$、単位コンプトン結合（$\eta_{\mathrm{ch}} = 1$）では、共鳴利得は $5.84\times 10^{17}$ に達する。$10^9\,\mathrm{W/m^2}$ の W 帯ジャイロトロン（$\Omega_R = 7.29\times 10^{-3}\,\mathrm{s}^{-1}$）は $\delta\Omega_{\mathrm{res}} = 5.31\times 10^{-11}$（対 $\delta\Omega_{\mathrm{DC}} = 9.09\times 10^{-29}$）を、$1\,\mathrm{kg}$ $^{28}\mathrm{Si}$ の電子散逸負荷わずか $0.91\,\mathrm{mW}$ で達成し、$10^{12}\,\mathrm{W/m^2}$ の高フィネス W 帯空洞（$\Omega_R = 7.29\,\mathrm{s}^{-1}$）は $912\,\mathrm{W/kg}$ で $\delta\Omega_{\mathrm{res}} = 5.31\times 10^{-5}$ に達する。これは経路~A の真空光子壁（$2.94\,\mathrm{GW/kg}$）より六桁低い。マイクロ秒（$10^9\,\mathrm{W/m^2}$ で $1\,\mu\mathrm{s}$）またはナノ秒（$10^{12}\,\mathrm{W/m^2}$ で $1\,\mathrm{ns}$）のコヒーレンス時間でも、$\delta\Omega_{\mathrm{res}}$ は $5.31\times 10^{-17}$ のままであり、光時計検出閾値を十分上回る。
+
+最後に、カイラル結合を明示的に $H_{\mathrm{int}}^{(\mathrm{II})} = \eta_{\mathrm{ch}}\lambda_{C,e}^3\varepsilon_0 c(\mathbf{E}\cdot\mathbf{B}_{\mathrm{mag}})(\Gamma_5\otimes X_2)$ と書く（有効抑制尺度 $\Lambda_{\mathrm{ch}} \equiv m_e/\eta_{\mathrm{ch}}^{1/3}$ を定める）と、内在電磁緩和率 $\Gamma_1$ が二光子遷移から直接定まる。$\mathbf{E}\cdot\mathbf{B}_{\mathrm{mag}}$ は光子場について双線形であるから、二光子偏極和 $\sum_{s_1,s_2}|\mathcal{A}_{12}|^2 = 2(1 - \cos\theta_{12})^2$ は共線光子（$\theta_{12} = 0$、進行波ノーゴー $F^2 = 0$ を反映）で恒等的に消失し、反平行放射（$\theta_{12} = \pi$）でピークする。二光子位相空間にわたって積分すると、$T = 0$ における厳密な自発真空崩壊率と、$k_B T \gg 2\Delta_{\mathrm{vac}}$ における支配的熱二光子ラマン緩和率 $\Gamma_1^{\mathrm{th}} = \Gamma_\downarrow + \Gamma_\uparrow$ が得られる：
+\begin{equation}
+  \Gamma_1^{(2\gamma)}(0) = \frac{\eta_{\mathrm{ch}}^2}{840\pi^3}\,\frac{m_e c^2}{\hbar}\left(\frac{2\Delta_{\mathrm{vac}}}{m_e c^2}\right)^7, \qquad
+  \Gamma_1^{\mathrm{th}}(T) = \frac{32\pi^3}{63}\,\eta_{\mathrm{ch}}^2\,\frac{m_e c^2}{\hbar}\left(\frac{k_B T}{m_e c^2}\right)^7,
+  \label{eq:two-photon-gamma1}
+\end{equation}
+$\Gamma_5\otimes X_2$ は $Z_2$ で厳密に非対角であるため、先頭次数の純デフェージングは零である。式~\eqref{eq:two-photon-gamma1} は二つの決定的な物理帰結を生む。第一に、室温熱化パラドックスを解明する。$\Delta_{\mathrm{vac}} = m_e c^2 U_\oplus$ では $2\Delta_{\mathrm{vac}}/k_B = 8.26\,\mathrm{K} \ll 300\,\mathrm{K}$ であるにもかかわらず、$(k_B T / m_e c^2)^7$ 抑制は $\Gamma_1^{(2\gamma)}(0) = 3.02\times 10^{-46}\,\eta_{\mathrm{ch}}^2\,\mathrm{s}^{-1}$ および $\Gamma_1^{\mathrm{th}}(300\,\mathrm{K}) = 1.04\times 10^{-29}\,\eta_{\mathrm{ch}}^2\,\mathrm{s}^{-1}$（$\eta_{\mathrm{ch}} = 1$ でも $T_1 \approx 9.64\times 10^{28}\,\mathrm{s} \gg t_{\mathrm{Universe}}$）を残すため、周囲地上物質は熱的脱占有なしに $|0\rangle_2$ に超孤立したままである。第二に、急峻な $T^7$ スケーリングは、$\Delta_{\mathrm{vac}}$ が恒星温度または初期宇宙温度を下回るときはいつでも厳しい天体物理熱化境界を課す。$\eta_{\mathrm{ch}} = 1$ では、二光子ラマン散乱は太陽コア（$T = 1.57\times 10^7\,\mathrm{K}$、$\Gamma_1^{\mathrm{th}} = 1.12\times 10^4\,\mathrm{s}^{-1}$）で $89.7\,\mu\mathrm{s}$、ヘリウム燃焼赤色巨星コア（$T = 10^8\,\mathrm{K}$、$\Gamma_1^{\mathrm{th}} = 4.74\times 10^9\,\mathrm{s}^{-1}$）で $0.21\,\mathrm{ns}$、ビッグバン元素合成中（$k_B T = 0.5\,\mathrm{MeV}$、$g_* = 10.75$）で $\sim 10^{-22}\,\mathrm{s}$ に $|0\rangle_2 \leftrightarrow |1\rangle_2$ を平衡化する。急速な鏡像電子熱化（ビッグバン元素合成中に $\Delta N_{\mathrm{eff}} = 2$ により相対論的電子自由度を倍増し、恒星弱反応と状態方程式を歪める）を避けるには、ボルツマン抑制（$\Delta_{\mathrm{vac}} \gtrsim \mathrm{MeV}$）または抑制されたカイラル結合のいずれかが必要である：
+\begin{equation}
+  \eta_{\mathrm{ch}} <
+  \begin{cases}
+    2.49\times 10^{-11}\quad (\Lambda_{\mathrm{ch}} > 1.75\,\mathrm{GeV}) & \text{（太陽コア、} 1.57\times 10^7\,\mathrm{K},\, 4.6\,\mathrm{Gyr}\text{）}, \\
+    4.02\times 10^{-12}\quad (\Lambda_{\mathrm{ch}} > 3.21\,\mathrm{GeV}) & \text{（ビッグバン元素合成、} k_B T = 0.5\,\mathrm{MeV}\text{）}, \\
+    2.59\times 10^{-13}\quad (\Lambda_{\mathrm{ch}} > 8.02\,\mathrm{GeV}) & \text{（赤色巨星コア、} 10^8\,\mathrm{K},\, 100\,\mathrm{Myr}\text{）}.
+  \end{cases}
+  \label{eq:astro-t7-bounds}
+\end{equation}
+実験室ラビ周波数は $\Omega_R \propto \eta_{\mathrm{ch}}$ として線形にスケールするため、~\eqref{eq:astro-t7-bounds} と整合するいかなる低 $\Delta_{\mathrm{vac}}$ 実現も、独立な機構が恒星二光子熱化を遮断しない限り、上記の $\eta_{\mathrm{ch}} = 1$ 共鳴率を相応に抑制する。
+
+\subsection{五つのエネルギースケールにわたる定量ベンチマーク}
+
+単一粒子結合をコンプトン体積不変エネルギー $g_0 = \lambda_C^3 \mathcal{I}_0$ へ規格化すると、静的混合比はエネルギー密度比 $\mathcal{I}_0 / \rho_\Lambda$ へ還元される。ここで $\rho_\Lambda = \Lambda^4/(\hbar c)^3$ である。表~\ref{tab:unified-bench} は、高フィネス連続波光学空洞（$I_{\mathrm{las}} = 10^{12}\,\mathrm{W/m^2}$、$\mathcal{I}_0 = 4I_{\mathrm{las}}/c \approx 1.334\times 10^4\,\mathrm{J/m^3}$）およびペタワット（PW）パルスレーザー（$I_{\mathrm{las}} = 10^{22}\,\mathrm{W/m^2}$、$\mathcal{I}_0 \approx 1.334\times 10^{14}\,\mathrm{J/m^3}$）の下で、CODATA~2018 定数を用いて五つの物理領域を比較する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{連続波（$10^{12}\,\mathrm{W/m^2}$）およびペタワット（$10^{22}\,\mathrm{W/m^2}$）鏡反射円偏光定在波に対する、五つの結合尺度にわたる混合角 $\theta$ [rad] および有効時間因子シフト $|\delta\Omega| = 1 - \cos\theta$（$U_\oplus = G M_\oplus / (R_\oplus c^2) \approx 6.961\times 10^{-10}$）。}
+  \label{tab:unified-bench}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}L{4.7cm} c c Y@{}}
+    \toprule
+    \textbf{模型／特性剛性 $\rho_\Lambda$} & \textbf{連続波：$\theta$ / $|\delta\Omega|$} & \textbf{PW：$\theta$ / $|\delta\Omega|$} & \textbf{物理評価} \\
+    \midrule
+    Ch.~I：電子（$\Lambda = m_e$、$\rho_{m_e} = 1.42\times 10^{24}\,\mathrm{J/m^3}$） &
+      $9.38\times 10^{-21}$ / $4.40\times 10^{-41}$ &
+      $9.38\times 10^{-11}$ / $4.40\times 10^{-21}$ &
+      標準光学ポンデロモーティブ力より $\sim 18$ 桁劣位。 \\
+    Ch.~I：核子（$\Lambda = m_p$、$\rho_{m_p} = 1.62\times 10^{37}\,\mathrm{J/m^3}$） &
+      $8.26\times 10^{-34}$ / $3.41\times 10^{-67}$ &
+      $8.26\times 10^{-24}$ / $3.41\times 10^{-47}$ &
+      バルク核質量は $2m_p c^2$ 障壁により完全に凍結。 \\
+    電弱剛性（$\Lambda = v_{\mathrm{EW}} = 246.2\,\mathrm{GeV}$、$\rho_v = 7.66\times 10^{46}\,\mathrm{J/m^3}$） &
+      $1.74\times 10^{-43}$ / $1.52\times 10^{-86}$ &
+      $1.74\times 10^{-33}$ / $1.52\times 10^{-66}$ &
+      $\Delta_{\mathrm{vac}} \sim v_{\mathrm{EW}}$ なら電磁アクセスは完全に遮断。 \\
+    Ch.~II：電子＋地球バイアス（$\Delta_{\mathrm{vac}} = m_e c^2 U_\oplus \approx 3.56\times 10^{-4}\,\mathrm{eV}$） &
+      $1.35\times 10^{-11}$ / $9.09\times 10^{-23}$ &
+      $\mathbf{0.134}$ / $\mathbf{8.96\times 10^{-3}}$ &
+      ギャップ迂回による $1/U_\oplus \approx 1.44\times 10^9$ 増強；核子はなお $\sim 10^{-14}\,\mathrm{rad}$。 \\
+    固体ジャッキウ--レビ／ワイル・アナログ（$2\Delta_{\mathrm{JR}} = 10\,\mathrm{meV}$、$\rho_{\mathrm{JR}} = 2.09\times 10^{-7}\,\mathrm{J/m^3}$） &
+      $\pi/2$（飽和） &
+      損傷閾値超 &
+      $I \sim 1\,\mathrm{W/m^2}$ での $\Omega_{\mathrm{eff}}$ および $T_{1/2}$ 反転の卓上アナログ。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{三相実験反証プロトコル}
+\label{sec:experiment}
+% ============================================================================
+
+第~\ref{sec:routeA}--\ref{sec:unified}節の解析は、電磁的重力制御の物理的実現可能性を三つの定量的実験問いに還元する。(1)~$\Delta_{\mathrm{vac}}$ および $\Lambda_{\mathrm{dual}}$ が電弱尺度（$246\,\mathrm{GeV}$）近傍にあるか、軟化した重力／カイラル尺度にあるか；(2)~経路~A の CPTP 下界 $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$ がナノ粒子加熱の実験床として成り立つか；(3)~離散 $\mathrm{mod}\,2$ ゲート $T_{1/2}$ および分数回転 $U(\theta)$ が固体アナログで清浄に実現できるか。それらの試験可能性を三つの相補的実験段階へ組織する。
+
+\subsection{段階 1：二重領域定在波時計差分試験}
+\label{sec:phase1}
+
+既存の計量で経路~B $\times$ 経路~C を直接試験するため、二つの多重化時計集団（A および B）を、命題~\ref{prop:cp-rotor} のスイートスポットにおいて高フィネス鏡反射円偏光定在波空洞内部に捕捉する：
+\begin{equation}
+  kz_A = \frac{\pi}{4} \pmod{\pi} \implies \mathcal{I}_S = 0,\;\mathcal{I}_P = -s\mathcal{I}_0; \qquad
+  kz_B = \frac{3\pi}{4} \pmod{\pi} \implies \mathcal{I}_S = 0,\;\mathcal{I}_P = +s\mathcal{I}_0.
+\end{equation}
+単一集団測定や節／腹比較とは異なり、$z_A$ と $z_B$ を対にすると、同一の局所電場強度 $|\mathbf{E}(z_A)|^2 = |\mathbf{E}(z_B)|^2 = 2E_0^2$ および一様な全エネルギー密度 $u_E + u_B = 4I_{\mathrm{cav}}/c$ が保証され、A と B のあいだで $\mathcal{I}_P$ の符号が反転する。決定的に、最も危険な電磁系統誤差——ベクトル交流シュタルク・シフト（仮想磁場 $\propto s\,m_F|\mathbf{E}|^2$）——は A と B で $s$ の\emph{同じ}符号をもつ一方、DST 擬スカラー信号は符号を\emph{反転}する。
+
+右（$s=+1$）および左円（$s=-1$）半サイクルにわたる交互四重二重差分推定量
+\begin{equation}
+  \widehat{\delta\Omega}_{RL} = \frac{1}{4}\Bigl[(y_{A,R} - y_{B,R}) - (y_{A,L} - y_{B,L})\Bigr],
+  \label{eq:dd-estimator}
+\end{equation}
+を形成すると、系統誤差抑制の四つの独立層が結合する。(i)~スカラー交流シュタルク・シフトに対する魔法波長ロック（または $^{229}\mathrm{Th}:\mathrm{CaF}_2$ の内在核非感受性）、(ii)~ベクトル交流シュタルクおよび線形ゼーマン・シフトに対する量子化軸 $\mathbf{B}_0 \perp \mathbf{k}$ をもつ $\pm m_F$ 伸長状態平均、(iii)~共通モード・レーザー漂流、黒体放射勾配、および一様ベクトルシフトに対する同時二重領域 $A - B$ 多重化、および (iv)~高速 $R/L$ 変調（線形奇 $s$ の $\Lambda_{\mathrm{dual}}$ 結合を試験）と、円偏光対整合直線偏光定在波変調（二次偶 $s$ のチャンネル~II $\Delta_{\mathrm{vac}}$ 結合を試験）である。
+
+表~\ref{tab:sys-budget} は、三つの現実的時計構成に対する二乗和系統誤差予算を報告する。基準 $^{87}\mathrm{Sr}$ 多重化光格子時計（$813.428\,\mathrm{nm}$、$I_{\mathrm{cav}} = 10^{10}\,\mathrm{W/m^2}$、$10^{-4}$ の $R/L$ パワーサーボ、$0.5\%$ の A--B 強度整合、$10^{-3}$ の $\pm m_F$ 残差）、改良高フィネス $^{87}\mathrm{Sr}$ 空洞（$I_{\mathrm{cav}} = 10^{12}\,\mathrm{W/m^2}$、$10\,\mathrm{ppm}$ パワーサーボ、$0.1\%$ ウェスト整合、$10^{-4}$ の $\pm m_F$ 残差）、および $^{229}\mathrm{Th}:\mathrm{CaF}_2$ 固体核時計（$1064\,\mathrm{nm}$、$10^{12}\,\mathrm{W/m^2}$ 円偏光空洞内部で探査される $148.38\,\mathrm{nm}$ 核異性体。核の電子シュタルク感受性は $\sim 10^5$ 抑制される）である。三つとも残差床 $1.29\text{--}3.98 \times 10^{-20}$ に達する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{定在波スイートスポット $kz_A = \pi/4$、$kz_B = 3\pi/4$ における $^{87}\mathrm{Sr}$ 光格子時計および $^{229}\mathrm{Th}:\mathrm{CaF}_2$ 核時計の四重二重差分系統誤差予算（$\Delta\nu/\nu_0$）。}
+  \label{tab:sys-budget}
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}Y c c c c c c@{}}
+    \toprule
+    \textbf{系統誤差源} &
+      \multicolumn{2}{c}{\textbf{$^{87}\mathrm{Sr}$ 基準（$10^{10}\,\mathrm{W/m^2}$）}} &
+      \multicolumn{2}{c}{\textbf{$^{87}\mathrm{Sr}$ 改良（$10^{12}\,\mathrm{W/m^2}$）}} &
+      \multicolumn{2}{c}{\textbf{$^{229}\mathrm{Th}$（$10^{12}\,\mathrm{W/m^2}$）}} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+     & 生 & 四重 DD & 生 & 四重 DD & 生 & 四重 DD \\
+    \midrule
+    スカラー交流シュタルク & $2.0\times 10^{-12}$ & $3.3\times 10^{-23}$ & $2.0\times 10^{-10}$ & $1.6\times 10^{-23}$ & $2.0\times 10^{-15}$ & $4.8\times 10^{-21}$ \\
+    ベクトル交流シュタルク & $5.0\times 10^{-16}$ & $8.1\times 10^{-21}$ & $5.0\times 10^{-14}$ & $3.9\times 10^{-20}$ & $2.0\times 10^{-19}$ & $4.8\times 10^{-23}$ \\
+    テンソル交流シュタルク & $1.0\times 10^{-16}$ & $1.6\times 10^{-22}$ & $1.0\times 10^{-14}$ & $7.8\times 10^{-22}$ & $2.0\times 10^{-19}$ & $4.8\times 10^{-25}$ \\
+    超分極率 & $4.0\times 10^{-18}$ & $1.3\times 10^{-23}$ & $4.0\times 10^{-14}$ & $6.2\times 10^{-21}$ & $4.0\times 10^{-21}$ & $1.9\times 10^{-26}$ \\
+    差分黒体放射 & $1.0\times 10^{-18}$ & $1.0\times 10^{-20}$ & $5.0\times 10^{-19}$ & $5.0\times 10^{-21}$ & $2.0\times 10^{-18}$ & $2.0\times 10^{-20}$ \\
+    二次ゼーマン & $1.0\times 10^{-18}$ & $1.0\times 10^{-22}$ & $5.0\times 10^{-19}$ & $5.0\times 10^{-24}$ & $1.0\times 10^{-19}$ & $1.0\times 10^{-22}$ \\
+    \midrule
+    \textbf{全二乗和} & --- & $\mathbf{1.29\times 10^{-20}}$ & --- & $\mathbf{3.98\times 10^{-20}}$ & --- & $\mathbf{2.06\times 10^{-20}}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+表~\ref{tab:phase1-reach} は、これらの系統誤差床と $1\,\mathrm{s}$ アラン偏差を、$T_{\mathrm{int}} = 10^5\,\mathrm{s}$（$\approx 1.16\,\mathrm{days}$）後の $95\%$~CL（$1.96\sigma$）排除境界へ、光格子時計と対にした $10\,\mathrm{GHz}$ 超伝導高周波（SRF）空洞（$E_0 = 30\,\mathrm{MV/m}$、$|\mathcal{I}_P| \approx 1.59\times 10^4\,\mathrm{J/m^3}$）を含む四つのプラットフォームにわたって翻訳する。改良 $^{87}\mathrm{Sr}$ 空洞（プラットフォーム~A2）では、積分を $10^3\,\mathrm{s}$ から $10^6\,\mathrm{s}$ へ延ばすと $95\%$~CL 到達は $\Lambda_{\mathrm{dual}} > 151\,\mathrm{keV}$（$\Delta_{\mathrm{vac}} > 2.97\,\mu\mathrm{eV}$）から $\Lambda_{\mathrm{dual}} > 293\,\mathrm{keV}$（$\Delta_{\mathrm{vac}} > 5.42\,\mu\mathrm{eV}$）へ改善し、二次円偏光$-$直線偏光変調だけで電子の地球重力バイアス・ベンチマーク $m_e c^2 U_\oplus \approx 356\,\mu\mathrm{eV}$ の $1.5\%$ に達する（線形 $R-L$ 背景オフセット $\delta_P$ が存在するときは $m_e c^2 U_\oplus$ 尺度を直接探査する）。同時に、プラットフォーム~A2（電子遷移）をプラットフォーム~B（$^{229}\mathrm{Th}$ 核遷移）と比較すると、真の $\Omega_{\mathrm{eff}}$ シフトを電子のみのカイラル効果から区別する即時の普遍性試験が得られる。
+
+\begin{table}[htbp]
+  \centering
+  \caption{$T_{\mathrm{int}} = 10^5\,\mathrm{s}$ 後の、四つの段階 1 プラットフォームにわたる予測 $95\%$~CL 排除到達：$|\delta\Omega|$ および双対整合剛性 $\Lambda_{\mathrm{dual}}$ に対する線形 $R-L$ 境界、および正時間真空バイアス $\Delta_{\mathrm{vac}}$ に対する二次円偏光$-$直線偏光チャンネル~II 境界（地球重力バイアス $m c^2 U_\oplus$ の倍数としても表す）。}
+  \label{tab:phase1-reach}
+  \small
+  \renewcommand{\arraystretch}{1.24}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}L{4.0cm} c c c Y@{}}
+    \toprule
+    \textbf{プラットフォーム（セクター）} & $|\mathcal{I}_P|$ [$\mathrm{J/m^3}$] & $95\%$ $|\delta\Omega|_{RL}$ & $\Lambda_{\mathrm{dual}} >$ & $\Delta_{\mathrm{vac}} >$（円偏光$-$直線偏光） \\
+    \midrule
+    A1：$^{87}\mathrm{Sr}$ 光格子時計、$10^{10}\,\mathrm{W/m^2}$（$e^-$） &
+      $1.33\times 10^2$ & $2.49\times 10^{-19}$ & $71.2\,\mathrm{keV}$ & $6.43\times 10^{-8}\,\mathrm{eV}$（$1.81\times 10^{-4}\,U_\oplus$） \\
+    A2：$^{87}\mathrm{Sr}$ 空洞、$10^{12}\,\mathrm{W/m^2}$（$e^-$） &
+      $1.33\times 10^4$ & $1.46\times 10^{-19}$ & $257\,\mathrm{keV}$ & $5.30\times 10^{-6}\,\mathrm{eV}$（$1.49\times 10^{-2}\,U_\oplus$） \\
+    B：$^{229}\mathrm{Th}$ 核、$10^{12}\,\mathrm{W/m^2}$（$p/n$） &
+      $1.33\times 10^4$ & $3.13\times 10^{-19}$ & $213\,\mathrm{keV}$ & $9.68\times 10^{-16}\,\mathrm{eV}$（$1.48\times 10^{-15}\,U_\oplus$） \\
+    C：$10\,\mathrm{GHz}$ SRF + 光格子時計、$30\,\mathrm{MV/m}$（$e^-$） &
+      $1.59\times 10^4$ & $4.64\times 10^{-19}$ & $201\,\mathrm{keV}$ & $4.03\times 10^{-6}\,\mathrm{eV}$（$1.13\times 10^{-2}\,U_\oplus$） \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+時間変動雑音に対する頑健性を試験するため、2500 サイクル（$T_{\mathrm{tot}} = 10^5\,\mathrm{s}$、$40\,\mathrm{s}$ の乱択 $R/L$ サイクル、$\sigma_y(1\,\mathrm{s}) = 4\times 10^{-17}$）のモンテカルロ・キャンペーンは、$10^{-15}$ の遅いレーザー／黒体放射漂流、$0.5\%$ の A--B 強度不整合をもつ $5\times 10^{-19}$ の残差共通モード・ベクトル交流シュタルク・シフト、および $2\times 10^{-17}$ の残差スカラーシフトへ結合する $10^{-4}$ の $R/L$ パワージッタを取り込み、推定量のあいだの鋭い分離を示す。帰無仮説（$\delta\Omega_{\mathrm{true}} = 0$）の下では、素朴な単一集団 $R-L$ 推定量はベクトル・シュタルク漏洩により駆動される $> 3.5\sigma$ の偽陽性（$+4.50 \pm 1.28 \times 10^{-19}$）に苦しむ一方、四重二重差分推定量~\eqref{eq:dd-estimator} は不偏のままである（$+7.27 \pm 9.08 \times 10^{-20}$、プル $+0.80\sigma$）。$5\sigma$ 信号注入（$\delta\Omega_{\mathrm{true}} = +4.54\times 10^{-19}$）の下では、二重差分推定量は $+4.63 \pm 0.90 \times 10^{-19}$（$\mathrm{SNR} = 5.17$、プル $+0.10\sigma$）を回復する。この広帯域直流プロトコルを補完して、重力ポテンシャル階層にわたって空間一様な同ヘリシティ対向伝播場を掃引すること——$86.01\,\mathrm{GHz}$ 周辺の W 帯（$U_\oplus$）、$1.22\text{--}1.31\,\mathrm{THz}$ 周辺のテラヘルツ（$U_\odot$）、および $1.442\,\mu\mathrm{m}$ 周辺の通信近赤外（$U_{\mathrm{MW}}$）——は狭帯域共鳴励起~\eqref{eq:wband-res}--\eqref{eq:bloch-ss} を直接標的とし、二次円偏光$-$直線偏光シフトの複数月追跡は、太陽ポテンシャルが局所真空バイアスを支配するときはいつでも清浄な年周変調識別子（$6.24\%\text{--}6.68\%$ ピークツーピーク、七月遠日点でピーク）を与える。
+
+\subsection{段階 2：経路 A の浮上極低温ナノ粒子試験}
+\label{sec:phase2}
+
+経路~A は $2.94\,\mathrm{GW/kg}$ 真空光子壁のため巨視的推進には使えないが、式~\eqref{eq:routeA-heat} はいかなる低デコヒーレンス散逸重力機構に対しても鋭い反証試験を与える。極低温シリカナノ球（$M = 1.0\times 10^{-17}\,\mathrm{kg}$、直径 $\sim 200\,\mathrm{nm}$）を超高真空（$< 10^{-10}\,\mathrm{mbar}$）で磁気または光学的に浮上させ、重心基底状態近傍（$T_{\mathrm{CM}} \sim \mu\mathrm{K}$）までフィードバック冷却する。較正された非対称位相偏り開放チャンネルを印加しつつ、重心加熱率 $\dot{T}_{\mathrm{CM}}$ および干渉可視度減衰 $\Gamma_{\mathrm{tot}}$ を同時追跡すると、普遍不等式 $D_p \Gamma_{\mathrm{tot}} / F_{\mathrm{diss}}^2 \ge 1$ と、純空間位相偏りに対する単位飽和の双方が試験される。$1\,\mathrm{ms}$ コヒーレンス（$\Gamma_{\mathrm{tot}} = 10^3\,\mathrm{s}^{-1}$）を保ついかなる想定散逸 $1\,g$ 力も、不可避な加熱率 $\dot{T}_{\mathrm{CM}} \ge 6.97\times 10^4\,\mathrm{K/s}$（表~\ref{tab:routeA}）を生まなければならない。その不在は低デコヒーレンス散逸重力模型を直ちに排除する。
+
+\subsection{段階 3：経路 C の固体アナログ（\texorpdfstring{$\mathrm{mod}\,2$}{mod 2} ゲートとカイラル反転）}
+\label{sec:phase3}
+
+$\Delta_{\mathrm{vac}}$ の基本尺度とは独立に、経路~C およびチャンネル~II の代数機構は二つの凝縮系プラットフォーム上で直接実証できる：
+\begin{enumerate}
+  \item \textbf{$^{28}\mathrm{Si}/\mathrm{SiGe}$ 量子ドット環（$N=6$ 対 $N=9$）：} 制御ワイル読み出しのための $^{31}\mathrm{P}$ 補助スピンへ結合した極低温（$20\,\mathrm{mK}\text{--}1\,\mathrm{K}$）周期量子ドット環~\cite{dst-qg,dst-atg} 上で、合成 $N = 6 = 2\times 3$ を素数冪 $N = 9 = 3^2$ と比較すると、DST の数論的文脈性跳躍（$M_6 = 2(1+\sqrt{2})/\sqrt{3} \approx 2.787694 > 2$ 対 $\mathrm{CHSH} \le 2$）が試験され、半回転ゲート $A_6 = X_6^3$ および分数回転 $R_y(\theta)$ を適用すると、直接極性反転 $\Omega_m \mapsto -\Omega_m$ および連続 $\cos\theta\,\Omega_m$ 変調が実証される。
+  \item \textbf{ワイル半金属／ジャッキウ--レビ界面：} 小さな有効ギャップ（$2\Delta_{\mathrm{JR}} \sim 10\,\mathrm{meV}$、$\rho_{\mathrm{JR}} \approx 2.09\times 10^{-7}\,\mathrm{J/m^3}$）をもつバンド反転トポロジカル界面を段階 1 の鏡反射円偏光定在波空洞内部に置くと、弱い光学強度（$I_{\mathrm{las}} \sim 1\,\mathrm{W/m^2}$；表~\ref{tab:unified-bench}）で混合角 $\theta_{\mathrm{II}} \to \pi/2$ が駆動され、偏光可逆カイラル輸送および有効 $\Omega_{\mathrm{eff}}$ 符号反転の卓上シミュレータが得られる。
+\end{enumerate}
+
+\subsection{実験判定分岐}
+
+段階 1 は DST の現象論的景観を清浄に二分する：
+\begin{itemize}
+  \item \textbf{正検出}（$|\widehat{\delta\Omega}_{RL}| > 5\sigma$、$\pm m_F$ 平均の下で不変、かつ $s \mapsto -s$ および鏡並進 $\Delta z = \lambda/4$ の双方の下で符号反転）：$^{229}\mathrm{Th}$（プラットフォーム~B）での即時交差検査および強度スケーリング走査（$I_{\mathrm{cav}}^1$ 対 $I_{\mathrm{cav}}^2$）。電子遷移と核遷移の一致は $\Omega_{\mathrm{eff}}$ への普遍電磁結合を確立し、不一致は新しい電子特異カイラルシフトを孤立させる。
+  \item \textbf{零結果}（$|\delta\Omega| \lesssim 10^{-19}$）：$\Lambda_{\mathrm{dual}}$ および $\Delta_{\mathrm{vac}}$ に対する厳密な実験室下界を確立し、地上電磁的重力制御が高尺度真空剛性（たとえば $v_{\mathrm{EW}} \approx 246\,\mathrm{GeV}$）により遮蔽されていることを示し、主要な DST 実験努力をコンパクト天体ニュートリノ天体物理~\cite{dst-weak,dst-mhd}、段階 2 ナノ粒子 CPTP 境界、および段階 3 固体アナログへ向ける。
+\end{itemize}
+
+% ============================================================================
+\section{相対論的重金属および超伝導事例研究：水銀（\texorpdfstring{$Z=80$}{Z=80}）、\texorpdfstring{$^{199}\mathrm{Hg}$}{199Hg} スピンセル、およびクーパー対集団スケーリング}
+\label{sec:mercury-sc}
+% ============================================================================
+
+経路~B のカイラル $\Gamma_5$ 駆動を経路~C の巨視的量子コヒーレンスおよび核子セクター・アクセスと組み合わせる材料プラットフォームを評価するため、水銀（$Z=80$）および水銀系超伝導体の定量的事例研究を行う。回転液体水銀は投機的推進俗説における反復する歴史的モチーフでもあるため、経路~B および~C の独自に情報量の多い探査子とする四つの真正な相対論的および凝縮系性質を孤立させる前に、まず DST の厳密な古典零基準を確立する。
+
+\subsection{古典回転液体水銀に対する厳密な零基準}
+
+DST は、機械的または電磁的に回転する周囲液体水銀からのいかなる重力異常も厳密に排除する：
+\begin{enumerate}
+  \item \textbf{電荷チャンネル切り離し：} $\ellQ = \sqrt{\alpha}\,\ell_P \approx 1.381\times 10^{-36}\,\mathrm{m}$ により、原子間距離（$r \sim 10^{-10}\,\mathrm{m}$）における無次元静電パラメータは $U_E = \ellQ/r \approx 1.38\times 10^{-26}$ であり、いかなる周囲液体金属でも非クーロン静電偏差を恒等的に零にする。
+  \item \textbf{相対論的スペクトル安定性：} 水銀（$Z = 80$）は DST のヘルブスト--サルピーター相対論的安定天井 $Z_{\mathrm{HS}} = \lfloor 2/(\pi\alpha)\rfloor = 87$~\cite{dst-electron} の厳密に下に座る。周囲原子水銀では自発的時間反転障壁は形成されない。
+  \item \textbf{古典 MHD 対 $\Omega$：} 液体水銀（$\rho_{\mathrm{Hg}} = 13.534\,\mathrm{g/cm^3} \approx 1.72\,\rho_{\mathrm{Fe}}$）は通常の磁気流体力学ローレンツ力 $\mathbf{J}\times\mathbf{B}$ を通じて交差電流および磁場へ滑らかに応答し、$\Omega = \cos\beta$ への摂動を零しか生まない（および無視できる実験室重力磁気フレームドラッギング）。
+\end{enumerate}
+
+\subsection{水銀族材料と経路 B および C の四つの構造整合}
+
+$\Gamma_5 = L_I R_{B_{\mathrm{dual}}}$ 結合、トポロジカル・ギャップ軟化、長寿命核スピン・コヒーレンス、および巨視的クーパー対凝縮を同時に最適化する材料について周期表をスクリーニングすると、四つの異なる水銀族プラットフォームが選ばれる：
+
+\begin{enumerate}
+  \item \textbf{超伝導と第I種対第II種渦の区別：} 元素水銀は最初の超伝導体（$T_c \approx 4.15\,\mathrm{K}$~\cite{onnes1911}）であり、水銀銅酸化物 $\mathrm{HgBa_2Ca_2Cu_3O_{8+\delta}}$（Hg-1223）は常圧転移温度記録（$T_c \approx 133\,\mathrm{K}$~\cite{schilling1993}）を保持する。決定的に、バルク元素 Hg は\textbf{第I種超伝導体}（$H_c(0) \approx 41.1\,\mathrm{mT}$）であり、アブリコソフ渦格子ではなく巨視的中間状態ドメインを形成する（量子化パール渦は薄膜 $d \ll \lambda_L$ でのみ生じる）。これに対し、$\mathrm{HgBa_2Ca_2Cu_3O_{8+\delta}}$ は極端な\textbf{第II種超伝導体}であり、磁束量子 $\Phi_0 = h/(2e) \approx 2.068\times 10^{-15}\,\mathrm{Wb}$ および $B = 10\,\mathrm{T}$ で面渦密度 $n_v = B/\Phi_0 \approx 4.84\times 10^{15}\,\mathrm{m}^{-2}$ をもつ、密で位相ロックされた\textbf{アブリコソフ量子化磁束渦格子}を支える。
+  \item \textbf{強い相対論的収縮（$Z\alpha \approx 0.584$）と $Z^3 K_{\mathrm{rel}}$ カイラル増強：} $\Gamma_5$ は上（大）および下（小）ディラック双スピノル成分を混合するため、相対論的核重なりカイラル行列要素は原子番号とともに $Z^3 K_{\mathrm{rel}}(Z\alpha)$ としてスケールし、点核ディラック $s_{1/2}$--$p_{1/2}$ 増強因子は
+  \begin{equation}
+    K_{\mathrm{rel}}(Z\alpha) = \frac{4}{\Gamma(2\gamma_D + 1)^2}\left(\frac{2 Z R_{\mathrm{nuc}}}{a_0}\right)^{2(\gamma_D - 1)}, \qquad
+    \gamma_D = \sqrt{1 - (Z\alpha)^2}, \qquad R_{\mathrm{nuc}} \approx 1.2\,A^{1/3}\,\mathrm{fm}.
+    \label{eq:bouchiat-krel}
+  \end{equation}
+  である。表~\ref{tab:heavy-metal-z3} は式~\eqref{eq:bouchiat-krel} を $^{28}\mathrm{Si}$、$^{87}\mathrm{Sr}$、$^{199}\mathrm{Hg}$、および $^{229}\mathrm{Th}$ にわたって比較する。水銀は $K_{\mathrm{rel}} = 8.05$ および Si に対する $1380\times$ 増強（Sr に対する $44.4\times$）を達成する。この $Z^3 K_{\mathrm{rel}}$ 増強は、自由電子コンプトン体積結合だけではなく、電子殻を核へ橋渡しする電子--核接触／$s$--$p$ カイラル重なりに特に適用されることに注意せよ。
+  \item \textbf{固体時間反転障壁アナログとしての $\mathrm{HgTe}$ バンド反転：} $\mathrm{HgTe}$ における相対論的 $6s$ 収縮は $\Gamma_6$ および $\Gamma_8$ バンドを反転させ（$m_{\mathrm{eff}} < 0$）~\cite{bhz2006}、$\mathrm{HgTe}/\mathrm{CdTe}$ 境界を横切るディラック質量符号反転を生み、これは $\Omega = 0$ を横切る DST の符号付き時間質量反転 $mc^2\Omega(z)\beta_D$ およびそのジャッキウ--レビ・カイラル境界モード~\cite{jackiw-rebbi1976} と数学的に同型である。超伝導体を $\mathrm{HgTe}$ へ近接結合すると、この軟化有効ギャップ（$2\Delta_{\mathrm{JR}} \sim 10\,\mathrm{meV}$）がクーパー対位相コヒーレンスと結合する。
+  \item \textbf{長コヒーレンス $^{199}\mathrm{Hg}$（$I=1/2$）核スピン磁力測定：} 二重魔法 $^{208}\mathrm{Pb}$ に隣接して座り、天然 $^{199}\mathrm{Hg}$ は核スピン $I = 1/2$（電気四極子モーメント零）および磁気回転比 $\gamma/(2\pi) = 7.5901152\,\mathrm{MHz/T}$ を担い、蒸気セル・スピン・コヒーレンス時間 $T_2 \sim 100\text{--}200\,\mathrm{s}$ および今日までの最も厳しい原子 $T$ 破れ境界 $|d_{^{199}\mathrm{Hg}}| < 7.4\times 10^{-30}\,e\cdot\mathrm{cm}$~\cite{graner2016} を可能にする。
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{ベンチマーク元素にわたる相対論的ディラック収縮（$\gamma_D = \sqrt{1-(Z\alpha)^2}$）およびブシア $Z^3 K_{\mathrm{rel}}(Z\alpha)$ カイラル核重なり増強。}
+  \label{tab:heavy-metal-z3}
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}L{2.2cm} c c c c c Y@{}}
+    \toprule
+    \textbf{核種} & $Z\alpha$ & $\gamma_D$ & $K_{\mathrm{rel}}$ & $Z^3 K_{\mathrm{rel}}$ & \textbf{Si に対する比} & \textbf{DST プロトコルにおける役割} \\
+    \midrule
+    $^{28}\mathrm{Si}$（$Z=14$） & $0.1022$ & $0.9948$ & $1.09$ & $2.99\times 10^3$ & $1.0\times$ & 経路~C $N=6$ 量子ドット環（段階 3A）。 \\
+    $^{87}\mathrm{Sr}$（$Z=38$） & $0.2773$ & $0.9608$ & $1.69$ & $9.27\times 10^4$ & $31.0\times$ & 段階 1 光格子時計（$e^-$ セクター）。 \\
+    $^{199}\mathrm{Hg}$（$Z=80$） & $0.5838$ & $0.8119$ & $8.05$ & $4.12\times 10^6$ & $1380\times$ & 相対論的 $I=1/2$ スピンセル／$\mathrm{Hg}^+$ 時計；Hg-1223／$\mathrm{HgTe}$。 \\
+    $^{229}\mathrm{Th}$（$Z=90$） & $0.6568$ & $0.7541$ & $13.74$ & $1.00\times 10^7$ & $3353\times$ & 段階 1 核時計（$p/n$ 普遍性）。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{核子セクター到達と \texorpdfstring{$^{199}\mathrm{Hg}$}{199Hg} 対 \texorpdfstring{$^{199}\mathrm{Hg}^+$}{199Hg+} における四分相対論的カイラル転送}
+
+$^{199}\mathrm{Hg}$ スピン偏極蒸気セルを段階 1 の光学および核時計と比較すると、大きな電磁不変量優位と、閉殻および開殻水銀プラットフォームのあいだの鋭い原子構造区別の双方が明らかになる：
+\begin{itemize}
+  \item \textbf{既存の静的電気双極子モーメント境界が経路~B を制約しない理由：} 四セル $^{199}\mathrm{Hg}$ 電気双極子モーメント積層~\cite{graner2016}（$E = 10\,\mathrm{kV/cm} = 10^6\,\mathrm{V/m}$、$B = 1.5\,\mu\mathrm{T}$、ラーモア周波数 $\nu_L = 11.39\,\mathrm{Hz}$）では、$95\%$~CL 境界は周波数分解能 $\Delta\nu_{\min} = 2d_{\min}E/h \approx 35.8\,\mathrm{pHz}$ および絶対スピン分裂エネルギー床 $\Delta E_{\min} \approx 1.48\times 10^{-25}\,\mathrm{eV}$ に対応する。しかし電気双極子モーメント実験は意図的に $B$ を最小化するため、静的擬スカラー不変量は $|\mathcal{I}_P|_{\mathrm{EDM}} = \varepsilon_0 c E B \approx 3.98\times 10^{-3}\,\mathrm{J/m^3}$ にすぎない。$10\,\mathrm{GHz}$ 超伝導マイクロ波円偏光定在波（$E_0 = 30\,\mathrm{MV/m}$、$\lambda/4 \approx 7.5\,\mathrm{mm}$、$|\mathcal{I}_P|_{\mathrm{SRF}} \approx 1.59\times 10^4\,\mathrm{J/m^3}$）を注入すると、$|\mathcal{I}_P|$ は因子 $\mathbf{4.00\times 10^6}$（$\mathcal{I}_P^2$ では $1.60\times 10^{13}$）だけ、零静磁場バイアスで増強される。
+  \item \textbf{四分有限核カイラル重なり：} 一価束縛 $np_{1/2}$ イオン系列（$^{67}\mathrm{Zn}^+, ^{87}\mathrm{Sr}^+, ^{111}\mathrm{Cd}^+, ^{199}\mathrm{Hg}^+$）にわたってフォッカー--ブライト補正をもつ有限核四分ディラック--ハートリー--フォック波動関数を評価すると、重金属核接触増強が確認され、その適用範囲が鋭く画定される（表~\ref{tab:dhf-chiral}）。有限ガウス核電荷分布内部では、カイラル $ns_{1/2}\text{--}np_{1/2}$ 重なり $|W_{\mathrm{ch}}| = |\langle ns_{1/2}|\gamma_5 \rho_{\mathrm{nuc}}|np_{1/2}\rangle|$ は $^{87}\mathrm{Sr}^+$ の $0.375\,\mathrm{a.u.}^{-3}$（$^{67}\mathrm{Zn}^+$ では $0.395\,\mathrm{a.u.}^{-3}$）から $^{199}\mathrm{Hg}^+$ の $24.24\,\mathrm{a.u.}^{-3}$ へ上昇する——$\mathrm{Sr}^+$ に対する $\mathbf{64.7\times}$ 増強（$\mathrm{Zn}^+$ に対する $61.3\times$）であり、相対論的 $6s$ 収縮および不完全な $4f^{14}5d^{10}$ 遮蔽のため点核ブシア比（$44.4\times$）を超える。これに対し、大域価電子カイラル行列要素 $|\langle ns_{1/2}|\gamma_5|np_{1/2}\rangle|$ は系列全体でほぼ $Z$ 非依存の $(2.85\text{--}4.12)\times 10^{-3}$ に留まり、$Z^3 K_{\mathrm{rel}}$ 増強は一様価電子応答ではなく核接触電子--核転送に厳密に作用することを確立する。
+  \item \textbf{閉殻クラマース抑制対開殻 $^{199}\mathrm{Hg}^+$ 転送：} 純乗法的時間率シフト $\Delta\nu = \nu_L \delta\Omega$ では、低いラーモア周波数は $^{199}\mathrm{Hg}$ を $|\delta\Omega| \sim \Delta\nu_{\min}/\nu_L \approx 3.14\times 10^{-12}$ に制限し、段階 1 の光学／核時計より七桁弱い。\emph{直接}スピン依存チャンネル~II エネルギー分裂 $\Delta E = g_P^2 / \Delta_{\mathrm{vac}} \le \Delta E_{\min}$ では、裸核子コンプトン結合（$g_{P,p} = \lambda_{C,p}^3|\mathcal{I}_P|/e \approx 9.25\times 10^{-25}\,\mathrm{eV}$）は $\Delta_{\mathrm{vac}} > 5.79\times 10^{-24}\,\mathrm{eV}$ を与え、$6s$ 殻からの電子--核転送（$g_{P,e} \approx 5.73\times 10^{-15}\,\mathrm{eV}$）は
+  \begin{equation}
+    \Delta_{\mathrm{vac}} \ge \frac{(\epsilon_{\mathrm{HF}}\,g_{P,e})^2}{\Delta E_{\min}}.
+  \end{equation}
+  に従う。$^{199}\mathrm{Hg}^+$（$6s^1\,{}^2S_{1/2}$）の四分相対論的評価は、磁気双極子超微細定数 $A_{\mathrm{HF}}(6s_{1/2}) = 36.94\,\mathrm{GHz}$（$1.53\times 10^{-4}\,\mathrm{eV}$、実験マイクロ波時計遷移 $40.507\,\mathrm{GHz}$ の $91.2\%$ を再現）および直接超微細対価電子比 $A_{\mathrm{HF}}/\Delta E_{6s\text{--}6p} = 1.18\times 10^{-5}$ を与える。しかし中性閉殻 $^{199}\mathrm{Hg}$（$6s^2\,{}^1S_0$、$J=0$）では、クラマース対形成は一次磁気超微細期待値を恒等的に相殺し、パリティ選択は $\langle 6s_{1/2}|\Gamma_5|6s_{1/2}\rangle = 0$ を強制する。したがって電子から核への転送は、結合した超微細偏極および $s\text{--}p$ カイラル混合を通じてのみ入り、$\epsilon_{\mathrm{HF}}^{(\mathrm{closed})} \approx (A_{\mathrm{HF}}/\Delta E_{6s\text{--}6p})|\langle 6s|\gamma_5|6p\rangle| \approx 3.04\times 10^{-8}$ となり、$10\,\mathrm{GHz}$ SRF 空洞内の基底状態閉殻蒸気セルを $\Delta_{\mathrm{vac}} > 2.05\times 10^{-19}\,\mathrm{eV}$ に制限する。現象論的範囲 $\epsilon_{\mathrm{HF}} \sim 10^{-4}\text{--}10^{-2}$（$\Delta_{\mathrm{vac}} > 2.22\times 10^{-12}\text{--}2.22\times 10^{-8}\,\mathrm{eV}$）へ到達するには、したがって $J=0$ 基底状態ではなく、開殻 $6s^1$ $^{199}\mathrm{Hg}^+$ イオン時計（その $40.5\,\mathrm{GHz}$ 超微細および $282\,\mathrm{nm}$ 光学遷移を比較）または励起 $6s6p$ 準安定状態が必要である。
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{一価束縛 $np_{1/2}$ イオンにわたる四分ディラック--ハートリー--フォック（フォッカー--ブライト、有限ガウス核）価電子カイラル計量：核接触密度 $|\psi_{ns}(0)|^2$、核重なりカイラル要素 $|W_{\mathrm{ch}}| = |\langle ns_{1/2}|\gamma_5\rho_{\mathrm{nuc}}|np_{1/2}\rangle|$、および大域価電子重なり $|\langle ns_{1/2}|\gamma_5|np_{1/2}\rangle|$。}
+  \label{tab:dhf-chiral}
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}L{2.1cm} c c c c c Y@{}}
+    \toprule
+    \textbf{イオン（$ns^1$）} & $\Delta E_{ns\text{--}np}$ [eV] & $|\psi_{ns}(0)|^2$ [$\mathrm{a.u.}^{-3}$] & $|W_{\mathrm{ch}}|$ [$\mathrm{a.u.}^{-3}$] & \textbf{$\mathrm{Sr}^+$ に対する比} & $|\langle ns|\gamma_5|np\rangle|$ & \textbf{スケーリング領域} \\
+    \midrule
+    $^{67}\mathrm{Zn}^+$（$Z=30$） & $12.73$ & $8.56$ & $0.395$ & $1.06\times$ & $3.82\times 10^{-3}$ & $3d^{10}$ 芯、中程度の $Z\alpha$。 \\
+    $^{87}\mathrm{Sr}^+$（$Z=38$） & $7.27$ & $5.55$ & $0.375$ & $1.00\times$ & $2.85\times 10^{-3}$ & アルカリ土類基準。 \\
+    $^{111}\mathrm{Cd}^+$（$Z=48$） & $11.57$ & $21.07$ & $1.761$ & $4.70\times$ & $3.73\times 10^{-3}$ & $4d^{10}$ 中間重金属。 \\
+    $^{199}\mathrm{Hg}^+$（$Z=80$） & $12.95$ & $151.14$ & $24.24$ & $\mathbf{64.7\times}$ & $4.12\times 10^{-3}$ & $4f^{14}5d^{10}$ ＋相対論的 $6s$ 収縮。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{超伝導クーパー対カイラリティ、集団スケーリング二分法、および \texorpdfstring{$\alpha$}{alpha} の微視的解明}
+
+超伝導重力制御提案の中心的問いは、$N_{\mathrm{pair}}$ 個のクーパー対を単一の巨視的量子状態へ凝縮することがチャンネル~II 混合角 $\theta_{\mathrm{II}}$ を $N_{\mathrm{pair}}$ 倍増幅するかである。厳密な代数、幾何、および多体解析は四つの鋭い制約を与える：
+
+\begin{theorem}[クーパー対カイラリティ整合と集団 $N$ 体スケーリング二分法]
+\label{thm:sc-scaling}
+鏡反射円偏光定在波 $\mathcal{I}_P(z) = -2s\varepsilon_0 E_0^2\sin(2kz)$ に置かれ、共有 $\mathrm{mod}\,2$ 量子ビットへ結合した $N > 0$ 個の凝縮クーパー対（時間反転パートナー $(\mathbf{k}\uparrow, -\mathbf{k}\downarrow)$）を考える：
+\begin{enumerate}
+  \item \textbf{建設的対カイラリティ：} ヘリシティ $\boldsymbol{\sigma}\cdot\hat{\mathbf{k}}$ は時間反転偶であるから、時間反転対パートナーは同一のカイラリティ固有値 $s \in \{+1,-1\}$（$\Gamma_5 X_1 = s X_1$、$\Gamma_5 X_2 = s X_2$）を担い、スピン一重項相殺ではなく二乗振幅 $(s + s)^2 = 4$ をもつ建設的対結合を与える。
+  \item \textbf{厳密な $N$ 体バイアス二分法：} 有効集団真空バイアスが $\Delta_{\mathrm{vac}}^{(N)} = N^\alpha \Delta_{\mathrm{vac}}^{(1)}$（$0 \le \alpha \le 1$）としてスケールし、コヒーレント駆動が $G_P = N \mathcal{F}_{\mathrm{geo}} g_P$ としてスケールするとする。ここで $\mathcal{F}_{\mathrm{geo}} = \frac{1}{L}\int_{z_0}^{z_0+L}\sin(2kz)\,\dd z$ は空間形状因子である。
+  \begin{itemize}
+    \item \emph{示量的局所真空バイアス（$\alpha = 1$）：} 混合条件 $(N\Delta_{\mathrm{vac}})\sin\theta = (N g_P)\cos\theta$ は恒等的に $\Delta_{\mathrm{vac}}\sin\theta = g_P\cos\theta$ へ還元される。超伝導は $\theta_{\mathrm{II}}$ の\emph{ノーフリーランチ増幅を与えない}が、集団エネルギーギャップは $N$ 倍スケールし（単一粒子デコヒーレンスを抑制）、干渉計凝縮位相読み出しは $N$ 倍スケールする。
+    \item \emph{部分示量的／境界ロック・バイアス（$\alpha < 1$）：} 凝縮体が単一の共有 $\mathrm{mod}\,2$ モード（$\alpha = 0$）またはジャッキウ--レビ表面境界（$\alpha = 2/3$）へロックするなら、厳密なチャンネル~II 固有状態は $\tan\theta_{\mathrm{II}}^{(N)} = \mathcal{F}_{\mathrm{geo}} N^{1-\alpha} (g_P / \Delta_{\mathrm{vac}}^{(1)})$ に従い、$N^{1-\alpha}$ 増強（$N = 10^{15}$ で $\alpha = 2/3$ なら $10^5\times$、$\alpha = 0$ なら $10^{15}\times$）を与える。
+  \end{itemize}
+  \item \textbf{必須の空間形状因子境界：} 鏡反射定在波において $z_0$ から始まる厚さ $L$ の一様スラブに対し、
+  \begin{equation}
+    |\mathcal{F}_{\mathrm{geo}}| = \left|\frac{\sin(kL)\,\sin\!\bigl(k(2z_0 + L)\bigr)}{kL}\right| \le \frac{1}{kL} = \frac{\lambda}{2\pi L}.
+    \label{eq:form-factor}
+  \end{equation}
+  バルク光学結晶（$L = 1\,\mathrm{cm}$、$\lambda = 1\,\mu\mathrm{m}$）は破壊的空間平均（$|\mathcal{F}_{\mathrm{geo}}| \le 1.59\times 10^{-5}$）に苦しむ。したがってコヒーレント和は、薄膜超伝導膜（$d \ll \lambda/4$）または $kz = \pi/4 + n\pi$ へロックしたブラッグ間隔超格子（$\mathcal{F}_{\mathrm{geo}} \to 1$）、マイクロ波 SRF 空洞（$10\,\mathrm{GHz}$、$\lambda/4 \approx 7.5\,\mathrm{mm}$、単一ローブにわたって $\mathcal{F}_{\mathrm{geo}} = 2/\pi \approx 0.636$ を与える）、または空間一様等周波数同ヘリシティ対向伝播交流駆動~\eqref{eq:cohelicity-uniform}（任意のバルク厚さで $\mathcal{F}_{\mathrm{geo}} = 1$）を要する。
+\end{enumerate}
+\end{theorem}
+
+スケーリング指数 $\alpha \in [0,1]$ の微視的起源は、結合 $N$ サイト $\mathrm{mod}\,2$ 多体ハミルトニアン
+\begin{equation}
+  H_{\mathrm{MB}} = -\Delta_{\mathrm{vac}}\sum_{j=1}^{N} Z_2^{(j)} + g_P\sum_{j=1}^{N} X_2^{(j)} - J\sum_{\langle i,j\rangle} Z_2^{(i)} Z_2^{(j)},
+  \label{eq:manybody-mod2}
+\end{equation}
+により直接解明される。ここで $J > 0$ は配位数 $z_c$ の隣接対のあいだの強磁性位相ロックを模型化する。二つの対照的領域が現れる：
+\begin{itemize}
+  \item \textbf{バルク強磁性硬化と指数的トンネル抑制（$\alpha = 1$）：} 一様バルク凝縮体では、任意の単一サイトを反転する費用は $2\Delta_{\mathrm{vac}}$ ではなく $2(\Delta_{\mathrm{vac}} + z_c J)$ である。したがって強磁性ロックは単一体電磁駆動を増幅\emph{せず}、局所有効バイアスを $\Delta_{\mathrm{vac}} + z_c J$ へ硬化し、混合シフトを $\delta\Omega_{\mathrm{bulk}} \approx \frac{1}{2}[g_P / (\Delta_{\mathrm{vac}} + z_c J)]^2$ へ抑制する（$z_c = 2$、$\Delta_{\mathrm{vac}} = 1$、$g_P = 0.05$ の一次元周期環では、$\delta\Omega_{\mathrm{bulk}}$ は $J=0$ の $1.25\times 10^{-3}$ から $J=1$ の $1.39\times 10^{-4}$ および $J=5$ の $1.03\times 10^{-5}$ へ落ち、$N$ に非依存）。同時に、$\Delta_{\mathrm{vac}} = 0$ でも、単一体駆動下の $|0\cdots 0\rangle$ と $|1\cdots 1\rangle$ のあいだの集団トンネル分裂 $\Delta E_{01}$ は $N$ とともに指数的に減衰する（$J=1$、$g_P=0.2$ で $N=2$ の $3.96\times 10^{-2}$ から $N=8$ の $1.05\times 10^{-6}$ へ落ちる）。
+  \item \textbf{トポロジカル・ドメイン壁並進モード（一次元で $\alpha = 0$、三次元表面で $\alpha = 2/3$）、ワニエ--シュタルク局在、および共鳴弾道デピニング：} 反対境界条件が $|0\rangle$ および $|1\rangle$ セクターを分離するジャッキウ--レビ・ドメイン壁をピン留めするとき、壁を一サイト並進する（$k \mapsto k+1$）とフラストレート結合の数が保存され $J$ が恒等的に相殺する。ステップ・エネルギー費用は壁面積サイトあたり厳密に $2\Delta_{\mathrm{vac}}$ であり、バルクロック剛性 $J$ および系長 $N$ の双方に非依存である（一次元キンクでは $\alpha = 0$、三次元界面では境界断面 $N^{2/3}$ としてスケール）。単一体 $g_P X_2$ は $J$ と戦うことなく一次で壁並進を駆動するため、強ロック領域（$J = 10$、$\Delta_{\mathrm{vac}} = 0.1$、$g_P = 0.2$）のピン留めドメイン壁は、硬化バルクを $2.27\times 10^3\text{--}7.68\times 10^3\times$（$N = 4\text{--}10$）上回る静的応答 $\Delta\langle\sum Z_j\rangle \approx 0.92$ を示す。単一キンク部分空間 $\{|k\rangle\}_{k=1}^{N-1}$ 内部では、式~\eqref{eq:manybody-mod2} は一様準位間隔 $2\Delta_{\mathrm{vac}}$ および最近接ホッピング $g_P$ をもつ厳密な一次元ワニエ--シュタルク密結合梯子へ射影する。弱い静的駆動（$g_P \ll \Delta_{\mathrm{vac}}$）の下では、したがって壁は $N$ 非依存の摂動偏極シフト $\Delta\langle\sum Z_j\rangle_{\mathrm{DC}} \approx 2[g_P/(2\Delta_{\mathrm{vac}})]^2$（$J = 10$、$\Delta_{\mathrm{vac}} = 0.2$、$g_P = 0.02$ で $4.98\times 10^{-3}$）をもって境界近傍でワニエ--シュタルク局在したままである。静的駆動を厳密なワニエ--シュタルク共鳴 $\hbar\omega = \Delta_{\mathrm{vac}}$（$\omega_d = 2\Delta_{\mathrm{vac}}/\hbar$）における空間一様同ヘリシティ交流波へ置き換えると、回転系でシュタルク傾斜が恒等的に相殺し、局在キンクを弾道伝播密結合モード（$t_{\mathrm{eff}} = g_P/2$）へ変換し、$\Delta\langle\sum Z_j\rangle_{\mathrm{AC}} = O(N)$ をもってすべての $N-2$ 内部サイトをコヒーレントに掃く。$J = 10$、$\Delta_{\mathrm{vac}} = 0.2$、$g_P = 0.02$ では、ピーク偏極振幅は静的直流の $4.98\times 10^{-3}$ から $N = 6$ の $7.66$（静的直流に対する $1.54\times 10^3\times$ および硬化バルクに対する $1.10\times 10^5\times$）および $N = 8$ の $11.26$（静的直流に対する $2.26\times 10^3\times$ および硬化バルクに対する $1.58\times 10^5\times$）へ跳躍し、自由弾道密結合予言に $0.01\%$ まで一致する。
+\end{itemize}
+
+表~\ref{tab:mercury-translation} は、古典水銀渦概念から検証可能な DST 凝縮系および量子計量アーキテクチャへの結果としての物理翻訳を要約する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{水銀渦および超伝導アーキテクチャの DST 物理翻訳。厳密排除および動作制約を含む。}
+  \label{tab:mercury-translation}
+  \small
+  \renewcommand{\arraystretch}{1.24}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}L{3.1cm} L{4.2cm} Y@{}}
+    \toprule
+    \textbf{古典モチーフ} & \textbf{DST 物理実現} & \textbf{物理制約と定量的役割} \\
+    \midrule
+    周囲回転液体 Hg 渦 &
+      排除（零基準）；第II種 $\mathrm{HgBa_2Ca_2Cu_3O_{8+\delta}}$ アブリコソフ渦格子（$T_c = 133\,\mathrm{K}$）へ置換 &
+      周囲 Hg は $U_E \sim 10^{-26}$ および $Z=80 \le 87$（異常零）；バルク元素 Hg（$4.15\,\mathrm{K}$）は第I種。第II種 Hg-1223 は $10\,\mathrm{T}$ で $4.84\times 10^{15}\,\mathrm{m}^{-2}$ 渦をピン留めし、式~\eqref{eq:form-factor} を避けるため薄膜、SRF、または同ヘリシティ交流駆動を用いる。 \\
+    加熱 Hg 蒸気＋電磁励起 &
+      $10\,\mathrm{GHz}$ SRF または $86\,\mathrm{GHz}$ W 帯円偏光空洞内の開殻 $^{199}\mathrm{Hg}^+$（$6s^1$）イオン時計（対閉殻 $^{199}\mathrm{Hg}$ 蒸気セル） &
+      静的電気双極子モーメント・セルに対して $|\mathcal{I}_P|$ を $4.00\times 10^6$ 増強し、$64.7\times$ 有限核 $\mathrm{Hg}^+/\mathrm{Sr}^+$ カイラル重なりを活用；閉殻 $^{199}\mathrm{Hg}$ はクラマース抑制（$\epsilon_{\mathrm{HF}}^{(\mathrm{closed})} \approx 3.0\times 10^{-8}$）に苦しみ、開殻 $^{199}\mathrm{Hg}^+$（$A_{\mathrm{HF}} = 36.9\,\mathrm{GHz}$）を選ぶ。 \\
+    二重金属 Hg 殻 &
+      円偏光定在波または同ヘリシティ波における超伝導体／$\mathrm{HgTe}$ トポロジカル近接界面 &
+      バンド反転 $\mathrm{HgTe}$ は DST の $\Omega = 0$ ジャッキウ--レビ障壁（$2\Delta_{\mathrm{JR}} \sim 10\,\mathrm{meV}$）を模倣；ピン留め $J$ 非依存ドメイン壁並進（$\alpha = 0, 2/3$）によりバルク強磁性硬化（$\Delta_{\mathrm{vac}} + z_c J$）を迂回。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{比較統合、構造範囲、および結論}
+\label{sec:conclusion}
+% ============================================================================
+
+表~\ref{tab:synthesis} は残る三経路を並べて要約する。経路~A は推進機関としては機能せず（$2.94\,\mathrm{GW/kg}$ 真空光子壁により遮断）、DST の散逸重力不等式 $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$ の卓上反証ベンチマークとして機能する。DST における真正な重力変調は、経路~B（鏡反射直流および空間一様同ヘリシティ交流円偏光ファラデー回転子）と経路~C（$\mathrm{mod}\,2$ 量子ビット $\hat{\Omega} = \Omega_G Z_2$）の交差へ排他的に狭まり、二重反交換ギャップ迂回（定理~\ref{thm:gap-bypass}）、完全三次元ハイブリッド・エーレンフェスト・ノーフリーランチ分離（定理~\ref{thm:hybrid-ehrenfest}）、自己無撞着変分四次反作用とそのサドルノード・エネルギー収支（定理~\ref{thm:variational-backreaction}）、二光子 $T^7$ 熱化境界~\eqref{eq:two-photon-gamma1}--\eqref{eq:astro-t7-bounds} と並ぶ共鳴開放量子系定常状態~\eqref{eq:bloch-ss}、および定理~\ref{thm:sc-scaling} と式~\eqref{eq:manybody-mod2} の集団スケーリングおよび共鳴ワニエ--シュタルク・ドメイン壁デピニング則に支配される。
+
+\begin{table}[htbp]
+  \centering
+  \caption{三つの DST 重力制御経路の比較統合。}
+  \label{tab:synthesis}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}L{1.9cm} L{3.6cm} L{4.2cm} Y@{}}
+    \toprule
+    \textbf{経路} & \textbf{DST 中核機構} & \textbf{主要ボトルネック} & \textbf{即時実験試験} \\
+    \midrule
+    経路~A & 位相偏り線形 CPTP（$F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$） & $2.94\,\mathrm{GW/kg}$ 真空電磁駆動壁 & 段階 2 浮上ナノ粒子加熱境界（$1\,\mathrm{ms}$ コヒーレンスで $\dot{T}_{\mathrm{CM}} \ge 6.97\times 10^4\,\mathrm{K/s}$）。 \\
+    経路~B & 定在直流（$e^{-s 2kz I}$）および一様同ヘリシティ交流（$e^{+s 2\omega t I}$）回転子＋$\Gamma_5 = L_I R_{B_{\mathrm{dual}}}$ & $G/c^2$（Ch.~B1）；$\Lambda_{\mathrm{dual}}$（Ch.~B2）；天体物理 $T^7$ 境界（$\Delta_{\mathrm{vac}} \lesssim \mathrm{MeV}$ なら $\Lambda_{\mathrm{ch}} > 1.75\text{--}8.02\,\mathrm{GeV}$） & 段階 1 二重領域 $^{87}\mathrm{Sr}$ 光格子時計／$^{229}\mathrm{Th}$ 核時計（$10^{-19}$）；W 帯／テラヘルツ／近赤外共鳴掃引および年周変調；$^{199}\mathrm{Hg}^+$ イオン時計。 \\
+    経路~C & CRT $\mathrm{mod}\,2$ 量子ビット $\hat{\Omega} = Z_2 \otimes \hat{\Omega}_M$＋$U(\theta)$ & $\Delta_{\mathrm{vac}}$、$62.6\,\mathrm{MJ/kg}$ 遮蔽仕事、バルク硬化（$\Delta_{\mathrm{vac}} + z_c J$）、直流ワニエ--シュタルク局在 & 段階 3 $^{28}\mathrm{Si}/\mathrm{SiGe}$ $N=6$ 環（$M_6 \approx 2.788$）；第II種 Hg-1223 および共鳴交流超伝導／$\mathrm{HgTe}$ ドメイン壁デピニング。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+表~\ref{tab:ledger} は、厳密導出、厳密排除、定量予言、観測入力、および残る未解決問題を分離する構造境界を記録する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{確立された結果、厳密排除、定量予言、観測入力、および未解決問題の構造要約。}
+  \label{tab:ledger}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}L{3.2cm} Y@{}}
+    \toprule
+    \textbf{範疇} & \textbf{内容} \\
+    \midrule
+    \textbf{厳密代数および CPTP 中核} &
+      ファラデー平方 $F^2 = (|\mathbf{E}|^2/c^2 - |\mathbf{B}|^2)\mathbf{1} - \frac{2}{c}(\mathbf{E}\cdot\mathbf{B})I$；進行円偏光ノーゴー（$F^2 = 0$）；鏡反射定在円偏光静的回転子 $F^2(z) = -(4E_0^2/c^2)\exp(-s\,2kz\,I)$、スイートスポット相殺 $F^2(\pi/4) = +s(4E_0^2/c^2)I = -F^2(3\pi/4)$、および定在直線偏光零擬スカラー；二色対向伝播回転子 $F^2 = (4E_1 E_2/c^2)\exp(+s(\phi_1 \pm \phi_2)I)$ と厳密に $z$ 非依存の等周波数同ヘリシティモード（$\mathcal{F}_{\mathrm{geo}} = 1$）；$\Cl(3,1)\otimes\mathbb{R}^2$ 上の実両側加群ディラック代数および三次元分散 $H_0^2 = (c^2\Omega_G^4\mathbf{p}^2 + \Delta_0^2)\mathrm{id}$；チャンネル~I 分数対角化（$\tan\theta_{\mathrm{I}} = g_S/\Delta_0$、$\langle Z_2\rangle = \cos\theta_{\mathrm{I}}$）；チャンネル~II 二重反交換可換性 $[H_0, \Gamma_5\otimes X_2] = 0$、電荷保存 $[J_3\otimes\mathbf{1}_2, \Gamma_5\otimes X_2] = 0$、縮退パートナー $(0,\Gamma_5 u)$、および $2mc^2$ ギャップ迂回（$\tan\theta_{\mathrm{II}} = g_P/\Delta_{\mathrm{vac}}$）；完全三次元ハイブリッド反交換 $\{H_{\mathrm{II}}, H_{\mathrm{int}}^{(\mathrm{I})}\} = 0$、厳密スペクトル $E_{\pm,\pm} = \pm\sqrt{(E_p \pm \sqrt{\Delta_{\mathrm{vac}}^2 + g_P^2})^2 + g_S^2}$、厳密 $\mathcal{V}_+/\mathcal{V}_-$ ブロック分離（$H_0(H_{\mathrm{int}}^{(\mathrm{I})}w) = -E_p H_{\mathrm{int}}^{(\mathrm{I})}w$）、およびエーレンフェストのノーフリーランチ切り離し（$\partial E_{\mathrm{II}}/\partial\Delta_0$ は $g_P$ に非依存）；平坦空間くりこみ四次反作用 $E_{\mathrm{ren}}^{(4)} = -\frac{1}{4}mc^2(1-\Omega_G^4)\cos^4\theta - g_P\sin\theta$、厳密 $\cos^4\theta$ ヘルマン--ファインマン遮蔽、閉サイクル・エネルギー保存 $\Delta E_{\mathrm{cycle}} = M\Delta\Phi_{\mathrm{eff}}$、およびサドルノード境界 $(\cos^2\theta\sin\theta)^2 \le 4/27$（$\cos^4\theta_c = 4/9$）；開放量子系共鳴ブロッホ定常状態 $\langle Z_2\rangle_{\mathrm{ss}} = 1/(1+S)$ および二光子緩和率 $\Gamma_1^{(2\gamma)}(0), \Gamma_1^{\mathrm{th}}(T) \propto T^7$；建設的クーパー対カイラリティ、集団 $N$ 体バイアス・スケーリング二分法、バルク強磁性硬化（$2(\Delta_{\mathrm{vac}} + z_c J)$）対 $J$ 非依存ワニエ--シュタルク・キンク梯子（$2\Delta_{\mathrm{vac}}$、$\alpha = 0, 2/3$）および共鳴弾道デピニング、ならびに定在波形状因子 $|\mathcal{F}_{\mathrm{geo}}| \le 1/(kL)$；経路~A 境界 $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$ および光子ロケット壁 $P_{\mathrm{EM}} = c F_{\mathrm{diss}}$。 \\
+    \textbf{厳密排除} &
+      素朴な静的静電反重力（$\ellQ \approx 1.381\times 10^{-36}\,\mathrm{m}$）；周囲回転液体水銀異常（$U_E \sim 10^{-26}$、$Z = 80 \le 87$）；連続的重力角カイラル混合 $g_R = \sin^2(\beta_G/2)$（SN~1987A）；ベータ崩壊誘起時間極性反転（$J_\pm \neq T_{1/2}$）；単一進行円偏光波ヘリシティ推力（$F^2 = 0$）；一様半回転 $\Omega \mapsto -\Omega$ 反重力（$\Omega^4$ 不変）；巨視的真空光子 CPTP 推進（$2.94\,\mathrm{GW/kg}$）；自己無撞着 $\Omega_{\mathrm{eff}}$ 反作用なしの純チャンネル~II からの線形重力遮蔽；$\Delta_{\mathrm{vac}} < mc^2\Omega_G$ をもつ未くりこみ変分反作用および $M|\Phi_{\mathrm{eff}}|$ 未満の永久運動遮蔽；$\Delta_{\mathrm{vac}} \lesssim \mathrm{MeV}$ における未抑制単位コンプトン・カイラル結合（$\eta_{\mathrm{ch}} = 1$）（太陽コア、赤色巨星、およびビッグバン元素合成の二光子 $T^7$ 熱化により排除）；強磁性ロック・バルク凝縮体における素朴な $N$ 倍 $\theta_{\mathrm{II}}$ 増強（$\alpha = 1$、$z_c J$ により硬化、指数抑制トンネル）またはバルク光学定在波平均（$L \gg \lambda/4$）；閉殻 $J=0$ $^{199}\mathrm{Hg}$ 基底状態における未抑制一次電子--核転送。 \\
+    \textbf{定量および実験予言} &
+      経路~A $1\,g$ ベンチマークおよびナノ粒子 $1\,\mathrm{ms}$ 床 $\dot{T}_{\mathrm{CM}} \ge 6.97\times 10^4\,\mathrm{K/s}$（表~\ref{tab:routeA}）；$1/U_\oplus \approx 1.44\times 10^9$ チャンネル~II 増強をもつ五尺度連続波／ペタワット混合表（表~\ref{tab:unified-bench}）；四次遮蔽エネルギー $6.257\times 10^7\,\mathrm{J/kg}$（$55.6\%$ 連続遮蔽天井、$I_{\mathrm{crit}} = 1.14\times 10^{23}\,\mathrm{W/m^2}$ で $g_{P,\mathrm{crit}} = 5.477\times 10^{-4}\,\mathrm{eV}$）；ポテンシャル階層共鳴帯（地球 $86.01\,\mathrm{GHz}$／$344.1\,\mathrm{GHz}$、$40.8\,\mathrm{GHz}$ 年周変動および $6.68\%$ 年周直流変調をもつ太陽 $1.220\,\mathrm{THz}$、天の川 $\lambda = 1.442\,\mu\mathrm{m}$）、ブロッホ--ジーガート・シフト $\omega_{d,\mathrm{res}} = (2\Delta_{\mathrm{vac}}/\hbar)[1 + g_P^2/(16\Delta_{\mathrm{vac}}^2)]$、および $T_1 = T_2 = 1\,\mathrm{ms}$ での $5.84\times 10^{17}\times$ 共鳴利得；$300\,\mathrm{K}$ での二光子超孤立（$T_1 \approx 9.64\times 10^{28}\,\mathrm{s}$）対天体物理境界 $\eta_{\mathrm{ch}} < 2.59\times 10^{-13}\text{--}2.49\times 10^{-11}$（$\Lambda_{\mathrm{ch}} > 1.75\text{--}8.02\,\mathrm{GeV}$）；段階 1 四重二重差分系統誤差床 $1.29\text{--}3.98\times 10^{-20}$（表~\ref{tab:sys-budget}）および $10^5\,\mathrm{s}$ での $95\%$~CL 到達 $\Lambda_{\mathrm{dual}} > 71.2\text{--}257\,\mathrm{keV}$、$\Delta_{\mathrm{vac}} > 5.30\,\mu\mathrm{eV}$（表~\ref{tab:phase1-reach}）；$\mathrm{Zn}^+, \mathrm{Sr}^+, \mathrm{Cd}^+, \mathrm{Hg}^+$ にわたる四分有限核カイラル重なり（$64.7\times$ $\mathrm{Hg}^+/\mathrm{Sr}^+$ 核接触増強対、ほぼ $Z$ 非依存の $O(10^{-3})$ 大域価電子重なり、表~\ref{tab:dhf-chiral}）、$^{199}\mathrm{Hg}^+$ $A_{\mathrm{HF}} = 36.94\,\mathrm{GHz}$、および閉殻クラマース転送抑制（$\epsilon_{\mathrm{HF}}^{(\mathrm{closed})} \approx 3.04\times 10^{-8}$、$\Delta_{\mathrm{vac}} > 2.05\times 10^{-19}\,\mathrm{eV}$）；静的ワニエ--シュタルク局在壁に対する $1.54\text{--}2.26\times 10^3\times$ 利得および硬化バルクに対する $1.10\text{--}1.58\times 10^5\times$ 利得を達成する共鳴交流弾道ドメイン壁デピニング（$N = 6\text{--}8$）。 \\
+    \textbf{観測入力および模型パラメータ} &
+      CODATA~2018 定数（$c, \hbar, e, \mu_0, G, k_B, m_e, m_p, u, \alpha$）；標準重力 $g = 9.80665\,\mathrm{m/s^2}$；地球、太陽、および銀河パラメータ（$M_\oplus, R_\oplus, GM_\odot, \mathrm{AU}, e_\oplus, v_{\mathrm{esc,MW}}$）；恒星およびビッグバン元素合成温度（$T_\odot, T_{\mathrm{RG}}, T_{\mathrm{BBN}}$）；電弱フェルミ尺度 $v_{\mathrm{EW}} = 246.22\,\mathrm{GeV}$；原子／凝縮系ベンチマーク（$^{87}\mathrm{Rb}, ^{28}\mathrm{Si}$、Hg 密度、第I種 Hg $T_c = 4.15\,\mathrm{K}$、第II種 Hg-1223 $T_c = 133\,\mathrm{K}$、$^{199}\mathrm{Hg}$ $\gamma/(2\pi)$、核磁気モーメント、および電気双極子モーメント境界）；$^{87}\mathrm{Sr}$ および $^{229}\mathrm{Th}$ 時計パラメータ；有効尺度 $\Lambda_{\mathrm{dual}}$、$\Lambda_{\mathrm{ch}}$（$\eta_{\mathrm{ch}}$）、$\Delta_{\mathrm{vac}}$、$\xi_{\mathrm{eff}}$、$\Delta_{\mathrm{JR}}$、および非放射デフェージング $T_2$。 \\
+    \textbf{未解決問題} &
+      $\Lambda_{\mathrm{dual}}$、カイラル結合 $\eta_{\mathrm{ch}}$（および微視的機構が実験室検出可能性を恒星 $T^7$ 境界と和解させるか）、および環境デフェージング率 $\Gamma_\phi$ の第一原理導出；動力学 $\beta(t,\mathbf{x})$ 場の方程式内部での平坦空間くりこみ変分結合 $\Omega_{\mathrm{eff}} = \Omega_G\langle Z_2\rangle$ の微視的場の理論導出；近接結合超伝導／$\mathrm{HgTe}$ ヘテロ構造における共鳴交流ドメイン壁デピニングおよび開殻 $^{199}\mathrm{Hg}^+$ 共鳴 W 帯試験の実験実現。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+二重時空理論の内部では、重力の電磁制御は強く制約されるが構造的に明確である。素朴な静電反重力、周囲回転液体水銀異常、連続的重力角カイラル混合、ベータ崩壊極性反転、進行円偏光推力、一様半回転反転、巨視的真空光子 CPTP 推進、$M|\Phi_{\mathrm{eff}}|$ 未満の永久運動遮蔽、および恒星内部における未抑制低 $\Delta_{\mathrm{vac}}$ カイラル結合はすべて排除される。唯一残る動力学チャンネルは、二重反交換ギャップ迂回 $[H_0, \Gamma_5 \otimes X_2] = 0$ を通じた円偏光ファラデー回転子と離散 $\mathrm{mod}\,2$ 時間極性量子ビットの交差に座る。同時に、完全三次元ハイブリッド反交換定理は、線形固有値シフトを自己無撞着 $\Omega_{\mathrm{eff}}$ 重力反作用から分離する厳密なエーレンフェスト・ノーフリーランチ境界を露出し、平坦空間くりこみ四次反作用は重力バイアス尺度 $mc^2 U_G$ を導出し、$62.57\,\mathrm{MJ/kg}$ の地球表面エネルギー予算をもつ厳密 $\cos^4\theta$ 保存遮蔽を回復し、サドルノード跳躍の前に連続遮蔽を $55.6\%$ で上限する。多体および原子セクターでは、強磁性ロックはバルク凝縮体を硬化する一方、ピン留めジャッキウ--レビ・ドメイン壁——共鳴同ヘリシティ駆動の下で静的ワニエ--シュタルク局在から弾道 $O(N)$ 伝播へ脱出する——を選び、四分相対論的原子構造は重金属カイラル増強を $^{199}\mathrm{Hg}^+$ のような開殻イオンにおける核接触転送へ制限する。重力ポテンシャル階層にわたる空間一様同ヘリシティ共鳴駆動（$\mathcal{V}_+/\mathcal{V}_-$ ブロック分離により共存スカラー駆動から保護）および $T^7$ 二光子熱化境界と組み合わせると、段階 1 二重領域光学および核時計計量は、決定的未知量——真空極性バイアス $\Delta_{\mathrm{vac}}$、カイラル結合尺度 $\Lambda_{\mathrm{ch}}$、および自己無撞着重力反作用——を直接実験到達範囲内に置く。
+
+\clearpage
+\begin{thebibliography}{12}
+\raggedright
+
+\bibitem{dst-main}
+T.~Inoue, \emph{Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity}, Zenodo preprint (2026), \href{https://doi.org/10.5281/zenodo.25757867}{doi:10.5281/zenodo.25757867}.
+
+\bibitem{dst-qg}
+双四元数二重時空における量子重力：双対スピノル存在論、符号付き時間、および地平なき多層重力（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-doc/blob/main/japanese-papers/pdf/dst-quantum-gravity-ja.pdf}.
+
+\bibitem{dst-electron}
+符号付き静電力による電子殻の球面溝：共有結合、金属結合、および結晶（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-doc/blob/main/japanese-papers/pdf/dst-electron-shell-ja.pdf}.
+
+\bibitem{dst-weak}
+二重時空理論における弱い相互作用：$\Cl(3,1)$ 両側加群カイラリティ、線形 CPTP 遷移、およびコンパクト天体におけるニュートリノの観測的特徴（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-doc/blob/main/japanese-papers/pdf/dst-weak-interaction-ja.pdf}.
+
+\bibitem{dst-mhd}
+二重時空理論における強場 MHD と非回転多層ねじれ星パルサー：BEC 様集団放射と不連続グリッチ（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-doc/blob/main/japanese-papers/pdf/dst-mhd-pulser-ja.pdf}.
+
+\bibitem{dst-atg}
+二重時空理論における数論的テンソル幾何学と双対ヒルベルト統合：巡回畳み込みテンソル、有限ワイル対、および素数別スペクトル幾何（2026）.
+\url{https://github.com/hypernumbernet/double-spacetime-doc/blob/main/japanese-papers/pdf/dst-arithmetic-tensor-geometry-ja.pdf}.
+
+\bibitem{jackiw-rebbi1976}
+R.~Jackiw and C.~Rebbi,
+``Solitons with fermion number $1/2$,''
+\textit{Phys.\ Rev.\ D} \textbf{13}, 3398--3409 (1976).
+
+\bibitem{onnes1911}
+H.~Kamerlingh~Onnes,
+``Further experiments with liquid helium. G. On the electrical resistance of pure metals, etc. VI. On the sudden change in the rate at which the resistance of mercury disappears,''
+\textit{Commun.\ Phys.\ Lab.\ Univ.\ Leiden} \textbf{124c} (1911).
+
+\bibitem{schilling1993}
+A.~Schilling, M.~Cantoni, J.~D.~Guo, and H.~R.~Ott,
+``Superconductivity above $130\,\mathrm{K}$ in the Hg--Ba--Ca--Cu--O system,''
+\textit{Nature} \textbf{363}, 56--58 (1993).
+
+\bibitem{bhz2006}
+B.~A.~Bernevig, T.~L.~Hughes, and S.-C.~Zhang,
+``Quantum spin Hall effect and topological phase transition in HgTe quantum wells,''
+\textit{Science} \textbf{314}, 1757--1761 (2006).
+
+\bibitem{graner2016}
+B.~Graner, Y.~Chen, E.~G.~Lindahl, and B.~R.~Heckel,
+``Reduced limit on the permanent electric dipole moment of $^{199}\mathrm{Hg}$,''
+\textit{Phys.\ Rev.\ Lett.} \textbf{116}, 161601 (2016).
+
+\end{thebibliography}
+
+\end{document}
