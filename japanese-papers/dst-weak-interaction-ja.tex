@@ -63,7 +63,7 @@ $\Cl(3,1)$ 両側加群カイラリティ、線形 CPTP 遷移、\\
 \maketitle
 
 \begin{abstract}
-二重時空理論（DST）では、重力、電磁気、および有効核力が共通の双曲構成則 $\sinh^2(\beta/\sqrt{2}) = U$ と符号付き時間因子 $\Omega = \cos\beta$ を共有し、有界な空間ポテンシャルと時間反転障壁を横切る引力--斥力反転を生む。弱い相互作用は構造的に別の階層に位置づけられる。第四の静的ポテンシャルチャンネルによる束縛状態を形成するのではなく、最大のパリティ破れと $CP$／$T$ 非保存を伴う不可逆なフレーバー遷移を媒介する。本稿は、外部の複素化を導入せず、DST の十六次元実クリフォード代数 $\Cl(3,1) \cong M_4(\mathbb{R})$ 内部に電弱セクターの厳密な代数枠組みを確立する。第一に、$\Cl(3,1)$ におけるローレンツ代数 $\so(3,1)$ の中心化子が厳密に二次元（$\mathrm{span}_{\mathbb{R}}\{1, I\} \cong \mathbb{C}$）であることを示す左作用ノーゴー定理により、左作用だけの内部 $\su(2)$ は排除される。第二に、左ローレンツ作用と右内部作用をもつ $\Cl(3,1)$ 両側加群へ移行し、ローレンツ共変な実冪等カイラリティ演算子 $\Gamma_5 = L_I R_B$（$B = e_1 e_2$、$\Gamma_5^2 = +1$）を構成して $V$--$A$ 射影子 $P_{L,R} = \tfrac{1}{2}(1 \mp \Gamma_5)$ を与え、エルミート共役が実行列の転置へ恒等的に写る明示的な $\mathbb{R}$--$*$-代数同型 $\Phi : M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$ を確立する。反対称部分代数から、スピンと可換な $\uu(2) = \su(2) \oplus \uu(1)$、冪零荷電カレントの階段演算子 $J_\pm = -\tfrac{1}{2} R_{e_3 \mp I}$、パリティ保存のベクトル電荷構造 $P_L J_3 + P_R J_3 = J_3$、および厳密な $V$--$A$ 選択規則をもつ四セクター直交分解が従う。第三に、ヌル点を除外する離散双対格子（$4 \nmid N$）上で、残存する $\bmod\,2$ 半回転対合 $T_{1/2}$ が $\Omega_k \mapsto -\Omega_k$ を反転させることから、弱いフレーバー遷移は $T_{1/2}$ ではなく $J_\pm$ に宿る必要がある。これらの代数演算子を、因果極性カイラルスイッチ $P_{\mathrm{weak}}(\Omega) = \tfrac{1}{2}[1 - \sgn(\Omega)\Gamma_5]$ を備えた DST の無信号性を保つ線形完全正値トレース保存（CPTP）量子セクターへ結合し、三つの天体物理ベンチマークを評価する。(i)~SN~1987A（$1.4\,M_\odot$）は連続的な重力角左右混合を除外し、段階的スイッチを支持する。(ii)~大質量コア崩壊（$3\text{--}10\,M_\odot$）は許容奇数枝格子（$N = 10^3+1$ から $10^6+1$）上で遅延二次ニュートリノバーストとエコー（$0.036\text{--}120\,\mathrm{s}$）を生み、ステライル鏡像右冷却と $CP$ 写像された $\bar\nu_e$ 優勢バーストとの間に鋭い観測的分岐を与える。(iii)~ヴェラ級非回転ねじれ星パルサーでは、弱冷却がマイクロメートル・ジャッキウ--レビ障壁殻（$\Omega^2 \approx 2.5\times 10^{-17}$）で凍結し、内部第2層対向流乱流海が枝不変の $\sim 3\,\mathrm{yr}$ グリッチ間隔と高速（$\sim 2.4\,\mathrm{s}$）無増光熱消散を支える主要な直接 URCA 冷却エンジンであると同定される。有限次元の代数および離散格子定理は Lean~4（\texttt{DoubleSpacetimeTheory/Algebra/WeakAlgebra.lean}）で形式検証され、数値ベンチマークは Python（\texttt{calc/weak\_interaction.py}、\texttt{verify/test\_weak\_interaction.py}）で相互検査される。
+二重時空理論（DST）では、重力、電磁気、および有効核力が共通の双曲構成則 $\sinh^2(\beta/\sqrt{2}) = U$ と符号付き時間因子 $\Omega = \cos\beta$ を共有し、有界な空間ポテンシャルと時間反転障壁を横切る引力--斥力反転を生む。弱い相互作用は構造的に別の階層に位置づけられる。第四の静的ポテンシャルチャンネルによる束縛状態を形成するのではなく、最大のパリティ破れと $CP$／$T$ 非保存を伴う不可逆なフレーバー遷移を媒介する。本稿は、外部の複素化を導入せず、DST の十六次元実クリフォード代数 $\Cl(3,1) \cong M_4(\mathbb{R})$ 内部に電弱セクターの厳密な代数枠組みを確立する。第一に、$\Cl(3,1)$ におけるローレンツ代数 $\so(3,1)$ の中心化子が厳密に二次元（$\mathrm{span}_{\mathbb{R}}\{1, I\} \cong \mathbb{C}$）であることを示す左作用ノーゴー定理により、左作用だけの内部 $\su(2)$ は排除される。第二に、左ローレンツ作用と右内部作用をもつ $\Cl(3,1)$ 両側加群へ移行し、ローレンツ共変な実冪等カイラリティ演算子 $\Gamma_5 = L_I R_B$（$B = e_1 e_2$、$\Gamma_5^2 = +1$）を構成して $V$--$A$ 射影子 $P_{L,R} = \tfrac{1}{2}(1 \mp \Gamma_5)$ を与え、エルミート共役が実行列の転置へ恒等的に写る明示的な $\mathbb{R}$--$*$-代数同型 $\Phi : M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$ を確立する。反対称部分代数から、スピンと可換な $\uu(2) = \su(2) \oplus \uu(1)$、冪零荷電カレントの階段演算子 $J_\pm = -\tfrac{1}{2} R_{e_3 \mp I}$、パリティ保存のベクトル電荷構造 $P_L J_3 + P_R J_3 = J_3$、および厳密な $V$--$A$ 選択規則をもつ四セクター直交分解が従う。第三に、ヌル点を除外する離散双対格子（$4 \nmid N$）上で、残存する $\bmod\,2$ 半回転対合 $T_{1/2}$ が $\Omega_k \mapsto -\Omega_k$ を反転させることから、弱いフレーバー遷移は $T_{1/2}$ ではなく $J_\pm$ に宿る必要がある。これらの代数演算子を、因果極性カイラルスイッチ $P_{\mathrm{weak}}(\Omega) = \tfrac{1}{2}[1 - \sgn(\Omega)\Gamma_5]$ を備えた DST の無信号性を保つ線形完全正値トレース保存（CPTP）量子セクターへ結合し、三つの天体物理ベンチマークを評価する。(i)~SN~1987A（$1.4\,M_\odot$）は連続的な重力角左右混合を除外し、段階的スイッチを支持する。(ii)~大質量コア崩壊（$3\text{--}10\,M_\odot$）は許容奇数枝格子（$N = 10^3+1$ から $10^6+1$）上で遅延二次ニュートリノバーストとエコー（$0.036\text{--}120\,\mathrm{s}$）を生み、ステライル鏡像右冷却と $CP$ 写像された $\bar\nu_e$ 優勢バーストとの間に鋭い観測的分岐を与える。(iii)~ほ座級非回転ねじれ星パルサーでは、弱冷却がマイクロメートル・ジャッキウ--レビ障壁殻（$\Omega^2 \approx 2.5\times 10^{-17}$）で凍結し、内部第2層対向流乱流海が枝不変の $\sim 3\,\mathrm{yr}$ グリッチ間隔と高速（$\sim 2.4\,\mathrm{s}$）無増光熱消散を支える主要な直接 URCA 冷却エンジンであると同定される。有限次元の代数および離散格子定理は Lean~4（\texttt{DoubleSpacetimeTheory/Algebra/WeakAlgebra.lean}）で形式検証され、数値ベンチマークは Python（\texttt{calc/weak\_interaction.py}、\texttt{verify/test\_weak\_interaction.py}）で相互検査される。
 \end{abstract}
 
 \tableofcontents
@@ -255,7 +255,7 @@ $M = A + i Y \in M_2(\mathbb{C})$（$A, Y \in M_2(\mathbb{R})$）に対し、$\P
 
 DST の離散双対円 $\mathbb{Z}/N\mathbb{Z}$（$N > 4$）上で枠角 $\beta_k = 2\pi k/N$、符号付き時間因子 $\Omega_k = \cos\beta_k$ とすると、時間反転障壁 $\cos\beta_k = 0$ を避けるにはすべての $k, m \in \mathbb{Z}$ で $4k \neq N(2m+1)$ が必要であり、これは $4 \nmid N$ と同値である~\cite{dst-qg}。最小角マージンは奇数 $N$ で $\delta_N = \pi/(2N)$、偶奇枝 $N = 2M$（$M$ 奇、すなわち $N \equiv 2 \pmod 4$）で $\delta_N = \pi/N$ である。
 
-偶奇枝の連続細分化極限 $M \to \infty$ では、すべての奇法数可除性射影は恒等へ自明化し、$\ell^2(\mathbb{Z}/2\mathbb{Z})$ 上の非可換 $\bmod\,2$ 対 $[P_2, \widetilde{P}_2] = \tfrac{i}{2}\sigma_y$ だけが残存する（最大ノルム $s(2) = 2\|[P_2, \widetilde{P}_2]\|_2 = 1$）。$\{P_2, \widetilde{P}_2\}$ は結合代数として $M_2(\mathbb{C})$ を生成するが、弱い同位スピンフレーバー二重子と\emph{直接同一視することはできない}：
+偶奇枝の連続細分化極限 $M \to \infty$ では、すべての奇法数可除性射影は恒等へ自明化し、$\ell^2(\mathbb{Z}/2\mathbb{Z})$ 上の非可換 $\bmod\,2$ 対 $[P_2, \widetilde{P}_2] = \tfrac{i}{2}\sigma_y$ だけが残存する（最大ノルム $s(2) = 2\|[P_2, \widetilde{P}_2]\|_2 = 1$）。$\{P_2, \widetilde{P}_2\}$ は結合代数として $M_2(\mathbb{C})$ を生成するが、弱い同位スピンフレーバー二重項と\emph{直接同一視することはできない}：
 
 \paragraph{半回転極性反転と役割分離}\label{prop:halfturn}
 すべての $M \ge 1$ と $k \in \mathbb{Z}$ に対し、$\mathbb{Z}/(2M\mathbb{Z})$ 上の半回転シフト $T_{1/2} : k \mapsto k + M$ は
@@ -264,11 +264,11 @@ DST の離散双対円 $\mathbb{Z}/N\mathbb{Z}$（$N > 4$）上で枠角 $\beta_
 \end{equation}
 を満たす。
 
-$\bmod\,2$ シフト $X_2$（$A_N = X_N^{N/2}$ へ持ち上げ、$A_N^\dagger Z_N A_N = -Z_N$）はすでに因果極性反転 $\Omega \mapsto -\Omega$ に占有されているので、$X_2$ を $W^\pm$ 放射と同一視すると、すべての弱い場における $\beta$ 崩壊（$\Omega \approx +1$）が固有時の符号を反転させねばならない。フレーバー遷移を $\Cl(3,1)$ 右作用冪零演算子 $J_\pm$ へ分離すればこの衝突は完全に解消される：$J_\pm$ は格子サイト $k$ や $\Omega_k$ の符号を乱さず内部両側加群のファイバーに作用する。
+$\bmod\,2$ シフト $X_2$（$A_N = X_N^{N/2}$ へ持ち上げ、$A_N^\dagger Z_N A_N = -Z_N$）はすでに因果極性反転 $\Omega \mapsto -\Omega$ に占有されているので、$X_2$ を $W^\pm$ 放射と同一視すると、すべての弱場における $\beta$ 崩壊（$\Omega \approx +1$）が固有時の符号を反転させねばならない。フレーバー遷移を $\Cl(3,1)$ 右作用冪零演算子 $J_\pm$ へ分離すればこの衝突は完全に解消される：$J_\pm$ は格子サイト $k$ や $\Omega_k$ の符号を乱さず内部両側加群のファイバーに作用する。
 
 \subsection{因果極性カイラルスイッチと線形 CPTP ジャンプ演算子}
 
-DST の量子セクターは厳密な無信号性を保つため非線形ボルン則再重み付けを除外し、因果的状態進化を線形 CPTP チャンネルへ限定する~\cite{dst-qg}。さらに散逸的 DST 解析では、純エルミートジャンプ演算子はゼロの時間反転奇成分の力を生み、複素位相偏りジャンプ演算子は $F_{\mathrm{diss}} = \hbar \sum_k \operatorname{Im}(g_k^* g_k')$ を与える。
+DST の量子セクターは厳密な無信号性を保つため非線形ボルン則再重み付けを除外し、因果的な状態の時間発展を線形 CPTP チャンネルへ限定する~\cite{dst-qg}。さらに散逸的 DST 解析では、純エルミートジャンプ演算子はゼロの時間反転奇成分の力を生み、複素位相偏りジャンプ演算子は $F_{\mathrm{diss}} = \hbar \sum_k \operatorname{Im}(g_k^* g_k')$ を与える。
 
 これらの原理を命題~\ref{prop:chirality}--\ref{prop:ladder} および離散対称法則~\eqref{eq:discrete-sym} と組み合わせ、荷電カレントによる弱い遷移をゴリニ--コサコフスキー--スダルシャン--リンドブラッド（GKSL）主方程式で定式化する：
 \begin{equation}
@@ -291,14 +291,14 @@ DST の量子セクターは厳密な無信号性を保つため非線形ボル�
 $\Omega \neq 0$ では $P_{\mathrm{weak}}$ は冪等であり、補完的極性反転 $P_{\mathrm{weak}}(-\Omega) + P_{\mathrm{weak}}(\Omega) = \mathrm{id}$ を満たす。物理的には、局所宇宙（$\Omega > 0$）での最大パリティ破れは、未来光円錐フィルター $m(u)$ の正時間側に住むことから創発し、根底の $\Cl(3,1)$ 両側加群は左右対称のままである。
 
 \paragraph{選択的遮蔽と無質量光子}
-単一の普遍的スカラー $\Omega$ が $H_\Omega$ 内のすべての場に一様に作用するため、それ単独では光子を無質量のまま保ちつつ $W^\pm$ と $Z^0$ に $M_W/M_Z = \cos\theta_W$ を満たす質量を与えることはできない。両側加群の像では、構造的区別はカイラル対ベクトルである：電荷 $Q = J_3 + \tfrac{1}{2}(B-L)$ は $\Gamma_5$ と可換で真空双対整合 $B = e_1 e_2$ を保存し、ファラデー・バイベクトルを無質量のまま（裸スケール $\ellQ$）残す。一方カイラル荷電カレント $P_L J_\pm$ と軸中性カレントは双対整合へ非対称に結合し、フェルミ長 $\lambda_W \approx 2.5 \times 10^{-3}\,\mathrm{fm}$ で指数湯川遮蔽される。$v \approx 246\,\mathrm{GeV}$ と $\sin^2\theta_W$ の数値を動力学から導くことは、表~\ref{tab:ledger} に記録された現在研究中の問題である。
+単一の普遍的スカラー $\Omega$ が $H_\Omega$ 内のすべての場に一様に作用するため、それ単独では光子を無質量のまま保ちつつ $W^\pm$ と $Z^0$ に $M_W/M_Z = \cos\theta_W$ を満たす質量を与えることはできない。両側加群の像では、構造的区別はカイラル対ベクトルである：電荷 $Q = J_3 + \tfrac{1}{2}(B-L)$ は $\Gamma_5$ と可換で真空双対整合 $B = e_1 e_2$ を保存し、ファラデー・バイベクトルを無質量のまま（裸スケール $\ellQ$）残す。一方カイラル荷電カレント $P_L J_\pm$ と軸性ベクトル中性カレントは双対整合へ非対称に結合し、フェルミ長 $\lambda_W \approx 2.5 \times 10^{-3}\,\mathrm{fm}$ で指数湯川遮蔽される。$v \approx 246\,\mathrm{GeV}$ と $\sin^2\theta_W$ の数値を動力学から導くことは、表~\ref{tab:ledger} に記録された現在研究中の問題である。
 
 % ============================================================================
 \section{定量的天体物理接続}
 \label{sec:astrophysics}
 % ============================================================================
 
-\subsection{符号付き時間ニュートリノ輸送と障壁光学深度スケーリング}
+\subsection{符号付き時間ニュートリノ輸送と障壁光学的厚さスケーリング}
 
 式~\eqref{eq:gksl-jump}、ハミルトニアン $H_\Omega$、および DST の座標速度上限から、強重力場におけるニュートリノを支配する四つの結合輸送関係が従う：
 \begin{align}
@@ -320,7 +320,7 @@ $\Omega \neq 0$ では $P_{\mathrm{weak}}$ は冪等であり、補完的極性�
   \Delta\tau_{\mathrm{bar}} = \int_{x_{\min}}^{\Delta r} \frac{\dd x}{|\Omega|\,\lambda_{\mathrm{loc}}} \approx \frac{\ellG}{\alpha_0\,\lambda_{\mathrm{loc}}}\ln\!\left(\frac{\alpha_0 \Delta r}{\ellG \sin\delta_N}\right) \propto \ln N.
   \label{eq:tcross-tau}
 \end{equation}
-横断時間は $N$ に線形スケールする（一様床最悪ケース上界 $T_{\mathrm{upper}} = 2r_0/(c\sin^2\delta_N) \propto N^2$ とは対照的）一方、障壁光学深度増強は $N$ に対して対数的にのみ増大する。\texttt{calc/weak\_interaction.py} における厳密構成則 $\Omega(U(r))$ の対数格子数値積分（$x \in [x_{\min}, 0.5\,\ellG]$）は、$N = 10^3+1$ から $10^6+1$ にわたり解析先頭項 $t_{\mathrm{cross}} \approx \ellG/(c\alpha_0\sin\delta_N)$ を $\lesssim 2.5\%$ 以内で確認する。
+横断時間は $N$ に線形スケールする（一様床最悪ケース上界 $T_{\mathrm{upper}} = 2r_0/(c\sin^2\delta_N) \propto N^2$ とは対照的）一方、障壁光学的厚さ増強は $N$ に対して対数的にのみ増大する。\texttt{calc/weak\_interaction.py} における厳密構成則 $\Omega(U(r))$ の対数格子数値積分（$x \in [x_{\min}, 0.5\,\ellG]$）は、$N = 10^3+1$ から $10^6+1$ にわたり解析先頭項 $t_{\mathrm{cross}} \approx \ellG/(c\alpha_0\sin\delta_N)$ を $\lesssim 2.5\%$ 以内で確認する。
 
 \subsection{ベンチマーク 1：SN~1987A（\texorpdfstring{$1.4\,M_\odot$}{1.4 M\_sun}）が段階的カイラリティスイッチを選択}
 
@@ -345,7 +345,7 @@ $\Omega \neq 0$ では $P_{\mathrm{weak}}$ は冪等であり、補完的極性�
 表~\ref{tab:sn1987a} は二つの候補スイッチ法則を区別する。
 \begin{itemize}
   \item \textbf{候補 A（段階的スイッチ、式~\eqref{eq:pweak-step}）：} コア全体で $\Omega \ge +0.600 > 0$ なので、至るところ $P_R \equiv 0$。光度赤方偏移因子 $\Omega^2 \approx 0.63\text{--}0.74$ は標準的相対論冷却と一致し、SN~1987A の $\sim 10\,\mathrm{s}$ 拡散ニュートリノ信号~\cite{hirata1987}（$E_b \approx 3\times 10^{46}\,\mathrm{J}$、$L_{\nu_L} \sim 3\times 10^{45}\,\mathrm{W}$）を保存する。
-  \item \textbf{候補 B（連続重力角混合 $g_L = \cos^2(\beta_G/2)$、$g_R = \sin^2(\beta_G/2)$）：} 弱場太陽系試験（$U \lesssim 10^{-6}$）は容易に回避できるが、超新星中心で $g_R = \tfrac{1}{2}(1-\Omega) \approx 0.103$ となり、$\sigma_R/\sigma_L = \tan^2(\beta_G/2) \approx 0.115$（振幅混合）または $\tan^4(\beta_G/2) \approx 0.013$（重み混合）を与える。典型的中心左手不透明度 $\tau_{\nu_L} \sim 6\times 10^3$ を仮定すると、右手光学深度は $\tau_{\nu_R} \sim 79$（重み）から $\sim 691$（振幅）へ崩れ、右手ニュートリノ球を熱いコア深部へ移す（$T_{\nu_R} \sim 2\text{--}4\,T_{\nu_L}$）か $E_\nu \lesssim 20\,\mathrm{MeV}$ で自由流出を開き、$L_{\nu_R} \sim 10^{46}\text{--}10^{48}\,\mathrm{W}$ で原始中性子星を $< 0.1\,\mathrm{s}$ でクエンチする。\textbf{したがって SN~1987A は連続重力角混合を除外し、段階的因果極性スイッチを選択する。}
+  \item \textbf{候補 B（連続重力角混合 $g_L = \cos^2(\beta_G/2)$、$g_R = \sin^2(\beta_G/2)$）：} 弱場太陽系試験（$U \lesssim 10^{-6}$）は容易に回避できるが、超新星中心で $g_R = \tfrac{1}{2}(1-\Omega) \approx 0.103$ となり、$\sigma_R/\sigma_L = \tan^2(\beta_G/2) \approx 0.115$（振幅混合）または $\tan^4(\beta_G/2) \approx 0.013$（重み混合）を与える。典型的中心左手不透明度 $\tau_{\nu_L} \sim 6\times 10^3$ を仮定すると、右手光学的厚さは $\tau_{\nu_R} \sim 79$（重み）から $\sim 691$（振幅）へ崩れ、右手ニュートリノ球を熱いコア深部へ移す（$T_{\nu_R} \sim 2\text{--}4\,T_{\nu_L}$）か $E_\nu \lesssim 20\,\mathrm{MeV}$ で自由流出を開き、$L_{\nu_R} \sim 10^{46}\text{--}10^{48}\,\mathrm{W}$ で原始中性子星を $< 0.1\,\mathrm{s}$ でクエンチする。\textbf{したがって SN~1987A は連続重力角混合を除外し、段階的因果極性スイッチを選択する。}
 \end{itemize}
 
 \subsection{ベンチマーク 2：大質量コア崩壊（\texorpdfstring{$3\,M_\odot$, $10\,M_\odot$}{3 M\_sun, 10 M\_sun}）と枝 A1 対 A2}
@@ -380,7 +380,7 @@ $\Omega \neq 0$ では $P_{\mathrm{weak}}$ は冪等であり、補完的極性�
   \item \textbf{枝 A2（$CP$ 反粒子写像）：} 第2層放射は活性右手\emph{反ニュートリノ} $\bar\nu_{e,R}$ として出て、水チェレンコフ検出器で逆 $\beta$ 崩壊（$\bar\nu_e + p \to n + e^+$）を直接誘発し、重力波エコーと同期した強い $\bar\nu_e$ 優勢二次バーストとなり、初期 $\nu_e$ 中性子化ピークに対してフレーバー反転する。
 \end{itemize}
 
-\subsection{ベンチマーク 3：ヴェラ級非回転パルサー冷却とグリッチ予算}
+\subsection{ベンチマーク 3：ほ座級非回転パルサー冷却とグリッチ予算}
 
 DST の非回転多層ねじれ星パルサー模型~\cite{dst-mhd} では、許容ヌルフリー格子枝の双方――奇数 $N$（最小枝保存跳躍 $|\Delta N_{\min}| = 2$、$\delta_N = \pi/(2N)$）および $N \equiv 2 \pmod 4$（最小枝保存跳躍 $|\Delta N_{\min}| = 4$、$\delta_N = \pi/N$）――が厳密に同一の枝不変最小グリッチ振幅
 \begin{equation}
@@ -392,13 +392,13 @@ DST の非回転多層ねじれ星パルサー模型~\cite{dst-mhd} では、許
   = \frac{M_{\mathrm{shell}} c^2}{L_{\mathrm{rad}} + L_\nu}\,\frac{2|\Delta N_{\min}|}{N}.
   \label{eq:glitch-wait}
 \end{equation}
-ヴェラ級星（$M = 1.4\,M_\odot$、$M c^2 = 2.50\times 10^{47}\,\mathrm{J}$、$\ellG = 2.067\,\mathrm{km}$、$r_0 = 1.128\,\mathrm{km}$、$L_{\mathrm{rad}} \sim 7\times 10^{29}\,\mathrm{W}$）で、超新星規模の光学増光なしに $|\Delta P/P|_{\min} \sim (2\text{--}4)\times 10^{-6}$ における $\Delta t_{\mathrm{glitch}} \sim 3\,\mathrm{yr} \approx 10^8\,\mathrm{s}$ を説明するには $L_\nu \sim 10^{31}\text{--}10^{32}\,\mathrm{W}$ が必要である~\cite{dst-mhd}。
+ほ座級星（$M = 1.4\,M_\odot$、$M c^2 = 2.50\times 10^{47}\,\mathrm{J}$、$\ellG = 2.067\,\mathrm{km}$、$r_0 = 1.128\,\mathrm{km}$、$L_{\mathrm{rad}} \sim 7\times 10^{29}\,\mathrm{W}$）で、超新星規模の光学増光なしに $|\Delta P/P|_{\min} \sim (2\text{--}4)\times 10^{-6}$ における $\Delta t_{\mathrm{glitch}} \sim 3\,\mathrm{yr} \approx 10^8\,\mathrm{s}$ を説明するには $L_\nu \sim 10^{31}\text{--}10^{32}\,\mathrm{W}$ が必要である~\cite{dst-mhd}。
 
 標準直接 URCA（$Q_{\mathrm{dURCA}} \approx 4\times 10^{26}(\rho/\rho_0)^{1/3} T_9^6\,\mathrm{W\,m^{-3}}$）~\cite{lattimer1991} および変形 URCA（$Q_{\mathrm{mURCA}} \approx 10^{20}(\rho/\rho_0)^{2/3} T_9^8\,\mathrm{W\,m^{-3}}$）放射率（$T_9 \equiv T / 10^9\,\mathrm{K}$）を用いて三つの候補領域で式~\eqref{eq:lum-inf} を評価すると、表~\ref{tab:vela-cooling} が得られる。
 
 \begin{table}[htbp]
   \centering
-  \caption{$1.4\,M_\odot$ ヴェラ級ねじれ星パルサーの三構造領域にわたる赤方偏移ニュートリノ光度 $L_{\nu,\infty} = \Omega^2 V Q_\nu$。}
+  \caption{$1.4\,M_\odot$ ほ座級ねじれ星パルサーの三構造領域にわたる赤方偏移ニュートリノ光度 $L_{\nu,\infty} = \Omega^2 V Q_\nu$。}
   \label{tab:vela-cooling}
   \small
   \renewcommand{\arraystretch}{1.2}
@@ -427,7 +427,7 @@ DST の非回転多層ねじれ星パルサー模型~\cite{dst-mhd} では、許
   \begin{equation}
     \Delta t_{\mathrm{glitch}} \approx \frac{2.50\times 10^{45}\,\mathrm{J}}{5.07\times 10^{31}\,\mathrm{W}} \cdot (2.0\times 10^{-6}) \approx 9.87\times 10^7\,\mathrm{s} \approx 3.13\,\mathrm{yr},
   \end{equation}
-  観測ヴェラ再現時間尺度（$\sim 2.8\text{--}3\,\mathrm{yr}$）と一致する。同様に~\cite{dst-mhd} の固有時 JR 殻閾値 $|\Delta P/P|_{\min} \approx 4.0\times 10^{-6}$（$N_{\mathrm{odd}} = 1{,}000{,}001$、$\Delta N = -2$、または $N_{\mathrm{even}} = 2{,}000{,}002$、$\Delta N = -4$）では、第2層を $T_9 \approx 0.250$（$L_\nu \approx 1.0\times 10^{32}\,\mathrm{W}$）に上げるだけで $\Delta t_{\mathrm{glitch}} \approx 3.15\,\mathrm{yr}$ が保たれる。さらにスナップバック・グリッチが残余歪み熱 $\Delta E_{\mathrm{res}} \sim 10^{36}\,\mathrm{J}$ を第2層へ投入して一時的に $T_9 \sim 1.0$ まで加熱すると、$L_{\nu,\mathrm{L2}} \approx 4.12\times 10^{35}\,\mathrm{W}$ により $\sim 2.43\,\mathrm{s}$ で熱が排出される（枝不変遅延 $t_{\mathrm{cross}} \approx 4.21\text{--}8.42\,\mathrm{s}$、$|\Delta P/P|_{\min} \approx 2\text{--}4\times 10^{-6}$ を通じて障壁を脱出）ことで、明るい電磁対応星の欠如を自然に説明する。
+  観測ほ座再現時間尺度（$\sim 2.8\text{--}3\,\mathrm{yr}$）と一致する。同様に~\cite{dst-mhd} の固有時 JR 殻閾値 $|\Delta P/P|_{\min} \approx 4.0\times 10^{-6}$（$N_{\mathrm{odd}} = 1{,}000{,}001$、$\Delta N = -2$、または $N_{\mathrm{even}} = 2{,}000{,}002$、$\Delta N = -4$）では、第2層を $T_9 \approx 0.250$（$L_\nu \approx 1.0\times 10^{32}\,\mathrm{W}$）に上げるだけで $\Delta t_{\mathrm{glitch}} \approx 3.15\,\mathrm{yr}$ が保たれる。さらにスナップバック・グリッチが残余歪み熱 $\Delta E_{\mathrm{res}} \sim 10^{36}\,\mathrm{J}$ を第2層へ投入して一時的に $T_9 \sim 1.0$ まで加熱すると、$L_{\nu,\mathrm{L2}} \approx 4.12\times 10^{35}\,\mathrm{W}$ により $\sim 2.43\,\mathrm{s}$ で熱が排出される（枝不変遅延 $t_{\mathrm{cross}} \approx 4.21\text{--}8.42\,\mathrm{s}$、$|\Delta P/P|_{\min} \approx 2\text{--}4\times 10^{-6}$ を通じて障壁を脱出）ことで、明るい電磁対応星の欠如を自然に説明する。
 \end{enumerate}
 
 % ============================================================================
@@ -453,7 +453,7 @@ DST のハイブリッド検証プロトコルに従い、表~\ref{tab:ledger} �
     \textbf{除外}（解析および Python） &
       左のみ $\Cl(3,1)$ への $\su(2)$ 埋め込みは代数的に除外される（\ref{thm:nogo}）。$W^\pm$ と格子半回転 $T_{1/2}$ の直接同一視は弱場固有時正性により除外（\ref{prop:halfturn}）。連続重力角混合 $g_R = \sin^2(\beta_G/2)$ は SN~1987A 冷却により除外。$\mu\mathrm{m}$ JR 障壁殻での弱冷却は $\Omega_{\mathrm{shell}}^2 \approx 2.54\times 10^{-17}$ により除外。 \\
     \textbf{整合ベンチマーク}（Python） &
-      \texttt{calc/weak\_interaction.py} と \texttt{verify/test\_weak\_interaction.py} は、すべての行列恒等式、$\Phi$ の $*$-同型と四セクター選択規則、$\bmod\,2$ 非可換性（$s(2)=1$）、記号的 1PN 展開と $\alpha_0$、SN~1987A 第1層境界（表~\ref{tab:sn1987a}）、$3\text{--}10\,M_\odot$ 横断積分（表~\ref{tab:massive-collapse}、解析対数格子積分）、第2層 $\Omega(U)$ スペクトル分裂、ヴェラ冷却／枝不変グリッチ時間尺度（表~\ref{tab:vela-cooling}、$\Delta t_{\mathrm{glitch}} \approx 3.13\,\mathrm{yr}$、バースト冷却 $\sim 2.43\,\mathrm{s}$）を再現する。 \\
+      \texttt{calc/weak\_interaction.py} と \texttt{verify/test\_weak\_interaction.py} は、すべての行列恒等式、$\Phi$ の $*$-同型と四セクター選択規則、$\bmod\,2$ 非可換性（$s(2)=1$）、記号的 1PN 展開と $\alpha_0$、SN~1987A 第1層境界（表~\ref{tab:sn1987a}）、$3\text{--}10\,M_\odot$ 横断積分（表~\ref{tab:massive-collapse}、解析対数格子積分）、第2層 $\Omega(U)$ スペクトル分裂、ほ座冷却／枝不変グリッチ時間尺度（表~\ref{tab:vela-cooling}、$\Delta t_{\mathrm{glitch}} \approx 3.13\,\mathrm{yr}$、バースト冷却 $\sim 2.43\,\mathrm{s}$）を再現する。 \\
     \textbf{観測入力と仮定} &
       CODATA~2018 定数（$G, c$、\texttt{data/codata2018.toml}）、IAU~2015 公称 $GM_\odot$、$\rho_0 = 2.7\times 10^{17}\,\mathrm{kg\,m^{-3}}$、フェルミスケール $v \approx 246\,\mathrm{GeV}$（$\lambda_W \approx 2.5\times 10^{-3}\,\mathrm{fm}$）、$\sin^2\theta_W$、CKM 混合位相 $V_{ij}$、自由核子質量差 $m_n - m_p$、標準 URCA 放射係数 $Q_{\mathrm{dURCA}}, Q_{\mathrm{mURCA}}$ は観測／現象論入力である。$P_{\mathrm{weak}}(\Omega)$ の段階的形式と枝 A1 対 A2 の選択は検討中の仮説である。 \\
     \textbf{現在研究中の問題} &
@@ -467,7 +467,7 @@ DST のハイブリッド検証プロトコルに従い、表~\ref{tab:ledger} �
 \label{sec:conclusion}
 % ============================================================================
 
-二重時空理論（DST）において、弱い相互作用は第四の静的双曲ポテンシャルではなく、符号付き時間空間チャンネルの上に位置するカイラルフレーバー遷移階層として自然に整理される。単一の十六次元 $\Cl(3,1)$ 両側加群内部で、実冪等カイラリティ $\Gamma_5 = L_I R_B$ と $*$-同型となる右中心化子 $Z_{\Cl(3,1)}(B) \cong M_2(\mathbb{C})$ は、外部複素化なしにスピン可換 $\su(2) \oplus \uu(1)$、冪零荷電カレント演算子 $J_\pm$、四セクター $V$--$A$ 選択規則、パリティ保存電荷を回復し、フレーバー反転を $4 \nmid N$ 格子半回転 $T_{1/2}$ からきれいに分離する。因果極性スイッチ $P_{\mathrm{weak}}(\Omega)$ を通じた DST の無信号性線形 CPTP 進化へ結合すると、この枠組みは SN~1987A 冷却制約を通過し、大質量コア崩壊に対する鋭い枝 A1 対 A2 ニュートリノの観測的特徴を生成し、第2層乱流海を通じてヴェラ級ねじれ星パルサーの無増光冷却および枝不変再現予算を閉じる。
+二重時空理論（DST）において、弱い相互作用は第四の静的双曲ポテンシャルではなく、符号付き時間空間チャンネルの上に位置するカイラルフレーバー遷移階層として自然に整理される。単一の十六次元 $\Cl(3,1)$ 両側加群内部で、実冪等カイラリティ $\Gamma_5 = L_I R_B$ と $*$-同型となる右中心化子 $Z_{\Cl(3,1)}(B) \cong M_2(\mathbb{C})$ は、外部複素化なしにスピン可換 $\su(2) \oplus \uu(1)$、冪零荷電カレント演算子 $J_\pm$、四セクター $V$--$A$ 選択規則、パリティ保存電荷を回復し、フレーバー反転を $4 \nmid N$ 格子半回転 $T_{1/2}$ からきれいに分離する。因果極性スイッチ $P_{\mathrm{weak}}(\Omega)$ を通じた DST の無信号性線形 CPTP 時間発展へ結合すると、この枠組みは SN~1987A 冷却制約を通過し、大質量コア崩壊に対する鋭い枝 A1 対 A2 ニュートリノの観測的特徴を生成し、第2層乱流海を通じてほ座級ねじれ星パルサーの無増光冷却および枝不変再現予算を閉じる。
 
 \clearpage
 \begin{thebibliography}{9}
