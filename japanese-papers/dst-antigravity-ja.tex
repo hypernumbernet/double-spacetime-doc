@@ -1,0 +1,392 @@
+\documentclass[a4paper]{article}
+\usepackage{luatexja}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{bm}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{margin=25mm}
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\raggedright}}
+\makeatother
+\emergencystretch=3em
+\hfuzz=0.5pt
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\renewcommand{\abstractname}{要旨}
+\renewcommand{\tablename}{表}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\refname}{参考文献}
+
+\hypersetup{
+  pdftitle={二重時空理論における重力制御と電磁--重力結合}
+}
+
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ellG}{\ell_G}
+\newcommand{\ellQ}{\ell_Q}
+\newcommand{\ellE}{\ell_E}
+
+\title{二重時空理論における重力制御と電磁--重力結合：\\
+ノーゴー境界、線形 CPTP 散逸推力、定在円偏光\\
+ファラデー回転子、および $\mathrm{mod}\,2$ カイラルギャップ迂回}
+
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+二重時空理論（DST）では、重力と電磁気は共通の双曲構成則 $\sinh^2(\beta/\sqrt{2}) = U$ と符号付き時間因子 $\Omega = \cos\beta \in [-1,1]$ を共有しつつ、通常の実験室領域では強く切り離されている。弱い相互作用の $\Cl(3,1)$ 両側加群定式化の上に立ち、電磁場が重力応答へ結合して制御された重力変調または反重力を生みうるかを系統的に調べる。第一に、素朴な静電反重力（$\ellQ = \sqrt{\alpha}\,\ell_P \approx 1.381\times 10^{-36}\,\mathrm{m}$ による）、連続的な重力角カイラル混合（SN~1987A 冷却による）、およびベータ崩壊誘起の時間極性反転（$J_\pm$ と $4 \nmid N$ 格子半回転 $T_{1/2}$ の分離による）を排除する三つの厳密な DST ノーゴー境界を確立する。第二に、残る三つの理論経路を評価する。(i)~経路~A（位相偏り線形 CPTP 散逸推力）では、厳密な不等式 $F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}} D_p$ が、$1\,g$ で $1\,\mathrm{kg}$ あたり $69.9\,\mathrm{mW}$ から $2.33\,\mu\mathrm{W}$ までの低い非干渉構成要素反跳加熱を許容する一方、$2.94\,\mathrm{GW/kg}$ の真空光子駆動壁を露出させる。(ii)~経路~B（円偏光ファラデー回転子）では、単一の進行円偏光波は $F^2 = 0$（ノーゴー）を満たし、鏡反射は静的擬スカラー回転子 $F^2(z) = -(4E_0^2/c^2)\exp(-s\,2kz\,I)$ を生み、$kz = \pi/4, 3\pi/4$ のスカラー相殺スイートスポットが $\Gamma_5 = L_I R_{B_{\mathrm{dual}}}$ の左因子 $L_I$ を変調し、等周波数同ヘリシティ対向伝播波は $kz$ を恒等的に消去して空間一様な交流回転子 $F^2(t) = (4E_0^2/c^2)\exp(+s\,2\omega t\,I)$（任意のバルク厚さで $\mathcal{F}_{\mathrm{geo}} = 1$）へ帰着する。(iii)~経路~C（$N \equiv 2 \pmod 4$ 上の離散双対格子 $\mathrm{mod}\,2$ ゲート）では、一様半回転反転 $\Omega \mapsto -\Omega$ は $\Omega^4$ と重力加速度を不変に保つが、分数ユニタリ回転 $U(\theta)$ は $\Omega_{\mathrm{eff}} = \cos\theta\,\Omega_G$ を変調する。第三に、$\Cl(3,1) \otimes \mathbb{R}^2$ 上の符号付き時間ディラック・ハミルトニアン $H_\Omega$ 内部で経路~B と経路~C を結合し、スカラー駆動（$\beta_D \otimes X_2$）は $2mc^2$ 質量ギャップにより二次的に抑制される一方、カイラル円偏光駆動（$\Gamma_5 \otimes X_2$）は二重反交換（$\{\beta_D, \Gamma_5\} = 0$、$\{Z_2, X_2\} = 0$）により $[H_0, \Gamma_5 \otimes X_2] = 0$ を満たし、$2mc^2$ ギャップを迂回して混合を正時間真空極性バイアス $\Delta_{\mathrm{vac}}$ へ還元することを確立する。完全三次元ハイブリッド・ハミルトニアン $H_{\mathrm{hyb}} = H_{\mathrm{II}} + H_{\mathrm{int}}^{(\mathrm{I})}$ へ拡張すると、厳密な反交換 $\{H_{\mathrm{II}}, H_{\mathrm{int}}^{(\mathrm{I})}\} = 0$ と閉形式スペクトル $E_{\pm,\pm} = \pm\sqrt{(E_p \pm \sqrt{\Delta_{\mathrm{vac}}^2 + g_P^2})^2 + g_S^2}$ が得られ、エーレンフェストのノーフリーランチ制約が露出する。すなわち純チャンネル~II は、$\langle Z_2\rangle$ が $\Omega_{\mathrm{eff}}$ へ自己無撞着に反作用しない限り、背景 $\Omega_G(z)$ の線形重力遮蔽を零しか生まない。自己無撞着な変分反作用 $\Omega_{\mathrm{eff}} = \Omega_G\cos\theta$ を取り込むと、未くりこみ反作用は真空安定性のために $\Delta_{\mathrm{vac}} > mc^2\Omega_G$ を要する一方、DST の有界四次ポテンシャルの平坦空間くりこみは一意に $E_{\mathrm{ren}}^{(4)}(\theta) = -\frac{1}{4}mc^2(1-\Omega_G^4)\cos^4\theta - g_P\sin\theta$ を与え、重力バイアス尺度 $\sim mc^2 U_G$ を導出し、厳密な熱力学エネルギー保存（地球表面で $62.57\,\mathrm{MJ/kg}$、閉サイクルで $Mg\Delta h$ に一致）をもつ保存的 $\cos^4\theta$ 遮蔽を回復し、$\theta_c = \arctan(1/\sqrt{2})$ でサドルノード分岐（$\cos^4\theta_c = 4/9$、連続遮蔽を $55.6\%$ で上限）を示す。動力学セクターでは、$H_{\mathrm{int}}^{(\mathrm{I})}$ は $\mathcal{V}_+$ を厳密に $\mathcal{V}_-$ へ写し、$\hbar\omega = \Delta_{\mathrm{vac}}$ における共鳴同ヘリシティ駆動は共存する $\cos(2\omega t)$ スカラー振動に損なわれず（地球の $U_\oplus$ で $\nu_{\mathrm{res}} = 86.01\,\mathrm{GHz}$、太陽の $U_\odot$ で $1.220\,\mathrm{THz}$ および $6.68\%$ の年周直流変調、銀河の $U_{\mathrm{MW}}$ で $\lambda = 1.442\,\mu\mathrm{m}$）、開放量子系定常状態 $\delta\Omega_{\mathrm{res}} = S/(1+S)$（$S = \Omega_R^2 T_1 T_2$）を与え、$T_1 = T_2 = 1\,\mathrm{ms}$ で最大 $5.84\times 10^{17}\times$ の増強に達する。二光子電磁緩和率 $\Gamma_1^{\mathrm{th}}(T) \propto \eta_{\mathrm{ch}}^2 T^7$ を導出すると、周囲物質が負時間状態へ熱的に脱占有しない理由（$300\,\mathrm{K}$ で $T_1 \approx 9.64\times 10^{28}\,\mathrm{s}$）が解明され、$\Delta_{\mathrm{vac}}$ が恒星温度または元素合成温度を下回るときは厳しい天体物理境界（$\eta_{\mathrm{ch}} < 2.59\times 10^{-13}\text{--}2.49\times 10^{-11}$、$\Lambda_{\mathrm{ch}} > 1.75\text{--}8.02\,\mathrm{GeV}$）が課される。最後に、二重領域多重化 $^{87}\mathrm{Sr}$ 光格子時計と $^{229}\mathrm{Th}:\mathrm{CaF}_2$ 核時計の定在波差分プロトコル（四重系統誤差床 $\le 3.98\times 10^{-20}$、$10^5\,\mathrm{s}$ で $95\%$~CL 到達 $\Lambda_{\mathrm{dual}} > 257\,\mathrm{keV}$ および $\Delta_{\mathrm{vac}} > 5.30\,\mu\mathrm{eV}$）を主導とする三相実験反証計画を設計し、共鳴 W 帯掃引、浮上ナノ粒子加熱試験、固体アナログ、および水銀（$Z = 80$、$Z\alpha \approx 0.584$）を中心とする相対論的重金属・超伝導事例研究で補完する。事例研究は周囲回転液体水銀に対する厳密な零基準を確立し、第I種元素 Hg（$T_c = 4.15\,\mathrm{K}$）と第II種 $\mathrm{HgBa_2Ca_2Cu_3O_{8+\delta}}$（$T_c = 133\,\mathrm{K}$）アブリコソフ渦を区別し、$\mathrm{Zn}^+, \mathrm{Sr}^+, \mathrm{Cd}^+, \mathrm{Hg}^+$ にわたる有限核四分相対論的カイラル重なり（$\mathrm{Hg}^+$ の $\mathrm{Sr}^+$ に対する $64.7\times$ 核接触増強対、ほぼ $Z$ 非依存の大域価電子重なり $O(10^{-3})$）を、閉殻 $^{199}\mathrm{Hg}$ のクラマース対抑制（$\epsilon_{\mathrm{HF}}^{(\mathrm{closed})} \approx 3.0\times 10^{-8}$）対開殻 $^{199}\mathrm{Hg}^+$（$A_{\mathrm{HF}} \approx 36.9\,\mathrm{GHz}$）とともに分解し、$N_{\mathrm{pair}}$ 集団クーパー対スケーリングの二分法を解明する。すなわち強磁性バルクロックは単一体駆動を $\Delta_{\mathrm{vac}} + z_c J$ へ硬化し集団トンネルを指数的に抑制し、ピン留めされたトポロジカル・ドメイン壁（ジャッキウ--レビ境界）だけが $J$ 非依存の部分示量的（$\alpha = 0, 2/3$）駆動の微視的実現として残り、弱い静的駆動は境界近傍でワニエ--シュタルク局在したままである一方、$\hbar\omega = \Delta_{\mathrm{vac}}$ における共鳴同ヘリシティ交流駆動はシュタルク傾斜を恒等的に相殺し、硬化バルク応答を $>10^5\times$ 上回る弾道的 $O(N)$ ドメイン壁デピニングを誘起する。
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+% ============================================================================
+\section{はじめに：電弱誘導による電磁--重力結合の地図}
+\label{sec:intro}
+% ============================================================================
+
+二重時空理論（DST）は、十六次元実クリフォード代数 $\Cl(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H} \cong M_4(\mathbb{R})$ に錨を下ろした平坦通常図上で、重力、電磁気、有効核結合、および量子力学を定式化する~\cite{dst-main,dst-qg}。各質量粒子は、展開された枠角 $\beta$ によって分離された通常枠と双対枠の対を運び、符号付き時間因子 $\Omega = \cos\beta \in [-1,1]$、座標速度上限 $|\dot{\mathbf{x}}| \le c\Omega^2$、普遍的放出加速度
+\begin{equation}
+  a_i = -\Omega^3 c^2 \partial_i \Omega = -\frac{c^2}{4}\,\partial_i\!\left(\Omega^4\right) = +c^2 \cos^3\beta \sin\beta\,\partial_i\beta,
+  \label{eq:release}
+\end{equation}
+および有界有効ポテンシャル $\Phi_{\mathrm{eff}} = -\frac{c^2}{4}(1 - \cos^4\beta)$ を定める。DST は負時間層の内部（$\Omega < 0$、$U > U_{\mathrm{crit}} = \sinh^2(\pi/(2\sqrt{2})) \approx 1.832266$）でも、正時間の外向き枠角勾配に沿っても（$\partial_r\beta > 0$、宇宙論的斥力）自然に斥力重力を生むが、通常の実験室電磁場は重力加速度を摂動しない。
+
+DST における弱い相互作用の代数埋め込み~\cite{dst-weak}は、低エネルギーで電磁気と重力が切り離される\emph{理由}を明らかにし、両者を結ぶ厳密な三つの構造橋を同定する。
+\begin{enumerate}
+  \item \textbf{両側加群橋 $\Gamma_5 = L_I R_{B_{\mathrm{dual}}}$。} $\Cl(3,1)$ 両側加群では、左乗法 $L_A(X) = AX$ が時空ローレンツ変換、スピン、およびファラデー・バイベクトル $F$ を担い、右乗法 $R_B(X) = XB$ が内部電弱対称性と双対複素構造 $i_{\mathrm{eff}} = R_{B_{\mathrm{dual}}}$（$B_{\mathrm{dual}} = e_1 e_2$）を担う。左右作用は厳密に可換である（$[L_A, R_B] = 0$）。実冪等カイラリティ演算子 $\Gamma_5 = L_I R_{B_{\mathrm{dual}}}$（$I = e_0 e_1 e_2 e_3$、$\Gamma_5^2 = \mathrm{id}$）は、左時空配向 $L_I$ を右双対整合 $R_{B_{\mathrm{dual}}}$ へ結合する一意な双線形橋である。
+  \item \textbf{ベクトル電荷不変性と重力カイラルスイッチ。} 電荷 $Q = T_L^3 + Y$ は $\Gamma_5$ と可換であり、真空双対整合 $B_{\mathrm{dual}}$ を保存して光子を無質量のまま残す。これに対し、弱荷電カレント $P_L J_\pm$ は $B_{\mathrm{dual}}$ へ非対称に結合し、重力因果極性スイッチ $P_{\mathrm{weak}}(\Omega) = \frac{1}{2}[1 - \sgn(\Omega)\Gamma_5]$ に直接応答する。
+  \item \textbf{$CP/T$ 非保存と散逸重力の同型。} DST の無信号性線形 CPTP 量子セクターでは、純エルミート・ジャンプ演算子は正味の力を零しか生まない。時間反転奇の散逸力は複素位相偏りジャンプ演算子からのみ生じ、$F_{\mathrm{diss}} = \hbar \sum_k \operatorname{Im}(g_k^* g_k')$~\cite{dst-qg} となり、弱 $CP/T$ 非保存の多経路フレーバー干渉 $\operatorname{Im}(V_\alpha^* V_\beta)$~\cite{dst-weak} を写す。
+\end{enumerate}
+
+\subsection{素朴な反重力に対する三つの厳密な DST ノーゴー境界}
+
+実行可能な結合機構を構成する前に、DST の定理と観測境界によって厳密に排除される三つの素朴な反重力提案を記録する。
+\begin{enumerate}
+  \item \textbf{静的静電反重力：} 電荷チャンネルは同じ有界ポテンシャル $V_E(r) = \frac{kq_1 q_2}{4\ellE}(1-\cos^4\beta_E)$ に従うが、水素 $2s$--$2p$ ラム・シフト分光学は $\ellE < 2.5 \times 10^{-7}\,\mathrm{fm}$ を制限し、DST はパラメータなし電荷時空長を $\ellQ = \sqrt{\alpha}\,\ell_P \approx 1.381 \times 10^{-36}\,\mathrm{m}$ に固定する~\cite{dst-electron}。実験室電場は二十桁以上にわたって $\beta_E \sim \pi/2$ へ近づけない。
+  \item \textbf{連続的な重力角カイラル変調：} 重力枠角と右手カレントのあいだの連続混合 $g_R = \sin^2(\beta_G/2)$ は $\beta_G$ のカイラル制御を許すが、SN~1987A（$1.4\,M_\odot$）により除外される。そこでは $g_R \approx 0.103$ が $< 0.1\,\mathrm{s}$ で壊滅的な右手ニュートリノ冷却を引き起こす~\cite{dst-weak}。
+  \item \textbf{ベータ崩壊誘起の時間極性反転：} ヌル点を除外する離散双対格子（$4 \nmid N$）上で、$\mathrm{mod}\,2$ 半回転対合 $T_{1/2}$ は $\Omega_{k+M} = -\Omega_k$ を反転させる一方、弱フレーバー遷移は右作用冪零階段演算子 $J_\pm = -\frac{1}{2}R_{e_3 \mp I}$ にのみ宿る~\cite{dst-weak}。ベータ崩壊を誘起しても $\Omega$ は反転しない。
+\end{enumerate}
+
+これら三つのノーゴー境界を迂回すると、電磁的重力制御への DST 整合経路はちょうど三つ残る。経路~A（位相偏り線形 CPTP 散逸推力）、経路~B（定在円偏光ファラデー回転子）、および経路~C（離散双対格子 $\mathrm{mod}\,2$ ゲート）である。
+
+% ============================================================================
+\section{経路 A：位相偏り線形 CPTP 散逸推力}
+\label{sec:routeA}
+% ============================================================================
+
+位置依存ジャンプ演算子 $L_k = g_k(\hat{x})$（$[g_k] = \mathrm{s}^{-1/2}$）をもつゴリーニ--コサコフスキー--スダルシャン--リンドブラッド（GKSL）主方程式において、$[\hat{p}, g_k(\hat{x})] = -i\hbar g_k'(\hat{x})$ を適用すると、厳密な散逸力、運動量拡散率、および全デコヒーレンス率が得られる~\cite{dst-qg}：
+\begin{equation}
+  F_{\mathrm{diss}} = \hbar \sum_k \operatorname{Im}\!\left(g_k^* g_k'\right), \qquad
+  D_p = \hbar^2 \sum_k |g_k'|^2, \qquad
+  \Gamma_{\mathrm{tot}} = \sum_k |g_k|^2.
+\end{equation}
+コーシー--シュワルツの不等式により、あらゆる線形 CPTP 力は模型非依存の境界
+\begin{equation}
+  F_{\mathrm{diss}}^2 \le \Gamma_{\mathrm{tot}}\, D_p.
+  \label{eq:cs-bound}
+\end{equation}
+に従う。等号は純空間位相偏り $g(x) = \sqrt{\Gamma_{\mathrm{tot}}}\,e^{i k_{\mathrm{eff}} x}$ によって飽和され、各ジャンプは一様な運動量キック $\Delta p_1 = \hbar k_{\mathrm{eff}}$ を与え、最小重心加熱率は
+\begin{equation}
+  F_{\mathrm{diss}} = \hbar \Gamma_{\mathrm{tot}} k_{\mathrm{eff}}, \qquad
+  P_{\mathrm{heat,CM}} = \frac{D_{p,\min}}{2M} = \frac{M a_{\mathrm{diss}}^2}{2\Gamma_{\mathrm{tot}}}, \qquad
+  \dot{T}_{\mathrm{CM}} = \frac{D_{p,\min}}{M k_B} \ge \frac{M a_{\mathrm{diss}}^2}{k_B \Gamma_{\mathrm{tot}}}.
+  \label{eq:routeA-heat}
+\end{equation}
+となる。質量 $m_{\mathrm{const}}$ の構成要素（$^{28}\mathrm{Si}$ 原子や核子など）からなる全質量 $M$ の巨視的固体が非干渉な個別散乱事象を受けるとき、各キックは反跳エネルギー $(\hbar k_{\mathrm{eff}})^2 / (2m_{\mathrm{const}})$ を堆積し、最小内部加熱電力を $P_{\mathrm{heat,min}} = D_{p,\min}/(2 m_{\mathrm{const}})$ へ引き上げる。
+
+決定的に、\emph{内部加熱} $P_{\mathrm{heat,min}}$ と、位相勾配を維持するのに要する\emph{外部駆動電力} $P_{\mathrm{drive}}$ を区別しなければならない。浴が真空電磁モード（$\omega = c k_{\mathrm{eff}}$）からなるとき、各ジャンプはエネルギー $\hbar c k_{\mathrm{eff}}$ を消費し、波長非依存の光子ロケット壁を強制する：
+\begin{equation}
+  P_{\mathrm{EM}} = \Gamma_{\mathrm{tot}}(\hbar c k_{\mathrm{eff}}) = c\,F_{\mathrm{diss}} \approx 3.00 \times 10^8\,\mathrm{W/N} \approx 2.94\,\mathrm{GW/kg} \quad (a_{\mathrm{diss}} = 1\,g).
+  \label{eq:photon-wall}
+\end{equation}
+
+表~\ref{tab:routeA} は、五つの実験室および巨視的ベンチマークにわたる $1\,g$（$g = 9.80665\,\mathrm{m/s^2}$）相殺を、CODATA~2018 基本定数を用いて、DST の自然なコンプトン率重力基準（核子あたり $\Gamma_C = m_p c^2/\hbar \approx 1.425 \times 10^{24}\,\mathrm{s}^{-1}$、$k_{\mathrm{grav}} = g/c^2 \approx 1.091 \times 10^{-16}\,\mathrm{m}^{-1}$）とともに評価する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{経路~A 位相偏り線形 CPTP 推力の定量的 $1\,g$ 相殺ベンチマークと、DST の自然なコンプトン率重力基準（核子あたり $\Gamma_C = 1.43\times 10^{24}\,\mathrm{s}^{-1}$）との比較。単一体行（$^{87}\mathrm{Rb}$ およびナノ粒子）では $P_{\mathrm{heat,min}} = D_{p,\min}/(2M)$ であり、$1\,\mathrm{kg}$ $^{28}\mathrm{Si}$ および $1\,\mathrm{kg}$ 核子では $P_{\mathrm{heat,min}} = D_{p,\min}/(2m_{\mathrm{const}})$ が非干渉構成要素反跳床を表す。$1\,\mathrm{ms}$ ナノ粒子行は $\dot{T}_{\mathrm{CM}} \approx 6.97\times 10^4\,\mathrm{K/s}$ に対応する。}
+  \label{tab:routeA}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.24}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{@{}L{3.5cm} c c c c Y@{}}
+    \toprule
+    \textbf{系（$M$、$F_g = Mg$）} & $k_{\mathrm{eff}}$ [$\mathrm{m}^{-1}$] & $\Gamma_{\mathrm{tot}}$ [$\mathrm{s}^{-1}$] & $D_{p,\min}$ [$\mathrm{N^2 s}$] & $P_{\mathrm{heat,min}}$ & $P_{\mathrm{EM}}$ \\
+    \midrule
+    $^{87}\mathrm{Rb}$ 原子（$1.44\times 10^{-25}\,\mathrm{kg}$、$780\,\mathrm{nm}$） &
+      $8.06\times 10^6$ & $1.67\times 10^3$ & $1.20\times 10^{-51}$ & $4.17\times 10^{-27}\,\mathrm{W}$ & $4.24\times 10^{-16}\,\mathrm{W}$ \\
+    ナノ粒子、光学（$10^{-17}\,\mathrm{kg}$、$1064\,\mathrm{nm}$） &
+      $5.91\times 10^6$ & $1.57\times 10^{11}$ & $6.11\times 10^{-44}$ & $3.05\times 10^{-27}\,\mathrm{W}$ & $2.94\times 10^{-8}\,\mathrm{W}$ \\
+    ナノ粒子、$1\,\mathrm{ms}$ 試験（$10^{-17}\,\mathrm{kg}$） &
+      $9.30\times 10^{14}$ & $1.00\times 10^3$ & $9.62\times 10^{-36}$ & $4.81\times 10^{-19}\,\mathrm{W}$ & ---（反証試験） \\
+    $1\,\mathrm{kg}$ $^{28}\mathrm{Si}$、$1\,\mu\mathrm{m}$ 近赤外 &
+      $6.28\times 10^6$ & $1.48\times 10^{28}$ & $6.50\times 10^{-27}$ & $69.9\,\mathrm{mW}$ & $2.94\,\mathrm{GW}$ \\
+    $1\,\mathrm{kg}$ $^{28}\mathrm{Si}$、$10\,\mathrm{GHz}$ マイクロ波 &
+      $210$ & $4.44\times 10^{32}$ & $2.17\times 10^{-31}$ & $2.33\,\mu\mathrm{W}$ & $2.94\,\mathrm{GW}$ \\
+    DST 自然重力（$1\,\mathrm{kg}$ 核子） &
+      $1.09\times 10^{-16}$ & $8.52\times 10^{50}$ & $1.13\times 10^{-49}$ & $3.37\times 10^{-23}\,\mathrm{W}$ & $0\,\mathrm{W}$（背景 $\Omega$） \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+表~\ref{tab:routeA} から三つの結論が直接従う。(i)~$\Gamma_{\mathrm{tot}}$ が大きいとき（$10\,\mathrm{GHz}$ で $2.33\,\mu\mathrm{W}$）、内部加熱は巨視的物体の主要な障害ではなく、低デコヒーレンス・ナノ粒子干渉計は~\eqref{eq:cs-bound} の鋭い卓上試験を与える（第~\ref{sec:phase2}節）。(ii)~真空電磁浴は $2.94\,\mathrm{GW/kg}$ 光子ロケット障壁を迂回できない。(iii)~実用的な重力制御は、既存のコンプトン率位相偏り（$\Omega$ または $B_{\mathrm{dual}}$）を微小な空間勾配 $\delta k_{\mathrm{eff}} \sim g/c^2 \approx 1.09 \times 10^{-16}\,\mathrm{m}^{-1}$ で摂動しなければならない。
+
+% ============================================================================
+\section{経路 B：定在円偏光ファラデー回転子}
+\label{sec:routeB}
+% ============================================================================
+
+符号 $(-,+,+,+)$ の $\Cl(3,1)$（$e_0^2 = -1$、$e_k^2 = +1$、$I = e_0 e_1 e_2 e_3$、$I^2 = -1$）では、電磁ファラデー・バイベクトル $F$ は二次元左ローレンツ中心化子 $\mathrm{span}_{\mathbb{R}}\{\mathbf{1}, I\} \cong \mathbb{C}$ へきれいに平方される~\cite{dst-weak}：
+\begin{equation}
+  F = \sum_{k=1}^{3}\frac{E_k}{c}\,e_k e_0 - \sum_{k=1}^{3} B_{\mathrm{mag},k}\,I(e_k e_0), \qquad
+  F^2 = \left(\frac{|\mathbf{E}|^2}{c^2} - |\mathbf{B}_{\mathrm{mag}}|^2\right)\mathbf{1} - \frac{2}{c}\bigl(\mathbf{E}\cdot\mathbf{B}_{\mathrm{mag}}\bigr)\,I.
+  \label{eq:faraday-sq}
+\end{equation}
+擬スカラー係数 $\mathbf{E}\cdot\mathbf{B}_{\mathrm{mag}}$ は、カイラリティ橋 $\Gamma_5 = L_I R_{B_{\mathrm{dual}}}$ の左因子 $L_I$ を直接励起する。
+
+\begin{proposition}[進行円偏光ノーゴー、鏡反射定在回転子、スイートスポット、および二色対向伝播回転子]
+\label{prop:cp-rotor}
+$E_0, E_1, E_2 \in \mathbb{R}$ および $s \in \{+1, -1\}$ を右または左円偏光の標識とする。
+\begin{enumerate}
+  \item \textbf{進行波ノーゴー：} 単一の円偏光平面波 $\mathbf{E} = E_0(\cos\phi, s\sin\phi, 0)$ および $\mathbf{B}_{\mathrm{mag}} = (E_0/c)(-s\sin\phi, \cos\phi, 0)$ に対し、バイベクトルはヌルであり、$F^2 = 0$ が恒等的に成り立つ。
+  \item \textbf{鏡反射定在円偏光回転子：} $z=0$ の鏡から円偏光波を反射すると $\mathbf{E}(z,t) = 2E_0\sin(kz)(\sin\omega t, -s\cos\omega t, 0)$ および $\mathbf{B}_{\mathrm{mag}}(z,t) = (2E_0/c)\cos(kz)(-s\sin\omega t, \cos\omega t, 0)$ が得られる。時間位相 $\omega t$ は恒等的に相殺し、$F^2$ を静的空間擬スカラー回転子へ崩壊させる：
+  \begin{equation}
+    F^2(z) = -\frac{4E_0^2}{c^2}\Bigl(\cos(2kz)\,\mathbf{1} - s\sin(2kz)\,I\Bigr) = -\frac{4E_0^2}{c^2}\exp\!\bigl(-s\,2kz\,I\bigr),
+    \label{eq:standing-rotor}
+  \end{equation}
+  一方、全電磁エネルギー密度 $u_E(z,t) + u_B(z,t) = 2\varepsilon_0 E_0^2 = 4 I_{\mathrm{cav}}/c$ は $z$ と $t$ の双方で厳密に一様である。
+  \item \textbf{スイートスポットのスカラー相殺と直線偏光対照：} 鏡基準のスイートスポット $kz_A = \pi/4$ および $kz_B = 3\pi/4$ では、スカラー不変量 $\mathcal{I}_S(z) = u_E - u_B = -2\varepsilon_0 E_0^2 \cos(2kz)$ が恒等的に消失し、局所電場強度が一致し（$|\mathbf{E}(z_A)|^2 = |\mathbf{E}(z_B)|^2 = 2E_0^2$）、$F^2$ は純反対符号擬スカラーへ還元される：
+  \begin{equation}
+    F^2(z_A) = +s\frac{4E_0^2}{c^2}\,I, \qquad F^2(z_B) = -s\frac{4E_0^2}{c^2}\,I.
+    \label{eq:sweet-spots}
+  \end{equation}
+  逆に、整合した鏡反射直線偏光（LP）定在波は至るところで $\mathcal{I}_P \equiv 0$ をもつ。
+  \item \textbf{二色対向伝播円偏光回転子と空間一様同ヘリシティモード：} $+z$ 伝播波（$\phi_1 = \omega_1 t - k_1 z$、振幅 $E_1$、ヘリシティ $s$）と $-z$ 伝播波（$\phi_2 = \omega_2 t + k_2 z$、振幅 $E_2$）を重ねると、厳密なファラデー平方
+  \begin{equation}
+    F^2(z,t) = \frac{4E_1 E_2}{c^2}\exp\!\bigl(+s\,(\phi_1 \pm \phi_2)\,I\bigr),
+    \label{eq:bichromatic-rotor}
+  \end{equation}
+  が得られ、上符号（$+$）は\emph{同ヘリシティ}対向伝播波（$\phi_1 + \phi_2 = (\omega_1+\omega_2)t - (k_1-k_2)z$）に、下符号（$-$）は\emph{反対ヘリシティ}波（$\phi_1 - \phi_2 = (\omega_1-\omega_2)t - (k_1+k_2)z$）に成り立つ。特に、等周波数同ヘリシティ波（$\omega_1 = \omega_2 = \omega$、$k_1 = k_2 = k$）は空間座標 $kz$ を恒等的に消去する：
+  \begin{equation}
+    F^2(t) = \frac{4E_0^2}{c^2}\exp\!\bigl(+s\,2\omega t\,I\bigr), \qquad
+    \mathcal{I}_P(t) = -2s\varepsilon_0 E_0^2\sin(2\omega t),
+    \label{eq:cohelicity-uniform}
+  \end{equation}
+  これにより厳密に空間一様な交流擬スカラー回転子（任意の試料厚さでバルク空間形状因子 $\mathcal{F}_{\mathrm{geo}} = 1$）が生じる一方、二色反対ヘリシティ波は周波数 $|\omega_1 - \omega_2|$ の連続可変ビート駆動を生む。
+\end{enumerate}
+\end{proposition}
+
+表~\ref{tab:em-configs} は偏光電磁配置を対比する。鏡反射定在円偏光波は、精密差分時計試験のために静的直流擬スカラー不変量 $\mathcal{I}_P(z) \equiv \varepsilon_0 c(\mathbf{E}\cdot\mathbf{B}_{\mathrm{mag}}) = -2s\varepsilon_0 E_0^2\sin(2kz)$ を孤立させる一方、等周波数同ヘリシティおよび二色反対ヘリシティ対向伝播波は、空間相殺なしのバルクコヒーレント共鳴交流励起を可能にする。
+
+\begin{table}[htbp]
+  \centering
+  \caption{$\Cl(3,1)$ における偏光電磁配置の代数不変量。}
+  \label{tab:em-configs}
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}L{3.7cm} c c Y@{}}
+    \toprule
+    \textbf{配置} & $|\mathbf{E}|^2/c^2 - |\mathbf{B}_{\mathrm{mag}}|^2$ & $\mathbf{E}\cdot\mathbf{B}_{\mathrm{mag}}$（$L_I$ 源） & \textbf{経路~B への適合性} \\
+    \midrule
+    単一進行円偏光波 & $0$ & $0$ & 排除（$F^2 = 0$、局所ヘリシティ推力なし）。 \\
+    鏡反射定在直線偏光 & $-\frac{4E_0^2}{c^2}(\cos 2kz + \cos 2\omega t)$ & $0$（恒等的） & 二次円偏光$-$直線偏光差分試験の零 $\mathcal{I}_P$ 対照。 \\
+    同ヘリシティ対向伝播 & $+\frac{4E_0^2}{c^2}\cos(2\omega t)$ & $-s\frac{2E_0^2}{c}\sin(2\omega t)$（一様 $2\omega$ 交流） & \textbf{最適交流：} 厳密に $z$ 非依存（バルクで $\mathcal{F}_{\mathrm{geo}} = 1$）；$\hbar\omega = \Delta_{\mathrm{vac}}$ での共鳴駆動。 \\
+    二色反対ヘリシティ & $+\frac{4E_1 E_2}{c^2}\cos(\Delta\omega t - Kz)$ & $-s\frac{2E_1 E_2}{c}\sin(\Delta\omega t - Kz)$ & 可変低周波ビート駆動（$\Delta\omega = \omega_1 - \omega_2$、$K = k_1 + k_2$）。 \\
+    鏡反射定在円偏光 & $-\frac{4E_0^2}{c^2}\cos(2kz)$ & $-s\frac{2E_0^2}{c}\sin(2kz)$（静的直流） & \textbf{最適直流：} $s$ および $z_A \leftrightarrow z_B$ で可逆な静的 $L_I$ 空間変調。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{二つの結合チャンネルと時計差分反証}
+
+$\mathcal{I}_P(z)$ を重力セクターへ結合すると、二つの異なるチャンネルへ分かれる：
+\begin{itemize}
+  \item \textbf{チャンネル B1（場の方程式反作用）：} $U = \sinh^2(\beta/\sqrt{2})$ の弱場ラグランジアンへ $\xi_{\mathrm{eff}}\,U\,\varepsilon_0 c(\mathbf{E}\cdot\mathbf{B}_{\mathrm{mag}})$ を加えると、$\nabla^2 U = -\frac{4\pi G}{c^2}[\rho + (\xi_{\mathrm{eff}}/c^2)\mathcal{I}_P] + 3/L_U^2$ が修正される。定在回転子~\eqref{eq:standing-rotor} では、誘起加速度 $|\delta a_z| = (2G\lambda/c^2)\xi_{\mathrm{eff}}\varepsilon_0 E_0^2$ は $G/c^2$ により強く抑制される。超伝導マイクロ波空洞（$\lambda = 0.1\,\mathrm{m}$、$E_0 = 3\times 10^7\,\mathrm{V/m}$）でも $|\delta a_z| \approx 1.18\times 10^{-24}\,\xi_{\mathrm{eff}}\,\mathrm{m/s^2}$ である。平行静電場（$E = 10^8\,\mathrm{V/m}$、$B_{\mathrm{mag}} = 30\,\mathrm{T}$）を担う厚さ $L = 1\,\mathrm{m}$ の一様スラブでは、対称表面加速度は $2\pi G L \xi_{\mathrm{eff}} \mathcal{I}_P / c^2 \approx 3.72\times 10^{-20}\,\xi_{\mathrm{eff}}\,\mathrm{m/s^2}$（全跳躍 $7.44\times 10^{-20}\,\xi_{\mathrm{eff}}\,\mathrm{m/s^2}$）である。
+  \item \textbf{チャンネル B2（$H_\Omega$ における $\Omega_{\mathrm{eff}}$ への直接カイラルバイアス）：} $\mathcal{I}_P(z)$ が有効符号付き時間因子を $\Omega_{\mathrm{eff}} = \Omega_G + \eta_{\mathrm{ch}}\mathcal{I}_P/\rho_{\mathrm{dual}}$（$\rho_{\mathrm{dual}} = \Lambda_{\mathrm{dual}}^4/(\hbar c)^3$）により直接シフトするなら、急峻な光学定在波勾配 $2k = 4\pi/\lambda$ は $|\delta a_z| \approx (4\pi c^2/\lambda)|\delta\Omega_{\mathrm{chiral}}|$ を与え、$\lambda = 1\,\mu\mathrm{m}$ で局所 $1\,g$ には $|\delta\Omega_{\mathrm{chiral}}| \approx 8.68\times 10^{-24}$ だけを要する（または一様巨視的 $1\,g$ には $|\partial_z\Omega_{\mathrm{eff}}| \approx 1.09\times 10^{-16}\,\mathrm{m}^{-1}$）。決定的に、スイートスポット $z_A, z_B$ に置いた現代の光格子時計および $^{229}\mathrm{Th}$ 核時計は $\Lambda_{\mathrm{dual}}$ を直接試験する（第~\ref{sec:phase1}節）。
+\end{itemize}
+
+% ============================================================================
+\section{経路 C：離散双対格子 \texorpdfstring{$\mathrm{mod}\,2$}{mod 2} ゲートと分数回転}
+\label{sec:routeC}
+% ============================================================================
+
+DST のヌル点を除外する離散双対円 $\mathbb{Z}/N\mathbb{Z}$（$4 \nmid N$）上で、倍奇数枝 $N = 2M$（$M$ 奇数）は厳密な中国剰余定理（CRT）テンソル分解を許す~\cite{dst-qg,dst-weak}：
+\begin{equation}
+  \ell^2(\mathbb{Z}/2M\mathbb{Z}) \cong \ell^2(\mathbb{Z}/2\mathbb{Z}) \otimes \ell^2(\mathbb{Z}/M\mathbb{Z}), \qquad
+  \hat{\Omega} = Z_2 \otimes \hat{\Omega}_M, \qquad
+  A_N \equiv X_N^M = X_2 \otimes I_M.
+  \label{eq:crt-omega}
+\end{equation}
+連続体精密化極限 $M \to \infty$ では、すべての奇数法整除射影が恒等写像へ自明化し、非可換対 $[P_2, \widetilde{P}_2] = \frac{i}{2}\sigma_y$（$s(2) = 1$）をもつ $\mathrm{mod}\,2$ 量子ビット $\mathbb{C}^2 = \ell^2(\mathbb{Z}/2\mathbb{Z})$ だけが残存する離散自由度となる。
+
+\begin{remark}[一様半回転反転は反重力を生まない]
+有効ポテンシャル $\Phi_{\mathrm{eff}} = -\frac{c^2}{4}(1 - \Omega^4)$ および加速度 $a_z = -\frac{c^2}{4}\partial_z(\Omega^4)$ は\emph{偶数}冪 $\Omega^4$ に依存するため、一様半回転 $T_{1/2} = X_2 \otimes I_M$（$\Omega_G \mapsto -\Omega_G$）は地上重力を不変に保つ（$a_z = -g$）。反転するのは奇数 $\Omega$ 観測量だけである。すなわちディラック・ハミルトニアン $H_\Omega$、ド・ジッター測地線歳差、および弱カイラルスイッチ $P_{\mathrm{weak}}(\Omega)$ である。
+\end{remark}
+
+$\Omega^4$ の真の変調には、$\mathrm{mod}\,2$ 量子ビット上の\emph{分数ユニタリ回転} $U(\theta) = \exp(-i\frac{\theta}{2}Y_2) \otimes I_M$ が必要であり、期待値を $\langle\hat{\Omega}\rangle = \cos\theta\,\Omega_G(z)$ へシフトする。空間変動混合角 $\theta(z)$ に対し、式~\eqref{eq:release} は
+\begin{equation}
+  a_z = -\frac{c^2}{4}\,\partial_z\!\Bigl(\cos^4\theta(z)\,\Omega_G^4(z)\Bigr) = c^2 \cos^3\theta \sin\theta\,(\partial_z\theta)\,\Omega_G^4 - \cos^4\theta\,g,
+  \label{eq:routeC-accel}
+\end{equation}
+を与え、\textbf{重力遮蔽モード}（$\theta \to \pi/2 \implies \cos^4\theta \to 0$）と\textbf{勾配推力モード}（$\theta = \pi/4$、$\Omega_G \approx 1$ で $\partial_z\theta \approx 4g/c^2 \approx 4.36 \times 10^{-16}\,\mathrm{m}^{-1}$）の双方を生む。しかし経路~C 単独は三つの深刻な障害に直面する。(i)~$|0\rangle_2$ と $|1\rangle_2$ を分離する $2mc^2$ ディラック・エネルギーギャップ、(ii)~（中間規模量子ドット環シミュレータとは対照的に）物理的重力格子 $X_2$ への直接電磁結合の欠如、および (iii)~物体が単一の集団凝縮体を占めない限りの巨視的デコヒーレンスである。
+
+% ============================================================================
+\section{統合経路 B \texorpdfstring{$\times$}{x} 経路 C ハミルトニアンと二重反交換ギャップ迂回}
+\label{sec:unified}
+% ============================================================================
+
+$2mc^2$ 障壁を解消し、経路~B の電磁回転子を経路~C の $\mathrm{mod}\,2$ 量子ビットへ接続するため、外部複素化なしに実両側加群 $\Cl(3,1) \otimes \mathbb{R}^2$ 上へ符号付き時間ディラック・ハミルトニアン $H_\Omega$ を直接構成する。$i_{\mathrm{eff}} = R_{B_{\mathrm{dual}}}$ を用い、実対称対合演算子
+\begin{equation}
+  \alpha_k \equiv L_{e_k e_0} \quad (k=1,2,3), \qquad \beta_D \equiv L_{e_0} \circ R_{B_{\mathrm{dual}}}, \qquad \Gamma_5 \equiv L_I \circ R_{B_{\mathrm{dual}}}.
+\end{equation}
+を定める。これらは $\alpha_k^2 = \beta_D^2 = \Gamma_5^2 = \mathrm{id}$、$\{\alpha_j, \alpha_k\} = 2\delta_{jk}\mathrm{id}$、$\{\alpha_k, \beta_D\} = 0$、$[\Gamma_5, \alpha_k] = 0$、および $\{\Gamma_5, \beta_D\} = 0$ を満たす（~\cite{dst-weak} の反対符号規約 $(\alpha_{\mathrm{bim},k}, \beta_{\mathrm{bim}}) = (-\alpha_k, -\beta_D)$ に一致）。$\hat{\Omega} = \Omega_G Z_2$ に制限し $Z_2^2 = \mathbf{1}_2$ に注意すると、自由ハミルトニアンは
+\begin{equation}
+  H_0 = c\Omega_G^2(\boldsymbol{\alpha}\cdot\mathbf{p}) \otimes \mathbf{1}_2 + \Delta_0\,(\beta_D \otimes Z_2), \qquad \Delta_0 \equiv m c^2 \Omega_G,
+  \label{eq:H0-coupled}
+\end{equation}
+の形をとり、正時間（$\Omega_G > 0$）および負時間（$\Omega_G < 0$）の双方の枝にわたって厳密な三次元相対論的分散関係 $H_0^2 = (c^2\Omega_G^4\mathbf{p}^2 + \Delta_0^2)\mathrm{id}$ を満たす。
+
+いま、定在円偏光回転子のスカラー不変量 $\mathcal{I}_S(z) = -2\varepsilon_0 E_0^2\cos(2kz)$ および擬スカラー不変量 $\mathcal{I}_P(z) = -2s\varepsilon_0 E_0^2\sin(2kz)$ を、二つのパリティ整合チャンネルを通じて $X_2$ へ結合する：
+\begin{equation}
+  H_{\mathrm{int}}^{(\mathrm{I})} = g_S\,(\beta_D \otimes X_2), \qquad
+  H_{\mathrm{int}}^{(\mathrm{II})} = g_P\,(\Gamma_5 \otimes X_2).
+\end{equation}
+
+\subsection{チャンネル I：スカラー駆動と二次的 \texorpdfstring{$2mc^2$}{2mc2} 抑制}
+
+静止系（$\mathbf{p}=0$）では、$H_{\mathrm{int}}^{(\mathrm{I})}$ は $H_{\mathrm{mass}} = \Delta_0(\beta_D \otimes Z_2)$ と反交換する。全ハミルトニアン $H_{\mathrm{I}} = \beta_D \otimes (\Delta_0 Z_2 + g_S X_2)$ は $U(\theta_{\mathrm{I}}) = \mathbf{1}_D \otimes \exp(-i\frac{\theta_{\mathrm{I}}}{2}Y_2)$ により厳密に対角化される：
+\begin{equation}
+  \tan\theta_{\mathrm{I}} = \frac{g_S}{m c^2 \Omega_G}, \qquad
+  E_+ = \sqrt{(m c^2 \Omega_G)^2 + g_S^2}, \qquad
+  \Omega_{\mathrm{eff}} = \Omega_G\cos\theta_{\mathrm{I}} \approx \Omega_G\!\left(1 - \frac{g_S^2}{2m^2 c^4 \Omega_G^2}\right).
+\end{equation}
+質量ギャップ $2mc^2$ が分母に座るため、$\delta\Omega_{\mathrm{I}}$ と $\Delta E_+$ の双方は $(g_S / mc^2)^2$ により二次的に抑制され、円偏光の左右には盲目である。
+
+\subsection{チャンネル II：二重反交換可換性と \texorpdfstring{$2mc^2$}{2mc2} ギャップ迂回}
+
+\begin{theorem}[二重反交換可換性と $2mc^2$ ギャップ迂回]
+\label{thm:gap-bypass}
+任意の三次元運動量 $\mathbf{p} \in \mathbb{R}^3$ および質量ギャップ $\Delta_0 = mc^2\Omega_G$ に対して：
+\begin{enumerate}
+  \item $\{\beta_D, \Gamma_5\} = 0$ および $\{Z_2, X_2\} = 0$ であるから、カイラル定在波相互作用は $H_0$ および電荷骨格 $J_3$ の双方と厳密に可換である：
+  \begin{equation}
+    \bigl[H_0,\; \Gamma_5 \otimes X_2\bigr] = 0, \qquad \bigl[J_3 \otimes \mathbf{1}_2,\; \Gamma_5 \otimes X_2\bigr] = 0.
+  \end{equation}
+  \item 固有値 $E_p = \sqrt{c^2\Omega_G^4\mathbf{p}^2 + \Delta_0^2}$ をもつ $H_0$ のあらゆる正エネルギー固有状態 $|e_1\rangle = (u, 0)$ は、その負時間カイラル鏡像パートナー $|e_2\rangle = (0, \Gamma_5 u)$ と厳密に縮退する。
+  \item 正時間層を安定化する真空極性バイアス $H_{\mathrm{vac}} = \Delta_{\mathrm{vac}}(\mathbf{1}_D \otimes Z_2)$（$\Delta_{\mathrm{vac}} > 0$）を導入すると、全ハミルトニアン $H_{\mathrm{II}} = H_0 + H_{\mathrm{vac}} + H_{\mathrm{int}}^{(\mathrm{II})}$ は $\mathcal{V}_+ = \mathrm{span}\{|e_1\rangle, |e_2\rangle\}$ 上で $E_p\mathbf{1}_2 + \Delta_{\mathrm{vac}}\sigma_z + g_P\sigma_x$ として閉じ、厳密な固有値と混合角を与える：
+  \begin{equation}
+    \tan\theta_{\mathrm{II}} = \frac{g_P}{\Delta_{\mathrm{vac}}}, \qquad
+    E_\pm^{(\mathrm{II})} = E_p \pm \sqrt{\Delta_{\mathrm{vac}}^2 + g_P^2}, \qquad
+    \Omega_{\mathrm{eff}} = \Omega_G\cos\theta_{\mathrm{II}}.
+    \label{eq:chII-bypass}
+  \end{equation}
+  静止質量ギャップ $2mc^2$ は分母から完全に脱落する。
+\end{enumerate}
+\end{theorem}
+
+式~\eqref{eq:chII-bypass} から二つの異なる実験観測量が直ちに従う。(a)~小さな背景パリティオフセット $\delta_P$ が存在するとき（右／左円切替の下で $g_P \to \delta_P \pm g_P$）、周波数シフトは偏光符号 $s$ に\emph{線形}であり、$\Delta E_{R-L} = \sqrt{\Delta_{\mathrm{vac}}^2 + (\delta_P + g_P)^2} - \sqrt{\Delta_{\mathrm{vac}}^2 + (\delta_P - g_P)^2}$ となる。(b)~厳密にパリティ対称な真空（$\delta_P = 0$）でも、円偏光（$g_P \ne 0$）を整合定在直線偏光（$g_P = 0$）と比較すると、\emph{二次}チャンネル~II シフト $|\delta\Omega_{\mathrm{II}}| = 1 - \cos\theta_{\mathrm{II}} \approx \frac{1}{2}(g_P/\Delta_{\mathrm{vac}})^2$ が孤立する。
+
+\subsection{完全三次元ハイブリッド・チャンネル I + II スペクトルとエーレンフェストのノーフリーランチ制約}
+
+完全三次元ハイブリッド・ハミルトニアン $H_{\mathrm{hyb}} = H_{\mathrm{II}} + H_{\mathrm{int}}^{(\mathrm{I})} = H_0 + H_{\mathrm{vac}} + g_S(\beta_D \otimes X_2) + g_P(\Gamma_5 \otimes X_2)$ において両チャンネルを同時に組み合わせると、$\mathrm{mod}\,2$ 状態混合と線形重力変調のあいだの基本的な物理境界が明らかになる。
+
+\begin{theorem}[完全三次元ハイブリッド反交換とエーレンフェストのノーフリーランチ分離]
+\label{thm:hybrid-ehrenfest}
+任意の三次元運動量 $\mathbf{p} \in \mathbb{R}^3$ および実結合 $(\Delta_0, \Delta_{\mathrm{vac}}, g_S, g_P)$ に対して：
+\begin{enumerate}
+  \item $\{\alpha_k, \beta_D\} = 0$、$\{\Gamma_5, \beta_D\} = 0$、および $\{Z_2, X_2\} = 0$ であるから、チャンネル~II ハミルトニアン全体はチャンネル~I 駆動と厳密に反交換する：
+  \begin{equation}
+    \bigl\{H_{\mathrm{II}},\; H_{\mathrm{int}}^{(\mathrm{I})}\bigr\} = 0, \qquad
+    H_{\mathrm{hyb}}^2 = H_{\mathrm{II}}^2 + g_S^2\,\mathrm{id}.
+    \label{eq:hybrid-sq}
+  \end{equation}
+  \item $H_{\mathrm{hyb}}$ の $32$ 次元スペクトルは四つの厳密な $8$ 重縮退枝へ分裂する：
+  \begin{equation}
+    E_{\sigma_1,\sigma_2}(\mathbf{p}) = \sigma_1\sqrt{\left(E_p + \sigma_2\sqrt{\Delta_{\mathrm{vac}}^2 + g_P^2}\right)^2 + g_S^2}
+    \qquad (\sigma_1, \sigma_2 \in \{+1, -1\}).
+    \label{eq:hybrid-spectrum}
+  \end{equation}
+  \item \textbf{エーレンフェストのノーフリーランチ制約：} 純チャンネル~II（$g_S = 0$）では、厳密な正エネルギー固有値 $E_{+,\pm}(z,\mathbf{p}) = E_p(\Omega_G(z)) \pm \sqrt{\Delta_{\mathrm{vac}}^2 + g_P(z)^2}$ は背景重力片とカイラル駆動片へ加法的に分離する。したがって $\partial E_{+,\pm}/\partial\Delta_0 = \Delta_0/E_p$ は $g_P$ に厳密に非依存である。チャンネル~II 下の線形ハミルトニアン発展は背景重力勾配 $-\partial_z E_p$ の遮蔽を零しか生まず、直接カイラル勾配力 $F_z^{(\mathrm{II})} = \mp\sin\theta_{\mathrm{II}}\,\partial_z g_P(z)$ は $mc^2|\partial_z\theta_{\mathrm{II}}|$ ではなく $|\partial_z g_P|$ によって有界である。
+\end{enumerate}
+\end{theorem}
+
+定理~\ref{thm:hybrid-ehrenfest} は経路~B $\times$ 経路~C の物理的意味を鋭くする。形式~\eqref{eq:routeC-accel} の巨視的重力遮蔽（$\cos^4\theta\,g$）または勾配推力（$c^2\cos^3\theta\sin\theta\,\partial_z\theta$）を達成するには、回転期待値 $\langle Z_2\rangle = \cos\theta_{\mathrm{II}}$ が背景符号付き時間因子 $\Omega_G \mapsto \Omega_{\mathrm{eff}}$ へ\emph{自己無撞着}に反作用する（非線形計量反作用）ことが必要であり、固定 $\Omega_G(z)$ における線形固有値勾配だけを通じて作用してはならない。チャンネル~I とチャンネル~II が同時に動作しても、軟化枝 $E_{+,-}$ 上の静止系線形遮蔽因子は
+\begin{equation}
+  \frac{\partial E_{+,-}}{\partial\Delta_0} = \frac{\Delta_0 - R_{\mathrm{vac}}}{\sqrt{(\Delta_0 - R_{\mathrm{vac}})^2 + g_S^2}},
+  \qquad R_{\mathrm{vac}} \equiv \sqrt{\Delta_{\mathrm{vac}}^2 + g_P^2},
+  \label{eq:hybrid-shield}
+\end{equation}
+であり、$R_{\mathrm{vac}}$ が $\Delta_0 = mc^2|\Omega_G|$ へ近づくときにのみ質量障壁を崩壊させ、厳密線形セクターでは実験室場 $g_P \ll mc^2$ に対して $2mc^2$ 壁を無傷のまま残す。
+
+\subsection{自己無撞着変分反作用、四次分岐、およびエネルギー保存}
+
+回転期待値 $\langle Z_2\rangle = \cos\theta$ が有効符号付き時間因子 $\Omega_{\mathrm{eff}} = \Omega_G\cos\theta$ へ変分的に反作用するとき、真空安定性とエネルギー保存は、重力バイアス尺度 $mc^2 U_G$ の起源を説明すると同時に巨視的重力遮蔽を有界化する鋭い非線形構造を課す。
+
+\begin{theorem}[変分反作用安定性、平坦空間くりこみ、および四次サドルノード遮蔽]
+\label{thm:variational-backreaction}
+重力井戸 $|\Omega_G| < 1$ 内の質量 $m$ の粒子が、カイラル駆動 $g_P$ の下で $\mathrm{mod}\,2$ 混合角 $\theta$（$\langle Z_2\rangle = \cos\theta$、$\langle X_2\rangle = \sin\theta$）を $\Omega_{\mathrm{eff}} = \Omega_G\cos\theta$ へ自己無撞着に結合するとする。
+\begin{enumerate}
+  \item \textbf{未くりこみ安定性床：} 裸静止系汎関数 $E_{\mathrm{bare}}(\theta) = mc^2\Omega_G\cos\theta - \Delta_{\mathrm{vac}}\cos\theta - g_P\sin\theta$ では、$\theta = 0$ における正時間物質の局所安定性（$\partial_\theta^2 E_{\mathrm{bare}}|_0 = \Delta_{\mathrm{vac}} - mc^2\Omega_G > 0$）は $\Delta_{\mathrm{vac}} > mc^2\Omega_G$ を要する。これより小さい裸バイアスは $\Omega_{\mathrm{eff}} = 0$ への自発崩壊を引き起こす。
+  \item \textbf{平坦空間くりこみと $mc^2 U_G$ バイアス尺度の導出：} 平坦空間（$\Omega_G = 1$）が零の $\theta$ 依存自己エネルギーを担うように真空対抗項を固定すると、あらゆる重力井戸（$|\Omega_G| < 1$）が安定化する。線形静止エネルギーセクター（$\Delta_{\mathrm{vac}} = mc^2$）では、$E_{\mathrm{lin}}(\theta) = -mc^2(1 - \Omega_G)\cos\theta - g_P\sin\theta$ が有効重力バイアス $\Delta_{\mathrm{eff}} = mc^2(1 - \Omega_G) = mc^2 U_G + O(U_G^2)$ と保存的ヘルマン--ファインマン遮蔽 $F_z = \cos\theta^*\,(-mc^2\partial_z\Omega_G) + \sin\theta^*\,\partial_z g_P$ を与える。DST の厳密有界ポテンシャル $\Phi_{\mathrm{eff}}(\Omega) = -\frac{c^2}{4}(1 - \Omega^4)$ から平坦空間基準を差し引くと、四次くりこみ汎関数
+  \begin{equation}
+    E_{\mathrm{ren}}^{(4)}(\theta) \equiv m\Bigl[\Phi_{\mathrm{eff}}(\Omega_G\cos\theta) - \Phi_{\mathrm{eff}}(\cos\theta)\Bigr] - g_P\sin\theta
+    = -\frac{1}{4}mc^2(1 - \Omega_G^4)\cos^4\theta - g_P\sin\theta,
+    \label{eq:quartic-backreaction}
+  \end{equation}
+  が得られ、すべての $|\Omega_G| < 1$ に対して厳密に正の小角剛性 $K_4 \equiv \partial_\theta^2 E_{\mathrm{ren}}^{(4)}|_0 = mc^2(1 - \Omega_G^4) \approx 4mc^2 U_G$ をもつ。
+  \item \textbf{厳密な $\cos^4\theta$ 遮蔽と熱力学エネルギー保存：} 任意の平衡 $\theta^*(z)$ で、ヘルマン--ファインマン力は~\eqref{eq:routeC-accel} を恒等的に再現する：
+  \begin{equation}
+    F_z = -\frac{\partial E_{\mathrm{ren}}^{(4)}}{\partial z}\bigg|_{\theta^*} = \cos^4\theta^*\,F_{\mathrm{grav}} + \sin\theta^*\,\partial_z g_P,
+    \label{eq:quartic-hf-force}
+  \end{equation}
+  ここで $F_{\mathrm{grav}} = -\frac{mc^2}{4}\partial_z(\Omega_G^4)$ である。質量 $M$ を $\theta = \pi/2$（$\Omega_{\mathrm{eff}} = 0$）まで完全遮蔽するにはエネルギー $\Delta E_{\mathrm{shield}} = E_{\mathrm{ren}}^{(4)}(\pi/2) - E_{\mathrm{ren}}^{(4)}(0) = \frac{1}{4}Mc^2(1 - \Omega_G^4) = M|\Phi_{\mathrm{eff}}(\Omega_G)|$ を要する。したがって $\Omega_1$ で遮蔽し、零重力仕事で $\Omega_2$ へ持ち上げ、遮蔽を解除すると正味仕事
+  \begin{equation}
+    \Delta E_{\mathrm{cycle}} = M|\Phi_{\mathrm{eff}}(\Omega_1)| - M|\Phi_{\mathrm{eff}}(\Omega_2)| = M\bigl(\Phi_{\mathrm{eff}}(\Omega_2) - \Phi_{\mathrm{eff}}(\Omega_1)\bigr),
+    \label{eq:shield-cycle}
+  \end{equation}
+  を消費し、厳密な重力エネルギー保存を強制して永久運動抽出を禁じる。
+  \item \textbf{四次サドルノード分岐：} $\cos\theta \neq 0$ をもつ~\eqref{eq:quartic-backreaction} の停留点は $\cos^2\theta\sin\theta = \kappa \equiv g_P / [mc^2(1 - \Omega_G^4)]$ を満たす。すべての $\theta \in \mathbb{R}$ に対して $(\cos^2\theta\sin\theta)^2 \le 4/27$ であり、等号はちょうど $\sin^2\theta_c = 1/3$（$\theta_c = \arctan(1/\sqrt{2}) \approx 35.26^\circ$、$\cos^4\theta_c = 4/9$）で成り立つから、連続重力遮蔽は臨界駆動
+  \begin{equation}
+    g_{P,\mathrm{crit}} = \frac{2\sqrt{3}}{9}\,mc^2(1 - \Omega_G^4).
+    \label{eq:quartic-gcrit}
+  \end{equation}
+  まで $1 - \cos^4\theta_c = 5/9 \approx 55.6\%$ で厳密に上から有界である。$|g_P| > g_{P,\mathrm{crit}}$ では局所最小がサドルノード分岐で消滅し、平衡は完全遮蔽（$\theta = \pi/2$、$\cos^4\theta = 0$）へ不連続に跳躍する。
+\end{enumerate}
+\end{theorem}
+
+定量的に、地球表面（$U_\oplus \approx 6.961\times 10^{-10}$）では熱力学遮蔽費用は $\Delta E_{\mathrm{shield}}/M = 6.257\times 10^7\,\mathrm{J/kg}$ であり、ニュートン脱出エネルギー $GM_\oplus/R_\oplus$ に $3.1\times 10^{-8}$ まで一致する。地球表面の電子では、四次剛性は $K_4 = 1.423\times 10^{-3}\,\mathrm{eV}$、静的サドルノード閾値は $g_{P,\mathrm{crit}} = 5.477\times 10^{-4}\,\mathrm{eV}$ に座り、静的定在波強度 $I_{\mathrm{crit}} = 1.142\times 10^{23}\,\mathrm{W/m^2}$（現行ペタワット焦点強度のすぐ上）を要する。
