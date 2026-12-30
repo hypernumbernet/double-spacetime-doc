@@ -42,13 +42,14 @@ latexmk -r latexmkrc dst-008oxygen-ja.tex
 # -> japanese-papers/pdf/atoms/dst-008oxygen-ja.pdf
 ```
 
-ファイル幹は `dst-00N<element>-ja` です（例：`dst-001hydrogen-ja` … `dst-051antimony-ja`）。定数とイオン化表は `atoms/common/` を `\input` します。
+ファイル幹は `dst-00N<element>-ja` です（例：`dst-001hydrogen-ja` … `dst-054xenon-ja`）。定数とイオン化表は `atoms/common/` を `\input` します。
 
 | 番号 | 元素 | 英語版（theory リポジトリ） |
 | --- | --- | --- |
 | 001–036 | H–Kr | [`papers/atoms/`](https://github.com/hypernumbernet/double-spacetime-theory/tree/main/papers/atoms) |
 | 037–046 | Rb–Pd | 同上（日本語版は本リポジトリ `japanese-papers/atoms/`） |
 | 047–051 | Ag–Sb | 同上 |
+| 052–054 | Te–Xe | 同上（本 PR で日本語訳を追加） |
 
 ### データ生成
 
