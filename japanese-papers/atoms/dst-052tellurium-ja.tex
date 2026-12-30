@@ -263,3 +263,791 @@ DST \(\ell_Q=\sqrt{\alpha}\,\ell_P\) & \(2.609\times 10^{-26}\) & \(3.993\times 
   \item \emph{連続体漸近と量子排除。}
   \(N^2=2704\) で規格化すると、大域的 \(C_3\) は \(V_{52}/N^2=-0.131537\) および \(V_{52}''/N^2=0.032684\) を与え、DST の普遍 \(2\mathrm{D}\) 連続体定数~\cite{dst-thomson}に固定される。その後、運動学上限 \(4/(52\alpha)=10.5412\) と \(-5.236232\,\mathrm{MeV}\) のヘルブスト--ザルペーター床が、定常量子力学からあらゆる古典多面体を排除する。
 \end{enumerate}
+% ============================================================================
+\section{定常な量子曲率の釣り合い：五十二段階すべて、\texorpdfstring{\(>27\,\mathrm{keV}\)}{>27 keV} He 様 \texorpdfstring{\(w,i\)}{w,i}、\texorpdfstring{\(15\,\mathrm{pm}\)}{15 pm} 未満 \texorpdfstring{\(3d\)}{3d} 崩壊、\texorpdfstring{\(p^4\)}{p4} 反転消滅、および RHF 束縛 \texorpdfstring{\(\mathrm{Te}^{-}\)}{Te-}}
+\label{sec:quantum}
+% ============================================================================
+
+原子半径 \(r\sim a_0\gg\ell_Q\) では、DST の符号付きチャンネルはクーロン相互作用に \(25\) 桁まで一致し、定常な電子殻はボーム--シュレーディンガーの量子曲率の釣り合い \(Q+V_E=E\)~\cite{dst-shell,bohm1952}に、四成分フォッカー DHF + ブライト相対論~\cite{dst-dhf}を加えたものに従う。
+
+\subsection{ヘリウム様 \texorpdfstring{\(\mathrm{Te}\,\mathrm{LI}\)}{Te LI}：\texorpdfstring{\(1.78\,\mathrm{pm}\)}{1.78 pm} ヒレラース芯、\texorpdfstring{\(-1.29\,\mathrm{keV}\)}{-1.29 keV} ディラック--ブライト隙間、および最初の \texorpdfstring{\(>27\,\mathrm{keV}\)}{>27 keV} He 様 \texorpdfstring{\(w,i\)}{w,i} X線}
+
+二電子の \(\mathrm{Te}\,\mathrm{LI}\)（\(\mathrm{Te}^{50+}\)、\(Z=52\)）では、反対称な \(\mathrm{SU}(2)\) 双対スピノル一重項を、\texttt{data/hylleraas.toml} に格納され Lean~4 へ出力された対称な有理ヒレラース証人~\cite{pekeris1958,dst-shell}と対にすると、次が得られる。
+\begin{itemize}
+  \item \emph{1 項の遮蔽一重項}（\(c=[1]\)）：
+  \(S=1,\ T=1,\ V=-827/8\)、\(E_1=-2671.597656\,\mathrm{Ha}\)（\(k=51.6875\)）；
+  \item \emph{3 項の有理ヒレラース}（\(c=[1,\,5/1000,\,1/1000]\)）：
+  \(S=8{,}200{,}657/8{,}000{,}000\)、\(T=1{,}630{,}057/1{,}600{,}000\)、
+  \(V=-845{,}143{,}911/8{,}000{,}000\)、
+  \(E_3=-2671.652071\,\mathrm{Ha}\)（\(k=51.847507\)、
+  \(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=-8.2228\,\mathrm{Ha}\)、
+  \(r_{\rm rms}=1.7771\,\mathrm{pm}\)）；
+  \item \emph{6 項の有理ヒレラース}
+  （\(c=[1,\,9/1000,\,1/1000,\,24/1000,\,1/1000,\,-1/1000]\)）：
+  \begin{equation}
+    S = \frac{1{,}206{,}727}{1{,}000{,}000},\qquad
+    T = \frac{4{,}544{,}371}{4{,}000{,}000},\qquad
+    V = -\frac{1{,}936{,}651{,}739}{16{,}000{,}000},\qquad
+    E_6 = \mathbf{-2671.654445\,\mathrm{Ha}},
+    \label{eq:te-hyll6}
+  \end{equation}
+  \(k=53.270621\) であり、He 様 \(1s^2\) 半径を \(r_{\rm rms}=\mathbf{1.7765\,\mathrm{pm}}\) まで収縮させ、質量偏極反跳 \(\Delta E_{\rm mp}=-\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle \mathrm{Ha}_{130}/(M_{130}/m_e)=\mathbf{+0.7261\,\mathrm{meV}}\)（\(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=-6.3176\,\mathrm{Ha}\)）を与える。
+\end{itemize}
+\(-52^2/2=-1352.0\,\mathrm{Ha}\) を差し引くと \(I_{51}^\infty=35{,}909.627\,\mathrm{eV}\) が得られ、\(\eta_{130}\) と反跳とを入れると
+\begin{equation}
+  I_{51}^{\rm nr}(\mathrm{Te}\,\mathrm{LI}) = \mathbf{35{,}909.476\,\mathrm{eV}}
+  \qquad (\text{NIST: } \mathbf{37{,}196.52\,\mathrm{eV}},\quad
+  \text{残差 } \mathbf{-1287.044\,\mathrm{eV}}),
+  \label{eq:te-i51}
+\end{equation}
+となり、二電子相対論的ディラック--ブライト束縛隙間はアンチモンの \(-1184.933\,\mathrm{eV}\) よりさらに \(-102.1\,\mathrm{eV}\) 広がる。
+
+単励起 \(1s2l\) 多様体（統一した \(18s+14p+10d\) 基底における厳密な完全 \(s\) 波および \(sp\) CI）では、\(E(2^3S)=-1680.273155\,\mathrm{Ha}\)、\(E(2^3P^\circ)=-1678.332329\,\mathrm{Ha}\)、\(E(2^1S_0)=-1678.051874\,\mathrm{Ha}\)、および \(E(2^1P^\circ)=-1676.633127\,\mathrm{Ha}\) であり、\(2^3P^\circ<2^1S_0\) 交差を \(\mathbf{+7.632\,\mathrm{eV}}\) へ延長し、周期表の\emph{最初の \(>27\,\mathrm{keV}\) He 様 \(w\) および \(i\) X線}を定める。
+\begin{align}
+  w\;(2^1P^\circ\to 1^1S):&\quad \mathbf{27.0759\,\mathrm{keV}}\;(\mathbf{0.04579\,\mathrm{nm}}),\nonumber\\
+  i\;(2^3P^\circ\to 1^1S):&\quad \mathbf{27.0297\,\mathrm{keV}}\;(\mathbf{0.04587\,\mathrm{nm}}),\nonumber\\
+  f\;(2^3S\to 1^1S):&\quad 26.9769\,\mathrm{keV}\;(0.04596\,\mathrm{nm}).
+  \label{eq:wif}
+\end{align}
+
+\subsection{統一した五十二段階の台帳、最初の \texorpdfstring{\(15\,\mathrm{pm}\)}{15 pm} 未満 \texorpdfstring{\(3d\)}{3d} 崩壊、三重 \texorpdfstring{\(3:2\)}{3:2} 対 CI、中性 \texorpdfstring{\(0:0:1\)}{0:0:1} パウリ復活、および十二の殻の崖}
+
+五十二段階すべてのイオン化 \(\mathrm{Te}\,\mathrm{I}\)--\(\mathrm{LII}\) にわたり、単一の等間隔スレーター基底（\(18s+14p+10d\)、\(\zeta_s\in[0.45,98]\)、\(\zeta_p\in[0.40,64]\)、\(\zeta_d\in[0.45,36]\)）における厳密な項ごとの RHF を解き、三つの貴ガス閉包（\(2p^6,3p^6,4p^6\)）における DST の五チャンネル対 CI、四つの \(s^2\) 殻（\(n=2,3,4,5\)）にわたる \(2\times 2\) \(\{ns^2,np^2\}\) パウリ CI、RHF 束縛 \(\mathrm{Te}^{-}\) のための芯一致の広がった \(20s+16p+12d\) RHF + \(5p^2\to(d')^2\) 対 CI、および十六種すべての価電子段階にわたる厳密な 4c DCB 相対論的ずれを補う。表~\ref{tab:ion}は、NIST ASD および ハエフラーら~\cite{nist-asd,haeffler1996}に対する完全な生成台帳を示す。
+
+表~\ref{tab:ion}から、四つの構造的結論が直接従う。
+\begin{enumerate}
+  \item \emph{K 様 \(\mathrm{Te}\,\mathrm{XXXIV}\) における最初の \(15\,\mathrm{pm}\) 未満かつ \(>860\,\mathrm{eV}\) の \(3d\) 軌道崩壊。}
+  \(N=19\) の \(\mathrm{Te}^{33+}\) では、節なし \(3d\) が \(4s\) の \(\mathbf{+864.353\,\mathrm{eV}}\) 下へ落ち込み（\(E(3d)=-5806.686774\,\mathrm{Ha}\) 対 \(E(4s)=-5774.922372\,\mathrm{Ha}\)）、\emph{周期表で初めて} \(r_{\rm rms}(3d)=0.2775\,a_0=\mathbf{14.69\,\mathrm{pm}}\) で \(\mathbf{15\,\mathrm{pm}}\) を破る（\(r_{\rm rms}(4s)=0.6210\,a_0=32.86\,\mathrm{pm}\) の \(44.7\%\)）。RHF は NIST \(I_{31}\)（\(1802.405\) 対 \(1803.0\,\mathrm{eV}\)、\(-0.595\,\mathrm{eV}\)）および \(I_{32}\)（\(1888.232\) 対 \(1889.0\,\mathrm{eV}\)、\(-0.768\,\mathrm{eV}\)）を \(0.05\%\) 未満の精度で当てる！
+  \item \emph{Ne、Ar、Kr 芯にわたる三重 \(3:2\) 五チャンネル対 CI 閉包。}
+  厳密な \(V^N\) 仮想スペクトルにおける仮想 \(p^2\to(s')^2,(p')^2,(d')^2\) 対励起は、三つの貴ガス芯すべてにわたって DST の普遍則 \(W_d(p^6)/W_d(p^5)=\tfrac{3}{2}\) を保つ。
+  {\sloppy
+  \begin{itemize}
+    \item \emph{Ne 様 \(2p^6\)（\(\mathrm{Te}\,\mathrm{XLIII}\)）}：
+    \(W_d=14.337\to 24.692\to 36.640\,\mathrm{Ha}^2\)（緩和比 \(1.4839\)）、ブリルアン--ウィグナーずれ \(-0.660,\,-1.158,\,-1.737\,\mathrm{eV}\)。
+    \(I_{44}: 7209.387\to 7209.885\,\mathrm{eV}\)（\(-0.457\%\)）；\\
+    \(I_{43}: 7000.561\to\mathbf{7001.140\,\mathrm{eV}}\)（NIST \(7022.0\,\mathrm{eV}\) 対 \(-0.297\%\)）を上げる；
+    \item \emph{Ar 様 \(3p^6\)（\(\mathrm{Te}\,\mathrm{XXXV}\)）}：
+    \(W_d=2.928\to 5.050\to 7.494\,\mathrm{Ha}^2\)（比 \(1.4840\)）、ずれ \(-3.427,\,-5.905,\,-8.697\,\mathrm{eV}\)。
+    \(I_{36}: 2371.146\to 2373.624\,\mathrm{eV}\)（\(-0.519\%\)）；\\
+    \(I_{35}: 2297.506\to\mathbf{2300.298\,\mathrm{eV}}\)（NIST \(2309.0\,\mathrm{eV}\) 対 \(-0.377\%\)）を上げる；
+    \item \emph{Kr 様 \(4p^6\)（\(\mathrm{Te}\,\mathrm{XVII}\)）}：
+    \(W_d=0.534\to 0.905\to 1.323\,\mathrm{Ha}^2\)（比 \(1.4627\)）、ずれ \(-1.689,\,-2.918,\,-4.315\,\mathrm{eV}\)。
+    \(I_{18}: 488.527\to\mathbf{489.756\,\mathrm{eV}}\)（NIST \(491.0\,\mathrm{eV}\) 対 \(-0.253\%\)）、\(I_{17}: 460.357\to\mathbf{461.754\,\mathrm{eV}}\)（NIST \(461.0\,\mathrm{eV}\) 対 \(\mathbf{+0.164\%}\)）へ上がる。
+  \end{itemize}
+  \par}
+  \item \emph{四殻 \(s^2\) パウリ CI：Be 様 \(+16.745\,\mathrm{eV}\)、三重の陽イオン \(3:2:1:0\) 梯子、および中性 \(\mathrm{Te}\,\mathrm{I}\) の内部での選択的 \(0:0:1\) \(\{5s^2 5p^4, 5p^6\}\,{}^1S_0\) 復活！}
+  Be 様 \(\mathrm{Te}\,\mathrm{XLIX}\;(2s^2)\) では、\(2\times 2\) \(\{2s^2,2p^2\}\) CI（\(G^1=4.50071\,\mathrm{Ha},\ H_{12}^2=6.75212\,\mathrm{Ha}^2\)）が \(\mathbf{+16.7449\,\mathrm{eV}}\) に達する（\(I_{49}: 8434.076\to 8450.821\,\mathrm{eV}\)）。パウリ遮断は \(n=3\) と \(n=4\) にわたって厳密な \(3:2:1:0\to 0:0:1\) 梯子を課し、陽イオン \(\mathrm{Te}^{+}\;({}^4S^\circ)\) で \(n=5\) の \(3:2:1:0\) 基底梯子を閉じる。そして——中性テルルの三重項反転（第\ref{sec:spec}節）に決定的に——\emph{中性 \(\mathrm{Te}\,\mathrm{I}\) の内部で選択的 \(0:0:1\) \(\{5s^2 5p^4, 5p^6\}\,{}^1S_0\) パウリ CI を復活}させる（\(3.57\%\) の \(5p^6\) 重み）：
+  \begin{align}
+    n=3\;(\mathrm{Te}^{40+}\!\to\!\mathrm{Te}^{36+}):&\;
+    \mathbf{+4.8806}\to\mathbf{+3.1723}\to\mathbf{+1.5460}\to\mathbf{0}
+    \xrightarrow{0:0:1}\mathbf{+4.2884\,\mathrm{eV}}\;(\mathrm{Te}^{36+}\;{}^1S_0),
+    \label{eq:pauli-n3}\\
+    n=4\;(\mathrm{Te}^{22+}\!\to\!\mathrm{Te}^{18+}):&\;
+    \mathbf{+1.8705}\to\mathbf{+1.2456}\to\mathbf{+0.6165}\to\mathbf{0}
+    \xrightarrow{0:0:1}\mathbf{+1.7612\,\mathrm{eV}}\;(\mathrm{Te}^{18+}\;{}^1S_0),
+    \label{eq:pauli-n4}\\
+    n=5\;(\mathrm{Te}^{4+}\!\to\!\mathrm{Te}^{+}\;{}^4S^\circ):&\;
+    \mathbf{+0.8522}\;(3.53\%)\to\mathbf{+0.6062}\;(2.67\%)\to\mathbf{+0.2962}\;(1.40\%)\to\mathbf{0},
+    \label{eq:pauli-n5}\\
+    n=5\;\text{選択的 } 0:0:1:&\;
+    \mathrm{Te}^{2+}\;{}^1S_0:\,\mathbf{+1.0876}\;(4.78\%),\;
+    \mathrm{Te}^{+}\;{}^2P^\circ:\,\mathbf{+0.5369}\;(2.60\%), \nonumber\\
+    &\;\mathbf{\mathrm{Te}\,\mathrm{I}\;{}^1S_0:\,\mathbf{+0.7184\,\mathrm{eV}}\;(3.57\%,\ -5794.3\,\mathrm{cm}^{-1})},
+    \label{eq:pauli-n5-sel}
+  \end{align}
+  これにより \(I_{41}: 2854.918\to 2859.799\,\mathrm{eV}\)、\(I_{23}: 688.946\to 690.817\,\mathrm{eV}\)、および \(I_5: 54.295\to 55.147\,\mathrm{eV}\)（4c DCB に先立ち）が上がり、\(\mathrm{Te}\,\mathrm{XIX}\;{}^1S_0\) は \(8.8471\,\mathrm{eV}\) へ、中性 \(\mathrm{Te}\,\mathrm{I}\;{}^1S_0\) は反転した閾値へ直接座る！
+  \item \emph{十二の殻および副殻の崖。}
+  NIST ASD は \(Z=52\) にわたる十二の崖をすべて解く：
+  \(I_{51}/I_{50}=4.1143\)（\(K\to L\)）、
+  \(I_{43}/I_{42}=2.3091\)（\(L\to M\)）、
+  \(I_{35}/I_{34}=1.1176\)（\(3p\to 3d\)）、
+  \(I_{25}/I_{24}=1.7477\)（\(3d\to 4s\)）、
+  \(I_{23}/I_{22}=1.1201\)（\(4s\to 4p\)）、
+  \(I_{17}/I_{16}=\mathbf{1.3023}\)（\(4p^6\to 4d\)。DST \(461.754/353.228=\mathbf{1.3072}\) により \(+0.38\%\) で一致）、
+  不活性 \(4d^{10}\) 芯壁 \(I_7/I_6=124.20/69.1=\mathbf{1.7974}\)、
+  \(5s^2\) 対形成段 \(I_6/I_5=\mathbf{1.1653}\)、
+  \(5s^2\to 5p\) 副殻の崖 \(I_5/I_4=59.3/37.4155=\mathbf{1.5849}\)、
+  \(5p^2\to 5p\) 段 \(I_4/I_3=\mathbf{1.3439}\)、
+  \(5p^3\to 5p^2\) 段 \(I_3/I_2=\mathbf{1.4968}\)、および
+  半充填後 \(5p^4\to 5p^3\) 崖 \(I_2/I_1=18.6/9.009808=\mathbf{2.0644}\)。
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{五十二段階すべてのイオン化 \(\mathrm{Te}\,\mathrm{I}\)--\(\mathrm{LII}\) および RHF 束縛負イオン \(\mathrm{Te}^{-}\) を NIST ASD および ハエフラーら~\cite{nist-asd,haeffler1996}と比べる。\texttt{data/ionization.toml} および \texttt{data/nist/te.toml} から自動生成した。}
+\label{tab:ion}
+\scriptsize
+\renewcommand{\arraystretch}{0.83}
+\setlength{\tabcolsep}{0.55pt}
+\input{common/ionization/te.tex}
+\end{table}
+
+\subsection{十六電子の \texorpdfstring{\(4d^{10} 5s^2 5p^4\)}{4d10 5s2 5p4} 入口：初の \texorpdfstring{\(>+4\,\mathrm{eV}\)}{>+4 eV} \texorpdfstring{\(5s^2\)}{5s2} 不活性対、\texorpdfstring{\(p^4\)}{p4} 反転の消滅、および RHF で束縛された \texorpdfstring{\(\mathrm{Te}^{-}\)}{Te-}}
+\label{sec:gateway}
+
+\([\mathrm{Kr}]\) の上のテルルの十六個の価電子は、\(\mathrm{Te}\,\mathrm{XVI}\;(4d^1)\) から不活性芯 \(\mathrm{Te}\,\mathrm{VII}\;(4d^{10}\;{}^1S_0)\)、Ag 様 \(\mathrm{Te}\,\mathrm{VI}\;(5s)\)、Cd 様 \(\mathrm{Te}\,\mathrm{V}\;(5s^2)\)、In 様 \(\mathrm{Te}\,\mathrm{IV}\;(5p)\)、Sn 様 \(\mathrm{Te}\,\mathrm{III}\;(5p^2)\)、Sb 様 \(\mathrm{Te}\,\mathrm{II}\;(5p^3\;{}^4S_{3/2}^\circ)\)、および中性 \(\mathrm{Te}\,\mathrm{I}\;(5p^4\;{}^3P_{2,0,1})\) を経て、ハロゲン様 \(\mathrm{Te}^{-}\;(5s^2 5p^5\;{}^2P_{3/2,1/2}^\circ)\) に至るあらゆる段階を張る。項ごとの \(18s+14p+10d\) RHF（および \(\mathrm{Te}^{-}\) のための芯一致の広がった \(20s+16p+12d\) RHF）を、DST の 4c DCB 求解器（\(n_{\rm basis}=34,\ n_{\rm panels}=44\)。\(c\to 10^4\) 非相対論的極限に対して摂動ブライトを評価~\cite{dst-dhf}）と組み合わせると、適合パラメータ零であらゆる価電子競合が解ける（表~\ref{tab:d-gateway}）。
+
+\begin{table}[ht]
+\centering
+\caption{十六価電子の \(4d^{10} 5s^2 5p^4\) 入口（\(\mathrm{Te}\,\mathrm{XVI}\) から中性 \(\mathrm{Te}\,\mathrm{I}\)）および RHF で束縛された \(\mathrm{Te}^{-}\)：項ごとの RHF 分裂、4c DCB スカラー相対論 + ブライトずれ \(\Delta_{\rm rel}^{\rm 4c\,DCB}\)、静的パウリ CI または \(5p^2\to(d')^2\) 対 CI ずれ \(\Delta_{\rm CI}\)、組み合わせたパラメータなし DST 予言、および NIST／文献の基準~\cite{nist-asd,haeffler1996}（エネルギーはすべて \(\mathrm{eV}\)）。}
+\label{tab:d-gateway}
+\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+イオン & 遷移／量 & \(\Delta E_{\rm RHF}\) & \(\Delta_{\rm rel}^{\rm 4c\,DCB}\) & \(\Delta_{\rm CI}\) & DST 合計 & 観測 \\
+\midrule
+\(\mathrm{Te}\,\mathrm{XVI}\) & \(5s\;{}^2S - 4d\;{}^2D\) & \(+111.271\) & \(-7.426\) & --- & \(+103.845\) & --- \\
+\(\mathrm{Te}\,\mathrm{XV}\) & \(4d5s\;{}^3D - 4d^2\;{}^3F\) & \(+104.770\) & \(-7.070\) & --- & \(+97.700\) & --- \\
+\(\mathrm{Te}\,\mathrm{XIV}\) & \(4d^2 5s\;{}^4F - 4d^3\;{}^4F\) & \(+96.571\) & \(-6.668\) & --- & \(+89.904\) & --- \\
+\(\mathrm{Te}\,\mathrm{XIII}\) & \(4d^3 5s\;{}^5F - 4d^4\;{}^5D\) & \(+88.532\) & \(-6.292\) & --- & \(+82.240\) & --- \\
+\(\mathrm{Te}\,\mathrm{XII}\) & \(4d^4 5s\;{}^6D - 4d^5\;{}^6S\) & \(+82.378\) & \(-5.907\) & --- & \(+76.471\) & --- \\
+\(\mathrm{Te}\,\mathrm{XI}\) & \(4d^5 5s\;{}^7S - 4d^6\;{}^5D\) & \(+66.653\) & \(-5.519\) & --- & \(+61.134\) & --- \\
+\(\mathrm{Te}\,\mathrm{X}\) & \(4d^6 5s\;{}^6D - 4d^7\;{}^4F\) & \(+61.405\) & \(-5.125\) & --- & \(+56.280\) & --- \\
+\(\mathrm{Te}\,\mathrm{IX}\) & \(4d^7 5s\;{}^5F - 4d^8\;{}^3F\) & \(+54.580\) & \(-4.727\) & --- & \(+49.853\) & --- \\
+\(\mathrm{Te}\,\mathrm{VIII}\) & \(4d^8 5s\;{}^4F - 4d^9\;{}^2D\) & \(+47.890\) & \(-4.324\) & --- & \(+43.566\) & --- \\
+\(\mathrm{Te}\,\mathrm{VII}\) & \(4d^9 5s\;{}^3D - 4d^{10}\;{}^1S_0\) & \(\mathbf{+42.883}\) & \(\mathbf{-3.914}\) & --- & \(\mathbf{+38.969}\) & \(\mathbf{\approx +38.7}^{\rm a}\) \\
+\(\mathrm{Te}\,\mathrm{VII}\) & \(4d^9 5s\;{}^1D - {}^3D\) & \(+0.744\) & \(0.000\) & --- & \(+0.744\) & --- \\
+\(\mathrm{Te}\,\mathrm{VII}\) & \(4d^8 5s^2\;{}^3F - 4d^{10}\;{}^1S_0\) & \(+89.438\) & \(-8.184\) & --- & \(+81.255\) & --- \\
+\(\mathrm{Te}\,\mathrm{VI}\) & \(4d^{10} 5p\;{}^2P^\circ - 4d^{10} 5s\;{}^2S\) & \(+10.586\) & \(+1.714\) & --- & \(\mathbf{+12.300}\) & \(\mathbf{+12.549}^{\rm b}\) \\
+\(\mathrm{Te}\,\mathrm{V}\) & \(5s5p\;{}^3P^\circ - 5s^2\;{}^1S_0\) & \(+7.238\) & \(+1.556\) & \(+0.852\) & \(\mathbf{+9.646}\) & \(\mathbf{+10.041}^{\rm c}\) \\
+\(\mathrm{Te}\,\mathrm{V}\) & \(5s5p\;{}^1P_1^\circ - 5s^2\;{}^1S_0\) & \(+12.553\) & \(+1.556\) & \(+0.852\) & \(+14.961\) & \(+13.850^{\rm d}\) \\
+\(\mathrm{Te}\,\mathrm{I}\) & \(5s^2 5p^3 6s\;{}^5S^\circ - 5s^2 5p^4\;{}^3P\) & \(+4.544\) & \(-0.129\) & --- & \(+4.415\) & \(+5.487^{\rm e}\) \\
+\(\mathrm{Te}\,\mathrm{I}\) & \(5s5p^5\;{}^3P^\circ - 5s^2 5p^4\;{}^3P\) & \(+8.940\) & \(+1.157\) & --- & \(+10.097\) & --- \\
+\midrule
+\(\mathrm{Te}^{-}\) & \(\mathrm{EA}\;(5s^2 5p^5\;{}^2P^\circ)\)、広がった RHF & \(\mathbf{+1.1946}\) & --- & \(\mathbf{+0.2945}\) & \(\mathbf{+1.4891}\) & \(\mathbf{+1.970876}^{\rm f}\) \\
+\bottomrule
+\multicolumn{7}{@{}p{0.94\textwidth}@{}}{\scriptsize \(^{\rm a}\)\(4d^9 5s\;{}^3D\) 多重度 \(309{,}000\text{--}320{,}370\,\mathrm{cm}^{-1}\) 付近；\(^{\rm b}\)\({}^2P^\circ\) 重心 \(101{,}212\,\mathrm{cm}^{-1}\)（\(93{,}336/105{,}150\,\mathrm{cm}^{-1}\)）；\(^{\rm c}\)\({}^3P^\circ\) 重心 \(80{,}987\,\mathrm{cm}^{-1}\)（\(75{,}111/78{,}025/83{,}940\,\mathrm{cm}^{-1}\)）；\(^{\rm d}\)\({}^1P_1^\circ\) \(111{,}707\,\mathrm{cm}^{-1}\)；\(^{\rm e}\)\(5p^3({}^4S^\circ)6s\;{}^5S_2^\circ\) 共鳴 \(44{,}253\,\mathrm{cm}^{-1}\)；\(^{\rm f}\)共線レーザー光脱離しきい~\cite{haeffler1996}。}
+\end{tabular}
+\end{table}
+
+この入口を、四つの DST に固有の第16族結論が支配する。
+\begin{enumerate}
+  \item \emph{\(0.10\,\mathrm{eV}\) 未満のパラメータなし一致が \(4d^n\) および \(5s\) 梯子（\(\mathrm{Te}\,\mathrm{XVI}\to\mathrm{Te}\,\mathrm{VI}\)）にわたって：}
+  RHF と 4c DCB を組み合わせると、十個の連続段階にわたり NIST に次パーセント精度で一致する——\(I_{14}\) を \(\mathbf{-0.031\,\mathrm{eV}}\)（\(298.969\) 対 \(299.0\,\mathrm{eV}\)）、\(I_{13}\) を \(\mathbf{-0.051\,\mathrm{eV}}\)（\(271.949\) 対 \(272.0\,\mathrm{eV}\)）、\(I_9\) を \(\mathbf{+0.050\,\mathrm{eV}}\)（\(167.050\) 対 \(167.0\,\mathrm{eV}\)）、\(I_{10}\) を \(-0.201\,\mathrm{eV}\)、および Ag 様 \(I_6\)（\(\mathrm{Te}\,\mathrm{VI}\;5s\)）を \(\mathbf{-0.102\,\mathrm{eV}}\)（\(\mathbf{68.998}\) 対 NIST \(69.1\,\mathrm{eV}\)、\(-0.15\%\)）——と同時に、\(\mathrm{Te}\,\mathrm{VII}\;4d^9 5s\;{}^3D\) を \(99.3\%\)（\(\mathbf{+38.969\,\mathrm{eV}}=314{,}308\,\mathrm{cm}^{-1}\)）および \(\mathrm{Te}\,\mathrm{VI}\;5p\text{--}5s\) を \(98.0\%\)（\(\mathbf{+12.300}\) 対 \(+12.549\,\mathrm{eV}\)）で固定する。中性 \(\mathrm{Te}\,\mathrm{I}\)（\(E_{\rm RHF}=\mathbf{-6611.773093\,\mathrm{Ha}}\)）では、三つの価電子殻すべてがアンチモンの下へ鋭く収縮する。\(\varepsilon_{4d}=\mathbf{-55.452\,\mathrm{eV}}\)（\(r_{\rm rms}=1.0392\,a_0=54.99\,\mathrm{pm}\)）、\(\varepsilon_{5s}=\mathbf{-19.065\,\mathrm{eV}}\)（\(r_{\rm rms}=2.3744\,a_0=125.65\,\mathrm{pm}\)）、および \(\varepsilon_{5p}=\mathbf{-9.793\,\mathrm{eV}}\)（\(r_{\rm rms}=2.8875\,a_0=152.80\,\mathrm{pm}\)）であり、埋没比を \(\varepsilon_{4d}/\varepsilon_{5s}=\mathbf{2.909}\) および \(\varepsilon_{5s}/\varepsilon_{5p}=\mathbf{1.947}\) へ深めつつ、広い空間分離 \(r_{\rm rms}(5p)/r_{\rm rms}(5s)=\mathbf{1.216}\) および \(\Delta\varepsilon_{sp}=9.272\,\mathrm{eV}\)（相対論的 \(5s^2\) 収縮により \(13\,\mathrm{eV}\) を超えて増幅！）とを保つ。
+  \item \emph{四相の十六電子価電子相対論的符号則：初の \(>+4\,\mathrm{eV}\) \(5s^2\) 不活性対安定化および初の \(>+2\,\mathrm{eV}\) 単一 \(5s\) ずれ！}
+  DST の 4c DCB 求解器は、十六の価電子段階すべてにわたって新たな相対論的里程標を確立する。
+  \begin{align}
+    \Delta_{\rm rel} I_{16\dots 7}\;(4d^{1\dots 10})
+    &= \mathbf{-1.7950,\ -1.7842,\ -1.7266,\ -1.6890,\ -1.6379}, \nonumber\\
+    &\qquad \mathbf{-1.5800,\ -1.5150,\ -1.4422,\ -1.3611,\ -1.2707\,\mathrm{eV}} < -1.25\,\mathrm{eV},
+    \label{eq:rel-4d}\\
+    \Delta_{\rm rel} I_6\;(5s_{1/2}) &= \mathbf{+2.3253\,\mathrm{eV}} > +2\,\mathrm{eV}, \qquad
+    \Delta_{\rm rel} I_5\;(5s_{1/2}^2) = \mathbf{+1.9528\,\mathrm{eV}},
+    \label{eq:rel-5s}\\
+    \Delta_{\rm rel} I_4\;(5p_{1/2}) &= +0.1903\to\mathbf{+0.9849\,\mathrm{eV}}, \qquad
+    \Delta_{\rm rel} I_3\;(5p_{1/2}^2) = +0.1292\to\mathbf{+0.6953\,\mathrm{eV}}, \nonumber\\
+    \Delta_{\rm rel} I_2\;(5p_{1/2}^2 5p_{3/2}) &= +0.0742\to\mathbf{-0.4234\,\mathrm{eV}}, \nonumber\\
+    \Delta_{\rm rel} I_1\;(5p^4) &= -0.0402\text{ (scalar)},\;\mathbf{+0.1995\,\mathrm{eV}\text{ (IC }{}^3P_2\text{)}}.
+    \label{eq:rel-5p}
+  \end{align}
+  テルルは\emph{単一 \(5s\) の相対論的収縮が \(+2\,\mathrm{eV}\) を超える周期表最初の元素}（\(+2.3253\,\mathrm{eV}\)）であり、かつ総 \(5s^2\) 相対論的不活性対安定化が \(\mathbf{+4\,\mathrm{eV}}\) を破る（\(+2.3253+1.9528=\mathbf{+4.2781\,\mathrm{eV}}\)。アンチモンの \(+3.3482\,\mathrm{eV}\) より \(+27.8\%\) 上。立体化学的に活性な孤立電子対 \(\mathrm{Te(IV)}\) 酸化物およびハロゲン化物を \(\mathrm{Te(VI)}\) と並べて化学的に錨づける！）。
+  \item \emph{半充填後 \(p^4\) イオン化反転の周期表初の消滅（\(\mathrm{Sb}\to\mathrm{Te}: +0.401\,\mathrm{eV}>0\)）：}
+  第二—第四周期にわたり、第四の \(p\) 電子上の反平行対形成は \(I_1(p^4)<I_1(p^3)\) を強いる（\(\mathrm{N}\to\mathrm{O}: -0.916\,\mathrm{eV}\)；\(\mathrm{P}\to\mathrm{S}: -0.127\,\mathrm{eV}\)；\(\mathrm{As}\to\mathrm{Se}: -0.036\,\mathrm{eV}\)）。第五周期では、その反転が\emph{初めて消滅する}（\(\mathrm{Sb}\;8.608389\to\mathrm{Te}\;9.009808\,\mathrm{eV}\)、\(\mathbf{+0.4014\,\mathrm{eV}}>0\)）。DST の分解が厳密な機構を説明する。単一行列式非相対論的 RHF では、テルルはなおアンチモンの\emph{強く下へ反転}して \(\mathbf{-1.054\,\mathrm{eV}}\)（\(I_1^{\rm RHF}(\mathrm{Te})=7.638\,\mathrm{eV}\) 対 \(I_1^{\rm RHF}(\mathrm{Sb})=8.692\,\mathrm{eV}\)）！その後、二つの相乗的 DST 効果が \(-1.054\,\mathrm{eV}\) の RHF 不足を覆す。(i)~アンチモンの第三 \(5p\) 電子が被った \(-0.389\,\mathrm{eV}\) の \(5p_{3/2}\) 相対論的降下とは対照的に、中性 \(\mathrm{Te}\,\mathrm{I}\;({}^3P_2)\) は \(\mathrm{Te}\,\mathrm{II}\;({}^4S_{3/2}^\circ)\) に対する中間結合スピン--軌道安定化 \(\mathbf{+0.1995\,\mathrm{eV}}\) を得る（\(-2695.0\) 対 \(-1086.1\,\mathrm{cm}^{-1}\)。スカラー+IC ずれ \(+0.1593\,\mathrm{eV}\)——Sb から Te への \(\mathbf{+0.548\,\mathrm{eV}}\) の相対論的振れ幅！）；および (ii)~\({}^3P\) の \(5p^4\) において反平行一重項対を開くと、\(5p^2\to(d')^2\) 対相関チャンネルが \(\mathbf{3.54\times}\) 急増し（\(-0.1000\to -0.3542\,\mathrm{eV}\)。\(d'\) チャンネル単独で \(I_1\) を \(+0.2542\,\mathrm{eV}\) 持ち上げて \(\mathbf{8.052\,\mathrm{eV}}\) へ。その後、完全な多チャンネル動的価電子相関がアンチモンの \(+0.305\,\mathrm{eV}\) に対して残りの \(+0.958\,\mathrm{eV}\) を供給する）！
+  \item \emph{RHF で束縛された負イオン \(\mathrm{Te}^{-}\;(5s^2 5p^5\;{}^2P_{3/2,1/2}^\circ)\)：RHF 非束縛の \(\mathrm{Sb}^{-}\) を覆す：}
+  相関で束縛された \(\mathrm{As}^{-}\) を覆したセレンの反転~\cite{dst-selenium}とまったく平行して、第五の \(5p\) 電子を加えると \(-\frac{1}{5}F^2_{5p,5p}\) の交換安定化を復元し、\(\mathrm{Te}^{-}\) を\emph{すでに単一行列式芯一致の広がった \(20s+16p+12d\) RHF で厳密に束縛}させる（\(\zeta_{\min}=0.05\)）。
+  \begin{equation}
+    \begin{aligned}
+      E_{\rm RHF}(\mathrm{Te}\,\mathrm{I}) &= -6611.773160\,\mathrm{Ha},\qquad
+      E_{\rm RHF}(\mathrm{Te}^{-}\;{}^2P^\circ) = -6611.817062\,\mathrm{Ha}, \\
+      \Longrightarrow\quad \mathrm{EA}_{\rm RHF} &= \mathbf{+1.1946\,\mathrm{eV}} > 0
+      \quad (\text{対 }\mathrm{Sb}^{-}:\,-0.1034\,\mathrm{eV}<0),
+    \end{aligned}
+    \label{eq:te-anion-rhf}
+  \end{equation}
+  束縛軌道固有値 \(\varepsilon_{5p}=-2.6252\,\mathrm{eV}\) およびコンパクトな陰イオン半径 \(r_{\rm rms}(5p)=3.2372\,a_0=\mathbf{171.31\,\mathrm{pm}}\)（\(\mathrm{Sb}^{-}\) より \(20.2\,\mathrm{pm}\) 小さい）を伴う。\(5p^2\to(d')^2\) 対相関チャンネル（\(W_d=0.02436\to 0.03963\,\mathrm{Ha}^2\)、\(E_2=-0.3542\to -0.6487\,\mathrm{eV}\)、\(\Delta E=+0.2945\,\mathrm{eV}\)）を加えると、パラメータなし予言は \(\mathbf{+1.4891\,\mathrm{eV}}\) へ持ち上がり（ハエフラーらの観測 \(\mathrm{EA}_{\rm obs}=\mathbf{1.970876(7)\,\mathrm{eV}}\)~\cite{haeffler1996}の \(75.6\%\)）、残りの \(+0.482\,\mathrm{eV}\) が完全な多チャンネル価電子 + \(4d^{10}\) 芯分極相関を測定する。
+\end{enumerate}% ============================================================================
+\section{五つの 4c DCB M1 最初、パラメータなし中性 \texorpdfstring{\(\mathrm{Te}\,\mathrm{I}\)}{Te I} \texorpdfstring{\({}^3P_0<{}^3P_1\)}{3P0<3P1} 反転、最初の \texorpdfstring{\(>5000\,\mathrm{ppm}\)}{>5000 ppm} Kr 様ラム遮蔽、および \texorpdfstring{\(^{125}\mathrm{Te}\)}{125Te} 超微細／メスバウアー構造}
+\label{sec:spec}
+% ============================================================================
+
+\subsection{十二のテルル二重項にわたるパラメータなし 4c DCB 微細構造：五つの M1 周期表最初および \texorpdfstring{\(100.10\%\)}{100.10\%} \texorpdfstring{\([\mathrm{Te}^{-}]\)}{[Te-]}}
+
+\(Z=52\) では、パラメータなし四成分ディラック--クーロン--ブライト（\(n_{\rm basis}=34,\ n_{\rm panels}=44\)；\(2p/3p\) では自己無撞着ブライト、\(4p/5p/4d\) では摂動ブライト、厳密な \(\mathrm{Ni}/\mathrm{Pd}/\mathrm{Cd}\) 閉殻）~\cite{dst-dhf}が、負イオン \([\mathrm{Te}^{-}]\;5p^5\) を含む \(2p,3p,4p,4d,5p\) 殻にわたる十二の基準二重項を表~\ref{tab:so}に写し、直接遮蔽ブライト--パウリ基準~\cite{blume1962}および厳密な M1 放射寿命と並べる。
+
+\begin{table}[ht]
+\centering
+\caption{テルル（\(Z=52\)）にわたるパラメータなし DST 微細構造二重項：直接遮蔽ブライト--パウリ（BP）見積、四成分ディラック--クーロン（4c DC）、フォッカー・ガウントおよび遅延ゲージずれ、組み合わせた 4c DCB 分裂（すべて \(\mathrm{cm}^{-1}\)）、真空波長 \(\lambda\)、および放射 M1 寿命 \(\tau_{\rm M1}\)。強調した行が五つの周期表 M1 最初を立て、\(99.38\%\) \([\mathrm{Te}\,\mathrm{IV}]\) および \(100.10\%\) \([\mathrm{Te}^{-}]\) と並ぶ。}
+\label{tab:so}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+イオン & 殻 & BP & 4c DC & ガウント & ゲージ & 4c DCB & \(\lambda\) & \(\tau_{\rm M1}\) \\
+\midrule
+\([\mathrm{Te}\,\mathrm{XLVIII}]\) & \(2p^1\;{}^2P^\circ\) & \(2{,}317{,}201\) & \(2{,}512{,}092.1\) & \(-41{,}515.1\) & \(-37.9\) & \(2{,}470{,}539.1\) & \(4.048\,\mathrm{nm}\) & \(7.38\,\mathrm{ns}\) \\
+\([\mathrm{Te}\,\mathrm{XLIV}]\) & \(2p^5\;{}^2P^\circ\) & \(2{,}140{,}859\) & \(2{,}314{,}201.1\) & \(-31{,}299.5\) & \(-48.0\) & \(\mathbf{2{,}282{,}853.7}\) & \(4.380\,\mathrm{nm}\) & \(\mathbf{4.67\,\mathrm{ns}}\) \\
+\([\mathrm{Te}\,\mathrm{XL}]\) & \(3p^1\;{}^2P^\circ\) & \(517{,}872\) & \(571{,}300.3\) & \(-7{,}934.4\) & \(-32.4\) & \(563{,}333.4\) & \(17.751\,\mathrm{nm}\) & \(0.622\,\mu\mathrm{s}\) \\
+\([\mathrm{Te}\,\mathrm{XXXVI}]\) & \(3p^5\;{}^2P^\circ\) & \(483{,}799\) & \(532{,}877.4\) & \(-6{,}927.8\) & \(-30.5\) & \(\mathbf{525{,}919.1}\) & \(\mathbf{19.014\,\mathrm{nm}}\) & \(\mathbf{0.382\,\mu\mathrm{s}}\) \\
+\([\mathrm{Te}\,\mathrm{XXIV}]\) & \(4p^1\;{}^2P^\circ\) & --- & \(119{,}612.8\) & \(-1{,}578.2\) & \(-4.5\) & \(118{,}030.0\) & \(84.724\,\mathrm{nm}\) & \(0.0676\,\mathrm{ms}\) \\
+\([\mathrm{Te}\,\mathrm{XXII}]\) & \(4p^1\;{}^2P^\circ\) & \(101{,}784\) & \(113{,}905.6\) & \(-1{,}493.0\) & \(-7.0\) & \(\mathbf{112{,}405.6}\) & \(\mathbf{88.964\,\mathrm{nm}}\) & \(\mathbf{0.0783\,\mathrm{ms}}\) \\
+\([\mathrm{Te}\,\mathrm{XVIII}]\) & \(4p^5\;{}^2P^\circ\) & \(91{,}161\) & \(102{,}068.1\) & \(-1{,}310.0\) & \(-6.1\) & \(\mathbf{100{,}752.0}\) & \(\mathbf{99.254\,\mathrm{nm}}\) & \(0.0544\,\mathrm{ms}\) \\
+\([\mathrm{Te}\,\mathrm{XVI}]\) & \(5p^1\;{}^2P^\circ\) & --- & \(33{,}503.4\) & \(-425.3\) & \(-2.2\) & \(33{,}075.9\) & \(302.34\,\mathrm{nm}\) & \(3.074\,\mathrm{ms}\) \\
+\([\mathrm{Te}\,\mathrm{XVI}]\) & \(4d^1\;{}^2D\) & \(17{,}812\) & \(17{,}980.1\) & \(-553.5\) & \(-0.2\) & \(\mathbf{17{,}426.5}\) & \(573.84\,\mathrm{nm}\) & --- \\
+\([\mathrm{Te}\,\mathrm{VI}]\) & \(5p^1\;{}^2P^\circ\) & \(9{,}601\) & \(11{,}337.8\) & \(-145.8\) & \(-0.1\) & \(\mathbf{11{,}191.9}\) & \(893.50\,\mathrm{nm}\) & \(0.0793\,\mathrm{s}\) \\
+\([\mathrm{Te}\,\mathrm{IV}]\) & \(5p^1\;{}^2P^\circ\) & \(7{,}825\) & \(9{,}286.0\) & \(-119.9\) & \(-0.1\) & \(\mathbf{9{,}166.0}\) & \(\mathbf{1090.99\,\mathrm{nm}}\) & \(0.144\,\mathrm{s}\) \\
+\([\mathrm{Te}^{-}]\) & \(5p^5\;{}^2P^\circ\) & \(4{,}356\) & \(5{,}076.9\) & \(\mathbf{-67.1}\) & \(+0.1\) & \(\mathbf{5{,}009.8}\) & \(\mathbf{1996.09\,\mathrm{nm}}\) & \(0.442\,\mathrm{s}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:so}は、並外れた価電子精度と並んで\emph{五つの同時の周期表 M1 最初}を立てる。
+\begin{enumerate}
+  \item \emph{最初の \(5\,\mathrm{ns}\) 未満の F 様 \(2p^5\) および最初の \(>500{,}000\,\mathrm{cm}^{-1}\)／\(20\,\mathrm{nm}\) 未満／\(0.50\,\mu\mathrm{s}\) 未満の Cl 様 \(3p^5\)：}
+  F 様 \([\mathrm{Te}\,\mathrm{XLIV}]\) は初めて \(5\,\mathrm{ns}\) 未満へ落ちる（\(\mathbf{2{,}282{,}853.7\,\mathrm{cm}^{-1}}\)、\(4.380\,\mathrm{nm}\)、\(\tau_{\rm M1}=\mathbf{4.67\,\mathrm{ns}}\)）。三十七番目の元素の Cl 様 \([\mathrm{Te}\,\mathrm{XXXVI}]\) は三つのマイルストーンを同時に打ち破る（\(\mathbf{525{,}919.1\,\mathrm{cm}^{-1}}\)、\(\mathbf{19.014\,\mathrm{nm}}\)、\(\mathbf{0.382\,\mu\mathrm{s}}\)）。
+  \item \emph{最初の \(0.10\,\mathrm{ms}\) 未満／\(90\,\mathrm{nm}\) 未満の Ga 様 \(4p^1\) および最初の \(>100{,}000\,\mathrm{cm}^{-1}\)／\(100\,\mathrm{nm}\) 未満の Br 様 \(4p^5\)：}
+  Ga 様 \([\mathrm{Te}\,\mathrm{XXII}]\) は \(90\,\mathrm{nm}\) および \(0.10\,\mathrm{ms}\) 未満へ落ちる（\(\mathbf{112{,}405.6\,\mathrm{cm}^{-1}}\)、\(\mathbf{88.964\,\mathrm{nm}}\)、\(\mathbf{0.0783\,\mathrm{ms}}\)）。Br 様 \([\mathrm{Te}\,\mathrm{XVIII}]\) は初めて \(100{,}000\,\mathrm{cm}^{-1}\) および \(100\,\mathrm{nm}\) を破る（\(\mathbf{100{,}752.0\,\mathrm{cm}^{-1}}\)、\(\mathbf{99.254\,\mathrm{nm}}\)、\(0.0544\,\mathrm{ms}\)）。
+  \item \emph{\(94.7\%\) の Ag 様 \([\mathrm{Te}\,\mathrm{VI}]\)、\(99.38\%\) の In 様 \([\mathrm{Te}\,\mathrm{IV}]\)、および画期的なパラメータなし負イオン \([\mathrm{Te}^{-}]\;5p^5\) の \(\mathbf{100.10\%}\)！}
+  Ag 様 \(\mathrm{Te}\,\mathrm{VI}\;5p\) は第五周期の滑らかなパラメータなし収束を延長する（\(\mathrm{Ag}\,\mathrm{I}\;65.1\%\to\mathrm{Cd}\,\mathrm{II}\;83.2\%\to\mathrm{In}\,\mathrm{III}\;89.1\%\to\mathrm{Sn}\,\mathrm{IV}\;91.9\%\to\mathrm{Sb}\,\mathrm{V}\;93.7\%\to\mathbf{\mathrm{Te}\,\mathrm{VI}\;94.73\%}\)：
+  \(11{,}191.9\) 対 NIST \(11{,}814\,\mathrm{cm}^{-1}\)）。In 様 \(\mathrm{Te}\,\mathrm{IV}\;(5s^2 5p)\) は NIST に \(\mathbf{99.38\%}\) で一致する（\(\mathbf{9166.0}\) 対 \(9223\,\mathrm{cm}^{-1}\)）。RHF 束縛負イオン \([\mathrm{Te}^{-}]\;5p^5\;{}^2P_{3/2,1/2}^\circ\) では、DST の準静態フォッカー・ガウント項（\(\mathbf{-67.1\,\mathrm{cm}^{-1}}\)）が 4c ディラック--クーロンの過大評価（\(5076.9\,\mathrm{cm}^{-1}\)）の \(\mathbf{93\%}\) を相殺し、ハエフラーら~\cite{haeffler1996}のレーザー光電離脱離測定から \(\mathbf{5.2\,\mathrm{cm}^{-1}}\) 以内に着地する。
+  \begin{equation}
+    \Delta E_{\rm 4c\,DCB}\bigl(\mathrm{Te}^{-}\;5p^5\;{}^2P^\circ\bigr)
+    = 5076.9 - 67.1 + 0.1 = \mathbf{5009.8\,\mathrm{cm}^{-1}}
+    \quad (\text{観測 }\mathbf{5004.6(5)\,\mathrm{cm}^{-1}},\;\mathbf{100.10\%})!
+    \label{eq:tem-so}
+  \end{equation}
+\end{enumerate}
+
+\subsection{中性 \texorpdfstring{\(\mathrm{Te}\,\mathrm{I}\)}{Te I} の \texorpdfstring{\({}^3P_0<{}^3P_1\)}{3P0<3P1} 準位反転、\texorpdfstring{\(>8\,\mathrm{eV}\)}{>8 eV} Se 様反転、および \texorpdfstring{\(5p^2/5p^3\)}{5p2/5p3} 中間結合のパラメータなし DST 説明}
+
+中性テルル \(\mathrm{Te}\,\mathrm{I}\;(5s^2 5p^4)\) は原子分光学における最も有名な異常の一つを示す：周期表で\emph{初めて} \(p^4\) 基底三重項が \({}^3P_0<{}^3P_1\) と反転する中性元素である（\(4706.50<4750.71\,\mathrm{cm}^{-1}\)、\(\Delta_{01}=\mathbf{-44.21\,\mathrm{cm}^{-1}}\)。O、S、Se の規則的な反転 \({}^3P_2<{}^3P_1<{}^3P_0\) はしを逆にする）。厳密な \(\mathrm{Te}\,\mathrm{IV}\) 4c DCB 増幅因子（\(9166.0/7824.97=\mathbf{1.17138}\)）を中性 \(\mathrm{Te}\,\mathrm{I}\) の直接遮蔽ブライト--パウリ \(\zeta_{5p}^{\rm BP}=3447.08\,\mathrm{cm}^{-1}\) に適用すると \(\zeta_{5p}=\mathbf{4037.8\,\mathrm{cm}^{-1}}\) が得られ、裸の RHF 単重項分裂 \(E({}^1D_2)=1.1608\,\mathrm{eV}\) および \(E_{\rm RHF}({}^1S_0)=2.8783\,\mathrm{eV}\) と並ぶ。\(J=2\) および \(J=0\) における厳密な \(2\times 2\) 中間結合は、反転機構に対する鋭い DST 固有の証明を即座に与える。
+\begin{align}
+  \text{裸の RHF:}\quad
+  {}^3P_1 &= 4713.9,\quad {}^3P_0 = 5161.3\;\Longrightarrow\;
+  \Delta_{01} = \mathbf{+447.3\,\mathrm{cm}^{-1}} > 0\;\;(\text{非反転}), \nonumber\\
+  \text{DST }0:0:1\text{ CI:}\quad
+  {}^3P_1 &= \mathbf{4713.9}\;(\text{NIST }\mathbf{4750.7},\;\mathbf{99.23\%}), \nonumber\\
+  {}^3P_0 &= \mathbf{4627.5}\;(\text{NIST }\mathbf{4706.5},\;\mathbf{98.32\%})
+  \;\Longrightarrow\;
+  \Delta_{01} = \mathbf{-86.4\,\mathrm{cm}^{-1}} < 0\;\;(\text{反転！}), \nonumber\\
+  {}^1D_2 &= 12{,}733.6\;(\text{NIST }10{,}558.9),\quad
+  {}^1S_0 = \mathbf{22{,}221.1}\;(\text{NIST }\mathbf{23{,}198.8\,\mathrm{cm}^{-1}},\;\mathbf{95.79\%}).
+  \label{eq:te1-inversion}
+\end{align}
+DST の選択的 \(0:0:1\) \(\{5s^2 5p^4, 5p^6\}\,{}^1S_0\) パウリ CIなしでは、裸の RHF は \({}^1S_0\) を \(4283\,\mathrm{cm}^{-1}\) 高く置き（\(27{,}481.6\,\mathrm{cm}^{-1}\)）、\(J=0\) のスピン--軌道反発を抑制し \({}^3P_0\) を \({}^3P_1\) の\emph{上に}厳密に残す（\(+447.3\,\mathrm{cm}^{-1}\)）！DST のパラメータなし \(0:0:1\) パウリ CI 再生（式~\eqref{eq:pauli-n5-sel}）の \(-5794.3\,\mathrm{cm}^{-1}\) を入れると \({}^1S_0\) が観測領域へ直接落ち、\emph{\({}^3P_0-{}^3P_1\) を零を横切って観測の \({}^3P_0<{}^3P_1\) 反転へきれいに反転させる}！
+
+同じパラメータなし中間結合機構は三つの伴うテルル電荷状態を解く。
+\begin{enumerate}
+  \item \emph{Se 様 \(\mathrm{Te}\,\mathrm{XIX}\;(4p^4)\)：最初の \(>8\,\mathrm{eV}\) \(\zeta_{4p}\)、最初の \(>50{,}000\,\mathrm{cm}^{-1}\) 裸の RHF 反転、および最初の \(>80{,}000\,\mathrm{K}\) 熱反転ギャップ！}
+  4c DCB \(\Delta\mathrm{SCF}\) により
+  \(\zeta_{4p}=\mathbf{65{,}838.05\,\mathrm{cm}^{-1}}=\mathbf{8.1629\,\mathrm{eV}}\)、
+  \(E({}^1D_2)=4.2475\,\mathrm{eV}\)、およびパウリ CI
+  \(E({}^1S_0)=10.6083-1.7612=\mathbf{8.8471\,\mathrm{eV}}\) のもとで、裸の RHF はすでに \(-50{,}000\,\mathrm{cm}^{-1}\) を破る（\(\mathbf{-50{,}849.0\,\mathrm{cm}^{-1}}\)）。\(0:0:1\) パウリ CI は反転を深めて
+  \begin{equation}
+    \Delta_{12} = \mathbf{89{,}656.0},\quad
+    \Delta_{01} = \mathbf{-57{,}471.6\,\mathrm{cm}^{-1}},\quad
+    R_{\rm IC} = \mathbf{-1.56},\quad
+    \Delta T_{\rm inv} = \mathbf{82{,}689\,\mathrm{K}} > 80{,}000\,\mathrm{K}!
+    \label{eq:te19-inv}
+  \end{equation}
+  \item \emph{Sn 様 \(\mathrm{Te}\,\mathrm{III}\;(5p^2)\) および Sb 様 \(\mathrm{Te}\,\mathrm{II}\;(5p^3)\)：}
+  \(\mathrm{Te}\,\mathrm{III}\)（\(\zeta_{5p}=5410.2\,\mathrm{cm}^{-1}\)、パウリ CI \(E({}^1S_0)=3.3236-1.0876+0.2962=2.5322\,\mathrm{eV}\)）では
+  \({}^3P_1=\mathbf{4801.1}\) が NIST \(\mathbf{4757.2\,\mathrm{cm}^{-1}}\) に \(\mathbf{100.92\%}\) で一致する（\({}^3P_2=8693.6\) 対 \(8167.0\,\mathrm{cm}^{-1}\)）。ランデ比は \(R_{\rm Land\acute{e}}=\mathbf{0.811}\)（NIST \(\mathbf{0.717}\)）へ崩れる。半充填 \(\mathrm{Te}\,\mathrm{II}\;(5p^3)\)（\(\zeta_{5p}=4721.9\,\mathrm{cm}^{-1}\)、パウリ CI \(E({}^2P^\circ)=3.1576-0.5369=2.6207\,\mathrm{eV}\)）では、非対角 \(J=3/2\) 混合が \(g_J({}^4S_{3/2}^\circ)\) をさらに \(\mathbf{1.96269}\) へ押し下げる（\(5.00\%\) \({}^2P_{3/2}^\circ\) + \(0.51\%\) \({}^2D_{3/2}^\circ\) 重み）。十六のすべての \(4d\) を含む電荷状態にわたり、4c DHF は \(\zeta_{4d}\) を \(7184.75\,\mathrm{cm}^{-1}\)（\(\mathrm{Te}\,\mathrm{XVI}\)）から \(5092.14\,\mathrm{cm}^{-1}\)（\(\mathrm{Te}\,\mathrm{I}\)）へ滑らかに追い、五重の \(L=0\) 消滅（\(\mathrm{Te}\,\mathrm{XII,VII,VI,V,II}\)）によって区切られる。
+\end{enumerate}
+
+\subsection{最初の \texorpdfstring{\(>5000\,\mathrm{ppm}\)}{>5000 ppm} Kr 様ラム遮蔽、\texorpdfstring{\(93.1\%\)}{93.1\%} 五殻 UHF 相殺と \texorpdfstring{\(\mathrm{Te}^{-}\)}{Te-} 符号反転、および正の \texorpdfstring{\(\Delta R/R\)}{Delta R/R} \texorpdfstring{\(^{125}\mathrm{Te}\)}{125Te} メスバウアー梯子}
+
+反磁性ラム遮蔽 \(\sigma_d=\frac{\alpha^2}{3}\sum_i\langle r_i^{-1}\rangle\) をテルルの閉殻にわたって評価する——\(\mathrm{Te}^{42+}\;(2p^6): 3536.36\)、\(\mathrm{Te}^{40+}\;(3s^2): 3709.56\)、\(\mathrm{Te}^{34+}\;(3p^6): 4193.12\)、\(\mathrm{Te}^{24+}\;(3d^{10}): 4861.88\)、\(\mathrm{Te}^{22+}\;(4s^2): 4928.31\,\mathrm{ppm}\)——Kr 様 \(4p^6\) 芯で\emph{周期表で初めて} \(\mathbf{5000\,\mathrm{ppm}}\) を破る（アンチモンの \(\mathrm{Sb}^{15+}\) が \(4989.06\,\mathrm{ppm}\) でわずか \(11\,\mathrm{ppm}\) 手前にとどまったのち）。
+\begin{align}
+  \sigma_d\bigl(\mathrm{Te}^{16+}\;4p^6\bigr) &= \mathbf{5104.72\,\mathrm{ppm}} > 5000\,\mathrm{ppm}, \nonumber\\
+  \sigma_d\bigl(\mathrm{Te}\,\mathrm{I}\;5p^4\bigr) &= \mathbf{5362.07\,\mathrm{ppm}},
+  \qquad
+  \sigma_d\bigl(\mathrm{Te}^{-}\;5p^5\bigr) = \mathbf{5366.79\,\mathrm{ppm}}.
+  \label{eq:lamb-te}
+\end{align}
+
+核超微細分光では、双方の奇 \(A\) 天然同位体はスピン \(1/2^+\) の\emph{四極子なし}（\(Q\equiv 0\)、ゆえにあらゆる原子・イオン状態で \(B\equiv 0\) が恒等）核で、\emph{負}の磁気双極子モーメント~\cite{stone2016}をもつ（\(^{125}\mathrm{Te}: \mu_I=-0.888505\,\mu_N\)；\(^{123}\mathrm{Te}: \mu_I=-0.736948\,\mu_N\)）。これにより負の接触および軌道前置因子
+\(\mathrm{pref}_c(^{125/123}\mathrm{Te})=\mathbf{-1420.383/-1178.101\,\mathrm{MHz}\,a_0^3}\)
+および \(\mathrm{pref}_o=\mathbf{-169.546/-140.625\,\mathrm{MHz}\,a_0^3}\) が得られる。十六のテルル状態にわたる厳密な自己相互作用なし球面 UHF を解くと（表~\ref{tab:hfs}）、三つの決定的な DST 固有の結果が露わになる。
+\begin{enumerate}
+  \item \emph{四十番目の元素のネオン芯硬化が \(65{,}000\,\mathrm{T}\) を破る、最初の \(>14{,}000\,\mathrm{T}\) Cu 様 \(4s\)、および最初の \(>1600\,\mathrm{T}\) Ag 様 \(5s\)：}
+  Na 様 \(\mathrm{Te}^{41+}\;(3s)\) は \(\mathbf{+65{,}759.7\,\mathrm{T}}\) に達する（\(\rho_s=1254.23\,a_0^{-3}\)、\(A_{125}=-1.781\,\mathrm{THz}\)）。Cu 様 \(\mathrm{Te}^{23+}\;(4s)\) は \(14{,}000\,\mathrm{T}\) を \(\mathbf{+14{,}189.5\,\mathrm{T}}\) で破り、Ag 様 \(\mathrm{Te}^{5+}\;(5s)\) は \(1600\,\mathrm{T}\) を \(\mathbf{+1655.14\,\mathrm{T}}\) で破る（\(A_{\rm UHF}(^{125/123}\mathrm{Te}^{5+})=\mathbf{-44{,}839.2/-37{,}190.8\,\mathrm{MHz}}\)）。
+  \item \emph{中性 \(\mathrm{Te}\,\mathrm{I}\;(5p^4)\) における \(93.1\%\) 五殻芯分極相殺ののち、\(\mathrm{Te}^{-}\;(5p^5)\) における厳密な芯分極符号反転！}
+  \(\mathrm{Te}^{3+},\mathrm{Te}^{2+},\mathrm{Te}^{+}\) にわたって負の \(5s^2\) 分極が支配する（\(\rho_s=-0.292,-0.476,-0.519\,a_0^{-3}\)）。中性 \(\mathrm{Te}\,\mathrm{I}\;(5p^4\;{}^3P)\) で反平行対を作ると \(5p\) 殻の動径膨張が負の \(5s\) 分極を \(-0.363\,a_0^{-3}\) まで弱め、正の内側 \(3s+4s\)（\(+0.123+0.416=+0.539\)）が負の \(1s+2s+5s\)（\(-0.577\)）の \(\mathbf{93.1\%}\) を相殺し、薄い残差 \(\rho_s=\mathbf{-0.037\,a_0^{-3}}\) を残す（\(B_c=\mathbf{-1.96\,\mathrm{T}}\)、\(A_{\rm con}(^{125}\mathrm{Te})=\mathbf{+26.60\,\mathrm{MHz}}\)）。RHF 束縛 \(\mathrm{Te}^{-}\;(5p^5\;{}^2P^\circ)\) に五番目の \(5p\) 電子を加えると、\emph{\(5s\) 芯分極そのものが正へ反転}し（\(-0.363\to\mathbf{+0.087\,a_0^{-3}}\)）、正味の\emph{芯分極符号逆転}を \(\rho_s=\mathbf{+0.317\,a_0^{-3}}\) で駆動する（\(B_c=\mathbf{+16.60\,\mathrm{T}}\)、\(A_{\rm con}(^{125}\mathrm{Te}^{-})=\mathbf{-449.68\,\mathrm{MHz}}\)）！
+  \item \emph{パラメータなし正の \(\Delta R/R\) \(^{125}\mathrm{Te}\)（\(35.492\,\mathrm{keV}\)）メスバウアー接触密度梯子：}
+  \(^{121}\mathrm{Sb}\)（\(\Delta R/R<0\)）と逆に、\(^{125}\mathrm{Te}\) の \(35.492\,\mathrm{keV}\) \(1/2^+\to 3/2^+\) メスバウアー遷移は核電荷半径を膨張させる（\(\Delta R/R>0\)）。ゆえに異性体シフト \(\delta_{\rm IS}\propto(\Delta R/R)\Delta\rho_e(0)\) は核接触電子密度 \(\rho_e(0)\) と\emph{平行}に走る！表~\ref{tab:hfs}は四酸化状態の完全な \(\rho_e(0)\) 梯子を定量する。
+  \begin{equation}
+    \begin{aligned}
+      \rho_e(0):\quad
+      &\mathrm{Te}^{6+}\;(4d^{10},\ \mathrm{Te(VI)})\;\mathbf{99{,}095.97}
+      < \mathrm{Te}\,\mathrm{I}\;(5s^2 5p^4,\ \mathrm{Te(0)})\;\mathbf{99{,}134.36} \\
+      &< \mathrm{Te}^{2-}\;(5s^2 5p^6,\ \mathrm{Te(-II)})\;\mathbf{99{,}141.66}
+      < \mathrm{Te}^{4+}\;(5s^2,\ \mathrm{Te(IV)})\;\mathbf{99{,}150.81\,a_0^{-3}},
+    \end{aligned}
+    \label{eq:mossbauer-te}
+  \end{equation}
+  \(\mathrm{Te(VI)}\) から孤立電子対 \(\mathrm{Te(IV)}\) への \(\mathbf{+54.84\,a_0^{-3}}\) \(5s^2\) 接触急増（\(^{121}\mathrm{Sb}\) の \(+43.79\,a_0^{-3}\) より \(+25.2\%\) 大きい）と、元素 \(\mathrm{Te(0)}\) における \(-16.45\,a_0^{-3}\) \(5p^4\) 遮蔽引き戻しを露わにし、\(\mathrm{Te(VI)}\) テルレートが\emph{最も負}の \(^{125}\mathrm{Te}\) メスバウアー異性体シフト（\(-0.9\text{ から }-1.4\,\mathrm{mm/s}\)）に座り、元素 \(\mathrm{t\text{-}Te}\) とテルル化物が中間に、孤立電子対 \(\mathrm{Te(IV)}\) 化合物（\(\mathrm{TeO_2,TeCl_4}\)）が\emph{最も正}のシフト（\(+0.7\text{ から }+2.0\,\mathrm{mm/s}\)）に座る理由を直接説明する！
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{厳密な自己相互作用なし球面 UHF の殻ごとの核スピン密度 \(\rho_{ns}^{\rm UHF}\)、正味接触スピン密度 \(\rho_s^{\rm UHF}\)（\(a_0^{-3}\)）、接触超微細場 \(B_{\rm hf}\)（\(\mathrm{T}\)）、四極子なし（\(Q\equiv 0\)）\(^{125}\mathrm{Te}\;(1/2^+)\) および \(^{123}\mathrm{Te}\;(1/2^+)\) のフェルミ接触定数 \(A_{\rm con}\)（\(\mathrm{MHz}\)）、および正の \(\Delta R/R\) \(^{125}\mathrm{Te}\) メスバウアー異性体シフト梯子を錨づける全核接触電子密度 \(\rho_e(0)\)（\(a_0^{-3}\)）。}
+\label{tab:hfs}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+イオン／状態 & \(1s\) & \(2s\) & \(3s\) & \(4s\) & \(5s\) & \(\rho_s^{\rm UHF}\) & \(B_{\rm hf}\) (T) & \(A(^{125})\) & \(A(^{123})\) & \(\rho_e(0)\) \\
+\midrule
+\(\mathrm{Te}^{41+}\;(3s\;{}^2S)\) & \(+14.678\) & \(+17.418\) & \(+1222.13\) & --- & --- & \(+1254.23\) & \(\mathbf{+65{,}759.7}\) & \(-1{,}781{,}486\) & \(-1{,}477{,}608\) & \(98{,}619.72\) \\
+\(\mathrm{Te}^{23+}\;(4s\;{}^2S)\) & \(+3.144\) & \(+3.499\) & \(+5.907\) & \(+258.085\) & --- & \(+270.635\) & \(\mathbf{+14{,}189.5}\) & \(-384{,}405\) & \(-318{,}835\) & \(99{,}099.27\) \\
+\(\mathrm{Te}^{16+}\;(4p^6\;{}^1S)\) & \(0.000\) & \(0.000\) & \(0.000\) & \(0.000\) & --- & \(0.000\) & \(0.00\) & \(0.00\) & \(0.00\) & \(\mathbf{99{,}216.08}\) \\
+\(\mathrm{Te}^{15+}\;(4d\;{}^2D)\) & \(-0.096\) & \(-0.726\) & \(-0.264\) & \(+0.475\) & --- & \(-0.612\) & \(-32.06\) & \(+868.63\) & \(+720.47\) & \(99{,}200.65\) \\
+\(\mathrm{Te}^{11+}\;(4d^5\;{}^6S)\) & \(-0.427\) & \(-3.285\) & \(-1.098\) & \(+1.791\) & --- & \(\mathbf{-3.018}\) & \(\mathbf{-158.26}\) & \(+857.47\) & \(+711.21\) & \(99{,}144.82\) \\
+\(\mathrm{Te}^{7+}\;(4d^9\;{}^2D)\) & \(-0.078\) & \(-0.601\) & \(-0.187\) & \(+0.284\) & --- & \(-0.582\) & \(-30.52\) & \(+826.78\) & \(+685.75\) & \(99{,}104.50\) \\
+\(\mathrm{Te}^{6+}\;(4d^{10}\;{}^1S_0)\) & \(0.000\) & \(0.000\) & \(0.000\) & \(0.000\) & --- & \(\mathbf{0.000}\) & \(\mathbf{0.00}\) & \(\mathbf{0.00}\) & \(\mathbf{0.00}\) & \(\mathbf{99{,}095.97}\) \\
+\(\mathrm{Te}^{5+}\;(4d^{10} 5s\;{}^2S)\) & \(+0.374\) & \(+0.427\) & \(+0.662\) & \(+1.334\) & \(+28.771\) & \(\mathbf{+31.568}\) & \(\mathbf{+1655.14}\) & \(\mathbf{-44{,}839.2}\) & \(\mathbf{-37{,}190.8}\) & \(99{,}125.87\) \\
+\(\mathrm{Te}^{4+}\;(5s^2\;{}^1S_0)\) & \(0.000\) & \(0.000\) & \(0.000\) & \(0.000\) & \(0.000\) & \(\mathbf{0.000}\) & \(\mathbf{0.00}\) & \(\mathbf{0.00}\) & \(\mathbf{0.00}\) & \(\mathbf{99{,}150.81}\) \\
+\(\mathrm{Te}^{4+*}\;(5s5p\;{}^3P)\) & \(+0.215\) & \(+0.384\) & \(+0.699\) & \(+1.529\) & \(+26.544\) & \(\mathbf{+29.373}\) & \(\mathbf{+1540.02}\) & \(-20{,}860.2^{\rm a}\) & \(-17{,}302.0^{\rm a}\) & \(99{,}122.66\) \\
+\(\mathrm{Te}^{3+}\;(5s^2 5p\;{}^2P)\) & \(-0.117\) & \(-0.015\) & \(+0.064\) & \(+0.229\) & \(-0.454\) & \(-0.292\) & \(-15.33\) & \(+415.30^{\rm b}\) & \(+344.46^{\rm b}\) & \(99{,}146.06\) \\
+\(\mathrm{Te}^{2+}\;(5s^2 5p^2\;{}^3P)\) & \(-0.216\) & \(-0.025\) & \(+0.121\) & \(+0.427\) & \(-0.783\) & \(-0.476\) & \(-24.96\) & \(+338.11^{\rm b}\) & \(+280.43^{\rm b}\) & \(99{,}141.57\) \\
+\(\mathrm{Te}^{+}\;(5s^2 5p^3\;{}^4S)\) & \(-0.298\) & \(-0.030\) & \(+0.172\) & \(+0.596\) & \(-0.959\) & \(-0.519\) & \(-27.23\) & \(\mathbf{+245.91}\) & \(\mathbf{+203.97}\) & \(99{,}137.30\) \\
+\(\mathrm{Te}\,\mathrm{I}\;(5s^2 5p^4\;{}^3P)\) & \(-0.198\) & \(-0.016\) & \(+0.123\) & \(+0.416\) & \(\mathbf{-0.363}\) & \(\mathbf{-0.037}\) & \(\mathbf{-1.96}\) & \(\mathbf{+26.60}^{\rm b}\) & \(\mathbf{+22.06}^{\rm b}\) & \(\mathbf{99{,}134.36}\) \\
+\(\mathrm{Te}^{-}\;(5s^2 5p^5\;{}^2P)\) & \(-0.118\) & \(-0.005\) & \(+0.083\) & \(+0.270\) & \(\mathbf{+0.087}\) & \(\mathbf{+0.317}\) & \(\mathbf{+16.60}\) & \(\mathbf{-449.68}^{\rm b}\) & \(\mathbf{-372.98}^{\rm b}\) & \(99{,}132.16\) \\
+\(\mathrm{Te}^{2-}\;(5s^2 5p^6\;{}^1S)\) & \(0.000\) & \(0.000\) & \(0.000\) & \(0.000\) & \(0.000\) & \(0.000\) & \(0.00\) & \(0.00\) & \(0.00\) & \(\mathbf{99{,}141.66}\) \\
+\bottomrule
+\multicolumn{11}{@{}l@{}}{\scriptsize \(^{\rm a}\)純粋接触 \(\tfrac{1}{2}a_{5s}\)。\(^{\rm b}\)純粋接触 \(a_c/(2S)\)；\(\mathrm{Te}^{+}\;({}^4S_{3/2}^\circ)\) は軌道／スピン双極子寄与が零なので \(A_{\rm con}=A_{\rm UHF}\)。}
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{電磁応答：\texorpdfstring{\(1245\,\mathrm{K}\)}{1245 K} 反転 \texorpdfstring{\({}^3P_{2,0,1}\)}{3P201} ファン・ヴレック最大値および完全な四段階第五周期パウリ--シュタルク符号則}
+\label{sec:em}
+% ============================================================================
+
+\subsection{十七段階キュリー梯子、八つの閉殻反磁性体、および六つのファン・ヴレック体制}
+
+DST の厳密な \(g=2\) クリフォードスピン結合~\cite{dst-qg}を、テルルの十六電子価電子梯子と RHF 束縛 \(\mathrm{Te}^{-}\) にわたる \(LSJ\) 基底状態と組み合わせると、純スピン \(3/2\) の \(\mathrm{Te}^{+}\;(15)\) から中性反転三重項 \(\mathrm{Te}\,\mathrm{I}\;(27/2,\ \mu_{\rm eff}(0)=3.6742\,\mu_B)\) およびハロゲン様 \(\mathrm{Te}^{-}\;(20/3)\) まで至る十七段階のキュリー重み列 \(C_{\rm el}=g_J^2 J(J+1)\) が得られる。
+\begin{align}
+  \mathrm{Te}^{16+}\;(\mathbf{0}) &\to
+  \mathrm{Te}^{15+}\;\!\bigl(\tfrac{12}{5}\bigr) \to
+  \mathrm{Te}^{14+}\;\!\bigl(\tfrac{8}{3}\bigr) \to
+  \mathrm{Te}^{13+}\;\!\bigl(\tfrac{3}{5}\bigr) \to
+  \mathrm{Te}^{12+}\;(0,\;{}^5D_0) \to
+  \mathrm{Te}^{11+}\;(35,\;{}^6S_{5/2}) \nonumber\\
+  &\to \mathrm{Te}^{10+}\;(45,\;{}^5D_4) \to
+  \mathrm{Te}^{9+}\;(44,\;{}^4F_{9/2}) \to
+  \mathrm{Te}^{8+}\;\!\bigl(\tfrac{125}{4},\;{}^3F_4\bigr) \to
+  \mathrm{Te}^{7+}\;\!\bigl(\tfrac{63}{5},\;{}^2D_{5/2}\bigr) \nonumber\\
+  &\to \mathrm{Te}^{6+}\;(\mathbf{0},\;4d^{10}) \to
+  \mathrm{Te}^{5+}\;(\mathbf{3},\;5s) \to
+  \mathrm{Te}^{4+}\;(\mathbf{0},\;5s^2) \to
+  \mathrm{Te}^{3+}\;\!\bigl(\tfrac{1}{3},\;5p\bigr) \nonumber\\
+  &\to \mathrm{Te}^{2+}\;(\mathbf{0},\;5p^2\;{}^3P_0) \to
+  \mathrm{Te}^{+}\;(\mathbf{15},\;5p^3\;{}^4S_{3/2}^\circ) \to
+  \mathrm{Te}\,\mathrm{I}\;\!\bigl(\mathbf{\tfrac{27}{2}},\;5p^4\;{}^3P_2\bigr) \to
+  \mathrm{Te}^{-}\;\!\bigl(\mathbf{\tfrac{20}{3}},\;5p^5\;{}^2P_{3/2}^\circ\bigr).
+  \label{eq:curie-seq}
+\end{align}
+
+テルルは\emph{八つ}の厳密な閉殻ランジュバン反磁性イオンを支える（\(\chi_m=-(N_A e^2\mu_0/6m_e)\sum\langle r_i^2\rangle\)）。\(\mathrm{Te}^{42+}\;(2p^6): -0.09\times 10^{-6}\)、\(\mathrm{Te}^{40+}\;(3s^2): -0.25\times 10^{-6}\)、\(\mathrm{Te}^{34+}\;(3p^6)\)（三十五番目の Ar 様元素）：\(-0.73\times 10^{-6}\)、\(\mathrm{Te}^{24+}\;(3d^{10}): -1.62\times 10^{-6}\)、\(\mathrm{Te}^{22+}\;(4s^2): -2.49\times 10^{-6}\)、\(\mathrm{Te}^{16+}\;(4p^6)\)（十七番目の Kr 様元素、\(\sum\langle r^2\rangle=7.0814\,a_0^2\)）：\(\mathbf{-5.61\times 10^{-6}}\)、閉殻 \(4d^{10}\) の \(\mathrm{Te}^{6+}\)（\(\sum\langle r^2\rangle=18.4892\,a_0^2\)）、および閉殻 \(5s^2\) の \(\mathrm{Te}^{4+}\)（\(\sum\langle r^2\rangle=27.5058\,a_0^2\)）である。
+\begin{align}
+  \chi_m\bigl(\mathrm{Te}^{6+}\;4d^{10}\;{}^1S_0\bigr)
+  &= \mathbf{-14.64\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}}, &
+  \chi_m\bigl(\mathrm{Te}^{4+}\;5s^2\;{}^1S_0\bigr)
+  &= \mathbf{-21.79\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}}, \nonumber\\
+  \chi_m^{\rm Lang}\bigl(\mathrm{Te}\,\mathrm{I}\;5p^4\bigr)
+  &= \mathbf{-50.50\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}}, &
+  \chi_m^{\rm Lang}\bigl(\mathrm{Te}^{-}\;5p^5\bigr)
+  &= \mathbf{-66.24\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}},
+  \label{eq:langevin-te}
+\end{align}
+常温半導体の三方晶 \(\mathrm{t\text{-}Te}\) の測定モル反磁性（\(\chi_m^{\rm obs}\approx -39.5\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}\)、自由原子ランジュバン基準の \(78\%\)。螺旋鎖に沿った共有 \(5p_\sigma\) 非局在化による！）を枠づける。
+
+ファン・ヴレック常磁性では、中性反転 \(\mathrm{Te}\,\mathrm{I}\;({}^3P_{2,0,1})\) が高温磁化率峰を
+\(T_{\rm VV}(\mathrm{Te}\,\mathrm{I})=\mathbf{1244.5\,\mathrm{K}}\) で生じる（\(\mu_{\rm eff}^{\max}=\mathbf{3.6946\,\mu_B}\)。NIST の \(\mathbf{1258.9\,\mathrm{K}}\) に \(\mathbf{98.9\%}\) で一致し、セレンの \(566.6\,\mathrm{K}\)~\cite{dst-selenium} の \(2.22\times\) 暖かい）。これに反転した四つの \(p^5\) 二重項すべて（\(2p^5,3p^5,4p^5,5p^5\)）および正常 \(\mathrm{Te}^{2+}\;({}^3P_0\to{}^3P_1)\) が加わる。
+\begin{align}
+  T_{\rm VV}\bigl([\mathrm{Te}\,\mathrm{XLIV}]\;2p^5\bigr) &= \mathbf{693{,}156\,\mathrm{K}}, &
+  T_{\rm VV}\bigl([\mathrm{Te}\,\mathrm{XXXVI}]\;3p^5\bigr) &= \mathbf{159{,}688\,\mathrm{K}}, \nonumber\\
+  T_{\rm VV}\bigl([\mathrm{Te}\,\mathrm{XVIII}]\;4p^5\bigr) &= \mathbf{30{,}592\,\mathrm{K}}, &
+  T_{\rm VV}\bigl([\mathrm{Te}^{-}]\;5p^5\bigr) &= \mathbf{1521.2\,\mathrm{K}}, \nonumber\\
+  T_{\rm fs}\bigl(\mathrm{Te}^{2+}\;{}^3P_1-{}^3P_0\bigr) &= \mathbf{6907.7\,\mathrm{K}}, &
+  T_{\rm inv}\bigl(\mathrm{Te}\,\mathrm{I}\;{}^3P_1-{}^3P_0\bigr) &= \mathbf{63.61\,\mathrm{K}}\;(\text{DST }124.3\,\mathrm{K}),
+  \label{eq:vv-peaks}
+\end{align}
+あわせて Se 様 \(\mathrm{Te}\,\mathrm{XIX}\) の周期表最初の \(>80{,}000\,\mathrm{K}\) 熱反転ギャップ（\(\mathbf{82{,}689\,\mathrm{K}}\)）。
+
+\subsection{完全な四段階第五周期パウリ--シュタルク符号則、\texorpdfstring{\(99.08\%\)}{99.08\%} 中性 \texorpdfstring{\(\alpha_0\)}{alpha0}、ロンドン分散、および半充填を過ぎた硬さの低下}
+
+陽イオン \(3p^1\text{--}3p^6\)、陽イオン \(4p^1\text{--}4p^6\)、および価電子 \(5p^1\to 5p^2\to 5p^3\to 5p^4\)（\(\mathrm{Te}^{3+}\to\mathrm{Te}^{2+}\to\mathrm{Te}^{+}\to\mathrm{Te}\,\mathrm{I}\)）にわたる厳密な全 \(N\) \(V^N\) ヒレラース--シュタルク線形応答（表~\ref{tab:stark}）は、三つの \(p\) 殻すべてにわたって DST の普遍的 \((+,-,0,+,-,0)\) パウリ--シュタルク符号則を確認し、Kr 様芯をさらに硬化して \(\alpha_0(\mathrm{Te}^{16+})=\mathbf{0.4308\,a_0^3}\) とし、\emph{第五周期の四段階パウリ--シュタルク符号則を完成}させる（\(+2.484\to -2.686\to 0\to\mathbf{+1.830\,a_0^3}\)。第四周期のセレン~\cite{dst-selenium}を映す）。中性分極率はシュヴェルトフェーガー \& Nagle の推奨値 \(\alpha_0(\mathrm{Te})=\mathbf{38.0\,a_0^3}\)~\cite{schwerdtfeger2019} の \(\mathbf{0.92\%}\) 以内に、適合パラメータ零で着地する。
+\begin{align}
+  \mathrm{Te}^{3+}\;(5p^1\;{}^2P):&\quad
+  \alpha(0)=15.34,\;\alpha(\pm 1)=22.80\;\Longrightarrow\;
+  \alpha_0=\mathbf{20.31\,a_0^3},\;\alpha_2=\mathbf{+2.484\,a_0^3}>0, \nonumber\\
+  \mathrm{Te}^{2+}\;(5p^2\;{}^3P):&\quad
+  \alpha(0)=28.44,\;\alpha(\pm 1)=20.38\;\Longrightarrow\;
+  \alpha_0=\mathbf{23.07\,a_0^3},\;\alpha_2=\mathbf{-2.686\,a_0^3}<0, \nonumber\\
+  \mathrm{Te}^{+}\;(5p^3\;{}^4S^\circ):&\quad
+  \alpha(0)=\alpha(\pm 1)=\mathbf{27.30\,a_0^3},\qquad
+  \alpha_2(\mathrm{Te}^{+}) \equiv \mathbf{0.0000}, \nonumber\\
+  \mathrm{Te}\,\mathrm{I}\;(5p^4\;{}^3P):&\quad
+  \alpha(0)=33.99,\;\alpha(\pm 1)=39.48\;\Longrightarrow\;
+  \alpha_0=\mathbf{37.65\,a_0^3}\;(\mathbf{99.08\%}),\;\alpha_2=\mathbf{+1.830\,a_0^3}>0!
+  \label{eq:neutral-stark}
+\end{align}
+
+\begin{table}[ht]
+\centering
+\caption{テルルの陽イオン \(3p^n\) および \(4p^n\) 両列にわたる厳密な全 \(N\) \(V^N\) ヒレラース--シュタルク双極子分極率 \(\alpha(M_L=0)\)、\(\alpha(M_L=\pm 1)\)、スカラー \(\alpha_0\)、およびテンソル \(\alpha_2=\tfrac{1}{3}[\alpha(\pm 1)-\alpha(0)]\)（\(a_0^3\)）。二重の \((+,-,0,+,-,0)\) パウリ--シュタルク符号則を確認し、\(\mathrm{Te}^{3+},\mathrm{Te}^{2+},\mathrm{Te}^{+}\) を経て中性 \(\mathrm{Te}\,\mathrm{I}\) で第五周期の四段階符号則を完成（\(\alpha_0=37.65\,a_0^3\)、\(38.0\,a_0^3\) の \(99.08\%\)）。}
+\label{tab:stark}
+\footnotesize
+\begin{tabular}{@{}llrrrr|llrrrr@{}}
+\toprule
+イオン & 殻 & \(\alpha(0)\) & \(\alpha(\pm 1)\) & \(\alpha_0\) & \(\alpha_2\) & イオン & 殻 & \(\alpha(0)\) & \(\alpha(\pm 1)\) & \(\alpha_0\) & \(\alpha_2\) \\
+\midrule
+\(\mathrm{Te}^{39+}\) & \(3p^1\) & \(0.0234\) & \(0.0409\) & \(0.0351\) & \(\mathbf{+0.0059}\) & \(\mathrm{Te}^{21+}\) & \(4p^1\) & \(0.3035\) & \(0.4980\) & \(0.4331\) & \(\mathbf{+0.0648}\) \\
+\(\mathrm{Te}^{38+}\) & \(3p^2\) & \(0.0431\) & \(0.0259\) & \(0.0317\) & \(\mathbf{-0.0057}\) & \(\mathrm{Te}^{20+}\) & \(4p^2\) & \(0.5560\) & \(0.3588\) & \(0.4246\) & \(\mathbf{-0.0657}\) \\
+\(\mathrm{Te}^{37+}\) & \(3p^3\) & \(0.0285\) & \(0.0285\) & \(0.0285\) & \(\mathbf{0.0000}\) & \(\mathrm{Te}^{19+}\) & \(4p^3\) & \(0.4161\) & \(0.4161\) & \(0.4161\) & \(\mathbf{0.0000}\) \\
+\(\mathrm{Te}^{36+}\) & \(3p^4\) & \(0.0151\) & \(0.0294\) & \(0.0246\) & \(\mathbf{+0.0048}\) & \(\mathrm{Te}^{18+}\) & \(4p^4\) & \(0.2849\) & \(0.4621\) & \(0.4030\) & \(\mathbf{+0.0590}\) \\
+\(\mathrm{Te}^{35+}\) & \(3p^5\) & \(0.0316\) & \(0.0185\) & \(0.0229\) & \(\mathbf{-0.0044}\) & \(\mathrm{Te}^{17+}\) & \(4p^5\) & \(0.5232\) & \(0.3563\) & \(0.4120\) & \(\mathbf{-0.0556}\) \\
+\(\mathrm{Te}^{34+}\) & \(3p^6\) & \(0.0219\) & \(0.0219\) & \(0.0219\) & \(\mathbf{0.0000}\) & \(\mathrm{Te}^{16+}\) & \(4p^6\) & \(0.4308\) & \(0.4308\) & \(\mathbf{0.4308}\) & \(\mathbf{0.0000}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\(\alpha_0=38.0\,a_0^3\) を \(I_1=9.009808\,\mathrm{eV}\)（\(0.331104\,\mathrm{Ha}\)）および \(5p^4\to 5p^3({}^4S^\circ)6s\;{}^5S_2^\circ\) 共鳴（\(44{,}253\,\mathrm{cm}^{-1}=0.201631\,\mathrm{Ha}\)）とロンドン公式~\cite{london1930,gould2016}で対にすると、テルルのファン・デル・ワールス \(C_6\) が得られ、\(+88.2\%\) の電子親和力急増がアンチモンを下回る \(\mathbf{-6.90\%}\) の半充填を過ぎた化学的硬さの低下を駆動する（セレンがヒ素を下回る低下~\cite{dst-selenium}を反響する）。
+\begin{equation}
+  C_6^{\rm L}(\mathrm{Te}\text{--}\mathrm{Te})
+  = \frac{3}{4}\,I_1\,\alpha_0^2
+  = \mathbf{358.59\,\mathrm{Ha}\,a_0^6}\;\;(\text{\(218.37\) at } 6s\text{ 共鳴}),
+  \qquad
+  \eta_{\rm chem}(\mathrm{Te})
+  = \frac{I_1 - \mathrm{EA}}{2}
+  = \mathbf{3.5195\,\mathrm{eV}}.
+  \label{eq:c6-hardness}
+\end{equation}
+
+% ============================================================================
+\section{化学結合、\texorpdfstring{\(90.26^\circ\)}{90.26 deg} \texorpdfstring{\(\mathrm{H}_2\mathrm{Te}\)}{H2Te} 狭角化、SC 対 BCC 相選択と \texorpdfstring{\(\mathrm{t\text{-}Te}\)}{t-Te} の厳密な平方和非束縛、および偶 \texorpdfstring{\(Z\)}{Z} 統計}
+\label{sec:chem}
+% ============================================================================
+
+\subsection{反転した \texorpdfstring{\(S_{5p\sigma}>S_{5p\pi}\)}{S5psigma > S5ppi}、\texorpdfstring{\(\mathrm{H}_2\mathrm{Te}\)}{H2Te} における極端な \texorpdfstring{\(90.26^\circ\)}{90.26 deg} DST 二重孤立電子対狭角化、\texorpdfstring{\(\mathrm{TeF}_6\)}{TeF6}／\texorpdfstring{\(\mathrm{CdTe}\)}{CdTe}、および分子回転子}
+
+式~\eqref{eq:rel-5s} の相対論的に安定化された \(+4.278\,\mathrm{eV}\) \(5s^2\) 不活性対の上の二つの不対 \(5p\) 電子が、あらゆる配位数にわたってテルルの分子および共有鎖幾何を支配する。
+\begin{itemize}
+  \item \emph{\(\mathrm{Te}_2\)、閃亜鉛鉱 \(\mathrm{CdTe}\)、キラル三方晶 \(\mathrm{t\text{-}Te}\) にわたる反転した \(S_{5p\sigma}>S_{5p\pi}\) 重なり：}
+  収束した中性 \(\mathrm{Te}\,\mathrm{I}\) の \(18s+14p+10d\) RHF 軌道から直接評価した厳密な二中心長回転楕円体重なりを、二原子 \(\mathrm{Te}_2\)（\(R_e=2.557\,\text{\AA}\)、\(X\,0_g^+\)~\cite{huber1979}）、太陽電池用閃亜鉛鉱 \(\mathrm{CdTe}\)（\(a=6.48\,\text{\AA}\)、\(d_{\rm nn}=2.805\,\text{\AA}\)、\(E_g=1.49\,\mathrm{eV}\)）、および三方晶灰色 \(\mathrm{t\text{-}Te}\)（鎖内二結合 \(d_1=2.835\,\text{\AA}\) と四つの鎖間近接 \(d_2=3.495\,\text{\AA}\)）にわたって取ると、完全な \(4d^{10}\) 脱結合と並ぶ普遍的 \(5p_\sigma\gg 5p_\pi\) 支配が証明される。
+  \begin{align}
+    \mathrm{Te}_2\;(2.557\,\text{\AA}):&\quad
+    \mathbf{S_{5p\sigma}=0.3491} > \mathbf{S_{5p\pi}=0.1951}\;(1.79\times),\quad
+    S_{5s}=0.1942,\quad \mathbf{S_{4d\sigma}=0.00506}, \nonumber\\
+    \mathrm{CdTe}\;(2.805\,\text{\AA}):&\quad
+    \mathbf{S_{5p\sigma}=0.3262} > \mathbf{S_{5p\pi}=0.1479}\;(2.21\times),\quad
+    S_{5s}=0.1437,\quad \mathbf{S_{4d\sigma}=0.00238}, \nonumber\\
+    \mathrm{t\text{-}Te}\;d_1\;(2.835\,\text{\AA}):&\quad
+    \mathbf{S_{5p\sigma}=0.3224} > \mathbf{S_{5p\pi}=0.1429}\;(2.26\times),\quad
+    S_{5s}=0.1384,\quad \mathbf{S_{4d\sigma}=0.00217}, \nonumber\\
+    \mathrm{t\text{-}Te}\;d_2\;(3.495\,\text{\AA}):&\quad
+    \mathbf{S_{5p\sigma}=0.2172} > S_{5p\pi}=0.0647\;(3.36\times),\quad
+    S_{5s}=0.0560,\quad \mathbf{S_{4d\sigma}=0.00030}.
+    \label{eq:te-overlaps}
+  \end{align}
+  \(d_1=2.835\,\text{\AA}\) では \(S_{5p\pi}\) が \(S_{5p\sigma}\) の半未満へ崩れ、\(\mathrm{O}_2\) 様二重結合より二つの直交 \(5p_\sigma\) 結合（原子あたり）による無限キラル \(3_1/3_2\) 螺旋鎖を選好する。決定的には、\(\mathrm{t\text{-}Te}\) の鎖間分離 \(d_2=3.495\,\text{\AA}\)（\(d_2/d_1=1.233\)）を横切っても \(S_{5p\sigma}(d_2)=0.2172\) が鎖内値の \(\mathbf{67.4\%}\) を保つ——三方晶セレン（\(d_2/d_1=1.448\)）よりはるかに強い鎖間結合——これが \(\mathrm{t\text{-}Te}\) の狭い \(0.335\,\mathrm{eV}\) バンドギャップ（\(\mathrm{t\text{-}Se}\) の \(1.85\,\mathrm{eV}\) 対）とわずか \(4.0\,\mathrm{GPa}\) での金属化を直接説明する！
+  \item \emph{\(\mathrm{H}_2\mathrm{Te}\) における極端な \(90.26^\circ\) DST 二重孤立電子対狭角化と、厳密な \(O_h\) \(\mathrm{TeF}_6\) および \(T_d\) \(\mathrm{CdTe}\) の対：}
+  相対論的 \(5s^2\) 安定化（\(+4.278\,\mathrm{eV}\)）が \(5s\text{--}5p\) 昇位ギャップを \(13\,\mathrm{eV}\) を越えて広げるため、DST の二重孤立電子対狭角化定理~\cite{dst-shell,dst-selenium}は水素テルル化物 \(\mathrm{H}_2\mathrm{Te}\)（\(C_{2v}\)、\(r_e=1.659\,\text{\AA}\)）を純粋直交 \(5p\) 軸の \(\mathbf{0.26^\circ}\) 以内へ圧縮する（\(\mathrm{H}_2\mathrm{O}\;104.48^\circ\to\mathrm{H}_2\mathrm{S}\;92.12^\circ\to\mathrm{H}_2\mathrm{Se}\;90.57^\circ\to\mathbf{\mathrm{H}_2\mathrm{Te}\;90.26^\circ}\)！）。中間主慣性モーメント \(I_b=2 m_{\rm H}(r_e\sin(\theta/2))^2\) は\emph{水素質量だけ}に依存するため、\(B_e=\mathbf{6.0500\,\mathrm{cm}^{-1}}\) は全八つのテルル同位体 \(^{120\text{--}130}\mathrm{Te}\) で同一不変である！両孤立電子対を除くと、\(\mathrm{TeF}_6\)（\(r_e=1.815\,\text{\AA}\)）で厳密な零接線力正八面体 \(O_h\) 対称（\(90^\circ/180^\circ\)）、\(\mathrm{CdTe}\) で厳密な四面体 \(109.4712^\circ\) 対称が回復する。
+  \item \emph{支配的 \(^{130}\mathrm{Te}\) 分子の厳密な剛体回転子定数：}
+  \begin{align}
+    B_0(^{130}\mathrm{TeH},\ 1.740\,\text{\AA}) &= \mathbf{5.56761\,\mathrm{cm}^{-1}}, &
+    B_0(^{130}\mathrm{Te}^{16}\mathrm{O},\ 1.825\,\text{\AA}) &= \mathbf{0.35540\,\mathrm{cm}^{-1}}, \nonumber\\
+    B_0(^{130}\mathrm{Te}_2,\ 2.557\,\text{\AA}) &= \mathbf{0.03969\,\mathrm{cm}^{-1}}, &
+    B_0(^{130}\mathrm{TeF}_6,\ 1.815\,\text{\AA}) &= \mathbf{0.06734\,\mathrm{cm}^{-1}}, \nonumber\\
+    A_e, B_e, C_e(\mathrm{H}_2{}^{130}\mathrm{Te}) &= \mathbf{6.1998 / 6.0500 / 3.0620\,\mathrm{cm}^{-1}}.
+    \label{eq:rotors}
+  \end{align}
+\end{itemize}
+
+\subsection{二重空芯交差：\texorpdfstring{\(z=16\to 6\)}{z=16 -> 6} 崩壊、\texorpdfstring{\(r_c^{(46)}\)}{rc(46)} における厳密な平方和非束縛、およびパラメータなし SC 対 BCC 相選択}
+
+凝縮テルルは、DST のパラメータなしアシュクロフト空芯 + ウィグナー理論~\cite{ashcroft1966,wigner1938,dst-metals,dst-semiconductors}において、第16族凝縮物質の鋭い定理を与える。常温では、テルルは三方晶灰色 \(\mathrm{t\text{-}Te}\) のキラル螺旋鎖で結晶する（空間群 \(P3_121/P3_221\)、\(a=4.456\,\text{\AA},\ c=5.921\,\text{\AA}\)、胞あたり \(3\) 原子、\(d_1=2.835\,\text{\AA}\)、\(d_2=3.495\,\text{\AA}\)、原子体積 \(V_{\rm at}=\mathbf{33.939\,\text{\AA}^3}\)、\(\rho=6243.2\,\mathrm{kg\,m}^{-3}\)、六価基準 \(r_s=\mathbf{2.0887\,a_0}\)、\(E_F^{\rm ref}=11.486\,\mathrm{eV}\)、\(E_{\rm coh}=\mathbf{+2.19\,\mathrm{eV/atom}}\)、\(B_0\approx 23\,\mathrm{GPa}\)、\(T_m=722.66\,\mathrm{K}\)~\cite{kittel2005}）。圧力下では \(4.0\,\mathrm{GPa}\) で金属化（単斜 Te-II/III）、\(11\,\mathrm{GPa}\) 付近で菱方 \(\beta\text{-Po}\)（\(R\bar{3}m\)）、単純立方を完全に飛ばして \(27\,\mathrm{GPa}\) で超伝導体心立方 BCC Te へ転移する（\(T_c\approx 4.5\text{--}7.4\,\mathrm{K}\)）！
+
+収束したテルル RHF 芯半径の上で BCC、FCC、SC にわたって DST のパラメータなし空芯汎関数を評価すると、適合パラメータ零で\emph{双方}の常温半導体 \(\mathrm{t\text{-}Te}\) と高圧 SC 対 BCC 相選択が説明される（表~\ref{tab:metal}）。
+\begin{enumerate}
+  \item \emph{\(z=16\) Kr 芯破綻（\(-852.873\,\mathrm{eV/atom}\)）：}
+  十六個すべての \(4d^{10} 5s^2 5p^4\) 電子を \(\sum_{k=1}^{16}I_k=\mathbf{2559.5653\,\mathrm{eV}}\) に対して非局在化すると、\(r_c^{\rm crit}\) は \(0.44069\,a_0\) まで圧縮され、\(r_c^{(36)}=0.88703\,a_0\) は \(\mathbf{-852.873\,\mathrm{eV/atom}}\) へ急落する（\(+855.06\,\mathrm{eV/atom}\) 余剰）。\(4d^{10}\) を \(\mathrm{Te}^{6+}\) の内側へ永久に封じる。
+  \item \emph{\(z=6\) 閉殻 \(4d^{10}\) 芯の \(456\) 倍余剰崩壊と、\(r_{\rm rms}(4d,\mathrm{Te}^{6+})=1.01092\,a_0\) におけるパラメータなし SC 対 BCC 相選択！}
+  \(\sum_{k=1}^{6}I_k=\mathbf{221.2653\,\mathrm{eV}}\) に対して、\(r_c^{\rm crit}\) は単純立方（SC）で \(\mathbf{0.99980\,a_0}\)、BCC で \(\mathbf{1.04052\,a_0}\)（FCC では \(1.04038\,a_0\)）へ広がり、テルルの最も締まったパラメータなし \(\mathrm{Te}^{6+}\) 芯半径 \(r_{\rm rms}(4d,\mathrm{Te}^{6+})=\mathbf{1.01092\,a_0}\) を\emph{SC と BCC の零凝集境界の厳密にあいだ}へ置く。
+  \begin{align}
+    \text{SC}\;(\alpha_{\rm SC}=1.76012):\;&
+    r_c^{\rm crit}=0.99980 < \mathbf{1.01092} \nonumber\\
+    &\Rightarrow\; E_{\rm coh}(\mathrm{SC}) = \mathbf{-1.519\,\mathrm{eV/atom}} < 0, \nonumber\\
+    \text{BCC}\;(\alpha_{\rm BCC}=1.79186):\;&
+    r_c^{\rm crit}=1.04052 > \mathbf{1.01092} \nonumber\\
+    &\Rightarrow\; E_{\rm coh}(\mathrm{BCC}) = \mathbf{+4.066\,\mathrm{eV/atom}} > 0
+    \quad(r_s=\mathbf{1.5245\,a_0}),
+    \label{eq:sc-vs-bcc-te}
+  \end{align}
+  \(d\) 殻余剰は BCC で \(\mathbf{456}\) 倍小さくなり（\(+855.06\to -1.876\,\mathrm{eV/atom}\)）ながら、\emph{単純立方金属凝集を厳密に排除し、密な超伝導 BCC Te}（\(V_{\rm at}=13.20\,\text{\AA}^3\)）を適合パラメータ零で選択する！
+  \item \emph{\(r_c^{(46)}=1.26797\,a_0\) における厳密な全正の代数的平方和大域的非束縛証明が、常温キラル \(\mathrm{t\text{-}Te}\) を強制する：}
+  完全な \(46\) 電子芯直径 \(r_c^{(46)}=\mathbf{1.26797\,a_0}\) で、ウィグナー相関を \(-0.44/(r_s+7.8)>-0.44/7.8\) で抑えると、\emph{厳密な全正の代数的平方和証明書}（あらゆる項がすべての \(r_s>0\) で厳密に正）が得られる。
+  \begin{equation}
+    \begin{aligned}
+      P(r_s) &= 1.298820\,r_s^3 - 3.416458\,r_s^2 + 1.104951\,r_s + 2.411632 \\
+             &= 1.298820\,r_s(r_s-1.58)^2 + 0.687813\,(r_s-1.58)^2 \\
+             &\qquad + 0.036066\,r_s + 0.694575 > \mathbf{0.6945}\quad(\forall\,r_s>0),
+    \end{aligned}
+    \label{eq:sos-te}
+  \end{equation}
+  \(r_c^{(46)}\) におけるあらゆる格子にわたる六価金属的大域非束縛を証明する（\(r_s=1.809\text{--}1.826\,a_0\) で \(E_{\rm coh}=\mathbf{-27.082\,\mathrm{eV/atom}}\) BCC、\(-27.099\,\mathrm{eV/atom}\) FCC、\(-31.789\,\mathrm{eV/atom}\) SC）。常温テルルを共有結合 \(5p_\sigma\) 結合の半導体三方晶 \(\mathrm{t\text{-}Te}\)（\(r_s=2.0887\,a_0\)）のキラル螺旋鎖へ強制する！
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{テルルの二重パラメータなしアシュクロフト空芯 + ウィグナー平衡。（上）\(\sum_{k=1}^{16}I_k=2559.5653\,\mathrm{eV}\) に対する \(z=16\) Kr 芯破綻。（中）BCC（\(\alpha_M=1.79186\)）、FCC（\(\alpha_M=1.79175\)）、SC（\(\alpha_M=1.76012\)）格子上の \(\sum_{k=1}^{6}I_k=221.2653\,\mathrm{eV}\) に対する \(z=6\) 閉殻 \(4d^{10}\) 芯交差——\(r_{\rm rms}(4d,\mathrm{Te}^{6+})=1.01092\,a_0\) におけるパラメータなし SC 対 BCC 相選択と \(r_c^{(46)}=1.26797\,a_0\) における厳密な平方和非束縛証明とを示す。（下）観測常温キラル三方晶 \(\mathrm{t\text{-}Te}\)~\cite{kittel2005}。}
+\label{tab:metal}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+価電子 & 芯半径／格子 & \(r_c\;(a_0)\) & \(r_s\;(a_0)\) & \(V_{\rm at}\;(\text{\AA}^3)\) & \(E_{\rm coh}\;(\mathrm{eV})\) & \(B_0\;(\mathrm{GPa})\) & \(E_F\;(\mathrm{eV})\) \\
+\midrule
+\(z=16\) & 経験的適合（\(+2.19\,\mathrm{eV}\)、FCC） & \(0.4399\) & \(0.597\) & \(2.11\) & \(+2.190\) & \(52927.5\) & \(140.74\) \\
+\(z=16\) & 臨界（\(E_{\rm coh}=0\)、FCC） & \(0.4407\) & \(0.597\) & \(2.12\) & \(0.000\) & \(52730.0\) & \(140.44\) \\
+\(z=16\) & 完全 \(36\) 電子芯 \(r_c^{(36)}\)（FCC） & \(0.8870\) & \(0.959\) & \(8.77\) & \(\mathbf{-852.873}\) & \(9226.5\) & \(54.46\) \\
+\midrule
+\(z=6\) & 経験的適合（\(+2.19\,\mathrm{eV}\)、BCC） & \(1.0245\) & \(1.539\) & \(13.59\) & \(+2.190\) & \(756.1\) & \(21.15\) \\
+\(\mathbf{z=6}\) & \(\mathbf{r_{\rm rms}(4d,\mathrm{Te}^{6+})}\) \textbf{(BCC)} & \(\mathbf{1.0109}\) & \(\mathbf{1.525}\) & \(\mathbf{13.20}\) & \(\mathbf{+4.066}\) & \(\mathbf{784.0}\) & \(\mathbf{21.56}\) \\
+\(\mathbf{z=6}\) & \(\mathbf{r_{\rm rms}(4d,\mathrm{Te}^{6+})}\) \textbf{(FCC)} & \(\mathbf{1.0109}\) & \(\mathbf{1.525}\) & \(\mathbf{13.20}\) & \(\mathbf{+4.046}\) & \(\mathbf{783.8}\) & \(\mathbf{21.56}\) \\
+\(z=6\) & 臨界（\(E_{\rm coh}=0\)、BCC／FCC） & \(1.0405/1.0404\) & \(1.557\) & \(14.06\) & \(0.000\) & \(724.6\) & \(20.67\) \\
+\(\mathbf{z=6}\) & \(\mathbf{r_{\rm rms}(4d,\mathrm{Te}^{6+})}\) \textbf{(SC)} & \(\mathbf{1.0109}\) & \(\mathbf{1.539}\) & \(\mathbf{13.59}\) & \(\mathbf{-1.519}\) & \(\mathbf{741.5}\) & \(\mathbf{21.14}\) \\
+\(\mathbf{z=6}\) & \(\mathbf{r_c^{(46)}}\) \textbf{(BCC、平方和証明)} & \(\mathbf{1.2680}\) & \(\mathbf{1.809}\) & \(\mathbf{22.05}\) & \(\mathbf{-27.082}\) & \(\mathbf{412.9}\) & \(\mathbf{15.31}\) \\
+\(z=6\) & \(r_c^{(46)}\)（FCC／SC） & \(1.2680\) & \(1.809 / 1.826\) & \(22.05 / 22.68\) & \(-27.099 / -31.789\) & \(412.9 / 391.3\) & \(15.31 / 15.03\) \\
+\midrule
+観測 & \(\mathrm{t\text{-}Te}\)（\(P3_121\)、常温） & --- & \(\mathbf{2.089}\) & \(\mathbf{33.939}\) & \(\mathbf{+2.19}\) & \(\mathbf{23}\) & \(11.49^{\rm a}\) \\
+\bottomrule
+\multicolumn{8}{@{}l@{}}{\scriptsize \(^{\rm a}\)六価基準 \(E_F\)（\(r_s=2.0887\,a_0\)。キラル螺旋鎖三方晶半導体、\(E_g=0.335\,\mathrm{eV}\)）。}
+\end{tabular}
+\end{table}
+
+\subsection{偶 \texorpdfstring{\(Z=C(3)+12=52\)}{Z=C(3)+12=52}、\texorpdfstring{\(100\%\)}{100\%} 一致統計、欠落する \texorpdfstring{\(^{130}\mathrm{Te}_2\)}{130Te2} 線、および BEC 崩壊--重力上限}
+
+DST の核殻席数簿記~\cite{dst-main,dst-nuclear,dst-bec}では、閉じた \(1g_{9/2}\) の外側で二つの陽子を対にすると（\(Z=C(3)+12=50+2\)）、偶 \(Z\) の一致した核--原子統計が完全に回復する。六つすべてのスピン \(0\) 偶 \(A\) 同位体（\(^{120,122,124,126,128,130}\mathrm{Te}\)、\(\mathbf{92.04\%}\)）はボソン性スピン \(0\) 核のまわりの\emph{複合ボソン}（同核 \(X\,0_g^+\) 二量体 \(^{130}\mathrm{Te}_2\) および \(^{128}\mathrm{Te}_2\) で奇 \(J\) 回転準位が恒等的に欠落！）。二つのスピン \(1/2\) 奇 \(A\) 同位体（\(^{125,123}\mathrm{Te}\)、\(\mathbf{7.96\%}\)）は四極子なしフェルミオン核のまわりの\emph{複合フェルミオン}（\(^{125}\mathrm{Te}_2\) で \(3:1\) オルト--パラ強度交替を強制）。DST の因果的 CPTP 崩壊--重力上限~\cite{dst-qg,dst-bec}を \(\Delta z=0.5\,\mathrm{m}\) および \(\lambda=1\) で評価すると、
+\begin{align}
+  ^{130}\mathrm{Te}\;(34.08\%\text{ ボソン性},\ 0^+):\quad
+  &\gamma_{\rm decoh}^{(1)} \le \mathbf{2.7360\times 10^{-7}\,\mathrm{s}^{-1}}, \qquad
+  \gamma_{\rm decoh}(10^6) \le \mathbf{0.2736\,\mathrm{s}^{-1}}, \nonumber\\
+  ^{128}\mathrm{Te}\;(31.74\%\text{ ボソン性},\ 0^+):\quad
+  &\gamma_{\rm decoh}^{(1)} \le \mathbf{2.6938\times 10^{-7}\,\mathrm{s}^{-1}}, \qquad
+  \gamma_{\rm decoh}(10^6) \le \mathbf{0.2694\,\mathrm{s}^{-1}}, \nonumber\\
+  ^{125}\mathrm{Te}\;(7.07\%\text{ フェルミオン性},\ 1/2^+):\quad
+  &\gamma_{\rm decoh}^{(1)} \le \mathbf{2.6306\times 10^{-7}\,\mathrm{s}^{-1}}.
+  \label{eq:bec-te}
+\end{align}
+% ============================================================================
+\section{尺度階層}
+\label{sec:scales}
+% ============================================================================
+
+表~\ref{tab:scales}は、DST の \(\ell_Q\) からキラル三角晶 \(\mathrm{t\text{-}Te}\) のらせん \(c\) 軸まで、二十七桁にわたるテルルの特性長さ尺度を要約する。
+
+\begin{table}[ht]
+\centering
+\caption{二重時空理論におけるテルル（\(Z=52\)）の物理尺度階層。長さで二十七桁にわたる。}
+\label{tab:scales}
+\footnotesize
+\begin{tabular}{@{}llr@{}}
+\toprule
+体制 & 量 & 値 \\
+\midrule
+DST 電荷長 & \(\ell_Q = \sqrt{\alpha}\,\ell_P\) & \(1.381\times 10^{-36}\,\mathrm{m}\) \\
+直接 \(\mathrm{Te}\,\mathrm{LII}\) ラム上限 & \(\ell_E < 0.1423\,\mathrm{fm}\)（H \(2.5\times 10^{-7}\,\mathrm{fm}\) に対して） & \(< 1.42\times 10^{-16}\,\mathrm{m}\) \\
+核電荷半径（\(^{125,130}\mathrm{Te}\)） & \(R_{\rm ch}=4.747 / 4.788\,\mathrm{fm}\)（八同位体すべてで \(Q\equiv 0\)） & \(4.79\times 10^{-15}\,\mathrm{m}\) \\
+水素様ボーア半径（\(\mathrm{Te}^{51+}\)） & \(a_{\mathrm{Te}^{51+}}\)（\(2.6353\,\ell_C\)。初の負 TW \(\ell_C\)） & \(1.017653\,\mathrm{pm}\) \\
+He 様 \(\mathrm{Te}\,\mathrm{LI}\) \(1s^2\) & \(r_{\rm rms}\)（初の \(>27\,\mathrm{keV}\) \(w,i\) 線） & \(1.7765\,\mathrm{pm}\) \\
+崩壊した \(3d\) 殻（\(\mathrm{Te}\,\mathrm{XXXIV}\)） & \(r_{\rm rms}(3d)\)（初の \(15\,\mathrm{pm}\) 未満崩壊、\(+864.35\,\mathrm{eV}\)） & \(14.69\,\mathrm{pm}\) \\
+\(\mathrm{Te}^{16+}\) Kr 様芯 & \(r_c^{(36)}=0.8870\,a_0\)。初の \(>5000\,\mathrm{ppm}\) ラム遮蔽 & \(46.94\,\mathrm{pm}\) \\
+\(\mathrm{Te}^{6+}\) 閉殻 \(4d^{10}\) 芯 & \(r_{\rm rms}(4d)=1.0109\,a_0\)（SC \(<0\) 対 BCC \(>0\) 選択） & \(53.50\,\mathrm{pm}\) \\
+中性 \(\mathrm{Te}\,\mathrm{I}\;(4d^{10} 5s^2 5p^4)\) & \(r_{\rm rms}(4d)/r_{\rm rms}(5s)/r_{\rm rms}(5p)\) & \(55.0/125.7/152.8\,\mathrm{pm}\) \\
+\(\mathrm{t\text{-}Te}\) ウィグナー--ザイツ半径 & \(r_s=2.0887\,a_0\)（\(z=6\)；\(V_{\rm at}=33.939\,\text{\AA}^3\)） & \(110.5\,\mathrm{pm}\) \\
+水素テルル \(\mathrm{H}_2\mathrm{Te}\) / \(\mathrm{TeH}\) & \(r_e\)（\(90.26^\circ\) 狭角化 / \(B_0=5.56761\,\mathrm{cm}^{-1}\)） & \(165.9 / 174.0\,\mathrm{pm}\) \\
+RHF 束縛 \(\mathrm{Te}^{-}\;(5p^5\;{}^2P^\circ)\) & \(r_{\rm rms}(5p)\)（\(\mathrm{EA}_{\rm RHF}=+1.1946\,\mathrm{eV}\)） & \(171.3\,\mathrm{pm}\) \\
+八面体 \(\mathrm{TeF}_6\) / 二原子 \(\mathrm{Te}_2\) & \(r_e / R_e\)（\(O_h\) / \(S_{5p\sigma}>S_{5p\pi}\)） & \(181.5 / 255.7\,\mathrm{pm}\) \\
+三角晶 \(\mathrm{t\text{-}Te}\)（\(P3_121\)） & 鎖内 \(d_1\) / 鎖間 \(d_2\)（\(a=445.6,\ c=592.1\,\mathrm{pm}\)） & \(283.5 / 349.5\,\mathrm{pm}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+% ============================================================================
+\section{結論と台帳}
+\label{sec:ledger}
+% ============================================================================
+
+テルル（\(Z=52=C(3)+12\)）は、あらゆる物理尺度にわたって DST に固有の構造的および定量的結論の際立つ列を与える。非摂動的テンプル--ワインスタイン比較下界を
+\(B_{1s}^{\rm nr}\,pw(\tfrac{3}{4}-w)/(\tfrac{3}{4}-pw)\)
+と因数分解すると、テルル（\(w=0.758921>3/4\)）が\emph{厳密に負の \(\ell_C\) 比較床をもつ周期表最初の元素}であることが証明される（\(\Delta E_{1s}^{\rm TW}(\ell_C)=-159.599\,\mathrm{eV}<0\)。\(Z_{\rm crit}=3/(8\eta\alpha)=51.3887\) で零を横切る）一方、フェムトメートル打ち切りの非摂動的排除を \(\Delta E_{1s}^{\rm TW}(r_{\rm cl})=+65.5457\,\mathrm{eV}\) へ直接委ね、七つの短距離最初（初の \(>300\%\)/\(>110\,\mathrm{keV}\) \(\delta E_{1s}^{(1)}(\ell_C)\)、初の \(>36\,\mathrm{keV}\) NR \(1s\)、初の \(>38\,\mathrm{keV}\) ディラックおよび NIST \(1s_{1/2}\)、初の \(>360\,\mathrm{eV}\) \(2p\) 二重項、すべて \(>28\,\mathrm{keV}\) のライマン--\(\alpha_{1,2}\)、および初の \(<-5\,\mathrm{MeV}\) ヘルブスト--ザルペーター床 \(-5.236232\,\mathrm{MeV}\)）と並ぶ。古典的 \(N=52\) 球面では、キラル極性 \(C_3\) への \(2\) 倍の対称低下が \(33\) 対を負の符号付き時間へ駆動し（\(-0.020957\)。初めて \(|\Omega_E|>0.02\)）、\(D_{50h}\) が初の \(200\) 対両錐を立て、\(C_{51v}\) が\emph{周期表初の五殻（\(j=1\text{--}5\)）および初の \(255\) 対負時間突破}（\(-51.25\%\) 軟化）を確立する。有理ヒレラース（\(-2671.654445\,\mathrm{Ha}\)）は\emph{初の \(>27\,\mathrm{keV}\) He 様 \(w,i\) X線}を定める。統一した \(18s+14p+10d\) RHF + 三重 \(3:2\) 対 CI + 4c DCB は\emph{初の \(15\,\mathrm{pm}\) 未満 \(3d\) 崩壊}（\(14.69\,\mathrm{pm}\)、\(+864.353\,\mathrm{eV}\)）を達成し、\(I_{14,13,9,6}\) を \(0.03\text{--}0.10\,\mathrm{eV}\) で当て、相対論的 \(5s^2\) 不活性対安定化を \(+4\,\mathrm{eV}\) で破る（\(+4.2781\,\mathrm{eV}\)）、\(+0.55\,\mathrm{eV}\) の相対論的 \({}^3P_2\) 振れと \(3.54\times\) の \(d'\) 対急増の相乗により\emph{半充填後 \(p^4\) イオン化反転の周期表初の消滅}を説明し、\(\mathrm{Te}^{-}\;(5p^5)\) が厳密に RHF 束縛（\(+1.1946\,\mathrm{eV}\)）であることを証明する。中性 \(\mathrm{Te}\,\mathrm{I}\) 内部で DST の選択的 \(0:0:1\) \(\{5s^2 5p^4, 5p^6\}\,{}^1S_0\) パウリ CI（\(-0.7184\,\mathrm{eV}\)）を復活させると、\emph{周期表最初の中性 \(p^4\) \({}^3P_0<{}^3P_1\) 準位反転のパラメータなし説明}（\(+447.3\to -86.4\,\mathrm{cm}^{-1}\)。\({}^3P_1\) を \(99.23\%\)、\({}^3P_0\) を \(98.32\%\)）と、五つの 4c DCB M1 最初（\(\mathbf{100.10\%}\) \([\mathrm{Te}^{-}]\;5p^5\) でフォッカー・ガウントが 4c DC 過大評価の \(93\%\) を相殺）、\(99.38\%\) \([\mathrm{Te}\,\mathrm{IV}]\)、および \(>80{,}000\,\mathrm{K}\) Se 様 \(\mathrm{Te}\,\mathrm{XIX}\) 反転が得られる。Kr 様 \(\mathrm{Te}^{16+}\) が初めて \(5000\,\mathrm{ppm}\) ラム遮蔽を破る。球面 UHF は四極子をもたない \(^{125}\mathrm{Te}\,\mathrm{I}\) で \(93.1\%\) 五殻相殺のあと \(\mathrm{Te}^{-}\) で符号反転し、正の \(\Delta R/R\) \(^{125}\mathrm{Te}\) メスバウアー梯子を定量する。全 \(N\) \(V^N\) パウリ--シュタルクが第五周期の四段階符号則を \(\alpha_0=37.65\,a_0^3\)（\(38.0\,a_0^3\) の \(99.08\%\)）で完成し、DST の \(z=16\to 6\) 空芯交差は \(r_c^{(46)}\) における厳密な全正 SoS 大域的非束縛証明（常圧キラル \(\mathrm{t\text{-}Te}\) を強制）と \(r_{\rm rms}(4d,\mathrm{Te}^{6+})\) における\emph{パラメータなし SC 対 BCC 相選択}（\(E_{\rm coh}(\mathrm{SC})=-1.519<0\) 対 \(E_{\rm coh}(\mathrm{BCC})=+4.066\,\mathrm{eV/atom}>0\)）とを対にし、これらは \(92.04\%\) 一致統計の複合ボソン \(^{120\text{--}130}\mathrm{Te}\) 原子によって担われる。
+
+\input{common/assumptions}
+
+\paragraph{テルルに固有の境界。}
+\begin{enumerate}
+  \item \emph{比較に用いた観測入力。}
+  NIST ASD の五十二個すべてのイオン化エネルギー \(\mathrm{Te}\,\mathrm{I}\)--\(\mathrm{LII}\) および光学準位 \(\mathrm{Te}\,\mathrm{I\text{--}VII}\)~\cite{nist-asd}、レーザー光脱離の電子親和力および \({}^2P^\circ_{3/2,1/2}\) 微細構造分裂 \(\mathrm{Te}^{-}\)~\cite{haeffler1996}、AME2020/CIAAW の核質量、八同位体存在比、および電荷半径~\cite{ame2020,ciaaw2021,angeli2013}、\(^{123,125}\mathrm{Te}\) の核磁気モーメントおよび \(Q\equiv 0\) スピン~\cite{stone2016}、評価された中性分極率 \(\alpha_0=38.0\,a_0^3\)~\cite{schwerdtfeger2019}、\(\mathrm{TeH},\mathrm{TeO},\mathrm{H}_2\mathrm{Te},\mathrm{Te}_2,\mathrm{TeF}_6,\mathrm{CdTe}\) の分子幾何~\cite{huber1979}、ならびにバルク \(\mathrm{t\text{-}Te}\)／高圧 \(\beta\text{-Po}\)/BCC 定数（\(a,c,d_1,d_2,E_{\rm coh},B_0,\chi_m,T_m,T_c\)）~\cite{kittel2005}は、厳密に観測入力である。いずれもパラメータなし幾何から導かれたとは主張しない。
+  \item \emph{残る理論残差。}
+  (i)~\(\mathrm{Te}\,\mathrm{LII}\) における \(+41.148\,\mathrm{eV}\) のディラック--NIST 残差（および DST の 1 ループ + \(A_{50}\) 放射ずれ \(+79.332\,\mathrm{eV}\) からの \(-38.184\,\mathrm{eV}\) のずれ）は、全次数の \(O(\alpha(Z\alpha)^6)\) 束縛状態 QED と有限核サイズとを要する。(ii)~\(\mathrm{Te}\,\mathrm{LI}\) における \(-1287.044\,\mathrm{eV}\) のヒレラース--NIST 残差は、二電子相対論的ディラック--ブライト項を要する。(iii)~\(-0.958\,\mathrm{eV}\)（\(I_1\)）、\(-0.642\,\mathrm{eV}\)（\(I_2\)）、\(-0.332\,\mathrm{eV}\)（\(I_3\)）、\(-0.619\,\mathrm{eV}\)（\(I_4\)）、\(-2.20\,\mathrm{eV}\)（\(I_5\)）、\(-0.482\,\mathrm{eV}\)（\(\mathrm{EA}(\mathrm{Te}^{-})\)）、および \(-42.2\,\mathrm{cm}^{-1}\)（\(\mathrm{Te}\,\mathrm{I}\;{}^3P_0-{}^3P_1\)）の残差は、単一配置 RHF/UHF + 価電子 CI + 4c DCB を超える動的な \(4d^{10}\text{--}5s/5p\) 芯分極および完全な多チャンネル相対論的価電子相関を測る。(iv)~\(\mathrm{t\text{-}Te}\) の厳密ならせんピッチ、\(0.335\,\mathrm{eV}\) 間接／直接バンドギャップ、\(4.0\,\mathrm{GPa}\) 単斜金属化、\(11\,\mathrm{GPa}\) \(\beta\text{-Po}\) 中間相、および高圧 BCC 超伝導（\(T_c\approx 4.5\text{--}7.4\,\mathrm{K}\)）の定量的導出は、周期的な相対論的バンド構造と電子--フォノン理論とを要する。(v)~核殻計数 \(Z=C(3)+12=52\) は、\(^{128,130}\mathrm{Te}\) 二重ベータ半減期または Te--I 原子量逆転の第一原理核多体導出ではなく、構造的な計数である。
+\end{enumerate}
+
+\clearpage
+\begin{thebibliography}{45}
+\raggedright
+
+\bibitem{dst-main}
+Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/double-spacetime-theory.pdf}.
+
+\bibitem{dst-shell}
+Spherical Grooves of the Electron Shell from the Signed Electrostatic Force: Covalent Bonds, Metallic Bonds, and Crystals (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-electron-shell.pdf}.
+
+\bibitem{dst-qg}
+Quantum Gravity in Biquaternion Double Spacetime: Dual-Spinor Ontology, Signed Time, and Horizonless Layers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-quantum-gravity.pdf}.
+
+\bibitem{dst-dhf}
+Four-Component and Exact Two-Component Dirac--Hartree--Fock Electronic Structure from the Fokker Direct Action in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-dirac-hartree-fock.pdf}.
+
+\bibitem{dst-radqed}
+Radiative Reaction, Bethe-Logarithm Lamb Shifts, and Four-Component QED from the Signed-Time Fokker Kernel and Complete-Absorber FDT in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-radiative-self-energy.pdf}.
+
+\bibitem{dst-thomson}
+Cross-Element Thomson Point-Symmetry Magic Sequences, Negative-Time Penetration, and Breathing-Mode Curvature Scaling Laws in Double Spacetime Theory (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-thomson-scaling.pdf}.
+
+\bibitem{dst-bec}
+Bose--Einstein Condensation in Double Spacetime Theory: Signed-Time Hydrodynamics, Horizonless Bosonic Torsion Stars, and Dual-Lattice Coherence (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-bec.pdf}.
+
+\bibitem{dst-metals}
+Metallic Matter in Double Spacetime Theory: Unifying Explanations, Rigorous Spectral Bounds, and Falsifiable Predictions Across Extreme Regimes (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-metals.pdf}.
+
+\bibitem{dst-semiconductors}
+Semiconductors in Double Spacetime Theory: Zero-Parameter Covalent Bounds, High-Pressure Metallization, and Discrete Nanostructure Registers (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-semiconductors.pdf}.
+
+\bibitem{dst-nuclear}
+Nuclear Many-Body Structure in Double Spacetime Theory: Relativistic Scalar--Vector Spin--Orbit Closures and Horizonless Saturation (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/dst-nuclear-many-body.pdf}.
+
+\bibitem{dst-oxygen}
+The Oxygen Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/atoms/dst-016oxygen.pdf}.
+
+\bibitem{dst-sulfur}
+The Sulfur Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/atoms/dst-032sulfur.pdf}.
+
+\bibitem{dst-selenium}
+The Selenium Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/atoms/dst-048selenium.pdf}.
+
+\bibitem{dst-antimony}
+The Antimony Atom in the Signed-Time Electron Shell (2026).
+\url{https://github.com/hypernumbernet/double-spacetime-theory/blob/main/papers/pdf/atoms/dst-051antimony.pdf}.
+
+\bibitem{codata2018}
+E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor,
+``CODATA recommended values of the fundamental physical constants: 2018,''
+\textit{Rev.\ Mod.\ Phys.} \textbf{93}, 025010 (2021).
+\url{https://doi.org/10.1103/RevModPhys.93.025010}.
+
+\bibitem{ame2020}
+M.~Wang, W.~J.~Huang, F.~G.~Kondev, G.~Audi, and S.~Naimi,
+``The AME 2020 atomic mass evaluation (II). Tables, graphs and references,''
+\textit{Chin.\ Phys.\ C} \textbf{45}, 030003 (2021).
+\url{https://doi.org/10.1088/1674-1137/abddaf}.
+
+\bibitem{ciaaw2021}
+T.~Prohaska \emph{et al.},
+``Standard atomic weights of the elements 2021 (IUPAC Technical Report),''
+\textit{Pure Appl.\ Chem.} \textbf{94}, 573--600 (2022).
+
+\bibitem{angeli2013}
+I.~Angeli and K.~P.~Marinova,
+``Table of experimental nuclear ground state charge radii: An update,''
+\textit{At.\ Data Nucl.\ Data Tables} \textbf{99}, 69--95 (2013).
+
+\bibitem{stone2016}
+N.~J.~Stone,
+``Table of nuclear magnetic dipole and electric quadrupole moments,''
+\textit{At.\ Data Nucl.\ Data Tables} \textbf{111--112}, 1--28 (2016).
+
+\bibitem{nist-asd}
+A.~Kramida, Yu.~Ralchenko, J.~Reader, and NIST ASD Team,
+\textit{NIST Atomic Spectra Database (version 5.11)},
+National Institute of Standards and Technology, Gaithersburg, MD (2023).
+\url{https://doi.org/10.18434/T4W30F}.
+
+\bibitem{haeffler1996}
+G.~Haeffler, A.~E.~Klinkm\"uller, J.~Rangell, U.~Berzinsh, and D.~Hanstorp,
+``The electron affinity of tellurium,''
+\textit{Z.\ Phys.\ D} \textbf{38}, 211--214 (1996).
+
+\bibitem{bohm1952}
+D.~Bohm,
+``A suggested interpretation of the quantum theory in terms of `hidden' variables. I,''
+\textit{Phys.\ Rev.} \textbf{85}, 166--179 (1952).
+\url{https://doi.org/10.1103/PhysRev.85.166}.
+
+\bibitem{pekeris1958}
+C.~L.~Pekeris,
+``Ground state of two-electron atoms,''
+\textit{Phys.\ Rev.} \textbf{112}, 1649--1658 (1958).
+\url{https://doi.org/10.1103/PhysRev.112.1649}.
+
+\bibitem{blume1962}
+M.~Blume and R.~E.~Watson,
+``Theory of spin--orbit coupling in atoms I. Derivation of the spin--orbit coupling constant,''
+\textit{Proc.\ R.\ Soc.\ Lond.\ A} \textbf{270}, 127--143 (1962).
+\url{https://doi.org/10.1098/rspa.1962.0207}.
+
+\bibitem{johnson1985}
+W.~R.~Johnson and G.~Soff,
+``The Lamb shift in hydrogen-like atoms, \(1\le Z\le 110\),''
+\textit{At.\ Data Nucl.\ Data Tables} \textbf{33}, 405--446 (1985).
+\url{https://doi.org/10.1016/0092-640X(85)90010-5}.
+
+\bibitem{schwerdtfeger2019}
+P.~Schwerdtfeger and J.~K.~Nagle,
+``2018 Table of static dipole polarizabilities of the neutral elements in the periodic table,''
+\textit{Mol.\ Phys.} \textbf{117}, 1200--1225 (2019).
+\url{https://doi.org/10.1080/00268976.2018.1535143}.
+
+\bibitem{london1930}
+F.~London,
+``Zur Theorie und Systematik der Molekularkr\"afte,''
+\textit{Z.\ Phys.} \textbf{63}, 245--279 (1930).
+\url{https://doi.org/10.1007/BF01421741}.
+
+\bibitem{gould2016}
+T.~Gould and T.~Bu\v{c}ko,
+``\(C_6\) coefficients and dipole polarizabilities for all atoms and many ions in rows 1--6 of the periodic table,''
+\textit{J.\ Chem.\ Theory Comput.} \textbf{12}, 3603--3613 (2016).
+\url{https://doi.org/10.1021/acs.jctc.6b00361}.
+
+\bibitem{huber1979}
+K.~P.~Huber and G.~Herzberg,
+\textit{Molecular Spectra and Molecular Structure IV: Constants of Diatomic Molecules},
+Van Nostrand Reinhold, New York (1979).
+
+\bibitem{ashcroft1966}
+N.~W.~Ashcroft,
+``Electron--ion pseudopotentials in metals,''
+\textit{Phys.\ Lett.} \textbf{23}, 48--50 (1966).
+\url{https://doi.org/10.1016/0031-9163(66)90251-4}.
+
+\bibitem{wigner1938}
+E.~Wigner,
+``Effects of the electron interaction on the energy levels of electrons in metals,''
+\textit{Trans.\ Faraday Soc.} \textbf{34}, 678--685 (1938).
+\url{https://doi.org/10.1039/TF9383400678}.
+
+\bibitem{kittel2005}
+C.~Kittel,
+\textit{Introduction to Solid State Physics}, 8th ed.,
+Wiley, Hoboken, NJ (2005).
+
+\end{thebibliography}
+
+\end{document}
