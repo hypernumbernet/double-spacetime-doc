@@ -2,11 +2,13 @@
 \usepackage{luatexja}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{amsthm}
 \usepackage{mathtools}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{geometry}
+\usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 
 \geometry{margin=25mm}
@@ -25,6 +27,14 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\tabhead}[1]{\begin{tabular}[c]{@{}c@{}}#1\end{tabular}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
 
 \renewcommand{\abstractname}{要旨}
 \renewcommand{\tablename}{表}
@@ -63,7 +73,7 @@ $\Cl(3,1)$ 両側加群カイラリティ、線形 CPTP 遷移、\\
 \maketitle
 
 \begin{abstract}
-二重時空理論（DST）では、重力、電磁気、および有効核力が共通の双曲構成則 $\sinh^2(\beta/\sqrt{2}) = U$ と符号付き時間因子 $\Omega = \cos\beta$ を共有し、有界な空間ポテンシャルと時間反転障壁を横切る引力--斥力反転を生む。弱い相互作用は構造的に別の階層に位置づけられる。第四の静的ポテンシャルチャンネルによる束縛状態を形成するのではなく、最大のパリティ破れと $CP$／$T$ 非保存を伴う不可逆なフレーバー遷移を媒介する。本稿は、外部の複素化を導入せず、DST の十六次元実クリフォード代数 $\Cl(3,1) \cong M_4(\mathbb{R})$ 内部に電弱セクターの厳密な代数枠組みを確立する。第一に、$\Cl(3,1)$ におけるローレンツ代数 $\so(3,1)$ の中心化子が厳密に二次元（$\mathrm{span}_{\mathbb{R}}\{1, I\} \cong \mathbb{C}$）であることを示す左作用ノーゴー定理により、左作用だけの内部 $\su(2)$ は排除される。第二に、左ローレンツ作用と右内部作用をもつ $\Cl(3,1)$ 両側加群へ移行し、ローレンツ共変な実冪等カイラリティ演算子 $\Gamma_5 = L_I R_B$（$B = e_1 e_2$、$\Gamma_5^2 = +1$）を構成して $V$--$A$ 射影子 $P_{L,R} = \tfrac{1}{2}(1 \mp \Gamma_5)$ を与え、エルミート共役が実行列の転置へ恒等的に写る明示的な $\mathbb{R}$--$*$-代数同型 $\Phi : M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$ を確立する。反対称部分代数から、スピンと可換な $\uu(2) = \su(2) \oplus \uu(1)$、冪零荷電カレントの階段演算子 $J_\pm = -\tfrac{1}{2} R_{e_3 \mp I}$、パリティ保存のベクトル電荷構造 $P_L J_3 + P_R J_3 = J_3$、および厳密な $V$--$A$ 選択規則をもつ四セクター直交分解が従う。第三に、ヌル点を除外する離散双対格子（$4 \nmid N$）上で、残存する $\bmod\,2$ 半回転対合 $T_{1/2}$ が $\Omega_k \mapsto -\Omega_k$ を反転させることから、弱いフレーバー遷移は $T_{1/2}$ ではなく $J_\pm$ に宿る必要がある。これらの代数演算子を、因果極性カイラルスイッチ $P_{\mathrm{weak}}(\Omega) = \tfrac{1}{2}[1 - \sgn(\Omega)\Gamma_5]$ を備えた DST の無信号性を保つ線形完全正値トレース保存（CPTP）量子セクターへ結合し、三つの天体物理ベンチマークを評価する。(i)~SN~1987A（$1.4\,M_\odot$）は連続的な重力角左右混合を除外し、段階的スイッチを支持する。(ii)~大質量コア崩壊（$3\text{--}10\,M_\odot$）は許容奇数枝格子（$N = 10^3+1$ から $10^6+1$）上で遅延二次ニュートリノバーストとエコー（$0.036\text{--}120\,\mathrm{s}$）を生み、ステライル鏡像右冷却と $CP$ 写像された $\bar\nu_e$ 優勢バーストとの間に鋭い観測的分岐を与える。(iii)~ほ座級非回転ねじれ星パルサーでは、弱冷却がマイクロメートル・ジャッキウ--レビ障壁殻（$\Omega^2 \approx 2.5\times 10^{-17}$）で凍結し、内部第2層対向流乱流海が枝不変の $\sim 3\,\mathrm{yr}$ グリッチ間隔と高速（$\sim 2.4\,\mathrm{s}$）無増光熱消散を支える主要な直接 URCA 冷却エンジンであると同定される。有限次元の代数および離散格子定理は Lean~4（\texttt{DoubleSpacetimeTheory/Algebra/WeakAlgebra.lean}）で形式検証され、数値ベンチマークは Python（\texttt{calc/weak\_interaction.py}、\texttt{verify/test\_weak\_interaction.py}）で相互検査される。
+二重時空理論（DST）では、重力、電磁気、および有効核力が共通の双曲構成則 $\sinh^2(\beta/\sqrt{2}) = U$ と符号付き時間因子 $\Omega = \cos\beta$ を共有し、有界な空間ポテンシャルと時間反転障壁を横切る引力--斥力反転を生む。弱い相互作用は構造的に別の階層に位置づけられる。第四の静的ポテンシャルチャンネルによる束縛状態を形成するのではなく、最大のパリティ破れと $CP$／$T$ 非保存を伴う不可逆なフレーバー遷移を媒介する。本稿は、外部の複素化を導入せず、DST の十六次元実クリフォード代数 $\Cl(3,1) \cong M_4(\mathbb{R})$ 内部に電弱セクターの厳密な代数枠組みを確立する。第一に、$\Cl(3,1)$ におけるローレンツ代数 $\so(3,1)$ の中心化子が厳密に二次元（$\mathrm{span}_{\mathbb{R}}\{1, I\} \cong \mathbb{C}$）であることを示す左作用ノーゴー定理により、左作用だけの内部 $\su(2)$ は排除される。第二に、左ローレンツ作用と右内部作用をもつ $\Cl(3,1)$ 両側加群へ移行し、ローレンツ共変な実冪等カイラリティ演算子 $\Gamma_5 = L_I R_B$（$B = e_1 e_2$、$\Gamma_5^2 = +1$）を構成して $V$--$A$ 射影子 $P_{L,R} = \tfrac{1}{2}(1 \mp \Gamma_5)$ を与え、エルミート共役が実行列の転置へ恒等的に写る明示的な $\mathbb{R}$--$*$-代数同型 $\Phi : M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$ を確立する。八次元中心化子 $Z_{\Cl(3,1)}(B)$ はカイラル電弱代数 $\su(2)_L \oplus \uu(1)_Y$、冪零荷電カレントの階段演算子 $J_\pm = -\tfrac{1}{2} R_{e_3 \mp I}$、パリティ保存のベクトル電荷 $Q = T_L^3 + Y$、中性カレント結合 $Q_Z = T_L^3 - \sin^2\theta_W Q$、および右手レプトン一重項 $V_{R,\uparrow}$ が厳密にステライル（$T_L^a = Y = Q = Q_Z = 0$）となる四セクター直交分解を収容する。世代ゲージ反常消去は、DST の有理クォーク電荷から色数 $N_c = 3$ を一意に選び、代数トレース比 $\sin^2\theta_W^{\mathrm{alg}} = 3/8$ を固定する。第三に、相補的な八次元反中心化子 $A_{\Cl(3,1)}(B) = A_0(B) \oplus A_\pm(B)$ はローレンツ・スカラーのカイラリティ反転演算子から成る。$Z_{\Cl(3,1)}(B)$ のカイラリティ保存元がゼロの $W^3\text{--}B$ 混合を生むのに対し、$A_0(B)$ の任意の非零中性凝縮は $\SU(2)_L \times \U(1)_Y \to \U(1)_{\mathrm{em}}$ を破り、厳密に無質量の光子と、任意のアップ--ダウン質量分裂にわたる厳密なツリーレベル・カストディアル関係 $\rho = M_W^2/(M_Z^2\cos^2\theta_W) = 1$ を与える。$A_0(B) \cong \mathbb{C}_\uparrow \oplus \mathbb{C}_\downarrow$ を $N_g$ 世代へ拡張すると、フレーバー変化中性カレントに対する厳密なツリーレベル GIM 保護が得られ、非零のジャーリスコグ $CP$ 不変量（$\det[H_u, H_d] = 2 i_{\mathrm{eff}} J_{CP} \Delta_u \Delta_d$）には $N_g \ge 3$ が必要となり、ステライル・セクター $V_{R,\uparrow}$ 上の任意の I 型シーソー・マヨラナ質量が $M_\gamma = 0$ および $\rho = 1$ を乱さずに許容される。$\sin^2\theta_W^{\mathrm{alg}} = 3/8$ からの一ループ走行は、プランク尺度または裸の電荷尺度（$\Lambda_P, \Lambda_Q$）からの直接砂漠走行を除外し、電弱会合尺度 $\Lambda_{12} \approx 1.31 \times 10^{13}\,\mathrm{GeV}$（完全な $A_{\Cl(3,1)}(B)$ 双二重項）を標準的シーソー質量帯のただ中に置く。第四に、ヌル点を除外する離散双対格子（$4 \nmid N$）上で、残存する $\bmod\,2$ 半回転対合 $T_{1/2}$ が $\Omega_k \mapsto -\Omega_k$ を反転させ、フレーバー遷移を $J_\pm$ へ閉じ込める。$P_{\mathrm{weak}}(\Omega) = \tfrac{1}{2}[1 - \sgn(\Omega)\Gamma_5]$ を通じて DST の無信号性を保つ線形 CPTP 量子セクターへ結合すると、補完カイラリティ不変性、厳密な二部分無信号性、および多経路 $CP$ 率非対称性をもつ厳密閉形式の二クラウス有限時間発展が得られる。符号付き時間ディラック・ハミルトニアン $H_\Omega$ を十六次元実 $\Cl(3,1)$ 両側加群上へ直接実現すると、時間反転絡み合い演算子 $\omega_{\mathrm{bim}} = i_{\mathrm{eff}}\Gamma_5 = -L_I$ は電弱代数全体と可換な純粋左擬スカラーとなり、離散符号反転段、負時間ファブリ--ペロー板（透過ヘリシティ反転が任意の角度と厚さで恒等的に消える）、滑らかな $\tanh$ ドメイン壁、変動する $\Omega^2\mathbf{p}_\perp$ 障壁（非特異スピン--軌道ゲージポテンシャルが強い横スピン偏極フィルタリングとプロファイル非依存の断熱ベリー／WKB 透過反転を駆動する）、カイラル MSW ポテンシャル段（斜入射質量零ワイル・フレネル反射と非対称な第2層脱出臨界円錐を含む）、および I 型シーソー障壁と動的崩壊ボゴリューボフ対（重い一重項の閉鎖が反射と対相関をステライル $\nu_R$ 状態から $\Delta L = 2$ 活性チャンネルへ切り替える）にわたる厳密な $3+1$ 次元障壁透過・反射・カイラリティ反転則が従う。最後に、符号付き時間ニュートリノ分散は三層の障壁スケーリング階層――$O(N)$ 横断遅延、$O(\ln N)$ 光学的厚さと $1/|\Omega|$ 増強 MSW 物質位相および強い高密度障壁物質ロック、ならびに厳密に $O(1)$ で $\Omega$ 非依存の真空振動位相――を生み、$0.05\,\mathrm{eV}$、$15\,\mathrm{MeV}$ ニュートリノの直接 $H_\Omega$ 障壁カイラリティ反転はバルク $|\Omega|\sim 0.5$ でも $10^{-15}$ 未満に留まる（フレーバー輸送を保ち、$\mathrm{MeV}$ 電子および核子の $O(21\text{--}38\%)$ 流束平均反転とは対照的）ので、SN~1987A（$1.4\,M_\odot$）、銀河系大質量コア崩壊（$3\text{--}10\,M_\odot$。$187\,\mathrm{kton}$ 水チェレンコフ検出器は枝~A1 で遅延事象 $0$、枝~A2 で逆 $\beta$ 崩壊事象 $\sim 3.9 \times 10^4\text{--}3.0 \times 10^5$ を記録する）、およびほ座級非回転ねじれ星パルサーにわたる鋭く反証可能なベンチマークが得られる。
 \end{abstract}
 
 \tableofcontents
@@ -116,9 +126,9 @@ $\Cl(3,1)$ 両側加群カイラリティ、線形 CPTP 遷移、\\
       $0.5\,\mathrm{fm} < r_{\mathrm{nuc},0}^{\mathrm{null}} < 1\,\mathrm{fm}$（$\ellnuc, V_0$ 入力） &
       有効核結合と飽和。根底の $\SU(3)_c$ 閉じ込めは現在研究中。 \\
     弱い &
-      \textbf{本稿：} $\Cl(3,1)$ 両側加群 $\Gamma_5 = L_I R_B$、$Z_{\Cl(3,1)}(B) \cong M_2(\mathbb{C})$、$J_\pm$、線形 CPTP チャンネル &
-      $\lambda_W \approx 2.5\times 10^{-3}\,\mathrm{fm}$、$v \approx 246\,\mathrm{GeV}$、$m_n - m_p$（入力） &
-      不可逆なフレーバー遷移・対称性破れ階層。$\sin^2\theta_W$、ゲージ力学、$\SU(3)_c$ 反常消去は現在研究中。 \\
+      \textbf{本稿：} $\Cl(3,1) = Z(B) \oplus A(B)$ 両側加群、$\Gamma_5 = L_I R_B$、$\su(2)_L \oplus \uu(1)_Y$、$A_0(B)$ における $\rho = 1$ 破れ、線形 CPTP チャンネル &
+      $\lambda_W \approx 2.5\times 10^{-3}\,\mathrm{fm}$、$v \approx 246\,\mathrm{GeV}$、$m_n - m_p$（入力）；$\sin^2\theta_W^{\mathrm{alg}} = 3/8$、$N_c = 3$ &
+      不可逆なフレーバー遷移・電弱破れ階層。$\sin^2\theta_W$ の走行、$v$ の動力学的起源、局所ゲージ力学、および $\SU(3)_c$ 閉じ込めは現在研究中。 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -143,24 +153,27 @@ $\Cl(3,1)$ 両側加群カイラリティ、線形 CPTP 遷移、\\
 \begin{equation}
   I^2 = -\mathbf{1}_4, \qquad B^2 = -\mathbf{1}_4, \qquad [I, B] = 0, \qquad \{I, e_\mu\} = 0, \qquad [I, e_\mu e_\nu] = 0.
 \end{equation}
-を満たす。本節の有限次元代数的帰結は \texttt{DoubleSpacetimeTheory/Algebra/WeakAlgebra.lean} で機械検証され、\texttt{calc/weak\_interaction.py} および \texttt{verify/test\_weak\_interaction.py} で数値的に相互検査される。
+を満たす。
 
 \subsection{左作用ノーゴー定理}
 
 $I^2 = -\mathbf{1}_4$ であるから、素朴な組合せ $\tfrac{1}{2}(1 \pm I)$ は実 $\Cl(3,1)$ では冪等にならない（$\bigl[\tfrac{1}{2}(1 \pm I)\bigr]^2 = \pm \tfrac{1}{2} I$）。ブースト・バイベクトル $(e_k e_0)^2 = +1$ を用いれば実射影子は得られるが、ローレンツ不変性は安定化群 $\so(2,1)$ まで破れる。より根本的に、内部ゲージ代数は左作用だけの内部には置けない。
 
-\paragraph{左作用の中心化子ノーゴー}\label{thm:nogo}
+\begin{theorem}[左作用の中心化子ノーゴー]
+\label{thm:nogo}
 $X \in \Cl(3,1)$ がローレンツ・バイベクトル部分代数 $\so(3,1) = \Lambda^2 \Cl(3,1)$（実際には三つのバイベクトル $e_0 e_1$、$e_1 e_2$、$e_2 e_3$ だけ）と可換であるための必要十分条件は
 \begin{equation}
   X = a\,\mathbf{1}_4 + b\,I \qquad (a, b \in \mathbb{R})
 \end{equation}
 である。$\{\mathbf{1}_4, I\}$ は $\mathbb{R}$ 線形独立なので $\dim_{\mathbb{R}} Z_{\Cl(3,1)}(\so(3,1)) = 2$（$\mathbb{C}$ と同型）であり、したがってローレンツ変換と可換な非アーベル三次元内部代数 $\su(2)$ を、$\Cl(3,1)$ の単一コピーにおける左乗法だけで埋め込むことはできない。
+\end{theorem}
 
 \subsection{実冪等カイラリティ \texorpdfstring{$\Gamma_5 = L_I R_B$}{Gamma5 = L\_I R\_B} と \texorpdfstring{$V$--$A$}{V-A} 構造}
 
 ローレンツ共変カイラリティとスピン可換内部 $\su(2) \oplus \uu(1)$ の双方を、外部複素化なしで得るため、$\Cl(3,1)$ を左乗法 $L_A(X) \equiv A X$（時空・ローレンツセクター）と右乗法 $R_B(X) \equiv X B$（内部対称性セクター）による\emph{両側加群}として扱う。行列結合性から $[L_A, R_B] = 0$ が恒等的に成り立ち、$R_A \circ R_B = R_{BA}$（反準同型）となる。
 
-\paragraph{実冪等カイラリティと $V$--$A$ 結合}\label{prop:chirality}
+\begin{proposition}[実冪等カイラリティと $V$--$A$ 結合]
+\label{prop:chirality}
 $\Gamma_5 \equiv L_I \circ R_B$、すなわち $\Gamma_5(X) = I X B$ およびカイラル射影子
 \begin{equation}
   P_L \equiv \frac{1 - \Gamma_5}{2}, \qquad P_R \equiv \frac{1 + \Gamma_5}{2}
@@ -174,12 +187,14 @@ $\Gamma_5 \equiv L_I \circ R_B$、すなわち $\Gamma_5(X) = I X B$ および�
     L_{e_\mu} P_L(X) = \frac{1}{2}\Bigl(\underbrace{e_\mu}_{\text{次数 }1} X + \underbrace{(I e_\mu)}_{\text{次数 }3} X B\Bigr).
   \end{equation}
 \end{enumerate}
+\end{proposition}
 
 \subsection{\texorpdfstring{$\mathbb{R}$--$*$-代数同型 $M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$}{R-*-Algebra Isomorphism M2(C) -> Z\_Cl(3,1)(B)} の厳密性}
 
 双対複素構造 $i_{\mathrm{eff}} \equiv R_B$（したがって $\Gamma_5$ と可換）を保存する右作用は中心化子 $Z_{\Cl(3,1)}(B) = \{X \in \Cl(3,1) \mid X B = B X\}$ を形成する。$B = e_1 e_2$ は $\{e_1, e_2\}$ と反可換し $\{e_3, e_0\}$ と可換するので、$Z_{\Cl(3,1)}(B)$ は $\mathbb{R}$ 上で厳密に八次元であり、実転置がエルミート共役と一致する $M_2(\mathbb{C})$ への厳密な $*$-同型を担う。
 
-\paragraph{$M_2(\mathbb{C})$ の $*$-同型と完全基底}\label{thm:m2c-iso}
+\begin{theorem}[$M_2(\mathbb{C})$ の $*$-同型と完全基底]
+\label{thm:m2c-iso}
 $M = A + i Y \in M_2(\mathbb{C})$（$A, Y \in M_2(\mathbb{R})$）に対し、$\Phi : M_2(\mathbb{C}) \to \Cl(3,1)$ を
 \begin{equation}
   \Phi(A + i Y) = \begin{pmatrix} A & -Y s_1 \\ s_1 Y & s_1 A s_1 \end{pmatrix}.
@@ -203,6 +218,7 @@ $M = A + i Y \in M_2(\mathbb{C})$（$A, Y \in M_2(\mathbb{R})$）に対し、$\P
   \end{align}
   ここで $T_2 \equiv e_1 e_2 e_3 e_0 = -I$。この八行列は $Z_{\Cl(3,1)}(B)$ の完全 $\mathbb{R}$-基底を成す。特に $\{X \in Z_{\Cl(3,1)}(B) \mid X^T = -X\} = \mathrm{span}_{\mathbb{R}}\{T_0, T_3, I, T_1\} \cong \uu(2)$ であり、$\Tr(B X) = 0$ を課すと三次元 $\su(2) = \mathrm{span}_{\mathbb{R}}\{T_3, I, T_1\}$ が切り出される。
 \end{enumerate}
+\end{theorem}
 
 \subsection{スピン可換 \texorpdfstring{$\su(2) \oplus \uu(1)$}{su(2) + u(1)}、冪零階段演算子 \texorpdfstring{$J_\pm$}{J\_+-}、四セクター分解}
 
@@ -216,7 +232,8 @@ $M = A + i Y \in M_2(\mathbb{C})$（$A, Y \in M_2(\mathbb{R})$）に対し、$\P
 \end{equation}
 荷電カレントの昇降演算子 $J_\pm \equiv J_1 \pm i_{\mathrm{eff}} J_2$ を構成すると、これらは $e_3 \mp I$ による単一の右乗法へ簡約される。
 
-\paragraph{冪零フレーバー階段演算子と四セクター選択規則}\label{prop:ladder}
+\begin{proposition}[冪零フレーバー階段演算子と四セクター選択規則]
+\label{prop:ladder}
 演算子 $J_\pm = -\tfrac{1}{2} R_{e_3 \mp I}$ は
 \begin{equation}
   J_\pm^2 = 0, \qquad [J_3, J_\pm] = \pm J_\pm, \qquad [J_+, J_-] = 2 J_3, \qquad \{J_+, J_-\} = \mathrm{id}, \qquad [\Gamma_5, J_\pm] = 0.
@@ -227,24 +244,185 @@ $M = A + i Y \in M_2(\mathbb{C})$（$A, Y \in M_2(\mathbb{R})$）に対し、$\P
 \end{equation}
 さらに：
 \begin{enumerate}
-  \item \textbf{パリティ保存の電荷背骨：} $J_3$ を左右カイラルセクターへ射影すると $T_{3L} + T_{3R} = P_L J_3 + P_R J_3 = J_3$ が得られ、これは $\Gamma_5$ と可換である。外部超電荷オフセット $\tfrac{1}{2}(B-L)$ を加えると $Q = J_3 + \tfrac{1}{2}(B-L)$ となり、DST の有理クォーク電荷 $(+\tfrac{2}{3}, -\tfrac{1}{3})$（$B-L = +\tfrac{1}{3}$）とレプトン電荷 $(0, -1)$（$B-L = -1$）が純粋なベクトル演算子として統一される。
+  \item \textbf{パリティ保存の電荷背骨：} $J_3$ を左右カイラルセクターへ射影すると $T_{3L} + T_{3R} = P_L J_3 + P_R J_3 = J_3$ が得られ、これは $\Gamma_5$ と可換である。外部超電荷オフセット $y_0 = \tfrac{1}{2}(B-L)$ を加えると $Q = J_3 + \tfrac{1}{2}(B-L)$ となり、DST の有理クォーク電荷 $(+\tfrac{2}{3}, -\tfrac{1}{3})$（$B-L = +\tfrac{1}{3}$）とレプトン電荷 $(0, -1)$（$B-L = -1$）が純粋なベクトル演算子として統一される。
   \item \textbf{厳密な $V$--$A$ 荷電カレント選択規則：} 左手遷移演算子 $P_L J_+$ は右手セクター全体（$P_L J_+ P_R = 0$）および上同位スピン成分（$P_L J_+ P_\uparrow = 0$）をゼロにし、任意のベクトル結合カレント $L_{e_\mu} P_L J_+$ は厳密に標的セクター $V_{R,\uparrow}$ へ写る：
   \begin{equation}
     P_{R\uparrow} \circ L_{e_\mu} \circ P_L \circ J_+ = L_{e_\mu} \circ P_L \circ J_+.
   \end{equation}
 \end{enumerate}
+\end{proposition}
 
-\subsection{離散対称性（\texorpdfstring{$P, T_{\mathrm{arrow}}, C_{\mathrm{dual}}, CP$}{P, T\_arrow, C\_dual, CP}）}
+\subsection{カイラル電弱代数 \texorpdfstring{$\su(2)_L \oplus \uu(1)_Y$}{su(2)\_L + u(1)\_Y}、ステライル \texorpdfstring{$\nu_R$}{nu\_R}、および反常消去}
 
-両側共役 $\mathrm{conj}_{U_L, U_R}(M)(X) \equiv U_L M(U_L^{-1} X U_R^{-1}) U_R$、空間反転 $P$（$U_P = e_0$：$e_0 \mapsto +e_0$、$e_k \mapsto -e_k$）、時間矢印反転 $T_{\mathrm{arrow}}$（$U_T = e_1 e_2 e_3$：$e_0 \mapsto -e_0$、$e_k \mapsto +e_k$）、双対共役 $C_{\mathrm{dual}}$（$U_C = e_1$ により右セクターへ作用し $B \mapsto -B$、$I$ は固定）は $\Gamma_5$ を次のように変換する：
+弱い同位スピン生成子を左手部分空間へ制限すると $T_L^a \equiv P_L J_a$（$a = 1, 2, 3$）が定まり、右手同位スピン射影 $Y_R \equiv P_R J_3$ をバリオン数マイナスレプトン数オフセット $y_0 = \tfrac{1}{2}(B-L)$ と組み合わせると弱い超電荷 $Y \equiv P_R J_3 + y_0\,\mathrm{id}$ が定まる。
+
+\begin{proposition}[カイラル $\su(2)_L \oplus \uu(1)_Y$、中性カレント、およびステライル $\nu_R$]
+\label{prop:ew-chiral}
+$\mathrm{End}(\Cl(3,1))$ 内部で次が成り立つ。
+\begin{enumerate}
+  \item 左手生成子は閉じた $\su(2)_L$ 代数 $[T_L^a, T_L^b] = i_{\mathrm{eff}}\,\epsilon_{abc} T_L^c$ を満たし、右手セクター全体をゼロにし（$T_L^a P_R = 0$）、超電荷と厳密に可換である（$[T_L^a, Y] = 0$）。
+  \item 電荷は厳密なゲルマン--西島関係 $Q = T_L^3 + Y = J_3 + y_0\,\mathrm{id}$ に従い、中性カレント $Z^0$ 演算子 $Q_Z(\theta_W) \equiv T_L^3 - \sin^2\theta_W Q$ はベクトル部分と軸ベクトル部分へきれいに分裂する：
+  \begin{equation}
+    Q_Z(\theta_W) = \underbrace{\Bigl[\Bigl(\frac{1}{2} - \sin^2\theta_W\Bigr) J_3 - y_0 \sin^2\theta_W\,\mathrm{id}\Bigr]}_{\text{ベクトル } ([\,\cdot\,, \Gamma_5]=0)} - \underbrace{\frac{1}{2}\Gamma_5 J_3}_{\text{軸ベクトル}}.
+  \end{equation}
+  \item レプトン・セクター（$B-L = -1$、$y_0 = -\tfrac{1}{2}$）では、右手上同位スピン・セクター $V_{R,\uparrow}$（$\nu_R$ に対応）は電弱代数全体の下で厳密にステライルである：
+  \begin{equation}
+    T_L^a P_{R\uparrow} = 0, \qquad Y P_{R\uparrow} = 0, \qquad Q P_{R\uparrow} = 0, \qquad Q_Z(\theta_W) P_{R\uparrow} = 0.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+四セクター・クォーク両側加群の $N_c$ 色コピー（$y_q = \tfrac{1}{2}(B-L)_q$）と一つのレプトン両側加群（$y_\ell = -\tfrac{1}{2}$）を割り当てると、カイラル・ゲージ反常消去から直ちに整合性制約が従う。各四セクター多重項は右手同位スピン成分 $(V_{R,\uparrow}, V_{R,\downarrow})$ の双方を自動的に含むので、混合重力反常 $[\mathrm{grav}]^2\U(1)_Y$ と混合色反常 $[\SU(N_c)]^2\U(1)_Y$ はすべての $(N_c, y_q)$ で恒等的に消え、残る二つの反常は
 \begin{equation}
-  P : \Gamma_5 \mapsto -\Gamma_5, \qquad
-  T_{\mathrm{arrow}} : \Gamma_5 \mapsto -\Gamma_5, \qquad
-  C_{\mathrm{dual}} : \Gamma_5 \mapsto -\Gamma_5, \qquad
-  CP : \Gamma_5 \mapsto +\Gamma_5.
-  \label{eq:discrete-sym}
+  \mathcal{A}\bigl([\SU(2)_L]^2\U(1)_Y\bigr) = 2 N_c y_q - 1, \qquad
+  \mathcal{A}\bigl([\U(1)_Y]^3\bigr) = -\frac{3}{4}(2 N_c y_q - 1).
 \end{equation}
-ゆえに $P$、$T_{\mathrm{arrow}}$、$C_{\mathrm{dual}}$ はそれぞれ $P_L \leftrightarrow P_R$ を入れ替え、$CP$ はカイラル分裂を厳密に不変に残す。
+と評価される。双方が同時に消えるのは $y_q = 1/(2 N_c)$ のときに限る。DST の有理クォーク電荷 $(+\tfrac{2}{3}, -\tfrac{1}{3})$（$y_q = +\tfrac{1}{6}$、すなわち $B-L = +\tfrac{1}{3}$）を代入すると、色数 $N_c = 3$ が一意に要求される。反常のない一世代にわたる弱い同位スピンと電荷の代数トレース比は
+\begin{equation}
+  \sin^2\theta_W^{\mathrm{alg}} \equiv \frac{\Tr_{\mathrm{gen}}(T_{3L}^2)}{\Tr_{\mathrm{gen}}(Q^2)} = \frac{N_c}{2(N_c + 1)}\Big|_{N_c = 3} = \frac{3}{8},
+  \label{eq:sw2-alg}
+\end{equation}
+となり、標準的な統一尺度規格化が $\Cl(3,1)$ 両側加群トレースから直接回復される。
+
+\subsection{完全 16 次元分解 \texorpdfstring{$\Cl(3,1) = Z_{\Cl(3,1)}(B) \oplus A_{\Cl(3,1)}(B)$}{Cl(3,1) = Z(B) + A(B)} と厳密なツリーレベル \texorpdfstring{$\rho = 1$}{rho = 1}}
+
+任意の元 $X \in \Cl(3,1)$ は、$B = e_1 e_2$ と可換な部分と反可換な部分へ一意に分解される：
+\begin{equation}
+  X = \underbrace{\frac{X - B X B}{2}}_{\in\, Z_{\Cl(3,1)}(B)} + \underbrace{\frac{X + B X B}{2}}_{\in\, A_{\Cl(3,1)}(B)},
+  \qquad
+  \Cl(3,1) = Z_{\Cl(3,1)}(B) \oplus A_{\Cl(3,1)}(B),
+\end{equation}
+ここで相補的な八次元反中心化子 $A_{\Cl(3,1)}(B) = \{A \in \Cl(3,1) \mid A B = -B A\} = Z_{\Cl(3,1)}(B)\,e_1$ は $\{e_1, e_2, e_0 e_1, e_0 e_2, e_1 e_3, e_2 e_3, e_0 e_1 e_3, e_0 e_2 e_3\}$ で張られる。右乗法の下で、任意の $A \in A_{\Cl(3,1)}(B)$ はすべての左一次元およびローレンツ生成子と可換（$[R_A, L_{e_\mu}] = 0$）でありつつカイラリティと厳密に反可換（$\{\Gamma_5, R_A\} = 0$）なので、$R_A$ は $V_L \leftrightarrow V_R$ を結ぶローレンツ・スカラーのカイラリティ反転質量演算子として作用する。
+
+$J_3 = \tfrac{1}{2} R_{e_0 e_1 e_2}$ との交換関係の下で、$A_{\Cl(3,1)}(B)$ は二つの 4 実次元（2 複素次元）部分空間へ直交分裂する：
+\begin{align}
+  A_0(B) &= \mathrm{span}_{\mathbb{R}}\{e_1, e_2, e_0 e_1, e_0 e_2\} && ([J_3, R_A] = 0), \\
+  A_\pm(B) &= \mathrm{span}_{\mathbb{R}}\{e_1 e_3, e_2 e_3, e_0 e_1 e_3, e_0 e_2 e_3\} && (\{J_3, R_A\} = 0).
+\end{align}
+$e_1(e_0 e_1 e_2) = -e_0 e_2$ および $e_2(e_0 e_1 e_2) = e_0 e_1$ であるから、中性部分空間 $A_0(B)$ は電荷を恒等的に保存し（$[Q, R_{A_0}] = 0$）、上同位スピン（$P_\uparrow$）および下同位スピン（$P_\downarrow$）セクター双方の任意の独立な複素ディラック質量項を張る。ヒルベルト--シュミット・ゲージボソン質量二乗行列
+\begin{equation}
+  M_{AB}(\Phi) \equiv \Tr_{\mathrm{End}(\Cl(3,1))}\!\Bigl([G_A, \Phi]^T [G_B, \Phi]\Bigr),
+  \qquad (G_1, G_2, G_3, G_4) = (g T_L^1, g T_L^2, g T_L^3, g' Y),
+  \label{eq:ew-mass-matrix}
+\end{equation}
+を評価すると、十六次元代数内部の厳密な代数的電弱破れ定理が確立される。
+
+\begin{theorem}[$Z(B)$ における電弱混合ノーゴーと $A_0(B)$ における厳密な $\rho = 1$ 破れ]
+\label{thm:ew-breaking}
+$\Phi = R_A$ が右乗法により $\Cl(3,1)$ 上へ作用するとする。
+\begin{enumerate}
+  \item \textbf{カイラリティ保存混合のノーゴー：} 任意の $Z \in Z_{\Cl(3,1)}(B)$ に対し、$[T_L^3, R_Z]$ は厳密に $V_L$ に属し $[Y, R_Z]$ は厳密に $V_R$ に属するので、$M_{34}(R_Z) = 0$ が恒等的に成り立つ。したがって無質量光子を質量をもつ $Z^0$ から分離することは $Z_{\Cl(3,1)}(B)$ 内部では代数的に不可能であり、$A_{\Cl(3,1)}(B)$ の凝縮を要する。
+  \item \textbf{厳密な光子無質量性とツリーレベル $\rho = 1$：} ノルム $v_0^2 \equiv c_1^2 + c_2^2 + c_3^2 + c_4^2 = \tfrac{1}{4}\Tr(A_0^T A_0) > 0$ をもつ任意の非零中性凝縮 $A_0 = c_1 e_1 + c_2 e_2 + c_3 e_0 e_1 + c_4 e_0 e_2 \in A_0(B)$ に対し、質量二乗行列~\eqref{eq:ew-mass-matrix} は恒等的に
+  \begin{equation}
+    M(R_{A_0}) = 4 v_0^2 \begin{pmatrix}
+      g^2 & 0 & 0 & 0 \\
+      0 & g^2 & 0 & 0 \\
+      0 & 0 & g^2 & -g g' \\
+      0 & 0 & -g g' & g'^2
+    \end{pmatrix}.
+  \end{equation}
+  と評価される。その厳密な固有値は $M_W^2 = 4 g^2 v_0^2$（多重度 $2$）、$M_Z^2 = 4(g^2 + g'^2) v_0^2$（多重度 $1$）、および $M_\gamma^2 = 0$（多重度 $1$。光子組合せ $A_\mu = \sin\theta_W W_\mu^3 + \cos\theta_W B_\mu$、$\tan\theta_W = g'/g$ に沿う）であり、四次元中性真空多様体 $A_0(B)$ 全体、任意のアップ--ダウン・フェルミオン質量分裂（$v_u \neq v_d$）を含めて、厳密なツリーレベル・カストディアル関係
+  \begin{equation}
+    \rho \equiv \frac{M_W^2}{M_Z^2 \cos^2\theta_W} = 1
+  \end{equation}
+  が従う。
+  \item \textbf{混合凝縮の電荷破れによる排除：} 一般の元 $A = A_0 + A_\pm \in A_{\Cl(3,1)}(B)$（$A_\pm = d_1 e_1 e_3 + d_2 e_2 e_3 + d_3 e_0 e_1 e_3 + d_4 e_0 e_2 e_3$、$v_\pm^2 = \sum_{k=1}^4 d_k^2$）に対し、完全な四ボソン行列式は非負の平方和
+  \begin{equation}
+    \det M(R_A) = 1024\, g^6 g'^2 (v_0^2 + v_\pm^2)^2 \Bigl[v_0^2(d_1^2 + d_2^2) + (c_1 d_3 + c_2 d_4)^2 + (c_3 d_3 + c_4 d_4)^2\Bigr] \ge 0,
+  \end{equation}
+  であるから、荷電セクター $A_\pm(B)$ からの一般的混入は $\U(1)_{\mathrm{em}}$ を破り、非零の光子質量を生む。
+\end{enumerate}
+\end{theorem}
+
+こうして $\Cl(3,1)$ の十六実次元は、外部複素化も補助場もなしにすべて説明される。八次元中心化子 $Z_{\Cl(3,1)}(B)$ はカイラル・ゲージ代数 $\su(2)_L \oplus \uu(1)_Y$ と電荷 $Q$ を収容し、相補的な八次元反中心化子 $A_{\Cl(3,1)}(B)$ はローレンツ・スカラーのカイラル質量／ヒッグス双二重項を収容し、その中性 4 平面 $A_0(B)$ が $M_\gamma = 0$ および $\rho = 1$ を強制する。
+
+\subsection{多世代湯川構造、GIM 保護、ジャーリスコグ \texorpdfstring{$CP$}{CP} 不変量、およびシーソー一重項保護}
+
+四実次元中性部分空間 $A_0(B)$ 内部で、同位スピン射影子 $P_\uparrow, P_\downarrow$ と有効虚数単位 $i_{\mathrm{eff}} = R_B$ は $A_0(B)$ を複素湯川セクターの直交対（$\mathbb{C}_\uparrow \oplus \mathbb{C}_\downarrow$）へきれいに分裂させる：
+\begin{align}
+  P_\uparrow R_{e_1} &= \frac{1}{2} R_{e_1 - e_0 e_2}, &
+  i_{\mathrm{eff}} P_\uparrow R_{e_1} &= \frac{1}{2} R_{e_2 + e_0 e_1}, \\
+  P_\downarrow R_{e_1} &= \frac{1}{2} R_{e_1 + e_0 e_2}, &
+  i_{\mathrm{eff}} P_\downarrow R_{e_1} &= \frac{1}{2} R_{e_2 - e_0 e_1}.
+\end{align}
+したがって任意の中性質量演算子 $R_{A_0}$ は、二つの複素湯川結合 $(y_u, y_d)$ により $\bigl[(\operatorname{Re} y_u + i_{\mathrm{eff}}\operatorname{Im} y_u) P_\uparrow + (\operatorname{Re} y_d + i_{\mathrm{eff}}\operatorname{Im} y_d) P_\downarrow\bigr] R_{e_1}$ として一意にパラメータ化され、厳密なノルム恒等式 $v_0^2 = \tfrac{1}{2}(|y_u|^2 + |y_d|^2)$ を満たす。
+
+$N_g$ フェルミオン世代（$\Cl(3,1) \otimes_{\mathbb{R}} \mathbb{R}^{N_g}$）へ拡張すると、中性質量演算子は $i_{\mathrm{eff}} = R_B$ 上に構築された $N_g \times N_g$ 複素湯川行列の対 $(Y_u, Y_d)$ となる。双ユニタリ対角化 $Y_u = U_{uL} D_u U_{uR}^\dagger$、$Y_d = U_{dL} D_d U_{dR}^\dagger$ から、三つの直ちに従う構造的帰結が得られる。
+\begin{enumerate}
+  \item \textbf{厳密なツリーレベル GIM 保護：} $Q = J_3 + y_0\,\mathrm{id}$ と $Q_Z(\theta_W) = T_L^3 - \sin^2\theta_W Q$ の双方が $P_\uparrow, P_\downarrow$ と可換であり世代空間上で自明（$\mathbf{1}_{N_g}$）に作用するので、質量基底回転 $U_L = P_\uparrow \otimes U_{uL} + P_\downarrow \otimes U_{dL}$ は $Q$ と $Q_Z(\theta_W)$ の双方を厳密にフレーバー対角のまま残し（$U_{uL}^\dagger U_{uL} = U_{dL}^\dagger U_{dL} = \mathbf{1}_{N_g}$）、ツリーレベルのフレーバー変化中性カレントを禁ずる。
+  \item \textbf{三世代 $CP$ 閾値とジャーリスコグ不変量：} これに対し、$P_{\mathrm{weak}}(\Omega) J_+$ は $P_\downarrow \to P_\uparrow$ を結び、ユニタリ混合行列 $V = U_{uL}^\dagger U_{dL} \in \U(N_g)$ を誘導する。これは $C_{\mathrm{weak}} P$（$i_{\mathrm{eff}} \mapsto -i_{\mathrm{eff}}$）の下で $V^*$ へ共役される。エルミート質量二乗行列 $H_u = Y_u Y_u^\dagger$ および $H_d = Y_d Y_d^\dagger$ をもつ $N_g = 2$ 世代では、交換子行列式 $\det[H_u, H_d] = \tfrac{1}{4}(a_1 - a_2)^2(b_1 - b_2)^2\sin^2(2\theta) \ge 0$ は厳密に実なので、$CP$ 奇不変量は存在しない。既約な $CP$ 破れは $N_g = 3$ で初めて、厳密な基底不変ジャーリスコグ行列式
+  \begin{equation}
+    \det[H_u, H_d] = 2\,i_{\mathrm{eff}}\,J_{CP}\,\Delta_u \Delta_d,
+    \qquad
+    J_{CP} = \operatorname{Im}\bigl(V_{us} V_{cb} V_{ub}^* V_{cs}^*\bigr),
+  \end{equation}
+  を通じて入る。ここで $\Delta_u = (m_t^2 - m_c^2)(m_t^2 - m_u^2)(m_c^2 - m_u^2)$、$\Delta_d = (m_b^2 - m_s^2)(m_b^2 - m_d^2)(m_s^2 - m_d^2)$ である（観測されたクォーク混合では $J_{CP} \approx 3.08 \times 10^{-5}$）。
+  \item \textbf{$V_{R,\uparrow}$ 上の厳密な I 型シーソー一重項保護：} レプトン・セクター（$y_0 = -\tfrac{1}{2}$）では、$P_{R\uparrow}$ が電弱代数全体によりゼロにされる（命題~\ref{prop:ew-chiral}）ので、ステライル右手ニュートリノ・セクター上に支えられた任意の線形演算子 $M_R = P_{R\uparrow}\,\mathcal{O}\,P_{R\uparrow}$ は $T_L^a$、$Y$、$Q$、$Q_Z(\theta_W)$ と恒等的に可換である。したがって $V_{R,\uparrow}$ 上の任意の重いマヨラナ質量尺度 $M_R$ はゲージボソン質量二乗行列~\eqref{eq:ew-mass-matrix} へ恒等的にゼロを寄与し、$M_\gamma^2 = 0$ およびツリーレベル $\rho = 1$ を厳密に乱さずに、$A_0(B)$ からのディラック質量 $m_D$ と対になってシーソー質量固有値 $m_\pm = \tfrac{1}{2}\bigl(M_R \pm \sqrt{M_R^2 + 4 m_D^2}\bigr)$（$|m_+ m_-| = m_D^2$ を満たす）を与える。
+\end{enumerate}
+
+\subsection{\texorpdfstring{$\sin^2\theta_W^{\mathrm{alg}} = 3/8$}{sin2(theta\_W) = 3/8} からの一ループ走行制約}
+
+代数的統一規格化 $\sin^2\theta_W(\Lambda_U) = 3/8$（$\alpha_1(\Lambda_U) = \alpha_2(\Lambda_U) = \alpha_U$。$\alpha_1^{-1} = \tfrac{3}{5}(1 - \sin^2\theta_W)\alpha_{\mathrm{em}}^{-1}$ および $\alpha_2^{-1} = \sin^2\theta_W\,\alpha_{\mathrm{em}}^{-1}$）から出発し、$M_Z = 91.1876\,\mathrm{GeV}$（$\alpha_{\mathrm{em}}^{-1}(M_Z) = 127.951$、$\alpha_s(M_Z) = 0.1180$、$\sin^2\theta_W^{\overline{\mathrm{MS}}}(M_Z) = 0.23122$）までの一ループくりこみ群発展は $\alpha_U^{-1}$ を恒等的に消去して
+\begin{equation}
+  \sin^2\theta_W(M_Z) = \frac{3}{8} - \frac{5}{16\pi}\,\alpha_{\mathrm{em}}(M_Z)\,(b_1 - b_2)\,\ln\!\left(\frac{\Lambda_U}{M_Z}\right),
+  \label{eq:rg-sw2}
+\end{equation}
+を与える。ここで $N_g = 3$ 世代および $N_H$ 個の電弱ヒッグス二重項（単一二重項では $N_H = 1$、完全な八次元 $A_{\Cl(3,1)}(B)$ 双二重項では $N_H = 2$）に対し、$b_1 = \tfrac{4}{3}N_g + \tfrac{1}{10}N_H$、$b_2 = -\tfrac{22}{3} + \tfrac{4}{3}N_g + \tfrac{1}{6}N_H$、$b_3 = -11 + \tfrac{4}{3}N_g$ である。表~\ref{tab:rg-running} は結果として得られる定量的制約を要約する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{$\sin^2\theta_W^{\mathrm{alg}} = 3/8$（$N_g = 3$）からの一ループ電弱走行。単一二重項（$N_H = 1$）および完全な $A_{\Cl(3,1)}(B)$ 双二重項（$N_H = 2$）。ここで $\Lambda_P = \hbar c/\ell_P \approx 1.221\times 10^{19}\,\mathrm{GeV}$、$\Lambda_Q = \hbar c/\ellQ \approx 1.429\times 10^{20}\,\mathrm{GeV}$。}
+  \label{tab:rg-running}
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{ヒッグス内容} & $b_1 - b_2$ & $\Lambda_{12}$ [GeV] & $\alpha_U^{-1}(\Lambda_{12})$ & $\sin^2\theta_W^{\mathrm{3-unif}}(M_Z)$ & $\sin^2\theta_W(\Lambda_P)$ & $\sin^2\theta_W(\Lambda_Q)$ \\
+    \midrule
+    単一二重項（$N_H = 1$） & $109/15$ & $1.03\times 10^{13}$ & $42.41$ & $0.2076$ & $0.1522$ & $0.1383$ \\
+    $A_{\Cl(3,1)}(B)$ 双二重項（$N_H = 2$） & $36/5$ & $1.31\times 10^{13}$ & $41.85$ & $0.2115$ & $0.1543$ & $0.1405$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+表~\ref{tab:rg-running} から三つの鋭い結論が従う。(i)~プランク尺度 $\Lambda_P$ または DST の裸の電荷尺度 $\Lambda_Q$ からの純粋砂漠一ループ走行は $\sin^2\theta_W(M_Z) \approx 0.138\text{--}0.154$ まで行き過ぎ、精密電弱測定により除外される。(ii)~観測値 $\sin^2\theta_W(M_Z) = 0.23122$ との一致は電弱会合尺度 $\Lambda_{12}$ を $(1.03\text{--}1.31)\times 10^{13}\,\mathrm{GeV}$ に置き、標準的 I 型シーソー・ニュートリノ質量帯のただ中にある（$N_H = 2$、$m_D = 25\,\mathrm{GeV}$ では $m_\nu = m_D^2/\Lambda_{12} \approx 0.048\,\mathrm{eV}$）。(iii)~完全な $A_{\Cl(3,1)}(B)$ 双二重項（$N_H = 2$）を活性化すると、厳密な三結合統一が観測へ近づき（$0.2076 \to 0.2115$、$\Lambda_{\mathrm{GUT}} \approx 4.39\times 10^{14}\,\mathrm{GeV}$）、同時に $M_Z$ と $\Lambda_U$ のあいだの中間閾値状態が残る $\Delta\sin^2\theta_W \approx 0.020$ のギャップを橋渡しするためになお必要であることを定量的に示す。
+
+\subsection{完全弱多重項上の離散対称性（\texorpdfstring{$P, T_{\mathrm{arrow}}, C_{\mathrm{dual}}, C_{\mathrm{weak}}, CP, C_{\mathrm{dual}}T_{\mathrm{arrow}}$}{P, T\_arrow, C\_dual, C\_weak, CP, C\_dual T\_arrow}）}
+
+両側共役 $\mathrm{conj}_{U_L, U_R}(M)(X) \equiv U_L M(U_L^{-1} X U_R^{-1}) U_R$、空間反転 $P$（$U_L = U_R = e_0$：$L_{e_0} \mapsto +L_{e_0}$、$L_{e_k} \mapsto -L_{e_k}$）、および時間矢印反転 $T_{\mathrm{arrow}}$（$U_L = U_R = e_1 e_2 e_3$：$L_{e_0} \mapsto -L_{e_0}$、$L_{e_k} \mapsto +L_{e_k}$）は、$A_{\Cl(3,1)}(B)$ の二つの半分に属する二つの異なる右セクター双対共役とともに作用する。
+\begin{itemize}
+  \item \textbf{双対カイラル共役 $C_{\mathrm{dual}}$}（$U_L = 1$、$U_R = e_1 \in A_0(B)$）：$B \mapsto -B$（したがって $i_{\mathrm{eff}} \mapsto -i_{\mathrm{eff}}$ および $\Gamma_5 \mapsto -\Gamma_5$）を反転しつつ、$J_3 \mapsto +J_3$ を不変に残す。
+  \item \textbf{弱い荷電共役 $C_{\mathrm{weak}}$}（$U_L = 1$、$U_R = e_1 e_3 \in A_\pm(B)$。$C_{\mathrm{dual}}$ を内部同位スピン・ワイル反射 $e_3 = -2 J_1$ と合成）：$\Gamma_5 \mapsto -\Gamma_5$ および $i_{\mathrm{eff}} \mapsto -i_{\mathrm{eff}}$ を反転しつつ、同時に $J_3 \mapsto -J_3$ を反転し $J_+ \leftrightarrow -J_-$ を入れ替える（$T_L^3 \leftrightarrow -Y_R$ を写す）。
+\end{itemize}
+表~\ref{tab:discrete-sym} は、生成および合成離散対称性が電弱演算子多重項全体へ及ぼす厳密な作用を要約する。
+
+\begin{table}[htbp]
+  \centering
+  \caption{$\Cl(3,1)$ における時空ベクトルおよび内部電弱演算子への離散両側共役の厳密な作用。}
+  \label{tab:discrete-sym}
+  \small
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    \textbf{変換} & $(U_L,\, U_R)$ & $L_{e_0},\, L_{e_k}$ & $\Gamma_5$ & $i_{\mathrm{eff}}$ & $J_3$ & $J_+$ & $P_L J_+$ \\
+    \midrule
+    $P$ & $(e_0,\, e_0)$ & $+,\;-$ & $-\Gamma_5$ & $+i_{\mathrm{eff}}$ & $+J_3$ & $-J_+$ & $-P_R J_+$ \\
+    $T_{\mathrm{arrow}}$ & $(e_1 e_2 e_3,\, e_1 e_2 e_3)$ & $-,\;+$ & $-\Gamma_5$ & $+i_{\mathrm{eff}}$ & $-J_3$ & $+J_-$ & $+P_R J_-$ \\
+    $C_{\mathrm{dual}}$ & $(1,\, e_1)$ & $+,\;+$ & $-\Gamma_5$ & $-i_{\mathrm{eff}}$ & $+J_3$ & $-J_+$ & $-P_R J_+$ \\
+    $C_{\mathrm{weak}}$ & $(1,\, e_1 e_3)$ & $+,\;+$ & $-\Gamma_5$ & $-i_{\mathrm{eff}}$ & $-J_3$ & $-J_-$ & $-P_R J_-$ \\
+    $C_{\mathrm{weak}} P$ & $(e_0,\, e_0 e_1 e_3)$ & $+,\;-$ & $+\Gamma_5$ & $-i_{\mathrm{eff}}$ & $-J_3$ & $+J_-$ & $+P_L J_-$ \\
+    $C_{\mathrm{dual}} T_{\mathrm{arrow}}$ & $(e_1 e_2 e_3,\, -e_2 e_3)$ & $-,\;+$ & $+\Gamma_5$ & $-i_{\mathrm{eff}}$ & $-J_3$ & $-J_-$ & $-P_L J_-$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+二つの合成法則が中心的な動力学的役割を果たす。(i)~$C_{\mathrm{weak}} P$ はカイラリティを保存し（$\Gamma_5 \mapsto +\Gamma_5$、$P_L \mapsto P_L$）、有効虚数単位を共役し（$i_{\mathrm{eff}} \mapsto -i_{\mathrm{eff}}$。弱い混合位相 $V_{ij} \mapsto V_{ij}^*$ を写す）、$J_3 \mapsto -J_3$ を反転し、左手荷電カレントを厳密にその共役へ写す（$P_L J_+ \leftrightarrow P_L J_-$）。(ii)~双対絡み合い時間矢印反転 $C_{\mathrm{dual}} T_{\mathrm{arrow}}$ は $L_{e_0} \mapsto -L_{e_0}$ を反転しつつ $\Gamma_5$ を不変に保ち、$i_{\mathrm{eff}}$ を共役し、$J_3 \mapsto -J_3$ を反転し、$J_+ \leftrightarrow -J_-$ を入れ替える。これにより、純粋な時間矢印反転 $T_{\mathrm{arrow}}$（$P_L \leftrightarrow P_R$ をステライル右手セクターへ反転する）と、時間反転障壁を横切る双対絡み合い反粒子写像 $C_{\mathrm{dual}} T_{\mathrm{arrow}}$ とがきれいに区別される。
 
 % ============================================================================
 \section{離散双対格子の分離と線形 CPTP 弱チャンネル}
@@ -257,12 +435,14 @@ DST の離散双対円 $\mathbb{Z}/N\mathbb{Z}$（$N > 4$）上で枠角 $\beta_
 
 偶奇枝の連続細分化極限 $M \to \infty$ では、すべての奇法数可除性射影は恒等へ自明化し、$\ell^2(\mathbb{Z}/2\mathbb{Z})$ 上の非可換 $\bmod\,2$ 対 $[P_2, \widetilde{P}_2] = \tfrac{i}{2}\sigma_y$ だけが残存する（最大ノルム $s(2) = 2\|[P_2, \widetilde{P}_2]\|_2 = 1$）。$\{P_2, \widetilde{P}_2\}$ は結合代数として $M_2(\mathbb{C})$ を生成するが、弱い同位スピンフレーバー二重項と\emph{直接同一視することはできない}：
 
-\paragraph{半回転極性反転と役割分離}\label{prop:halfturn}
+\begin{proposition}[半回転極性反転と役割分離]
+\label{prop:halfturn}
 すべての $M \ge 1$ と $k \in \mathbb{Z}$ に対し、$\mathbb{Z}/(2M\mathbb{Z})$ 上の半回転シフト $T_{1/2} : k \mapsto k + M$ は
 \begin{equation}
   \Omega_{k + M} = \cos\!\left(\frac{2\pi(k+M)}{2M}\right) = -\cos\!\left(\frac{2\pi k}{2M}\right) = -\Omega_k.
 \end{equation}
 を満たす。
+\end{proposition}
 
 $\bmod\,2$ シフト $X_2$（$A_N = X_N^{N/2}$ へ持ち上げ、$A_N^\dagger Z_N A_N = -Z_N$）はすでに因果極性反転 $\Omega \mapsto -\Omega$ に占有されているので、$X_2$ を $W^\pm$ 放射と同一視すると、すべての弱場における $\beta$ 崩壊（$\Omega \approx +1$）が固有時の符号を反転させねばならない。フレーバー遷移を $\Cl(3,1)$ 右作用冪零演算子 $J_\pm$ へ分離すればこの衝突は完全に解消される：$J_\pm$ は格子サイト $k$ や $\Omega_k$ の符号を乱さず内部両側加群のファイバーに作用する。
 
@@ -270,7 +450,7 @@ $\bmod\,2$ シフト $X_2$（$A_N = X_N^{N/2}$ へ持ち上げ、$A_N^\dagger Z_
 
 DST の量子セクターは厳密な無信号性を保つため非線形ボルン則再重み付けを除外し、因果的な状態の時間発展を線形 CPTP チャンネルへ限定する~\cite{dst-qg}。さらに散逸的 DST 解析では、純エルミートジャンプ演算子はゼロの時間反転奇成分の力を生み、複素位相偏りジャンプ演算子は $F_{\mathrm{diss}} = \hbar \sum_k \operatorname{Im}(g_k^* g_k')$ を与える。
 
-これらの原理を命題~\ref{prop:chirality}--\ref{prop:ladder} および離散対称法則~\eqref{eq:discrete-sym} と組み合わせ、荷電カレントによる弱い遷移をゴリニ--コサコフスキー--スダルシャン--リンドブラッド（GKSL）主方程式で定式化する：
+これらの原理を命題~\ref{prop:chirality}--\ref{prop:ew-chiral} および表~\ref{tab:discrete-sym} と組み合わせ、荷電カレントによる弱い遷移をゴリニ--コサコフスキー--スダルシャン--リンドブラッド（GKSL）主方程式で定式化する：
 \begin{equation}
   \dot{\rho} = -\frac{i}{\hbar}[H_\Omega, \rho] + \sum_{k} \left( L_k \rho L_k^\dagger - \frac{1}{2}\{L_k^\dagger L_k, \rho\} \right),
 \end{equation}
@@ -279,7 +459,7 @@ DST の量子セクターは厳密な無信号性を保つため非線形ボル�
   L_{ij}^{(\pm)}(\mathbf{x}) = \sqrt{|\Omega(\mathbf{x})|\,\Gamma_{ij}^{(0)}}\, V_{ij}\,\mathcal{O}_{\mathrm{lep}}^{(\pm)} \otimes \Bigl(P_{\mathrm{weak}}\bigl(\Omega(\mathbf{x})\bigr)\,J_\pm\Bigr).
   \label{eq:gksl-jump}
 \end{equation}
-ここで $\Gamma_{ij}^{(0)}$ は局所固有系遷移率、$V_{ij}$ はフレーバー混合行列（多経路干渉項 $\operatorname{Im}(V_\alpha^* V_\beta)$ が $CP$／$T$ 破れに対する DST の複素位相偏りを直接映す）、$P_{\mathrm{weak}}(\Omega)$ は段階的因果極性カイラルスイッチである（$\Omega \neq 0$ のヌルフリー $4 \nmid N$ 格子上で至るところ定義される）：
+ここで $\Gamma_{ij}^{(0)}$ は局所固有系遷移率、$V_{ij}$ はフレーバー混合行列（その多経路干渉項が $CP$／$T$ 破れに対する DST の複素位相偏りを直接映す）、$P_{\mathrm{weak}}(\Omega)$ は段階的因果極性カイラルスイッチである（$\Omega \neq 0$ のヌルフリー $4 \nmid N$ 格子上で至るところ定義される）：
 \begin{equation}
   P_{\mathrm{weak}}(\Omega) \equiv \frac{1 - \sgn(\Omega)\,\Gamma_5}{2} =
   \begin{cases}
@@ -290,15 +470,143 @@ DST の量子セクターは厳密な無信号性を保つため非線形ボル�
 \end{equation}
 $\Omega \neq 0$ では $P_{\mathrm{weak}}$ は冪等であり、補完的極性反転 $P_{\mathrm{weak}}(-\Omega) + P_{\mathrm{weak}}(\Omega) = \mathrm{id}$ を満たす。物理的には、局所宇宙（$\Omega > 0$）での最大パリティ破れは、未来光円錐フィルター $m(u)$ の正時間側に住むことから創発し、根底の $\Cl(3,1)$ 両側加群は左右対称のままである。
 
-\paragraph{選択的遮蔽と無質量光子}
-単一の普遍的スカラー $\Omega$ が $H_\Omega$ 内のすべての場に一様に作用するため、それ単独では光子を無質量のまま保ちつつ $W^\pm$ と $Z^0$ に $M_W/M_Z = \cos\theta_W$ を満たす質量を与えることはできない。両側加群の像では、構造的区別はカイラル対ベクトルである：電荷 $Q = J_3 + \tfrac{1}{2}(B-L)$ は $\Gamma_5$ と可換で真空双対整合 $B = e_1 e_2$ を保存し、ファラデー・バイベクトルを無質量のまま（裸スケール $\ellQ$）残す。一方カイラル荷電カレント $P_L J_\pm$ と軸性ベクトル中性カレントは双対整合へ非対称に結合し、フェルミ長 $\lambda_W \approx 2.5 \times 10^{-3}\,\mathrm{fm}$ で指数湯川遮蔽される。$v \approx 246\,\mathrm{GeV}$ と $\sin^2\theta_W$ の数値を動力学から導くことは、表~\ref{tab:ledger} に記録された現在研究中の問題である。
+荷電カレント・ジャンプ演算子 $L_+(\Omega) = \sqrt{\gamma_{\mathrm{eff}}(\Omega)}\,P_{\mathrm{weak}}(\Omega) J_+$（有効座標率 $\gamma_{\mathrm{eff}}(\Omega) = |\Omega|\Gamma^{(0)}|V|^2$）は厳密に冪零（$L_+^2 = 0$）なので、散逸半群 $\rho(t) = e^{t\mathcal{D}}(\rho_0)$ はすべての $t \ge 0$ に対し $\Cl(3,1)$ の十六次元全体で厳密閉形式の二クラウス表示を許容する：
+\begin{equation}
+  K_0(t) = \mathrm{id} - \bigl(1 - e^{-\gamma_{\mathrm{eff}} t / 2}\bigr)\,P_{\mathrm{weak}}(\Omega)\,P_\downarrow, \qquad
+  K_1(t) = \sqrt{1 - e^{-\gamma_{\mathrm{eff}} t}}\,P_{\mathrm{weak}}(\Omega)\,J_+,
+  \label{eq:weak-kraus}
+\end{equation}
+これは完全性恒等式 $K_0(t)^\dagger K_0(t) + K_1(t)^\dagger K_1(t) = \mathrm{id}$ を恒等的に満たす（$J_+^\dagger = J_-$）。三つの構造的帰結が直接従う。(i)~局所弱崩壊は、任意のもつれ状態上でトレース、完全正値性、および厳密な二部分無信号性を保存する。(ii)~補完カイラル・セクターはすべての $t \ge 0$ で厳密に不変であり、$P_{\mathrm{weak}}(-\Omega)\,\rho(t)\,P_{\mathrm{weak}}(-\Omega) = P_{\mathrm{weak}}(-\Omega)\,\rho(0)\,P_{\mathrm{weak}}(-\Omega)$ に従う（第1層での $V_R$ のゼロ崩壊、および第2層での $V_L$ のゼロ崩壊）。(iii)~活性下同位スピン・セクターの占有数は $e^{-\gamma_{\mathrm{eff}} t}$ として指数緩和し、非対角コヒーレンスは半率 $e^{-\gamma_{\mathrm{eff}} t / 2}$ で減衰する。
+
+さらに、$C_{\mathrm{weak}} P$（表~\ref{tab:discrete-sym}）の下で、共役 $i_{\mathrm{eff}} \mapsto -i_{\mathrm{eff}}$ は $CP$ 奇の弱い混合位相 $\phi_a \mapsto -\phi_a$ を反転しつつ $CP$ 偶の強い位相または散乱位相 $\delta_a$ を保存する。したがって任意の単一経路または実混合ジャンプ演算子は恒等的にゼロの $CP$ 非対称性を与えるのに対し、コヒーレントな多経路干渉 $L_+(\Omega) = \sum_a \sqrt{|\Omega|\Gamma_a^{(0)}}\,a_a e^{i_{\mathrm{eff}}(\phi_a + \delta_a)} P_{\mathrm{weak}}(\Omega) J_+$ は厳密な直接 $CP$ 率非対称性
+\begin{equation}
+  \Delta\Gamma_{CP}(\Omega) \equiv \Gamma(\Omega) - \bar\Gamma(\Omega)
+  = -4|\Omega| \sum_{a < b} \sqrt{\Gamma_a^{(0)}\Gamma_b^{(0)}}\, a_a a_b \sin(\phi_a - \phi_b)\sin(\delta_a - \delta_b),
+  \label{eq:cp-asym}
+\end{equation}
+を生み、これは $|\Omega|$ に線形スケールし $\Omega = 0$ で消える。
+
+\begin{remark}[選択的遮蔽と無質量光子]
+単一の普遍的スカラー $\Omega$ が $H_\Omega$ 内のすべての場に一様に作用するため、それ単独では光子を無質量のまま保ちつつ $W^\pm$ と $Z^0$ に $M_W/M_Z = \cos\theta_W$ を満たす質量を与えることはできない。定理~\ref{thm:ew-breaking} はこれを $\Cl(3,1)$ 内部で代数的に解消する。任意の中性カイラリティ反転凝縮 $A_0 \in A_0(B) \subset A_{\Cl(3,1)}(B)$ はベクトル電荷 $Q = T_L^3 + Y$ と可換であり、ファラデー・バイベクトル光子を厳密に無質量のまま（裸スケール $\ellQ$）残しつつ、$\SU(2)_L \times \U(1)_Y \to \U(1)_{\mathrm{em}}$ を厳密なツリーレベル $\rho = 1$ で破り、$W^\pm$ および $Z^0$ ボソンをフェルミ長 $\lambda_W \approx 2.5 \times 10^{-3}\,\mathrm{fm}$ で指数湯川遮蔽する。$v \approx 246\,\mathrm{GeV}$ の動力学的起源、および $\sin^2\theta_W$ がその代数規格化 $3/8$ から $\approx 0.231$ までのくりこみ群発展を決定することは、表~\ref{tab:ledger} に記録された現在研究中の問題である。
+\end{remark}
+
+\subsection{符号付き時間ディラック \texorpdfstring{$H_\Omega$}{H\_Omega} 障壁散乱とカイラリティ反転}
+\label{subsec:h-omega-barrier}
+
+式~\eqref{eq:gksl-jump} のコヒーレント・ユニタリ力学は、DST の非特異符号付き時間ディラック・ハミルトニアン $H_\Omega = \Omega(\boldsymbol{\alpha}\cdot\mathbf{P})\Omega + m\Omega\beta_D$ に支配される~\cite{dst-qg}。十六次元実 $\Cl(3,1)$ 両側加群内部で、$H_\Omega$ は外部複素化なしに
+\begin{equation}
+  \alpha_{\mathrm{bim}}^k \equiv L_{e_0 e_k} \quad (k = 1, 2, 3), \qquad
+  \beta_{\mathrm{bim}} \equiv -i_{\mathrm{eff}} L_{e_0} = -L_{e_0} R_B, \qquad
+  P_k = -i_{\mathrm{eff}}\partial_k.
+  \label{eq:bimodule-dirac}
+\end{equation}
+とおくことで直接実現される。各 $\alpha_{\mathrm{bim}}^k$ および $\beta_{\mathrm{bim}}$ は実対称対合であり、$\{\alpha_{\mathrm{bim}}^j, \alpha_{\mathrm{bim}}^k\} = 2\delta^{jk}\mathrm{id}$、$\{\alpha_{\mathrm{bim}}^k, \beta_{\mathrm{bim}}\} = 0$、$[\alpha_{\mathrm{bim}}^k, \Gamma_5] = 0$、$\{\beta_{\mathrm{bim}}, \Gamma_5\} = 0$ を満たす。異なる上・下同位スピン・ディラック質量を許すと、実対称で電荷保存の質量演算子 $\Omega\beta_{\mathrm{bim}}(m_\uparrow P_\uparrow + m_\downarrow P_\downarrow)$ が得られ、これは $\Gamma_5$ と反可換し、$i_{\mathrm{eff}}$ および $Q = J_3 + y_0\,\mathrm{id}$ の双方と可換である。決定的に、双対時間反転絡み合い演算子 $\omega_{\mathrm{bim}} \equiv i_{\mathrm{eff}}\Gamma_5 = R_B (L_I R_B)$ は純粋な左擬スカラー乗法へ潰れる：
+\begin{equation}
+  \omega_{\mathrm{bim}} = -L_I, \qquad
+  \omega_{\mathrm{bim}} H_\Omega \omega_{\mathrm{bim}}^{-1} = H_{-\Omega}, \qquad
+  \bigl[\omega_{\mathrm{bim}},\, \mathcal{G}\bigr] = 0 \quad
+  \forall\,\mathcal{G} \in \{\Gamma_5, P_{L,R}, i_{\mathrm{eff}}, T_L^a, Y, Q, Q_Z, J_\pm\}.
+  \label{eq:omega-bim}
+\end{equation}
+$\omega_{\mathrm{bim}}$ はカイラリティおよび右作用電弱代数全体と可換なので、純粋な符号付き時間絡み合いは時間反転障壁を横切って質量項の符号を反転しつつ弱い同位スピンも電荷も変えない。障壁における物理的カイラリティおよびヘリシティ反転は、質量符号反転 $\Omega\colon +\Omega_0 \to -\Omega_0$ による散乱だけが駆動する。
+
+トータス座標 $\dd z_* = \dd z / \Omega(z)^2$ と流束連続スピノル $\chi(z_*) = \Omega(z)\Phi(z)$（法線確率流 $J_z = \chi^\dagger \alpha^3 \chi$ が $\Omega\colon +\Omega_0 \to -\Omega_0$ を横切って厳密に連続）へ移ると、保存座標エネルギー $E > M_0 \equiv m\Omega_0 \ge 0$ および横トータス運動量 $\mathbf{K}_\perp = (K_\perp, 0)$（$K = \sqrt{E^2 - M_0^2}$、$K_\perp = K\sin\theta$、$k_z = K\cos\theta$、$\theta \in [0, \pi/2)$）における定常 $3+1$ 次元散乱は
+\begin{equation}
+  \Bigl[\alpha^3(-i\partial_{z_*}) + \alpha^1 K_\perp + m\Omega(z_*)\beta_D\Bigr]\chi(z_*) = E\,\chi(z_*).
+  \label{eq:h-omega-tortoise}
+\end{equation}
+へ簡約される。任意の質量プロファイル $M(z_*) = m\Omega(z_*)$ に対し、エルミート横スピン対合 $S_T \equiv \beta_D \Sigma_y$ は $\alpha^1$、$\alpha^3$、$\beta_D$ と恒等的に可換であり、式~\eqref{eq:h-omega-tortoise} を二つの非結合 $2\times 2$ ブロック（$S_T = \pm 1$）へ分裂させ、その二乗演算子は有効法線エネルギー $\sqrt{E^2 - K_\perp^2} = \sqrt{M_0^2 + k_z^2}$ における超対称パートナー対を成す。単位流束の入射左手ヘリシティ固有状態（$h = -1$、カイラリティ期待値 $\langle\gamma^5\rangle_{\mathrm{in}} = -K/E$）を障壁にわたって整合させると、厳密閉形式の透過・反射・カイラリティ反転則が得られる。
+
+\begin{proposition}[厳密な $3+1$ 次元 $H_\Omega$ 障壁および板カイラリティ反転則]
+\label{prop:h-omega-scattering}
+角度 $\theta \in [0, \pi/2)$ および $E > M_0 = m\Omega_0 \ge 0$ における入射左手ヘリシティ固有状態（$h = -1$、$\langle\gamma^5\rangle_{\mathrm{in}} = -K/E$）に対し：
+\begin{enumerate}
+  \item \textbf{単一符号反転障壁（$\Omega\colon +\Omega_0 \to -\Omega_0$）：} 全反射および全透過確率は
+  \begin{equation}
+    \mathcal{R}_{\mathrm{tot}}(\theta) = \frac{M_0^2}{M_0^2 + k_z^2} = \frac{M_0^2}{E^2 - K_\perp^2}, \qquad
+    \mathcal{T}_{\mathrm{tot}}(\theta) = \frac{k_z^2}{M_0^2 + k_z^2} = 1 - \mathcal{R}_{\mathrm{tot}}(\theta).
+    \label{eq:oblique-rt}
+  \end{equation}
+  幾何学的横スピン混合因子 $\eta(\theta) \equiv \mathcal{R}_{\mathrm{tot}}(\theta)\sin^2\theta = M_0^2 K_\perp^2 / [K^2(M_0^2 + k_z^2)]$ により、四つのヘリシティ分解チャンネルは恒等的に因数分解される：
+  \begin{equation}
+    \mathcal{R}_{\mathrm{flip}} = \mathcal{R}_{\mathrm{tot}}(1 - \eta), \qquad
+    \mathcal{R}_{\mathrm{pres}} = \mathcal{R}_{\mathrm{tot}}\,\eta, \qquad
+    \mathcal{T}_{\mathrm{flip}} = \mathcal{T}_{\mathrm{tot}}\,\eta, \qquad
+    \mathcal{T}_{\mathrm{pres}} = \mathcal{T}_{\mathrm{tot}}(1 - \eta).
+    \label{eq:four-channel-flip}
+  \end{equation}
+  垂直入射（$\theta = 0$、$\eta = 0$）では、反射は $100\%$ カイラリティ反転（$\mathcal{R}_{\mathrm{flip}} = M_0^2/E^2$、$\mathcal{R}_{\mathrm{pres}} = 0$。$\langle\gamma^5\rangle$ を $-K/E$ から $+K/E$ へ反転）であり、透過は $100\%$ カイラリティ保存（$\mathcal{T}_{\mathrm{pres}} = 1 - M_0^2/E^2$、$\mathcal{T}_{\mathrm{flip}} = 0$。$\langle\gamma^5\rangle = -K/E$ を保ちつつ $\chi_{\mathrm{tr}} = -\gamma^5\chi_{\mathrm{in}}$ により相対的な右--左位相を反転）である。斜入射（$\theta > 0$）ではヘリシティ反転透過 $\mathcal{T}_{\mathrm{flip}} > 0$ が開き、臨界すれすれ角 $\cos\theta_* = M_0/K$（$k_z = M_0$）では $\mathcal{R}_{\mathrm{tot}} = \mathcal{T}_{\mathrm{tot}} = \tfrac{1}{2}$ となり、全ヘリシティ反転確率 $P_{\mathrm{flip}} \equiv \mathcal{R}_{\mathrm{flip}} + \mathcal{T}_{\mathrm{flip}}$ は $\tfrac{1}{2}$ に達する（超相対論極限 $E \gg M_0$ でも $\mathcal{T}_{\mathrm{flip}} = \tfrac{1}{4}(1 - M_0^2/K^2) \to \tfrac{1}{4}$）。
+  \item \textbf{等方流束平均と対数的すれすれ増強：} 流束重み $2\cos\theta\sin\theta\,\dd\theta$（$x \equiv M_0/K$）をもつ等方入射半球にわたって式~\eqref{eq:four-channel-flip} を平均すると、厳密閉形式
+  \begin{align}
+    \langle\mathcal{R}_{\mathrm{tot}}\rangle_{\mathrm{flux}} &= x^2 \ln\!\left(1 + x^{-2}\right), &
+    \langle\mathcal{R}_{\mathrm{flip}}\rangle_{\mathrm{flux}} &= x^2\bigl[(1 + x^2)\ln(1 + x^{-2}) - 1\bigr], \nonumber \\
+    \langle\mathcal{T}_{\mathrm{flip}}\rangle_{\mathrm{flux}} &= x^2\bigl[(1 + 2x^2)\ln(1 + x^{-2}) - 2\bigr], &
+    \langle P_{\mathrm{flip}}\rangle_{\mathrm{flux}} &= x^2\bigl[(2 + 3x^2)\ln(1 + x^{-2}) - 3\bigr].
+    \label{eq:flux-averages}
+  \end{align}
+  が得られる。超相対論領域（$M_0 \ll E$）では、すれすれ軌道が反射および透過反転の双方を垂直入射に対して対数的に増強する：$\langle\mathcal{R}_{\mathrm{flip}}\rangle_{\mathrm{flux}} \simeq \langle\mathcal{T}_{\mathrm{flip}}\rangle_{\mathrm{flux}} \simeq 2(M_0/E)^2\ln(E/M_0)$ および $\langle P_{\mathrm{flip}}\rangle_{\mathrm{flux}} \simeq 4(M_0/E)^2\ln(E/M_0)$。
+  \item \textbf{負時間ファブリ--ペロー板（$\Omega\colon +\Omega_0 \to -\Omega_0$［幅 $L_*$］$\to +\Omega_0$）：} 両外側領域が正の時間符号 $+\Omega_0$ を共有するので、透過ヘリシティ反転は任意の入射角および板厚で恒等的に消え（$\mathcal{T}_{\mathrm{flip,slab}}(\theta, L_*) \equiv 0$、$\mathcal{T}_{\mathrm{pres,slab}} = \mathcal{T}_{\mathrm{slab}}$）、反射は厳密な斜入射ファブリ--ペロー則
+  \begin{equation}
+    \mathcal{R}_{\mathrm{slab}}(\theta, L_*) = \frac{4(M_0^2 + k_z^2) M_0^2 \sin^2(k_z L_*)}{k_z^4 + 4(M_0^2 + k_z^2) M_0^2 \sin^2(k_z L_*)}, \quad
+    \mathcal{R}_{\mathrm{flip,slab}} = \mathcal{R}_{\mathrm{slab}}(1 - \eta), \quad
+    \mathcal{R}_{\mathrm{pres,slab}} = \mathcal{R}_{\mathrm{slab}}\,\eta,
+    \label{eq:oblique-slab}
+  \end{equation}
+  に従い、共振 $k_z L_* = n\pi$ でカイラリティ反転反射を恒等的にゼロへ抑制し、反共振 $k_z L_* = (n + \tfrac{1}{2})\pi$ で（$M_0 \ll k_z$ のとき）四倍に増幅する。
+  \item \textbf{滑らかな有限幅ドメイン壁と重力スピン--軌道偏極フィルタリング：} 離散段を一定 $K_\perp$ における滑らかなプロファイル $M(z_*) = -M_0\tanh(z_*/w)$ で置き換えると、厳密なペシェル--テラー反射確率
+  \begin{equation}
+    \mathcal{R}_{\mathrm{smooth}}(E, \theta, w) = \frac{\sin^2(\pi M_0 w)}{\sinh^2(\pi k_z w) + \sin^2(\pi M_0 w)},
+    \label{eq:smooth-tanh-rt}
+  \end{equation}
+  が得られ、$w$ に依存せず厳密な分岐比 $\mathcal{T}_{\mathrm{flip}}/\mathcal{T}_{\mathrm{tot}} = \mathcal{R}_{\mathrm{pres}}/\mathcal{R}_{\mathrm{tot}} = \eta(\theta)$ が保たれる。式~\eqref{eq:smooth-tanh-rt} は $w \to 0$ で式~\eqref{eq:oblique-rt} を回復し、整数ソリトン幅 $M_0 w \in \mathbb{Z}_{>0}$ で無反射となり、断熱領域 $k_z w \gg 1$ で指数減衰（$\propto e^{-2\pi k_z w}$）する。横運動量項 $K_\perp(z_*) = p_\perp\Omega(z_*)^2$ と質量項 $M(z_*) = m\Omega(z_*)$ の双方が滑らかな障壁にわたって同時に変動するとき、角度 $\psi(z_*) = \arctan\bigl(p_\perp\Omega(z_*)/m\bigr)$ および符号付き有効質量 $R_{\mathrm{signed}}(z_*) = \Omega(z_*)\sqrt{m^2 + p_\perp^2\Omega(z_*)^2}$ をもつユニタリ回転 $U_s(z_*) = \exp\bigl(+i s\,\psi(z_*)\sigma_3/2\bigr)$ は、保存される各 $S_T = s \in \{+1,-1\}$ ブロックを恒等的に
+  \begin{equation}
+    U_s^\dagger H_s(z_*) U_s = \sigma_3(-i\partial_{z_*}) + s\,R_{\mathrm{signed}}(z_*)\sigma_2 + \frac{s}{2}\psi'(z_*)\mathbf{1}_2,
+    \qquad
+    \psi'(z_*) = \frac{m p_\perp\,\Omega'(z_*)}{m^2 + p_\perp^2 \Omega(z_*)^2}.
+    \label{eq:spin-orbit-gauge}
+  \end{equation}
+  へ簡約する。創発スピン--軌道ポテンシャル $\tfrac{s}{2}\psi'(z_*)$ は $\Omega = 0$ でも厳密に非特異のままであり、$S_T = \pm 1$ に対して反対符号を担う（反対符号の球面部分波 $\kappa_j = \pm(j + \tfrac{1}{2})$ でも同様）。これにより、鋭い〜中間の滑らかな障壁にわたって強い横スピン偏極フィルタリング $\mathcal{P}_T \equiv (\mathcal{T}_+ - \mathcal{T}_-)/(\mathcal{T}_+ + \mathcal{T}_-)$ が生成される（例：$E = 2.5$、$M_0 = 1.0$、$\theta = 60^\circ$、$w = 0.20$ で $\mathcal{T}_+ = 0.672$、$\mathcal{T}_- = 0.242$、$\mathcal{P}_T = +47.0\%$）。断熱極限（$w \to \infty$）では反射と偏極が消え（$\mathcal{T}_\pm \to 1$、$\mathcal{P}_T \to 0$）、プロファイル非依存の有限ベリー／WKB 透過ヘリシティ反転
+  \begin{align}
+    \mathcal{T}_{\mathrm{flip}}^{\mathrm{adiab}}(E, M_0, \theta)
+    &= \sin^2\!\left(\frac{\Phi_{\mathrm{SO}}}{2} - \arctan\!\left(\frac{E}{M_0}\tan\theta\right)\right), \nonumber \\
+    \Phi_{\mathrm{SO}} &\equiv \int_{-\Omega_0}^{+\Omega_0}
+    \frac{E}{\sqrt{E^2 - R_{\mathrm{signed}}(\Omega)^2}}\,\frac{m p_\perp\,\dd\Omega}{m^2 + p_\perp^2\Omega^2}.
+    \label{eq:adiab-spin-orbit}
+  \end{align}
+  が残る。
+\end{enumerate}
+\end{proposition}
+
+式~\eqref{eq:h-omega-tortoise} の二つの電弱拡張は、$H_\Omega$ 障壁散乱を物質ポテンシャルおよびシーソー・ニュートリノ質量へ直接結ぶ。
+\begin{enumerate}
+  \item \textbf{カイラル MSW 物質ポテンシャルと斜入射ワイル臨界角非対称性：} $H_{\mathrm{CC}} = V_L P_L + V_R P_R$（障壁の両側 $j = 1, 2$ 上の符号付き時間ポテンシャル $V_{L,j}, V_{R,j}$）を加えると、各側の有効カイラル平均エネルギーは $E_j \equiv E - \tfrac{1}{2}(V_{L,j} + V_{R,j})$ へシフトし、局所トータス波数は $k_j = \sqrt{E_j^2 - M_j^2}$（$M_j = m\Omega_j$）となる。垂直入射で $|E_1| > |M_1|$ のとき、厳密なカイラリティ反転反射確率は
+  \begin{equation}
+    \mathcal{R}_{\mathrm{MSW}} = \frac{E_1 E_2 - s_1 s_2 k_1 k_2 - M_1 M_2}{E_1 E_2 + s_1 s_2 k_1 k_2 - M_1 M_2} \quad (|E_2| > |M_2|), \qquad
+    \mathcal{R}_{\mathrm{MSW}} = 1 \quad (|E_2| \le |M_2|),
+    \label{eq:msw-barrier-rt}
+  \end{equation}
+  であり、$s_j = \sgn(E_j)$、$\mathcal{T}_{\mathrm{MSW}} = 1 - \mathcal{R}_{\mathrm{MSW}}$ である。質量零ワイル・フェルミオン（$M_1 = M_2 = 0$）はカイラル・ポテンシャル段にかかわらず垂直入射で厳密に透明のままである（$\mathcal{R}_{\mathrm{MSW}} = 0$、$\mathcal{T}_{\mathrm{MSW}} = 1$）。しかし斜入射（$\theta_1 > 0$）では、質量零左手ワイル・ニュートリノでさえ厳密なワイル・フレネル則およびスネル則
+  \begin{equation}
+    \mathcal{R}_{\mathrm{Weyl}}(\theta_1) = \frac{\sin^2\bigl((\theta_1 - \theta_2)/2\bigr)}{\cos^2\bigl((\theta_1 + \theta_2)/2\bigr)},
+    \qquad
+    |E - V_1|\sin\theta_1 = |E - V_2|\sin\theta_2,
+    \label{eq:weyl-msw-fresnel}
+  \end{equation}
+  に従ってカイラリティを厳密に保存しつつ反射し、$|E - V_1|\sin\theta_1 \ge |E - V_2|$ のときはいつでも $100\%$ カイラリティ保存全反射となる。正の物質ポテンシャル $V_0 = \Omega_0 V_{\mathrm{CC}} < E$ では、内向き進入（第1層 $\to$ 第2層）は枝~A1（$V_L\colon V_0 \to 0$）でも枝~A2（$V_L\colon +V_0 \to -V_0$）でも臨界角に直面しない一方、外向き脱出（第2層 $\to$ 第1層）は
+  \begin{equation}
+    \sin\theta_c^{(A2)} = \frac{E - V_0}{E + V_0} < \frac{E - V_0}{E} = \sin\theta_c^{(A1)},
+    \label{eq:weyl-msw-crit}
+  \end{equation}
+  を満たす臨界脱出円錐に制限され、軟らかい斜入射ニュートリノを枝~A1 より枝~A2 の下でより強く閉じ込める。枝~A1 の質量をもつフェルミオン（$V_{L,1} = V_0 \to V_{R,2} = V_0$、$M_2 = -M_1 = -M_0$）では両側が $E_1 = E_2 = E - V_0/2$ を共有し、カイラル MSW ギャップ $|E - V_0/2| \le M_0$ の外側で $\mathcal{R}_{A1}(E) = M_0^2/(E - V_0/2)^2$ を与える。標的側が $|E_2| \le M_0$ へ入る密度対比を横切るとき（または枝~A2 で第2層から $V_{L,1} = -V_0$ として第1層の $V_{L,2} = +V_0$ へ、$|E - V_0/2| \le M_0$ で脱出するとき）、障壁は $100\%$ カイラリティ反転全反射を強制する。相対論的伝播領域（$E \gg V_0, M_0$）では、枝~A2（$E_{1,2} = E \mp V_0/2$）は $\mathcal{R}_{A2}(E) = E^2 M_0^2 / (E^2 - V_0^2/4)^2 + O(M_0^4)$ に従う。
+  \item \textbf{I 型シーソー障壁遷移と動的崩壊ボゴリューボフ対：} 活性左手ニュートリノ $\nu_L$ をディラック質量 $m_D \in A_0(B)$ により、マヨラナ質量 $M_R$ を担うステライル右手状態 $\nu_R \in V_{R,\uparrow}$ へ結合すると、質量固有状態 $m_\pm = \tfrac{1}{2}(M_R \pm \sqrt{M_R^2 + 4m_D^2})$、混合角 $\sin^2\theta_s = \tfrac{1}{2}(1 - M_R/\sqrt{M_R^2 + 4m_D^2})$、および独立な障壁反射振幅 $r_\pm = i m_\pm \Omega_0 / E$（$m_- < 0 < m_+$）が得られる。重い固有状態が運動学的に開いているとき（$E > m_+ \Omega_0$）、$\Delta L = 2$ 活性反ニュートリノ反射振幅は厳密なシーソー相殺 $\cos^2\theta_s\,r_- + \sin^2\theta_s\,r_+ = (i\Omega_0/E)(\cos^2\theta_s\,m_- + \sin^2\theta_s\,m_+) = 0$ により障壁面（$z_* = 0$）で恒等的に消え、純粋なステライル反射 $\mathcal{R}_{\nu_L\to\nu_R}(0) = (m_D\Omega_0/E)^2$（および純粋ディラック極限 $M_R = 0$ における厳密な大域レプトン数保存）が残る。$M_R$ が重い固有状態を運動学的障壁閾値より上へ押し上げると（$|m_-|\Omega_0 < E < m_+ \Omega_0$）、重いモードはエバネッセントとなり動力学的に閉じる。軽いマヨラナ固有状態だけが伝播し、障壁反射は $\mathcal{R}_{\nu_L\to\bar\nu_R} = \cos^2\theta_s\,(|m_-|\Omega_0/E)^2 \approx (m_\nu\Omega_0/E)^2$ における $\Delta L = 2$ 活性右手反ニュートリノへ切り替わり、ステライル $\nu_R$ 反射は追加因子 $\tan^2\theta_s \approx (m_D/M_R)^2$ により抑制される。同じシーソー恒等式は動的崩壊（運動量 $p$ で $\Omega(t)\colon +\Omega_0 \to -\Omega_0$）中の過渡的ボゴリューボフ対生成を支配する。運動量およびスピン保存は生成された各対を等ヘリシティへロックし（$m \neq 0$ を要する）、フレーバー基底スクイーズ行列 $G_{\mathrm{flav}}(p) = -(i/(\Omega_0 p))\bigl(\begin{smallmatrix}0 & m_D \\ m_D & M_R\end{smallmatrix}\bigr)$ はすべての $(M_R, p)$ で恒等的にゼロの $\Delta L = 2$ 活性--活性成分をもつ。純粋ディラック極限（$M_R = 0$）では異常 $\Delta L = 2$ 対相関は恒等的に消え（$P_{\mathrm{act,act}} = 0$。厳密に活性--ステライル対を生む）、一方 $M_R > 0$ では質量分裂 $|m_-| \neq m_+$ が非零の $\Delta L = 2$ 活性--活性対相関を開き（$M_R \gg m_D$ では活性--ステライル相関を支配する）、軽いマヨラナ固有状態は共振 $\Omega_0 p = |m_-|$ で最大もつれエントロピー $S_{\mathrm{EE}} = \ln 2$ に達する。
+\end{enumerate}
 
 % ============================================================================
 \section{定量的天体物理接続}
 \label{sec:astrophysics}
 % ============================================================================
 
-\subsection{符号付き時間ニュートリノ輸送と障壁光学的厚さスケーリング}
+\subsection{符号付き時間ニュートリノ輸送、障壁光学的厚さ、およびフレーバー振動}
 
 式~\eqref{eq:gksl-jump}、ハミルトニアン $H_\Omega$、および DST の座標速度上限から、強重力場におけるニュートリノを支配する四つの結合輸送関係が従う：
 \begin{align}
@@ -320,7 +628,26 @@ $\Omega \neq 0$ では $P_{\mathrm{weak}}$ は冪等であり、補完的極性�
   \Delta\tau_{\mathrm{bar}} = \int_{x_{\min}}^{\Delta r} \frac{\dd x}{|\Omega|\,\lambda_{\mathrm{loc}}} \approx \frac{\ellG}{\alpha_0\,\lambda_{\mathrm{loc}}}\ln\!\left(\frac{\alpha_0 \Delta r}{\ellG \sin\delta_N}\right) \propto \ln N.
   \label{eq:tcross-tau}
 \end{equation}
-横断時間は $N$ に線形スケールする（一様床最悪ケース上界 $T_{\mathrm{upper}} = 2r_0/(c\sin^2\delta_N) \propto N^2$ とは対照的）一方、障壁光学的厚さ増強は $N$ に対して対数的にのみ増大する。\texttt{calc/weak\_interaction.py} における厳密構成則 $\Omega(U(r))$ の対数格子数値積分（$x \in [x_{\min}, 0.5\,\ellG]$）は、$N = 10^3+1$ から $10^6+1$ にわたり解析先頭項 $t_{\mathrm{cross}} \approx \ellG/(c\alpha_0\sin\delta_N)$ を $\lesssim 2.5\%$ 以内で確認する。
+横断時間は $N$ に線形スケールする（一様床最悪ケース上界 $T_{\mathrm{upper}} = 2r_0/(c\sin^2\delta_N) \propto N^2$ とは対照的）一方、障壁光学的厚さ増強は $N$ に対して対数的にのみ増大する。厳密構成則 $\Omega(U(r))$ の $x \in [x_{\min}, 0.5\,\ellG]$ にわたる完全動径求積は、$N = 10^3+1$ から $10^6+1$ にわたり解析先頭項 $t_{\mathrm{cross}} \approx \ellG/(c\alpha_0\sin\delta_N)$ を $\lesssim 2.5\%$ 以内で確認する。
+
+前方荷電カレント物質ポテンシャル $H_{\mathrm{CC}} = |\Omega| V_{\mathrm{CC}}$（第1層の $\nu_e$ では $V_{\mathrm{CC}} = \sqrt{2}\,G_F n_e$）を符号付き時間分散関係 $E = |\Omega|\sqrt{\Omega^2 c^2 p^2 + m^2 c^4} + |\Omega| V_{\mathrm{CC}}$ へ含めると、保存座標エネルギー $E = E_{\nu,\infty}$ における相対論的動径波数展開
+\begin{equation}
+  c\,p(r) = \frac{E}{\Omega(r)^2} - \frac{V_{\mathrm{CC}}(r)}{|\Omega(r)|} - \frac{m^2 c^4}{2 E} + O\!\left(\frac{\Omega(r)^2 m^4 c^8}{E^3}\right).
+  \label{eq:nu-dispersion}
+\end{equation}
+が得られる。同じ先頭係数は波束群速度 $v_g = \partial H / \partial p$ からも従い、$(\partial H / \partial m^2)/v_g = c^3/(2E)$ および $(\partial H / \partial V_{\mathrm{CC}})/v_g = 1/(c|\Omega|)$ を与える。決定的に、$\Omega(r)$ は先頭真空質量分裂項 $p_2(r) - p_1(r) = -\Delta m^2 c^3/(2E)$ から恒等的に相殺されるので、動径真空振動長 $L_{\mathrm{osc}} = 4\pi\hbar E/(\Delta m^2 c^3)$ は時間反転障壁を横切っても $\Omega(r)$ に厳密に依存しない。これに対し、MSW 物質波数は $1/|\Omega(r)|$ により増幅され、局所 MSW 共鳴電子密度を $|\Omega(r)|$ だけ下方へシフトする：
+\begin{equation}
+  n_{e,\mathrm{res}}^{\mathrm{DST}}(r) = |\Omega(r)|\,\frac{\Delta m^2 c^4 \cos 2\theta}{2\sqrt{2}\,G_F E_{\nu,\infty}}.
+  \label{eq:msw-res}
+\end{equation}
+合わせて、式~\eqref{eq:tcross-tau}--\eqref{eq:msw-res} は離散双対格子上の三層障壁スケーリング階層を確立する。座標横断時間は $O(N)$ でスケールし、障壁光学的厚さと MSW 物質位相は $O(\ln N)$ でスケールし、蓄積された真空フレーバー振動位相は厳密に $O(1)$ で $N$ 非依存のままである。
+
+さらに、MSW 断熱パラメータ $\gamma_{\mathrm{MSW}} = (\Delta m^2 c^3 \sin^2 2\theta)/(2\hbar E \cos 2\theta\,|\dd\ln\tilde{V}/\dd r|_{\mathrm{res}})$ は、有効ポテンシャル $\tilde{V}(r) \equiv V_{\mathrm{CC}}(r)/|\Omega(r)|$ の動径対数勾配
+\begin{equation}
+  \frac{\dd\ln\tilde{V}}{\dd r} = \frac{\dd\ln n_e}{\dd r} - \frac{\dd\ln|\Omega|}{\dd r}.
+  \label{eq:msw-grad}
+\end{equation}
+に支配される。第1層（$\Omega > 0$）では、$\dd\ln|\Omega|/\dd r > 0$ と $\dd\ln n_e/\dd r < 0$ が建設的に加わる。外側超新星外層（標準的 $\rho \propto r^{-3}$ プロファイルをもつ $3\,M_\odot$ コアで $r \ge 500\,\mathrm{km}$）では、幾何学的寄与 $|\dd\ln|\Omega|/\dd r|/(3/r) \le 3.0\times 10^{-3}$（$5000\,\mathrm{km}$ では $3.0\times 10^{-4}$ まで低下）は無視でき、標準的断熱 MSW フレーバー変換（$P_c \ll 1$）が保たれる。しかし最外障壁近傍（$r \to r_0^+$）では、$|\dd\ln|\Omega|/\dd r| \approx (r - r_0)^{-1}$ が密度勾配を $r = 3.0\,\mathrm{km}$ で $1.51$ 倍、$2.50\,\mathrm{km}$ で $9.93$ 倍、$2.42\,\mathrm{km}$ で $351$ 倍上回り、$\gamma_{\mathrm{MSW}} \propto (r - r_0) \to 0$ を駆動して障壁隣接共鳴を強く非断熱にする（$P_c \to 1$）。
 
 \subsection{ベンチマーク 1：SN~1987A（\texorpdfstring{$1.4\,M_\odot$}{1.4 M\_sun}）が段階的カイラリティスイッチを選択}
 
@@ -372,12 +699,12 @@ $\Omega \neq 0$ では $P_{\mathrm{weak}}$ は冪等であり、補完的極性�
   \end{tabularx}
 \end{table}
 
-第2層内部では、符号付き時間因子は $\Omega = -0.050$（$U=2.0$）、$-0.180$（$U=2.5$）、$-0.576$（$U=5.0$）、および動的プランマー崩壊ピーク（$U = 7.29$）で $-0.758$ まで回復する。局所熱エネルギー $E_{\mathrm{loc}} \sim 30\text{--}50\,\mathrm{MeV}$ に対し、遅延信号は二つのスペクトル成分へ分裂する：(i)~$t_{\mathrm{cross}}$ 後に到達する深第2層直接放射、$E_{\nu,\infty} = |\Omega_{\mathrm{emit}}|E_{\mathrm{loc}} \approx 17.3\text{--}37.9\,\mathrm{MeV}$；(ii)~障壁再熱化軟エコー尾（$|\Omega| \lesssim 0.05$、$E_{\nu,\infty} \lesssim 1.5\text{--}2.5\,\mathrm{MeV}$）。
+第2層内部では、符号付き時間因子は $\Omega = -0.050$（$U=2.0$）、$-0.180$（$U=2.5$）、$-0.576$（$U=5.0$）、および動的プランマー崩壊ピーク（$U = 7.29$）で $-0.758$ まで回復する。局所熱エネルギー $E_{\mathrm{loc}} \sim 30\text{--}50\,\mathrm{MeV}$ に対し、遅延信号は二つのスペクトル成分へ分裂する：(i)~$t_{\mathrm{cross}}$ 後に到達する深第2層直接放射、$E_{\nu,\infty} = |\Omega_{\mathrm{emit}}|E_{\mathrm{loc}} \approx 17.3\text{--}37.9\,\mathrm{MeV}$；(ii)~障壁再熱化軟エコー尾（$|\Omega| \lesssim 0.05$、$E_{\nu,\infty} \lesssim 1.5\text{--}2.5\,\mathrm{MeV}$）。さらに式~\eqref{eq:nu-dispersion} により、長い障壁通過は急速な真空フレーバー混合を引き起こさない。$E_{\nu,\infty} = 15\,\mathrm{MeV}$ における $3\,M_\odot$ コアの $\Delta r = 0.5\,\ellG \approx 2.22\,\mathrm{km}$ 障壁帯にわたって、厳密に蓄積された真空振動位相はすべての $N = 10^3+1$ から $10^6+1$ で $\Delta\phi_{\mathrm{vac}} \approx 0.028\,\mathrm{rad}$（$\Delta m_{21}^2 = 7.5\times 10^{-5}\,\mathrm{eV}^2$、$L_{\mathrm{osc}} \approx 496\,\mathrm{km}$）および $\Delta\phi_{\mathrm{vac}} \approx 0.935\,\mathrm{rad}$（$\Delta m_{31}^2 = 2.5\times 10^{-3}\,\mathrm{eV}^2$、$L_{\mathrm{osc}} \approx 14.9\,\mathrm{km}$）に厳密に有界のままである。これは、$N = 10^6+1$ における素朴な座標距離 $c\,t_{\mathrm{cross}} \approx 2.7\times 10^6\,\mathrm{km}$ が $L_{\mathrm{osc}}$ を五桁上回るにもかかわらず成り立つ。同時に、高密度障壁領域（代表コアプロファイル $\rho(r) = 10^{15}\,(r_0/r)^3\,\mathrm{kg\,m^{-3}}$、$Y_e = 0.3$ で $r \in [r_0 + x_{\min}, 50\,\mathrm{km}]$）にわたって、$1/|\Omega|$ 増幅物質ポテンシャルは真空質量分裂を $3.4\times 10^4$ から $1.7\times 10^{14}$ 倍支配し（$\Delta\phi_{\mathrm{MSW}} \approx 5.6\times 10^9\,\mathrm{rad}$）、有効フレーバー混合を $\sin^2(2\theta_m) \le 7.6\times 10^{-11}$ へ抑制して、脱出ニュートリノが外側外層 MSW 共鳴へ達するまで物質固有状態へきれいにロックする。
 
-決定的に、$\Omega \to -\Omega$ が純粋な時間矢印反転 $T_{\mathrm{arrow}}$（$I \to -I$、$P_L \to P_R$）として働く場合と、$CP$ 絡み合い双対共役（$I \to -I$ かつ $B \to -B$、$\Gamma_5$ 不変で粒子を反粒子へ写す）として働く場合があるため、次世代メガトン検出器（例：ハイパーカミオカンデ）に対して DST は鋭い観測的二分を与える：
+決定的に、表~\ref{tab:discrete-sym}、命題~\ref{prop:ew-chiral}、命題~\ref{prop:h-omega-scattering}、および $V_{R,\uparrow}$ 上の I 型シーソー一重項保護は、次世代メガトン検出器（例：ハイパーカミオカンデ、$187\,\mathrm{kton}$ 有効水、$N_p \approx 1.25\times 10^{34}$ 自由陽子）に対し、障壁を横切る $\Omega \to -\Omega$ 遷移の二つの代数的実現のあいだの観測的二分を鋭くする。第一に、直接 $H_\Omega$ 障壁カイラリティ反転は相対論的ニュートリノの半古典輸送を損なわない。$m_\nu = 0.05\,\mathrm{eV}$ および $E_{\nu,\infty} = 15\,\mathrm{MeV}$ では、離散床（$N = 10^3+1$ から $10^6+1$ で $\Omega_0 = \sin\delta_N$）を横切る垂直入射反射確率はわずか $\mathcal{R}_{\mathrm{flip}}(0) = 2.74\times 10^{-23}\text{--}2.74\times 10^{-29}$ であり、式~\eqref{eq:flux-averages} により斜入射すれすれ軌道を含めても等方流束平均全反転確率は $\langle P_{\mathrm{flip}}\rangle_{\mathrm{flux}} = 2.76\times 10^{-21}\text{--}3.52\times 10^{-27}$ に留まる（バルク尺度 $|\Omega| = 0.5$ でもわずか $2.16\times 10^{-16}$。そこでは $\mathcal{R}_{\mathrm{flip}}(0) = 2.78\times 10^{-18}$）。これに対し、より重い荷電フェルミオンはバルク尺度 $|\Omega| = 0.5$ で実質的な障壁カイラリティ反転を経験する。$1\,\mathrm{MeV}$ 電子は $\mathcal{R}_{\mathrm{flip}}(0) = 6.53\%$（$\langle P_{\mathrm{flip}}\rangle_{\mathrm{flux}} = 21.2\%$）、$950\,\mathrm{MeV}$ 核子は $\mathcal{R}_{\mathrm{flip}}(0) = 24.4\%$（$\langle P_{\mathrm{flip}}\rangle_{\mathrm{flux}} = 38.3\%$）を被る。脱出ニュートリノは本質的に単位のカイラリティ保存確率（$\mathcal{T}_{\mathrm{pres}} \simeq 1$）で障壁を透過するので、二枝のあいだの観測的二分は最大限に鋭いままである：
 \begin{itemize}
-  \item \textbf{枝 A1（鏡像-$P_R$ 開口）：} 第2層は右手ニュートリノ $\nu_{e,R}$ を放射し、第1層物質および地上 $P_L$ 検出器から脱結合する。二次バウンスは重力波エコーとともに現れ、見かけの「暗冷却」ニュートリノエネルギー欠損を伴う。
-  \item \textbf{枝 A2（$CP$ 反粒子写像）：} 第2層放射は活性右手\emph{反ニュートリノ} $\bar\nu_{e,R}$ として出て、水チェレンコフ検出器で逆 $\beta$ 崩壊（$\bar\nu_e + p \to n + e^+$）を直接誘発し、重力波エコーと同期した強い $\bar\nu_e$ 優勢二次バーストとなり、初期 $\nu_e$ 中性子化ピークに対してフレーバー反転する。
+  \item \textbf{枝 A1（純粋 $T_{\mathrm{arrow}}$ による鏡像-$P_R$ 開口、ディラック／軽いステライル領域 $M_R \ll T_{\mathrm{L2}}$）：} 第2層は右手ニュートリノ $\nu_{e,R} \in V_{R,\uparrow}$ を放射し、これらは第1層電弱代数全体の下で厳密にステライル（$T_L^a = Y = Q = Q_Z = 0$）であり、第1層でゼロの荷電カレント物質ポテンシャルを経験する。このチャンネルは $M_R \ll 30\text{--}50\,\mathrm{MeV}$ のときに限り運動学的に開いたままである（その領域では $H_\Omega$ 障壁反射も $z_* = 0$ で $\Delta L = 2$ 反ニュートリノ変換を相殺し、厳密にステライル $\nu_R$ へ反射する）。水チェレンコフ検出器では遅延逆 $\beta$ 崩壊（IBD）事象を\textbf{ゼロ}生み、重力波エコーとともに見かけの「暗冷却」ニュートリノ欠損を残す。
+  \item \textbf{枝 A2（$C_{\mathrm{dual}} T_{\mathrm{arrow}}$ 反粒子写像、または重い I 型シーソー領域 $M_R \gg T_{\mathrm{L2}}$）：} 双対絡み合い時間矢印反転は $\Gamma_5$ を保存しつつ $J_3 \mapsto -J_3$ を反転し、$i_{\mathrm{eff}} \mapsto -i_{\mathrm{eff}}$ を共役し、$J_+ \leftrightarrow -J_-$ を入れ替える。同様に、重いシーソー質量 $M_R \sim \Lambda_{12} \sim 10^{13}\,\mathrm{GeV}$ が第2層熱生成および $H_\Omega$ 障壁散乱の双方で $V_{R,\uparrow}$ を運動学的に閉じるなら（重い一重項をエバネッセントにし、$\Delta L = 2$ 反射をもつ軽いマヨラナ伝播だけを残す）、軽い活性マヨラナ・ニュートリノだけが到達可能となる。このとき第2層放射は符号反転 MSW 物質ポテンシャルをもつ活性右手\emph{反ニュートリノ} $\bar\nu_{e,R}$ として出て、水チェレンコフ検出器で逆 $\beta$ 崩壊（$\bar\nu_e + p \to n + e^+$）を直接誘発し、重力波エコーと同期した強い $\bar\nu_e$ 優勢二次バーストとなる。$D = 10\,\mathrm{kpc}$ における銀河系 $3\,M_\odot$ 崩壊（$\Delta E_2 = 3\times 10^{46}\,\mathrm{J}$）では、$187\,\mathrm{kton}$ 水チェレンコフ検出器はフレーバー等分配（$\bar\nu_e$ に $\tfrac{1}{6}\Delta E_2$）の下で $\langle E_{\nu,\infty}\rangle = 15$、$25$、$35\,\mathrm{MeV}$ において遅延 IBD 事象 $\mathbf{3.9\times 10^4}$、$\mathbf{7.0\times 10^4}$、または $\mathbf{1.0\times 10^5}$ を記録し、遅延バーストが $\bar\nu_e$ 優勢（$\tfrac{1}{2}\Delta E_2$）なら $\mathbf{1.2\times 10^5\text{--}3.0\times 10^5}$ 事象へ上がる。
 \end{itemize}
 
 \subsection{ベンチマーク 3：ほ座級非回転パルサー冷却とグリッチ予算}
@@ -431,33 +758,33 @@ DST の非回転多層ねじれ星パルサー模型~\cite{dst-mhd} では、許
 \end{enumerate}
 
 % ============================================================================
-\section{検証境界と系列台帳}
+\section{構造的範囲と未解決問題}
 \label{sec:ledger}
 % ============================================================================
 
-DST のハイブリッド検証プロトコルに従い、表~\ref{tab:ledger} は機械検証された代数定理、数値整合ベンチマーク、観測入力、および未解決問題を厳密に分離する。
+表~\ref{tab:ledger} は、本電弱定式化の構造的境界を要約し、厳密な代数および動力学的結果、除外、定量的天体物理予言、現象論入力、および残る未解決問題を分離する。
 
 \begin{table}[htbp]
   \centering
-  \caption{DST 弱い相互作用枠組みの検証台帳。}
+  \caption{DST 弱い相互作用枠組みにおける確立結果、除外、入力、および未解決問題の構造要約。}
   \label{tab:ledger}
   \small
   \renewcommand{\arraystretch}{1.25}
   \setlength{\tabcolsep}{4pt}
   \begin{tabularx}{\textwidth}{@{}L{3.2cm} Y@{}}
     \toprule
-    \textbf{等級} & \textbf{内容と検証成果物} \\
+    \textbf{等級} & \textbf{内容} \\
     \midrule
-    \textbf{機械検証代数中核}（Lean~4） &
-      \texttt{DoubleSpacetimeTheory/Algebra/WeakAlgebra.lean}：左ローレンツ代数の中心化子ノーゴー（$\dim_{\mathbb{R}} Z(\so(3,1)) = 2$）；実冪等カイラリティ $\Gamma_5 = L_I R_B$ と $V$--$A$ 展開；$\Phi(M^\dagger) = \Phi(M)^T$ を満たす $\mathbb{R}$--$*$-同型 $\Phi: M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$；完全 8 次元基底と $\uu(2)/\su(2)$ 特徴づけ；スピン可換 $r_\alpha$ と冪零階段 $J_\pm = -\tfrac{1}{2}R_{e_3 \mp I}$；四セクター直交分解と $V$--$A$ 選択規則；$P, T_{\mathrm{arrow}}, C_{\mathrm{dual}}, CP$ 法則；段階的 $P_{\mathrm{weak}}(\Omega)$ 反転；$4 \nmid N$ ヌル除外と半回転 $\Omega_{k+M} = -\Omega_k$。 \\
-    \textbf{除外}（解析および Python） &
-      左のみ $\Cl(3,1)$ への $\su(2)$ 埋め込みは代数的に除外される（\ref{thm:nogo}）。$W^\pm$ と格子半回転 $T_{1/2}$ の直接同一視は弱場固有時正性により除外（\ref{prop:halfturn}）。連続重力角混合 $g_R = \sin^2(\beta_G/2)$ は SN~1987A 冷却により除外。$\mu\mathrm{m}$ JR 障壁殻での弱冷却は $\Omega_{\mathrm{shell}}^2 \approx 2.54\times 10^{-17}$ により除外。 \\
-    \textbf{整合ベンチマーク}（Python） &
-      \texttt{calc/weak\_interaction.py} と \texttt{verify/test\_weak\_interaction.py} は、すべての行列恒等式、$\Phi$ の $*$-同型と四セクター選択規則、$\bmod\,2$ 非可換性（$s(2)=1$）、記号的 1PN 展開と $\alpha_0$、SN~1987A 第1層境界（表~\ref{tab:sn1987a}）、$3\text{--}10\,M_\odot$ 横断積分（表~\ref{tab:massive-collapse}、解析対数格子積分）、第2層 $\Omega(U)$ スペクトル分裂、ほ座冷却／枝不変グリッチ時間尺度（表~\ref{tab:vela-cooling}、$\Delta t_{\mathrm{glitch}} \approx 3.13\,\mathrm{yr}$、バースト冷却 $\sim 2.43\,\mathrm{s}$）を再現する。 \\
+    \textbf{厳密な代数・CPTP 中核} &
+      左ローレンツ中心化子ノーゴー（$\dim_{\mathbb{R}} Z(\so(3,1)) = 2$）；実冪等カイラリティ $\Gamma_5 = L_I R_B$ と $V$--$A$ 展開；$\Phi(M^\dagger) = \Phi(M)^T$ を満たす $\mathbb{R}$--$*$-同型 $\Phi: M_2(\mathbb{C}) \xrightarrow{\sim} Z_{\Cl(3,1)}(B)$；カイラル電弱代数 $\su(2)_L \oplus \uu(1)_Y$、冪零階段演算子 $J_\pm = -\tfrac{1}{2}R_{e_3 \mp I}$、ベクトル電荷 $Q = T_L^3 + Y$、中性カレント $Q_Z$、四セクター直交分解、および $V_{R,\uparrow}$（$\nu_R$）の厳密なステライル性；世代反常消去による $N_c = 3$ および $\sin^2\theta_W^{\mathrm{alg}} = 3/8$ の固定；完全 16 次元分裂 $\Cl(3,1) = Z(B) \oplus A(B)$ とカイラリティ保存 $W^3\text{--}B$ 混合ノーゴーおよび $A_0(B)$ における厳密な中性真空破れ（$M_\gamma = 0$、ツリーレベル $\rho = 1$）；複素アップ／ダウン湯川分解 $A_0(B) \cong \mathbb{C}_\uparrow \oplus \mathbb{C}_\downarrow$、ツリーレベル GIM 保護、$N_g \ge 3$ ジャーリスコグ $CP$ 行列式、および $V_{R,\uparrow}$ 上の厳密な I 型シーソー一重項保護；完全多重項の $P, T_{\mathrm{arrow}}, C_{\mathrm{dual}}, C_{\mathrm{weak}}, C_{\mathrm{weak}} P, C_{\mathrm{dual}} T_{\mathrm{arrow}}$ 法則；$4 \nmid N$ ヌル除外と半回転 $\Omega_{k+M} = -\Omega_k$；補完カイラリティ不変性、二部分無信号性、および多経路 $CP$ 率非対称性をもつ厳密二クラウス有限時間弱 CPTP チャンネル；電弱可換絡み合い演算子 $\omega_{\mathrm{bim}} = -L_I$ をもつ $H_\Omega$ の実 16 次元両側加群実現；厳密な $3+1$ 次元斜入射障壁およびファブリ--ペロー板カイラリティ反転則（$\mathcal{T}_{\mathrm{flip,slab}} \equiv 0$、$P_{\mathrm{flip}}(\theta_*) = 1/2$、閉形式流束平均、滑らかな $\tanh$ ペシェル--テラー反射）；変動 $\Omega^2\mathbf{p}_\perp$ 障壁にわたる非特異スピン--軌道ゲージ簡約と断熱ベリー／WKB 透過反転；カイラル MSW 障壁散乱、斜入射ワイル・フレネル反射および非対称第2層脱出臨界円錐；ステライル $\nu_R$ と $\Delta L = 2$ 活性チャンネルのあいだの I 型シーソー障壁および動的崩壊ボゴリューボフ対法則。 \\
+    \textbf{除外} &
+      左のみ $\Cl(3,1)$ への $\su(2)$ 埋め込みは代数的に除外される（定理~\ref{thm:nogo}）。$Z_{\Cl(3,1)}(B)$ 内部のカイラリティ保存 $W^3\text{--}B$ 混合および $A_\pm(B)$ の一般的荷電混入は除外される（定理~\ref{thm:ew-breaking}）。$\Lambda_P$ または $\Lambda_Q$ からの $\sin^2\theta_W$ の直接一ループ砂漠走行は除外される（表~\ref{tab:rg-running}）。$W^\pm$ と格子半回転 $T_{1/2}$ の直接同一視は弱場固有時正性により除外（命題~\ref{prop:halfturn}）。連続重力角混合 $g_R = \sin^2(\beta_G/2)$ は SN~1987A 冷却により除外。$\mu\mathrm{m}$ JR 障壁殻での弱冷却は $\Omega_{\mathrm{shell}}^2 \approx 2.54\times 10^{-17}$ により除外。 \\
+    \textbf{天体物理・RG 予言} &
+      1PN 弱場赤方偏移 $\Omega^2 = 1 - 2U + 2U^2 - \tfrac{8}{5}U^3 + O(U^4)$ および障壁勾配 $\alpha_0 \approx 1.042079$；I 型シーソー・ニュートリノ帯と一致する一ループ電弱会合尺度 $\Lambda_{12} \approx 1.31\times 10^{13}\,\mathrm{GeV}$（$N_H = 2$）；三層障壁スケーリング（$t_{\mathrm{cross}} \propto N$、$\Delta\tau_{\mathrm{bar}}, \Delta\phi_{\mathrm{MSW}} \propto \ln N$、$\Delta\phi_{\mathrm{vac}} = O(1)$）、$|\Omega|$ シフト MSW 共鳴、外側外層断熱性対障壁非断熱性、および高密度障壁物質ロック（$\sin^2 2\theta_m \le 7.6\times 10^{-11}$）；$0.05\,\mathrm{eV}$、$15\,\mathrm{MeV}$ ニュートリノの無視できる直接 $H_\Omega$ 障壁カイラリティ反転（$\langle P_{\mathrm{flip}}\rangle_{\mathrm{flux}} \lesssim 10^{-15}$）対 $|\Omega| = 0.5$ における $\mathrm{MeV}$ 電子および核子の $21.2\%$--$38.3\%$ 流束平均反転；SN~1987A 第1層冷却境界（表~\ref{tab:sn1987a}）；$3\text{--}10\,M_\odot$ 遅延二次バーストおよび銀河系 $187\,\mathrm{kton}$ 水チェレンコフ収量対比（枝~A1 で事象 $0$ 対枝~A2 で IBD 事象 $3.9\times 10^4\text{--}3.0\times 10^5$、表~\ref{tab:massive-collapse}）；ほ座第2層冷却、枝不変 $\Delta t_{\mathrm{glitch}} \approx 3.13\,\mathrm{yr}$、および $\sim 2.43\,\mathrm{s}$ 無増光残余熱排出（表~\ref{tab:vela-cooling}）。 \\
     \textbf{観測入力と仮定} &
-      CODATA~2018 定数（$G, c$、\texttt{data/codata2018.toml}）、IAU~2015 公称 $GM_\odot$、$\rho_0 = 2.7\times 10^{17}\,\mathrm{kg\,m^{-3}}$、フェルミスケール $v \approx 246\,\mathrm{GeV}$（$\lambda_W \approx 2.5\times 10^{-3}\,\mathrm{fm}$）、$\sin^2\theta_W$、CKM 混合位相 $V_{ij}$、自由核子質量差 $m_n - m_p$、標準 URCA 放射係数 $Q_{\mathrm{dURCA}}, Q_{\mathrm{mURCA}}$ は観測／現象論入力である。$P_{\mathrm{weak}}(\Omega)$ の段階的形式と枝 A1 対 A2 の選択は検討中の仮説である。 \\
-    \textbf{現在研究中の問題} &
-      単一 16 次元 $\Cl(3,1)$ コピーを超える色 $\SU(3)_c$ とクォーク／レプトン $B-L$ 分岐；ゲージ反常消去 $\operatorname{Tr}(Y) = 0$；$\sin^2\theta_W$、$v$、局所非アーベルゲージ結合 $W_\mu^a(x)$ の第一原理導出；第1層／第2層障壁を横切る完全動力学流体力学＋ニュートリノ輸送シミュレーション。 \\
+      基本定数（$G, c, G_F, \hbar$）、太陽質量パラメータ $GM_\odot$、核飽和密度 $\rho_0 = 2.7\times 10^{17}\,\mathrm{kg\,m^{-3}}$、フェルミ尺度 $v \approx 246\,\mathrm{GeV}$（$\lambda_W \approx 2.5\times 10^{-3}\,\mathrm{fm}$）、$\alpha_{\mathrm{em}}(M_Z)$、$\alpha_s(M_Z)$、低エネルギー $\sin^2\theta_W(M_Z)$、CKM 混合位相 $V_{ij}$、フェルミオン質量および $\Delta m_{ij}^2$、自由核子質量差 $m_n - m_p$、および標準 URCA 放射係数 $Q_{\mathrm{dURCA}}, Q_{\mathrm{mURCA}}$ は観測／現象論入力である。$P_{\mathrm{weak}}(\Omega)$ の段階的形式と枝 A1 対 A2 の選択は検討中の仮説である。 \\
+    \textbf{未解決問題} &
+      反常が要求する多重度 $N_c = 3$ を超える色 $\SU(3)_c$ 閉じ込めの動力学的埋め込み；三結合統一における残る $\Delta\sin^2\theta_W \approx 0.020$ ギャップを橋渡しするために必要な中間閾値スペクトル；$v \approx 246\,\mathrm{GeV}$、湯川質量階層、および局所非アーベルゲージ接続 $W_\mu^a(x)$ の第一原理導出；第1層／第2層障壁を横切る完全結合流体力学およびニュートリノ輸送シミュレーション。 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -467,7 +794,7 @@ DST のハイブリッド検証プロトコルに従い、表~\ref{tab:ledger} �
 \label{sec:conclusion}
 % ============================================================================
 
-二重時空理論（DST）において、弱い相互作用は第四の静的双曲ポテンシャルではなく、符号付き時間空間チャンネルの上に位置するカイラルフレーバー遷移階層として自然に整理される。単一の十六次元 $\Cl(3,1)$ 両側加群内部で、実冪等カイラリティ $\Gamma_5 = L_I R_B$ と $*$-同型となる右中心化子 $Z_{\Cl(3,1)}(B) \cong M_2(\mathbb{C})$ は、外部複素化なしにスピン可換 $\su(2) \oplus \uu(1)$、冪零荷電カレント演算子 $J_\pm$、四セクター $V$--$A$ 選択規則、パリティ保存電荷を回復し、フレーバー反転を $4 \nmid N$ 格子半回転 $T_{1/2}$ からきれいに分離する。因果極性スイッチ $P_{\mathrm{weak}}(\Omega)$ を通じた DST の無信号性線形 CPTP 時間発展へ結合すると、この枠組みは SN~1987A 冷却制約を通過し、大質量コア崩壊に対する鋭い枝 A1 対 A2 ニュートリノの観測的特徴を生成し、第2層乱流海を通じてほ座級ねじれ星パルサーの無増光冷却および枝不変再現予算を閉じる。
+二重時空理論において、弱い相互作用は第四の静的双曲ポテンシャルではなく、符号付き時間空間チャンネルの上に位置するカイラルフレーバー遷移および対称性破れ階層として自然に整理される。単一の十六次元 $\Cl(3,1)$ 両側加群内部で、直交分解 $\Cl(3,1) = Z_{\Cl(3,1)}(B) \oplus A_{\Cl(3,1)}(B)$ は外部複素化なしにすべての実自由度を説明する。八次元中心化子 $Z_{\Cl(3,1)}(B) \cong M_2(\mathbb{C})$ は実冪等カイラリティ $\Gamma_5 = L_I R_B$、スピン可換 $\su(2)_L \oplus \uu(1)_Y$、冪零荷電カレント演算子 $J_\pm$、四セクター $V$--$A$ 選択規則、パリティ保存電荷、および厳密にステライルな右手ニュートリノ $V_{R,\uparrow}$（その四セクター反常消去が $N_c = 3$ および $\sin^2\theta_W^{\mathrm{alg}} = 3/8$ を固定する）を収容し、相補的な八次元反中心化子 $A_{\Cl(3,1)}(B) = A_0(B) \oplus A_\pm(B)$ はローレンツ・スカラーのカイラル質量演算子を収容し、その中性部分空間 $A_0(B) \cong \mathbb{C}_\uparrow \oplus \mathbb{C}_\downarrow$ が厳密に無質量の光子と厳密なツリーレベル $\rho = 1$ をもって $\SU(2)_L \times \U(1)_Y \to \U(1)_{\mathrm{em}}$ を破る。$N_g$ 世代へ拡張するとツリーレベル GIM 保護が強制され、非零ジャーリスコグ $CP$ 不変量には $N_g \ge 3$ が必要となり、$V_{R,\uparrow}$ 上の任意の I 型シーソー・マヨラナ質量が $M_\gamma = 0$ または $\rho = 1$ を乱さずに許容される。一方 $\sin^2\theta_W^{\mathrm{alg}} = 3/8$ からの一ループ走行は $\Lambda_P$ または $\Lambda_Q$ からの直接砂漠走行を除外し、電弱会合尺度 $\Lambda_{12} \approx 1.31 \times 10^{13}\,\mathrm{GeV}$ をシーソー質量帯のただ中に置く。フレーバー遷移を $J_\pm$ へ分離すると $4 \nmid N$ 格子半回転 $T_{1/2}$ からきれいに切り離され、$P_{\mathrm{weak}}(\Omega)$ を通じて DST の無信号性線形 CPTP セクターへ結合すると、補完カイラリティ不変性および多経路 $CP$ 非対称性をもつ厳密閉形式の二クラウス発展が得られる。同じ実 $\Cl(3,1)$ 両側加群上で、符号付き時間ディラック・ハミルトニアン $H_\Omega$ は電弱代数全体と可換な純粋左擬スカラー $\omega_{\mathrm{bim}} = -L_I$ により $H_{-\Omega}$ と絡み合い、厳密な $3+1$ 次元障壁解析は、離散段、ファブリ--ペロー板（透過ヘリシティ反転が厳密にゼロ）、滑らかな $\tanh$ ドメイン壁、変動 $\Omega^2\mathbf{p}_\perp$ 障壁（非特異スピン--軌道偏極フィルタリングとプロファイル非依存の断熱ベリー／WKB 透過反転を特徴とする）、カイラル MSW ポテンシャル段（斜入射質量零ワイル・フレネル反射およびより狭い枝~A2 第2層脱出円錐を含む）、および重い一重項閉鎖が反射と対相関をステライル $\nu_R$ 状態から $\Delta L = 2$ 活性チャンネルへ切り替える I 型シーソー障壁および動的崩壊ボゴリューボフ対にわたる、因数分解されたヘリシティ反転およびヘリシティ保存散乱チャンネルを確立する。強重力場では、符号付き時間ニュートリノ分散が $O(\ln N)$ 障壁光学的厚さ、強い高密度障壁物質ロック、および $O(N)$ 横断遅延とともに厳密な $O(1)$ 真空振動位相を確立し、$0.05\,\mathrm{eV}$、$15\,\mathrm{MeV}$ ニュートリノの微小な直接 $H_\Omega$ 障壁反転確率（$\lesssim 10^{-15}$）が、シーソー尺度 $M_R$ へ直接結ばれた枝~A1（事象 $0$）と枝~A2（IBD 事象 $\sim 3.9\times 10^4\text{--}3.0\times 10^5$）のあいだの鋭い銀河系ハイパーカミオカンデ事象対比を保ち、SN~1987A 冷却境界を通過し、第2層乱流海を通じてほ座級ねじれ星パルサーの無増光冷却および枝不変グリッチ予算を閉じる。
 
 \clearpage
 \begin{thebibliography}{9}
