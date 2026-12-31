@@ -113,7 +113,8 @@ html[data-lang=en] .pager .next,html[data-lang=ja] .pager .prev{margin-left:auto
 .datatable.compare th[scope="colgroup"]{background:#1a2238;color:#fff;font-weight:700}
 .datatable.compare td{min-width:12rem;width:auto}
 .datatable.compare td.rank{width:4.2rem;min-width:4.2rem;text-align:center;vertical-align:middle}
-.rankbadge{display:inline-block;min-width:1.7rem;padding:.12rem .4rem;border-radius:.3rem;font-weight:700;letter-spacing:.02em;line-height:1.3}
+.datatable th.nowrap{white-space:nowrap}
+.rankbadge{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;min-width:1.7rem;padding:0;border-radius:.3rem;font-weight:700;letter-spacing:0;line-height:1;text-align:center}
 .rank-S{background:#1f6b3a;color:#fff}
 .rank-A{background:#1d4f86;color:#fff}
 .rank-B{background:#3d5a40;color:#fff}
