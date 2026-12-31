@@ -44,7 +44,7 @@ latexmk -r latexmkrc dst-008oxygen-ja.tex
 # -> japanese-papers/pdf/atoms/dst-008oxygen-ja.pdf
 ```
 
-ファイル幹は `dst-00N<element>-ja` です（例：`dst-001hydrogen-ja` … `dst-064gadolinium-ja`）。定数とイオン化表は `atoms/common/` を `\input` します。
+ファイル幹は `dst-00N<element>-ja` です（例：`dst-001hydrogen-ja` … `dst-073tantalum-ja`）。定数とイオン化表は `atoms/common/` を `\input` します。
 
 | 番号 | 元素 | 英語版（theory リポジトリ） |
 | --- | --- | --- |
@@ -54,6 +54,7 @@ latexmk -r latexmkrc dst-008oxygen-ja.tex
 | 052–054 | Te–Xe | 同上 |
 | 055–057 | Cs–La | 同上 |
 | 058–064 | Ce–Gd | 同上 |
+| 065–073 | Tb–Ta | 同上 |
 
 ### データ生成
 
