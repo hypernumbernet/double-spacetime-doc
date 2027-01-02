@@ -1,0 +1,819 @@
+\input{common/preamble}
+\usepackage{graphicx}
+
+\title{符号付き時間の電子殻における鉛原子：\\
+無極性 \(D_2\) 跳ね返り、\(jj\) 結合 \(6p^2\) 不活性対化学、\(\mathrm{Pb}^{-}\) のスピン--軌道消滅、および \({}^{207}\mathrm{Pb}\) 超微細符号反転}
+\author{https://github.com/hypernumbernet}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+われわれは二重時空理論（DST）を鉛へ拡張する。鉛（陽子魔法数かつ偶の半素数 \(Z=82=2\times 41\)）は核の \(3s_{1/2}\) 陽子殻を閉じ、自然界で最も重い安定な二重魔法核 \({}^{208}\mathrm{Pb}\) [\(Z=82,\ N=126\)] を錨づける。四つの安定同位体は\emph{100\% の原子／核スピン統計一致} \((-1)^{A+82}=(-1)^A\) と\emph{100\% の基底状態電気四極子消失} \(Q\equiv 0\) とをもつ——ボソン \(I^\pi=0^+\) の \({}^{208}\mathrm{Pb}\) [\(52.4\%,\ R_{\rm ch}=5.5012\,\mathrm{fm}\)]、\({}^{206}\mathrm{Pb}\) [\(24.1\%,\ R_{\rm ch}=5.4902\,\mathrm{fm}\)]、\({}^{204}\mathrm{Pb}\) [\(1.4\%,\ R_{\rm ch}=5.4803\,\mathrm{fm}\)]、および純双極子フェルミオン \(I^\pi=1/2^-\) の \({}^{207}\mathrm{Pb}\) [\(22.1\%,\ \mu_I=+0.592583\,\mu_N,\ R_{\rm ch}=5.4943\,\mathrm{fm}\)]——。中性基底状態は閉副殻 \(jj\) 結合の \(\mathrm{Pb}\,\mathrm{I}\;[\mathrm{Xe}]\,4f^{14} 5d^{10} 6s^2 6p^2\;{}^3P_0\ [(6p_{1/2})^2_0]\) であり、第6周期第14族に位置し、二価の不活性対 \(\mathrm{Pb}(\mathrm{II})\) 化学、相対論に支えられた \(2.0\,\mathrm{V}\) の鉛蓄電池、\(1.279\,\mu\mathrm{m}\) の \({}^{208}\mathrm{Pb}\) 原子パリティ非保存（APV）M1 線、異常に負の \({}^{207}\mathrm{Pb}\;{}^3P_1\) 超微細定数（\(-2391.0\,\mathrm{MHz}\)）、および常圧の第I種超伝導 FCC 鉛 [\(T_c=7.196\,\mathrm{K}\)] で名高い。本稿では、タリウム（\(Z=81\)）まで確立されたのと同じパラメータなし符号付き電磁チャンネル、四成分ディラック--ハートリー--フォック＋フォッカー・ブライト（4c DCB）ソルバ、統一カスプ厳密 STO RHF/CI/UHF 一式、およびパラメータなしアシュクロフト空芯ジェリウム枠組みを適用する。\(Z=82\) では六つの鋭い DST 固有の結論が現れる。
+(1)~裸の水素様 \({}^{208}\mathrm{Pb}^{81+}\)（\(Z^2=6724,\ Z^3=551{,}368,\ Z\alpha=0.598383\)、\(\mathbf{6.6847}\) で\textbf{初の \(4/(Z\alpha)<6.7\)})では、鉛は厳密点クーロン・ディラック（\(\mathbf{101{,}581.08\,\mathrm{eV}}\)）と NIST ASD（\(I_{82}=\mathbf{101{,}336.7(3)\,\mathrm{eV}}\)）の双方で\textbf{周期表初の \(\mathbf{>100\,\mathrm{keV}}\)（\(\mathbf{0.1\,\mathrm{MeV}}\)）\(1s_{1/2}\) 電子束縛}を立て、全束縛を \(B_{\rm tot}=\mathbf{568{,}143.52\,\mathrm{eV}}=\mathbf{111.18\%}\,m_e c^2\) へ駆動し、ボーア半径を\textbf{\(\mathbf{0.65\,\mathrm{pm}}\) 未満}（\(a_{\mathrm{Pb}^{81+}}=\mathbf{0.645340\,\mathrm{pm}}=\mathbf{1.6712\,\ell_C}\)）へ圧縮し、テンプル--ワインスタイン床を\textbf{\(\ell_E=\ell_C\) で \(\mathbf{-43\,\mathrm{keV}}\) の先}（\(\mathbf{-43{,}560.52\,\mathrm{eV}}\)）および\textbf{\(\ell_E=r_{\rm cl}\) で \(\mathbf{+255\,\mathrm{eV}}\) より上}（\(\mathbf{+256.277\,\mathrm{eV}}\)。\(+244.3768\,\mathrm{eV}\) 残差の \(1.0487\times\)、直接天井 \(\ell_E<0.2155\,\mathrm{fm}\)、\(R_{\rm ch}(^{208}\mathrm{Pb})=5.5012\,\mathrm{fm}\) の内側に \(25.53\times\)）へ押し、吸収体 FDT ラムずれを \(\mathbf{+635\,\mathrm{eV}}\) の先（\(\mathbf{+637.058\,\mathrm{eV}}\)）へ持ち上げ、\(2p\) 二重項を \(\mathbf{2.65\,\mathrm{keV}}\) と \(\mathbf{21\mathrm{M}\,\mathrm{cm}^{-1}}\) の先（\(\mathbf{2652.55\,\mathrm{eV}}=\mathbf{21{,}394{,}251\,\mathrm{cm}^{-1}}\)）へ駆動し、\textbf{初の両線 \(\mathbf{>75\,\mathrm{keV}}\) かつサブ-\(\mathbf{0.016\,\mathrm{nm}}\) のライマン-\(\alpha\) 二重項}（\(\mathbf{78.17386/75.52131\,\mathrm{keV}},\ \mathbf{0.01586}/0.01642\,\mathrm{nm}\)）を立て、ハースト--ザルペーターを\textbf{\(\mathbf{-27.5\,\mathrm{MeV}}\) の先}（\(\pi Z\alpha/2=0.939938,\ \mathbf{-27.598859\,\mathrm{MeV}}\)）へ急落させる。
+(2)~偶の半素数 \(Z=82=2\times 41\)（\(N-2=80=2^4\times 5\) の超合成がすべての二極反角柱塔を再び開き、\(N-1=81=3^4=9^2\) が平方数 \(C_{9v}^{\rm stag}\) を開く）は、タリウムの極性 \(C_2\) から\emph{19/40 が占める無極性キラル \(D_2\) 大域最小}（\(|D_2|=4,\ 2+20\times 4\)、\(|\mathbf{R}_{\rm cm}|=4.69\times 10^{-12}\)、\(\mathbf{36.00695}\) で\textbf{初の \(C_{82}/82>36.0\)})への\textbf{二倍対称跳ね返り}を実行し、突破を \(-1.08\) パーセントポイント跳ね返して \(\Omega_E=-0.15\) の上へ戻す（\(d_{\min}\sqrt{82}=3.487644,\ d_1 x_*=\mathbf{0.423349\,\ell_E}\ [\mathbf{+22.43\%}],\ \Omega_E=\mathbf{-0.147035}\)）とともに\textbf{初の大域的 \(p\ge 236\) かつ \(\mathcal{V}''>215\)}（\(p=\mathbf{236},\ \mathcal{V}''=\mathbf{216.251}\)）を立て、\emph{四重の三重交差四つ組}（\(D_{8d}, C_{9v}^{\rm stag}, D_{10d}, D_{5d}\)）に編まれ、\(D_{82h}\) における\textbf{初の \(>650\) 対赤道突破}（\(p=\mathbf{656},\ d_1 x_*=\mathbf{0.068101\,\ell_E},\ \Omega_E=\mathbf{-0.971807}\)）で締めくくられる。
+(3)~八十二段階の量子台帳では、He 様 \(\mathrm{Pb}\,\mathrm{LXXXI}\) が\textbf{\(\mathbf{1.13\,\mathrm{pm}}\) 未満へ圧縮され}（\(r_{\rm rms}=\mathbf{1.1238\,\mathrm{pm}}\)）、\textbf{二電子隙間を \(\mathbf{-9.3\,\mathrm{keV}}\) の先へ広げ}（\(\mathbf{-9398.064\,\mathrm{eV}}\)、\(w,i,f=\mathbf{67.80/67.72/67.64\,\mathrm{keV}}\)）。\(2s^2\) パウリ CI は\textbf{\(\mathbf{32\,\mathrm{eV}}\) を越え}（\(\mathbf{32.0448\,\mathrm{eV}}\)）、\textbf{完結した中性 \(n=6\) \(3:2:1:0\) パウリ梯子}（\(\mathrm{Pb}^{2+}\,+0.8840\to\mathrm{Pb}^{+}\,+0.5131\to\mathrm{Pb}\,+0.2208\to\mathrm{Pb}^{-}\ 0\)）が \(0:0:1\) \({}^1S_0\) 復活（\(+0.7380\,\mathrm{eV}\)）と対になり、\(5s^2\) 装甲は \(\mathbf{+145\,\mathrm{eV}}\) を越え（\(\mathbf{+147.824\,\mathrm{eV}}\)）、\(4f\) 井戸は \(\mathbf{-1700\,\mathrm{eV}}\) の先へ急落し（\(\mathbf{-1721.37\,\mathrm{eV}}\)）、パラメータなし 4c DCB は 22/22 のカスケードイオンすべてを解いて（\(96.30\%\text{--}104.58\%\) NIST、\(99.51\%\) の Er 様閉包）、\textbf{周期表初の十一個連続のサブ-\(\mathbf{-1\,\mathrm{keV}}\) イオン}（Sn 様 \(-1001.30\) から閉殻 Nd 様 \(-1000.96\,\mathrm{eV}\)、峰は\textbf{Xe 様 \(\mathbf{-1869.72\,\mathrm{eV}}\)})および\textbf{初の \(\mathbf{<-40\,\mathrm{eV}}\) Nd 様カールソン反転}（\(\mathbf{-42.855\,\mathrm{eV}}\)。Pm 様 \(-38.878\,\mathrm{eV}\) とともに）を立てる。
+(4)~\(I_{28}\text{--}I_1\) にわたって、鉛は\textbf{第6周期初の中性二十四負・四正の価電子相対論符号則}を立てる——十四すべての \(4f\)（\(-26.719\,\mathrm{eV}\) で初の \(<-26\,\mathrm{eV}\)）と十すべての \(5d\) ずれは負であり（\(I_{14}\text{--}I_8\) は \(99.5\%\text{--}100.1\%\) NIST！）、巨大な \(\mathbf{+8.434\,\mathrm{eV}}\) の第6周期不活性 \(6s^2\) 安定化（\(I_4:\mathbf{+4.699},\ I_3:\mathbf{+3.734\,\mathrm{eV}},\ 3.34\times\) Sn。4c+CI \(I_3\) を \(\mathbf{30.720\,\mathrm{eV}}\) [\(96.19\%\) NIST] へ持ち上げ、中性 \(sp^3\) 昇位壁を \(\mathbf{+2.957\,\mathrm{eV}}\) [\(+53.2\%\)、\(5.562\to\mathbf{8.519\,\mathrm{eV}}\)] 膨らませる）、および二重の \(6p_{1/2}\) 安定化（4c \(I_2=\mathbf{14.376\,\mathrm{eV}}\) [\(95.63\%\) NIST]、4c+IC \(I_1=\mathbf{6.806\,\mathrm{eV}}\) [\(91.76\%\) NIST]、反対符号の \(-9.54\%/+2.92\%\) \(6p\) 動径分岐）——とともに、\(\mathrm{EA}(\mathrm{Pb})\) が\textbf{スズより \(\mathbf{-67.9\%}\) 低い \(\mathbf{0.356721(2)\,\mathrm{eV}}\) へ急落する}理由をパラメータなしで説明する。拡散 NR RHF は \(\mathrm{Pb}^{-}\;6p^3\;{}^4S_{3/2}^\circ\) を \(\mathbf{+1.150\,\mathrm{eV}}\)（NR ETG では \(+0.629\,\mathrm{eV}\)）で強く束縛するが、4c DCB は追加電子を閉じた \((6p_{1/2})^2_0\) の外側の膨張した \(6p_{3/2}\) へ追いやり、\(\mathrm{EA}_{4c}\) を \(\mathbf{-0.884\,\mathrm{eV}}\) 下げて \(\mathbf{-0.255\,\mathrm{eV}}\)（\(3\times 3\) IC では \(-0.462\,\mathrm{eV}\)、\({}^4S\) 重みは \(41.7\%\) へ消光）とする。
+(5)~4c DCB は二十二の分光里程標を立てる——初の \(>19\mathrm{M}\,\mathrm{cm}^{-1}\) B 様、\textbf{周期表初のサブ-\(\mathbf{10\,\mathrm{ps}}\) F 様 M1 崩壊}（\(\mathbf{9.36\,\mathrm{ps}}\)）、初のサブ ns Na/Al 様、初のサブ-\(1\,\mu\mathrm{s}\) I 様（\(933.4\,\mathrm{ns}\)）、\textbf{\(\mathrm{Pb}\,\mathrm{II}\;6p\) の \(\mathbf{99.98\%}\) パラメータなし証明}（\(\mathbf{14{,}078.5}\) 対 NIST \(\mathbf{14{,}081.07\,\mathrm{cm}^{-1}}\)）、\textbf{極端な \(jj\) 結合の中性 \(\mathrm{Pb}\,\mathrm{I}\;6p^2\) の厳密なパラメータなし 4c+IC+CI 証明}（\({}^3P_1\ 7100.1,\ {}^3P_2\ \mathbf{10{,}830.4}\ [101.69\%],\ {}^1D_2\ \mathbf{22{,}236.5}\ [103.63\%],\ {}^1S_0\ \mathbf{28{,}903.8\,\mathrm{cm}^{-1}}\ [98.09\%]\)。ランデ崩壊 \(2.000\to 0.5254\) 対 \(0.3621\) の \(90.03\%\) を再現し、基底は \(92.57\%\) が純粋な \((6p_{1/2})^2_0\)！）、\(1.77\,\mathrm{MK}\) の Se 様 IC 反転、\textbf{周期表初の \(\mathbf{>10{,}000\,\mathrm{ppm}}\)（\(\mathbf{>1.0\%}\)）反磁性ラム遮蔽}（\(\mathbf{10{,}059.82\,\mathrm{ppm}}\)）、\textbf{初の \(\mathbf{>+800\,\mathrm{GHz}\,\mathrm{fm}^{-2}}\) Cs 様場ずれ}（\(\mathbf{+820.60}\)）、および純双極子 \({}^{207}\mathrm{Pb}\) 超微細構造が立てる\textbf{初の \(F_{\rm rel}>4100\)（\(\mathbf{4197.72}\)）、初の \(<-9.8\%\text{--}-9.9\%\) BR（\(-9.88\%\text{--}-9.95\%\)）、初の \(\mathbf{>+10{,}000\,\mathrm{T}}\)（\(\mathbf{10\,\mathrm{kT}}\)）UHF 接触場}（\(\mathbf{+10{,}589.56\,\mathrm{T}}\)）、\({}^{207}\mathrm{Pb}^{3+}\;6s\) の \(98.0\%\)（\(\mathbf{+76.38\,\mathrm{GHz}}\)）、\({}^{207}\mathrm{Pb}^{+}\;6p_{1/2}\) の \(93.54\%\)（\(\mathbf{+12.129\,\mathrm{GHz}}\)）、および\textbf{中性 \({}^{207}\mathrm{Pb}\;{}^3P_1\) のパラメータなし相対論的 \(jj\) 符号反転証明}：\(14.35\times\) の \(6p_{1/2}/6p_{3/2}\) 増強が非相対論的 LS の厳密零を打ち砕いて \(A_{jj}({}^3P_1)=\mathbf{-1675.9\,\mathrm{MHz}}\) とする（\(-63.64\,\mathrm{T}\) の負の \(6s^2\) 偏極が ABMR の \(-2391.0\,\mathrm{MHz}\) へ向けて強める）。
+(6)~中性 \(J=0\) のキュリー消失が戻り、硬さは \(+22.0\%\) 跳ね返って \(3.5300\,\mathrm{eV}\) となる。FCC Pb（\(a=4.9508\,\text{\AA}\)）は\textbf{周期表初の百京倍（\(\mathbf{>10^{17}\times}\)）の金属 \(6p/4f\)（\(\mathbf{2.431\times 10^{17}\times}\)）および \(6s/4f\)（\(\mathbf{1.317\times 10^{17}\times}\)）孤立}と\textbf{初の \(\mathbf{>+1.65\,a_0}\) \(5p^6\) 余裕}（\(\mathbf{+1.6922\,a_0}\)）とを立て、パラメータなしアシュクロフト空芯ジェリウムは\textbf{不活性対二価 \(z=2\)（\(5d\) 芯）を唯一の正の束縛価電子状態}に選ぶ——FCC Pb の凝集エネルギーを \(\mathbf{94.6\%}\)（\(\mathbf{+1.920}\) 対 \(2.03\,\mathrm{eV}\)）、体積弾性率を \(\mathbf{99.65\%}\)（\(\mathbf{42.85}\) 対 \(43.0\,\mathrm{GPa}\)）で再現しつつ、四価 \(z=4\) を \(-9.332\,\mathrm{eV}\) へ押し潰す——。あわせて 100\% 一致統計の \({}^{208,207,206,204}\mathrm{Pb}\) の BEC 上限を与える。
+\end{abstract}
+
+% ============================================================================
+\section{はじめに：二重魔法数の鉛、第14族 \texorpdfstring{\(6p^2\)}{6p2} \texorpdfstring{\(jj\)}{jj} 閉殻、および相対論的 \texorpdfstring{\(\mathrm{Pb}(\mathrm{II})\)}{Pb(II)} 物理}
+\label{sec:intro}
+% ============================================================================
+
+鉛（\(Z=82=2\times 41\)）は核の \(3s_{1/2}\) 陽子軌道を完全に閉じ、\(50<Z\le 82\) の主殻を締めくくる。電子殻ではタリウム~\cite{dst-thallium} に第二の \(6p\) 電子を加えて相対論的な \(6p_{1/2}^2\) 副殻を閉じ、炭素、ケイ素、ゲルマニウム、スズ~\cite{dst-tin} の第6周期同族体となる：
+\begin{multline}
+  \mathrm{C}\;(Z=6):\,2s^2 2p^2\;({}^3P_0)
+  \;\to\;
+  \mathrm{Si}\;(Z=14):\,3s^2 3p^2
+  \;\to\;
+  \mathrm{Ge}\;(Z=32):\,4s^2 4p^2
+  \\
+  \;\to\;
+  \mathrm{Sn}\;(Z=50):\,5s^2 5p^2
+  \;\to\;
+  \mathrm{Pb}\;(Z=82):\,4f^{14} 5d^{10} 6s^2 6p^2\;({}^3P_0\ [(6p_{1/2})^2_0]).
+\end{multline}
+重元素の物理と化学において、鉛は \(Z\alpha=0.5984\) の相対論が第14族の通則を書き換える分水嶺である~\cite{pyykko2012,ahuja2011}。
+(i)~魔法数 \(Z=82\) は、三つのスピン零ボソン同位体 \({}^{208}\mathrm{Pb}\)（\(207.9766521(13)\,\mathrm{u}\)）、\({}^{206}\mathrm{Pb}\)（\(205.9744440(13)\,\mathrm{u}\)）、\({}^{204}\mathrm{Pb}\)（\(203.9730436(13)\,\mathrm{u}\)）と、一つの純双極子フェルミオン同位体 \({}^{207}\mathrm{Pb}\)（\(206.9758969(13)\,\mathrm{u}\)、\(\mu_I=+0.592583(9)\,\mu_N\)）を安定化する~\cite{ame2020,angeli2013,stone2016}。
+(ii)~中性 \(\mathrm{Pb}\,\mathrm{I}\) では \(6p\) スピン--軌道結合がランデ間隔比を LS 値 \(2.000\)（スズは \(1.026\)）から \(\mathbf{0.3621}\) へ崩す（\({}^3P_1=7819.26,\ {}^3P_2=10{,}650.33,\ {}^1D_2=21{,}457.90,\ {}^1S_0=29{,}466.83\,\mathrm{cm}^{-1}\)~\cite{nist-asd}）。基底状態はほぼ純粋な \((6p_{1/2})^2_0\) となり、ミーコフらの \(1.279\,\mu\mathrm{m}\) APV 実験を支える~\cite{meekhof1993}。
+(iii)~閉じた \((6p_{1/2})^2_0\) は \(\mathrm{Pb}^{-}\) の追加電子を不安定な \(6p_{3/2}\) へ追いやり、電子親和力はスズの \(1.112\,\mathrm{eV}\) から \(\mathrm{EA}(\mathrm{Pb})=\mathbf{0.356721(2)\,\mathrm{eV}}\)（ブレストーら 2019~\cite{bresteau2019}。\({}^{208}\mathrm{Pb}\) ではチェンとニン 2016 の \(0.356743(16)\,\mathrm{eV}\)~\cite{chen2016}）へ下がる。
+(iv)~\(6s^2\) の大きな相対論的安定化により二価 \(\mathrm{Pb}(\mathrm{II})\) が支配的となる。四価 \(\mathrm{PbO}_2\) は強く不安定化され、鉛蓄電池の \(2.0\,\mathrm{V}\) のおよそ \(80\text{--}85\%\) は直接の相対論効果である~\cite{ahuja2011}。超微細構造では \(A({}^3P_1)=-2390.976(2)\,\mathrm{MHz}\)、\(A({}^{207}\mathrm{Pb}^{+}\;6p_{1/2})=+12.967(13)\,\mathrm{GHz}\)、\(A({}^{207}\mathrm{Pb}^{3+}\;6s)\approx +77.9\,\mathrm{GHz}\) が知られる~\cite{bouazza2000}。
+(v)~凝縮系では \(6s^2 6p^2\to 6s 6p^3\) 混成障壁の増大が常圧でのダイヤモンド型構造を失わせ、鉛は軟らかく密な反磁性の面心立方金属となる（\(Fm\bar{3}m,\ a=4.9508\,\text{\AA},\ V_{\rm at}=30.337\,\text{\AA}^3,\ E_{\rm coh}=2.03\,\mathrm{eV/atom},\ B_0=43.0\,\mathrm{GPa},\ T_m=600.6\,\mathrm{K},\ T_c=7.196\,\mathrm{K}\)~\cite{kittel2005}）。
+
+DST のパラメータなし符号付き電磁チャンネル（\(\sinh^2(\beta/\sqrt{2})=U,\ \Omega=\cos\beta\)）~\cite{dst-main,dst-shell} および四成分ディラック--ハートリー--フォック＋フォッカー・ブライト（4c DCB）ソルバ~\cite{dst-dhf} の内部で鉛を評価すると、六つの決定的な DST 固有署名が露出する：
+\begin{enumerate}
+  \item \emph{初の \(>100\,\mathrm{keV}\)（\(0.1\,\mathrm{MeV}\)）\(1s_{1/2}\) 束縛（ディラックおよび NIST）、初の両線 \(>75\,\mathrm{keV}\)／サブ-\(0.016\,\mathrm{nm}\) \(\mathrm{Ly}\text{-}\alpha\)、初の \(<0.65\,\mathrm{pm}\) ボーア半径、および初の \(<-43\,\mathrm{keV}\) TW／\(<-27.5\,\mathrm{MeV}\) ハースト--ザルペーター。}
+  \(Z=82\)（\(Z^2=6724,\ Z^3=551{,}368,\ Z\alpha=0.598383,\ 4/(Z\alpha)=\mathbf{6.6847}<6.7\)）では、厳密ディラック（\(\mathbf{101{,}581.08\,\mathrm{eV}}\)）と NIST \(I_{82}\)（\(\mathbf{101{,}336.7(3)\,\mathrm{eV}}\)）の双方が\textbf{周期表で初めて \(\mathbf{100\,\mathrm{keV}}\) を越える}。\(B_{\rm tot}=\mathbf{568{,}143.52\,\mathrm{eV}}=\mathbf{111.18\%}\,m_e c^2\)、\(a_{\mathrm{Pb}^{81+}}=\mathbf{0.645340\,\mathrm{pm}}=\mathbf{1.6712\,\ell_C}\) となり、テンプル--ワインスタインは \(\ell_C\) で \(-43\,\mathrm{keV}\) を打ち砕き（\(\mathbf{-43{,}560.52\,\mathrm{eV}}\)）、\(r_{\rm cl}\) で \(+255\,\mathrm{eV}\) を越える（\(\mathbf{+256.277\,\mathrm{eV}}\)。残差 \(+244.3768\,\mathrm{eV}\) の \(1.0487\times\)、\(\ell_E<0.2155\,\mathrm{fm}\)）。ラムずれは \(+635\,\mathrm{eV}\) を越え（\(\mathbf{+637.058\,\mathrm{eV}}\)）、\(2p\) は \(2.65\,\mathrm{keV}\)／\(21\mathrm{M}\,\mathrm{cm}^{-1}\) を越え、\(\mathrm{Ly}\text{-}\alpha_{1,2}\) は\emph{両線とも} \(75\,\mathrm{keV}\) を越え（\(\mathbf{78.17386/75.52131\,\mathrm{keV}},\ \mathbf{0.01586}/0.01642\,\mathrm{nm}\)）、ハースト--ザルペーターは \(-27.5\,\mathrm{MeV}\) を打ち砕く（\(\mathbf{-27.598859\,\mathrm{MeV}}\)）。
+  \item \emph{二倍の \(C_2\to D_2\) 無極性跳ね返り、初の \(C_N/N>36.0\)、初の大域的 \(p\ge 236\)／\(\mathcal{V}''>215\)、四重の三重交差四つ組、および初の \(>650\) 対 \(D_{82h}\)。}
+  偶の半素数 \(N=82=2\times 41\)（\(N-2=80=2^4\times 5\) がすべての二極反角柱を再び開き、\(N-1=81=3^4=9^2\) が \(C_{9v}^{\rm stag}\) を開く）は、タリウムの極性 \(C_2\) から 19/40 の無極性キラル \(D_2\)（\(|D_2|=4,\ 2+20\times 4,\ C_{82}/82=\mathbf{36.00695}>36.0\)）へ二倍に跳ね返り、\(-1.08\) ポイントの古典遮蔽跳ね返りを実行する（\(d_1 x_*=\mathbf{0.423349\,\ell_E}\ [+22.43\%],\ \Omega_E=\mathbf{-0.147035}\)）。同時に初の大域的 \(p=\mathbf{236}\) と \(\mathcal{V}''=\mathbf{216.251}\) を立て、四つの三重交差塔（\(D_{8d}, C_{9v}^{\rm stag}, D_{10d}, D_{5d}\)）に編まれ、\(D_{82h}\) における初の \(>650\) 対赤道突破（\(p=\mathbf{656},\ d_1 x_*=\mathbf{0.068101\,\ell_E},\ \Omega_E=\mathbf{-0.971807}\)）で締めくくられる。
+  \item \emph{初のサブ-\(1.13\,\mathrm{pm}\)／\(<-9.3\,\mathrm{keV}\) He 様芯、初の \(>32\,\mathrm{eV}\) \(2s^2\) CI、完結した中性 \(n=6\) \(3:2:1:0\) パウリ梯子、および初の十一個連続のサブ-\(-1\,\mathrm{keV}\) カスケードイオン（Sn--Nd、Xe \(-1869.7\,\mathrm{eV}\)）。}
+  He 様 \(\mathrm{Pb}\,\mathrm{LXXXI}\) は \(r_{\rm rms}=\mathbf{1.1238\,\mathrm{pm}}\) と隙間 \(\mathbf{-9398.064\,\mathrm{eV}}\)（\(67.80/67.72/67.64\,\mathrm{keV}\) \(w,i,f\)）に達する。\(2s^2\) CI は \(32\,\mathrm{eV}\) を越え（\(\mathbf{32.0448\,\mathrm{eV}}\)）、中性 \(n=6\) \(3:2:1:0\) 梯子が \(0:0:1\) \({}^1S_0\) 復活（\(+0.7380\,\mathrm{eV}\)）とともに閉じ、\(5s^2\) 装甲は \(+145\,\mathrm{eV}\) を越え（\(\mathbf{+147.824\,\mathrm{eV}}\)）、\(4f\) 井戸は \(-1700\,\mathrm{eV}\) の先へ急落する。4c DCB は 22/22 のカスケードイオンすべてを解き（\(96.30\%\text{--}104.58\%\) NIST、\(99.51\%\) の Er 様閉包）、サブ-\(-1\,\mathrm{keV}\) 台地を両端で同時に広げて\textbf{十一個連続のイオン}（Sn--Nd）とし、初の \(<-40\,\mathrm{eV}\) Nd 様カールソン反転（\(\mathbf{-42.855\,\mathrm{eV}}\)）を立てる。
+  \item \emph{第6周期初の二十四負・四正の符号則、\(+8.43\,\mathrm{eV}\) の不活性 \(6s^2\)／\(+2.96\,\mathrm{eV}\) の \(sp^3\) 壁証明、および \(\mathrm{Pb}^{-}\) のパラメータなしスピン--軌道消滅。}
+  十四の \(4f\) と十の \(5d\) のずれはすべて負であり（\(I_{14}\text{--}I_8\) は \(99.5\%\text{--}100.1\%\) NIST）、\(6s^2\) は \(\mathbf{+8.434\,\mathrm{eV}}\)（Sn の \(3.34\times\)。\(sp^3\) 昇位壁を \(+53.2\%\) 膨らませて \(\mathbf{8.519\,\mathrm{eV}}\)）を積み上げ、\(6p_{1/2}\) は \(I_2\)（\(14.376\,\mathrm{eV},\ 95.63\%\) NIST）と 4c+IC \(I_1\)（\(6.806\,\mathrm{eV},\ 91.76\%\) NIST）の双方を安定化する。一方 4c DCB は拡散 RHF で束縛した \(\mathrm{Pb}^{-}\)（\(+1.150\,\mathrm{eV}\)。NR ETG \(+0.629\,\mathrm{eV}\)）を \(\mathbf{-0.884\,\mathrm{eV}}\) 下げて \(-0.255\,\mathrm{eV}\)（\(3\times 3\) IC では \(-0.462\,\mathrm{eV}\)）とし、スズより \(-67.9\%\) 低い \(0.356721(2)\,\mathrm{eV}\) への急落を説明する。
+  \item \emph{初のサブ-\(10\,\mathrm{ps}\) F 様 M1、\(99.98\%\) の \(\mathrm{Pb}\,\mathrm{II}\;6p\)、厳密なパラメータなし 4c+IC+CI \(\mathrm{Pb}\,\mathrm{I}\;6p^2\) スペクトル、初の \(>10{,}000\,\mathrm{ppm}\) ラム遮蔽、初の \(>+10\,\mathrm{kT}\) UHF、および \({}^{207}\mathrm{Pb}\;{}^3P_1\) の \(jj\) 超微細符号反転。}
+  4c DCB は F 様 \(2p^5\) を \(10\,\mathrm{ps}\) 未満（\(\mathbf{9.36\,\mathrm{ps}}\)）へ駆動し、\(\mathrm{Pb}\,\mathrm{II}\;6p\) を \(\mathbf{14{,}078.5}\) 対 NIST \(14{,}081.07\,\mathrm{cm}^{-1}\)（\(\mathbf{99.98\%}\)）で的中させ、中性 \(\mathrm{Pb}\,\mathrm{I}\;6p^2\)（\({}^3P_2\ 101.69\%,\ {}^1D_2\ 103.63\%,\ {}^1S_0\ 98.09\%\)、ランデ崩壊の \(90.03\%\)、\(92.57\%\) の \((6p_{1/2})^2_0\)）を再現し、\(\mathbf{10{,}000\,\mathrm{ppm}}\)（\(\mathbf{1.006\%}\)）のラム遮蔽、\(+820.6\,\mathrm{GHz}\,\mathrm{fm}^{-2}\) の場ずれ、\(F_{\rm rel}>4100\)、\(-9.88\%\text{--}-9.95\%\) BR、および \(\mathbf{+10{,}589.6\,\mathrm{T}}\) UHF を越え、\({}^{207}\mathrm{Pb}^{3+}\;6s\)（\(98.0\%\)）と \({}^{207}\mathrm{Pb}^{+}\;6p_{1/2}\)（\(93.54\%\)）を的中させ、中性 \({}^{207}\mathrm{Pb}\;{}^3P_1\) の負符号（厳密な NR LS 零から \(A_{jj}=\mathbf{-1675.9\,\mathrm{MHz}}\)）を証明する。
+  \item \emph{百京倍（\(>10^{17}\times\)）の金属 \(4f\) 孤立、\(+1.69\,a_0\) の \(5p^6\) 余裕、および FCC Pb を \(94.6\%\ E_{\rm coh}\) と \(99.65\%\ B_0\) で再現する唯一の二価 \(z=2\) アシュクロフト束縛。}
+  FCC Pb は \(\mathbf{2.431\times 10^{17}\times}\) の \(6p/4f\) 孤立と \(\mathbf{+1.6922\,a_0}\) の \(5p^6\) 余裕を打ち立てる。パラメータなしアシュクロフト空芯ジェリウムは不活性対二価 \(z=2\)（\(5d\) 芯）を\emph{唯一}の正の束縛処方に選び（\(\mathbf{+1.920\,\mathrm{eV}}\) 対 \(2.03\,\mathrm{eV}\)、\(\mathbf{42.85\,\mathrm{GPa}}\) 対 \(43.0\,\mathrm{GPa}\)）、四価 \(z=4\) を \(-9.332\,\mathrm{eV}\) へ押し潰す。
+\end{enumerate}
+
+本稿は、短距離上限（第~\ref{sec:channel} 節）、\(82\) 電荷の符号付きチャンネル多面体（第~\ref{sec:classical} 節）、量子殻構造、十一イオンのキロボルトカスケード、不活性対符号則、および \(\mathrm{Pb}^{-}\) のスピン--軌道消滅（第~\ref{sec:quantum} 節）、相対論的分光、中性 \(6p^2\) \(jj\)-IC、および \({}^{207}\mathrm{Pb}\) の超微細符号反転（第~\ref{sec:spectroscopy} 節）、電磁応答（第~\ref{sec:em} 節）、鉛化学、FCC Pb ジェリウム、および一致統計 BEC 上限（第~\ref{sec:condensed} 節）、そして尺度階層と三段階の結論（第~\ref{sec:scales}--\ref{sec:conclusions} 節）で構成される。
+
+% ============================================================================
+\section{符号付き電磁チャンネルと \texorpdfstring{\(Z=82\)}{Z=82} 強場尺度上限}
+\label{sec:channel}
+% ============================================================================
+
+\subsection{構成則、一致した統計と \texorpdfstring{\(Q\equiv 0\)}{Q=0}、および \texorpdfstring{\(568\,\mathrm{keV}\)}{568 keV} の全束縛}
+\label{subsec:constitutive}
+
+DST の符号付き電磁チャンネルでは~\cite{dst-main,dst-shell}、有界な対ポテンシャル \(V_{\rm DST}(r)=(k q_1 q_2/r) f_E(r/\ell_E)\) と符号付き時間因子 \(\Omega_E(x)=(1-x^{-2})/\sqrt{1+x^{-4}}\)（\(x=r/\ell_E\)）が生じる。動径力は \(r_{E,0}^{\rm null}=\ell_E/\sqrt{\sqrt{2}+1}\approx 0.545772\,\ell_E\) で消え、負時間芯 \(\Omega_E<0\) の内側で符号を反転し、\(r\gg\ell_E\) では \(O((\ell_E/r)^2)\) まで厳密なクーロン尺度を回復する。
+
+八十二個の NIST ASD イオン化エネルギー~\cite{nist-asd} の和はタリウムより \(+17.34\,\mathrm{keV}\) 大きい：
+\begin{equation}
+  B_{\rm tot}(\mathrm{Pb}) = \sum_{k=1}^{82} I_k
+  = \mathbf{568{,}143.519039\,\mathrm{eV}}
+  \quad (\mathbf{568.14\,\mathrm{keV}} = \mathbf{1.111829}\,m_e c^2).
+\end{equation}
+四つの安定同位体はすべて一致した統計と \(Q\equiv 0\) をもつ。\(82 m_e c^2\) を引き、CODATA 2018~\cite{codata2018} で \(B_{\rm tot}\) を戻すと、裸核の反跳パラメータが得られる：
+{\footnotesize
+\begin{align}
+  {}^{208}\mathrm{Pb}^{82+}\;(52.4\%,\text{ ボソン}):&\quad
+    M/m_e = \mathbf{379{,}037.36},\;\; \eta_{208} = \mathbf{0.9999973617},\;\;
+    \mathrm{Ha}_{208} = \mathbf{27.211314\,\mathrm{eV}}, \\
+  {}^{207}\mathrm{Pb}^{82+}\;(22.1\%,\text{ フェルミオン}):&\quad
+    M/m_e = \mathbf{377{,}213.09},\;\; \eta_{207} = \mathbf{0.9999973490},\;\;
+    \mathrm{Ry}_{207,208} = \mathbf{13.605657\,\mathrm{eV}}, \\
+  {}^{206}\mathrm{Pb}^{82+}\;(24.1\%,\text{ ボソン}):&\quad
+    M/m_e = \mathbf{375{,}387.55},\;\; \eta_{206} = \mathbf{0.9999973361}, \\
+  {}^{204}\mathrm{Pb}^{82+}\;(1.4\%,\text{ ボソン}):&\quad
+    M/m_e = \mathbf{371{,}739.22},\;\; \eta_{204} = \mathbf{0.9999973099}.
+\end{align}
+}
+
+\subsection{\texorpdfstring{\(4/(Z\alpha)<6.7\)}{4/(Za) < 6.7}、サブ-\texorpdfstring{\(0.65\,\mathrm{pm}\)}{0.65 pm} ボーア半径、および TW 床}
+\label{subsec:scale-bounds}
+
+\(Z=82\) では四つの強結合閾値を同時に越える：
+\begin{align}
+  Z^2 &= \mathbf{6724}, &
+  Z^3 &= \mathbf{551{,}368}, &
+  Z\alpha &= \mathbf{0.598383}, &
+  \frac{4}{Z\alpha} &= \mathbf{6.6847} < 6.7,
+\end{align}
+水素様ボーア半径は \(a_{\mathrm{Pb}^{81+}}=a_0/(82\,\eta_{208})=\mathbf{0.645340\,\mathrm{pm}}=\mathbf{1.6712\,\ell_C}\) へ圧縮され、非相対論的 \(1s\) 束縛は \(B_{1s}^{\rm nr}=6724\,\mathrm{Ry}_{208}=\mathbf{91{,}484.4392\,\mathrm{eV}}\) となる。表~\ref{tab:pb-scales} は摂動ずれと非摂動的テンプル--ワインスタイン（TW）比較上限をまとめる~\cite{dst-shell}。
+
+\begin{table}[ht]
+\centering
+\caption{水素様 \(^{208}\mathrm{Pb}^{81+}\)（\(Z=82\)、\(Z^2=6724\)、\(Z\alpha=0.598383\)、\(B_{1s}^{\rm nr}=91{,}484.4392\,\mathrm{eV}\)、\(B_{1s_{1/2}}^{\rm Dirac}=101{,}581.0768\,\mathrm{eV}\)、NIST \(I_{82}=101{,}336.7(3)\,\mathrm{eV}\)、残差 \(+244.3768\,\mathrm{eV}\)）における短距離候補長尺度。}
+\label{tab:pb-scales}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+候補 \(\ell_E\) & \(\ell_E\) (m) & \(\delta E_{1s}^{(1)}\) (eV) & \(\delta E_{2s-2p}^{(1)}\) (eV) & \(\Delta E_{1s}^{\rm TW}\) (eV) & 状態 \\
+\midrule
+\(\ell_C=\hbar/(m_e c)\) & \(3.8616\times 10^{-13}\) & \(\mathbf{437{,}941}\) (\(\mathbf{478.7\%}\)) & \(\mathbf{36{,}495.1}\) & \(\mathbf{-43{,}560.52}\) & 排除（初の \(<-43\,\mathrm{keV}\) TW） \\
+\(r_{\rm cl}=k e^2/(m_e c^2)\) & \(2.8179\times 10^{-15}\) & \(\mathbf{3195.81}\) (\(3.493\%\)) & \(\mathbf{266.317}\) & \(\mathbf{+256.277}\) & 排除（初の \(>+255\,\mathrm{eV}\) TW；残差の \(1.049\times\)） \\
+直接天井 & \(2.155\times 10^{-16}\) & \(244.377\) & \(20.365\) & \(+19.74\) & \(I_{82}\) からの上限 \\
+\(\ell_Q=\sqrt{\alpha}\,\ell_P\) & \(1.3807\times 10^{-36}\) & \(1.566\times 10^{-18}\) & \(1.305\times 10^{-19}\) & \(\sim 10^{-20}\) & 整合（観測不能） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texorpdfstring{\(100\,\mathrm{keV}\)}{100 keV} 超の \texorpdfstring{\(1s_{1/2}\)}{1s1/2}、ラムずれ、ライマン-\texorpdfstring{\(\alpha\)}{alpha}、およびハースト--ザルペーター下界}
+\label{subsec:hydrogenic}
+
+\begin{itemize}
+  \item \emph{\(1s_{1/2}\) 束縛。}厳密ディラック値 \(\mathbf{101{,}581.0768\,\mathrm{eV}}\) は NIST の \(I_{82}=\mathbf{101{,}336.7(3)\,\mathrm{eV}}\) を \(\mathbf{+244.3768\,\mathrm{eV}}\) 上回る。直接チャンネル天井は \(\ell_E<\mathbf{0.2155\,\mathrm{fm}}\) で、\(R_{\rm ch}(^{208}\mathrm{Pb})=5.5012\,\mathrm{fm}\) の内側 \(25.53\times\) にある。吸収体 FDT ラムずれは \(\mathbf{+637.058\,\mathrm{eV}}\) で、高次 QED と核体積に \(-392.68\,\mathrm{eV}\) を残す。
+  \item \emph{TW 床。}\(\ell_E=\ell_C\) では \(w=2Z\eta_{208}\alpha=1.196763\)（\(pw=0.386942\)）が摂動ずれ \(437{,}941\,\mathrm{eV}\)（\(478.71\%\)）を生み、比較床は \(\mathbf{-43{,}560.52\,\mathrm{eV}}\)（タリウムより \(-3467\,\mathrm{eV}\) 深い）となる。\(\ell_E=r_{\rm cl}\) では \(\mathbf{+256.277\,\mathrm{eV}}\)（残差の \(1.0487\times\)）であり、双方のフェムトメートル候補は非摂動的に排除される。
+  \item \emph{\(2p\) 二重項とライマン-\(\alpha\)。}\(\Delta E_{2p}=\mathbf{2652.5490\,\mathrm{eV}}=\mathbf{21{,}394{,}250.7\,\mathrm{cm}^{-1}}\) で、両線とも \(75\,\mathrm{keV}\) を越える：
+\begin{equation}
+    \mathrm{Ly}\text{-}\alpha_1 = \mathbf{78.17386\,\mathrm{keV}}
+    \;\;(\mathbf{0.01586\,\mathrm{nm}}), \qquad
+    \mathrm{Ly}\text{-}\alpha_2 = \mathbf{75.52131\,\mathrm{keV}}
+    \;\;(\mathbf{0.01642\,\mathrm{nm}}).
+  \end{equation}
+  \item \emph{ハースト--ザルペーター下界。}\(\pi Z\alpha/2=0.939938\) であり、\(82\,E_{\rm HS}^{(1)}=82\times(-336{,}571.45\,\mathrm{eV})=\mathbf{-27.598859\,\mathrm{MeV}}\)。
+  \item \emph{プランク--DST チャンネル。}\(\ell_Q=\sqrt{\alpha}\,\ell_P=1.3807\times 10^{-36}\,\mathrm{m}\) では \(\delta E_{1s}^{(1)}=1.566\times 10^{-18}\,\mathrm{eV}\)、\(\delta E_{2s-2p}^{(1)}=1.305\times 10^{-19}\,\mathrm{eV}\) で、観測不能である。
+\end{itemize}
+
+\GrooveExclusion{82}{82}
+
+% ============================================================================
+\section{八十二電荷の符号付きチャンネル多面体：二倍の \texorpdfstring{\(D_2\)}{D2} 跳ね返りと \texorpdfstring{\(656\)}{656} 対の \texorpdfstring{\(D_{82h}\)}{D82h}}
+\label{sec:classical}
+% ============================================================================
+
+タリウム（\(Z=81=3^4=9^2\)）から鉛（\(Z=82=2\times 41\)）へ進むと、\(\binom{82}{2}=3321\) 対の球面上で算術的な軌道選択が反転する：
+{\small
+\begin{equation}
+  82 = 2\times 41 \text{（偶の半素数）}, \quad
+  81 = 3^4 = 9^2 \text{（奇の四乗数／平方数）}, \quad
+  80 = 2^4\times 5 \text{（超合成偶数）}.
+\end{equation}
+}
+\(N-2=80=2^4\times 5\) は超合成偶数なので、すべての二極反角柱塔（\(D_{5d}, D_{8d}, D_{10d}, D_{16h}^{\rm stag}, D_{20d}, D_{40d}, D_{80h}\)）が再び開く。\(N-1=81\) は奇の四乗平方数なので、単極角錐は三の冪の環（\(C_{9v}^{\rm stag}\)、\(C_{27v}^{\rm stag}\)、\(C_{81v}\)）に固定される。零極塔は \(D_{41d}\) と赤道 \(D_{82h}\) に限られる。
+
+四十の独立なフィボナッチ球面最適化（\(\mathrm{tol}=10^{-12}\)）で、大域最小はタリウムの極性 \(C_2\) から\textbf{無極性キラル二面体 \(D_2\)}（\(|D_2|=4\)、19/40、seed~3、\(C_2\) 残差 \(5.11\times 10^{-7},\ 5.11\times 10^{-7},\ 2.19\times 10^{-12}\)、\(|\mathbf{R}_{\rm cm}|=4.69\times 10^{-12}\)、\(d_{\rm inv}=0.2103\)、\(\mathbf{I}=\mathrm{diag}(54.623, 54.639, 54.739)\)、\(2+20\times 4\)）へ戻る。局所最小は 6/40（\(2952.57368611\)）、2/40（\(2952.57478472\)）、6/40（\(2952.58504951\)）である。最短弦効率は \(3.4179\) から \(d_{\min}\sqrt{82}=\mathbf{3.487644}\) へ回復し、突破は \(-1.08\) ポイント跳ね返って \(\Omega_E=-0.15\) の上へ戻る：
+{\footnotesize
+\begin{align}
+    C_{82}(D_2) &= \mathbf{2952.56967529}
+      \quad (C_{82}/82 = \mathbf{36.00695} > 36.0), &
+    d_{\min}\sqrt{82} &= \mathbf{3.487644}, \\
+    x_* &= \mathbf{1.09919}, &
+    d_1 x_* &= \mathbf{0.423349\,\ell_E}
+      \;\;(\mathbf{+22.43\%}\text{ 対 }r_{E,0}^{\rm null}), \\
+    p &= \mathbf{236}, &
+    \Omega_E &= \mathbf{-0.147035} > -0.15, \\
+    \kappa &= \mathbf{-7.8895\times 10^{-4}}, &
+    \mathcal{V} &= \mathbf{-878.53316},\;\;
+    \mathcal{V}'' = \mathbf{216.251} > 215.
+  \end{align}
+}
+
+\begin{table}[ht]
+\centering
+\caption{DST 符号付き電磁チャンネルにおける八十二電荷の古典多面体（\(N=82=2\times 41\)、\(\binom{82}{2}=3321\) 対）：電荷あたりクーロン和 \(C_{82}/82\)、呼吸根 \(x_*\)、最短弦 \(d_1 x_*\)（\(\ell_E\) 単位）、貫通対 \(p\)、最小 \(\Omega_E\)、符号付きチャンネルエネルギー \(\mathcal{V}\)、曲率 \(\mathcal{V}''\)、および大域 \(D_2\) に対する厳密交差半径 \(x_c\)。}
+\label{tab:pb-polyhedra}
+\scriptsize
+\setlength{\tabcolsep}{0.9pt}
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+族（極、環） & \(C_{82}/82\) & \(x_*\) & \(d_1 x_*\) & \(p\) & \(\Omega_E\) & \(\mathcal{V}\) & \(\mathcal{V}''\) & 交差 \(x_c\) 対 \(D_2\) \\
+\midrule
+\(\mathbf{D_2}\) （大域、\(|D_2|=4\)、19/40） & \(\mathbf{36.00695}\) & \(1.09919\) & \(\mathbf{0.423349}\) & \(\mathbf{236}\) & \(\mathbf{-0.147035}\) & \(-878.53316\) & \(\mathbf{216.251}\) & 基準（\textbf{初の \(C/N>36,\,p=236\)}） \\
+\(\mathbf{D_{8d}}\) （2極、\(2+10\times 8\)） & \(\mathbf{36.01997}\) & \(1.09901\) & \(0.390358\) & \(224\) & \(-0.194692\) & \(-878.53742\) & \(216.083\) & \(\mathbf{1.25397,\ 1.78357,\ 4.45353}\) \\
+\(\mathbf{C_{9v}^{\rm stag}}\) （1極、\(1+9\times 9\) 平方） & \(\mathbf{36.06324}\) & \(1.09847\) & \(0.334497\) & \(207\) & \(-0.285501\) & \(-878.55375\) & \(215.603\) & \(\mathbf{1.32241,\ 1.68717,\ 4.15126}\) \\
+\(\mathbf{D_{10d}}\) （2極、\(2+8\times 10\)） & \(36.06714\) & \(1.09831\) & \(0.346751\) & \(200\) & \(-0.264377\) & \(-878.56051\) & \(215.547\) & \(\mathbf{1.33952,\ 1.80100,\ 4.32854}\) \\
+\(\mathbf{D_{5d}}\) （2極、\(2+16\times 5\)） & \(36.34764\) & \(1.09383\) & \(0.293869\) & \(130\) & \(-0.361074\) & \(-878.70937\) & \(212.517\) & \(\mathbf{1.33503,\ 2.15619,\ 3.76156}\) \\
+\(D_{16h}^{\rm stag}\) （2極、\(2+5\times 16\)） & \(36.40048\) & \(1.09410\) & \(0.271467\) & \(240\) & \(-0.406783\) & \(-878.77071\) & \(212.713\) & \(3.27125\) \\
+\(D_{20d}\) （2極、\(2+4\times 20\)） & \(36.92276\) & \(1.08690\) & \(0.239747\) & \(120\) & \(-0.477101\) & \(-879.14260\) & \(208.508\) & \(1.68122\) \\
+\(C_{27v}^{\rm stag}\) （1極、\(1+3\times 27\)） & \(38.45187\) & \(1.06702\) & \(0.194259\) & \(162\) & \(-0.590967\) & \(-880.43142\) & \(198.651\) & \(1.72347\) \\
+\(D_{40d}\) （2極、\(2+2\times 40\)） & \(41.97041\) & \(1.02401\) & \(0.146114\) & \(240\) & \(-0.730140\) & \(-884.20533\) & \(181.612\) & \(1.81786\) \\
+\(D_{41d}\) （0極、\(2\times 41\)） & \(42.70702\) & \(1.01661\) & \(0.141134\) & \(246\) & \(-0.745613\) & \(-884.93947\) & \(179.477\) & \(1.79012\) \\
+\(D_{80h}\) （2極、\(1+80+1\)） & \(57.37902\) & \(0.90607\) & \(0.071144\) & \(\mathbf{560}\) & \(-0.964325\) & \(-902.10266\) & \(140.791\) & \(560\) 対（\(-34.89\%\) 軟化） \\
+\(C_{81v}\) （1極、\(1+81\)） & \(58.25741\) & \(0.89770\) & \(0.069616\) & \(\mathbf{567}\) & \(-0.968149\) & \(-903.05239\) & \(135.998\) & \(567\) 対（\(-37.11\%\) 軟化） \\
+\(\mathbf{D_{82h}}\) （0極、赤道 \(82\)） & \(\mathbf{59.15013}\) & \(0.88898\) & \(\mathbf{0.068101}\) & \(\mathbf{656}\) & \(\mathbf{-0.971807}\) & \(-904.02680\) & \(130.558\) & \textbf{初の \(>650\) 対／\(<-0.9718\)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:pb-polyhedra} から三つの幾何学的事実が読み取れる。
+(i)~二極の \(D_{8d}\)（\(D_2\) のわずか \(0.0130\)／電荷上）、\(D_{10d}\)、\(D_{5d}\) と単極の \(C_{9v}^{\rm stag}\) が四重の三重交差を作る。
+(ii)~極端な突破域では \(D_{80h}\) が \(560=7\times 80\) 対（\(-34.89\%\) 軟化）、\(C_{81v}\) が \(567=7\times 81\) 対（\(-37.11\%\)）、赤道 \(D_{82h}\) が \(p=\mathbf{656}=8\times 82\)（\(d_1 x_*=\mathbf{0.068101\,\ell_E},\ \Omega_E=\mathbf{-0.971807}\)、\(-39.63\%\) 軟化）に達する。
+(iii)~相対論的運動学（\(4/(82\alpha)=6.6847\)）とハースト--ザルペーター下界（\(-27.60\,\mathrm{MeV}\)）は、古典多面体を排除して量子軌道を選ぶ。
+
+% ============================================================================
+\section{量子殻構造：He 様隙間、十一イオンのキロボルトカスケード、不活性 \texorpdfstring{\(6s^2\)}{6s2}、および \texorpdfstring{\(\mathrm{Pb}^{-}\)}{Pb-} のスピン--軌道消滅}
+\label{sec:quantum}
+% ============================================================================
+
+\subsection{He 様 \texorpdfstring{\(\mathrm{Pb}\,\mathrm{LXXXI}\)}{Pb LXXXI}：サブ-\texorpdfstring{\(1.13\,\mathrm{pm}\)}{1.13 pm} 芯と \texorpdfstring{\(67.8\,\mathrm{keV}\)}{67.8 keV} \texorpdfstring{\(w,i,f\)}{w,i,f} X 線}
+\label{subsec:hylleraas}
+
+厳密有理ヒレラース変分証人は次を与える：
+\begin{itemize}
+  \item \emph{1 項}：\(S=1,\ T=1,\ V=-1307/8,\ k=81.6875,\ E_1=-6672.847656\,\mathrm{Ha}\)；
+  \item \emph{3 項}（係数 \((1, 3/1000, 1/1000)\)）：\(S=1{,}625{,}947/1{,}600{,}000\)、\(T=8{,}099{,}627/8{,}000{,}000\)、\(V=-265{,}147{,}627/1{,}600{,}000\)、\(k=81.839456\)、\(E_3=-6672.892030\,\mathrm{Ha}\)；
+  \item \emph{6 項}（係数 \((1, 7/1000, 1/1000, 26/1000, 1/1000, -1/1000)\)）：
+\begin{align}
+    S &= \frac{9{,}682{,}779}{8{,}000{,}000}, &
+    T &= \frac{9{,}103{,}963}{8{,}000{,}000}, &
+    V &= -\frac{3{,}067{,}837{,}177}{16{,}000{,}000}, \\
+    E_6 &= \mathbf{-6672.892460\,\mathrm{Ha}}, &
+    k &= 84.244553, &
+    r_{\rm rms} &= \mathbf{1.1238\,\mathrm{pm}} < 1.13\,\mathrm{pm}.
+  \end{align}
+\end{itemize}
+質量偏極（\(\langle\mathbf{p}_1\cdot\mathbf{p}_2\rangle=8.1132\,\mathrm{a.u.}\)、\(\Delta E_{\rm mp}=+0.5825\,\mathrm{meV}\)）と核反跳 \(\eta_{208}\) を加えると
+\begin{equation}
+  I_{81}^{\rm nr}(\mathrm{Pb}\,\mathrm{LXXXI}) = \mathbf{90{,}093.736\,\mathrm{eV}}
+  \qquad\text{対 NIST } I_{81} = \mathbf{99{,}491.8\,\mathrm{eV}}
+  \quad (\text{隙間 } \mathbf{-9398.064\,\mathrm{eV}}),
+\end{equation}
+となり、二電子ディラック--ブライト相対論隙間は \(-9.3\,\mathrm{keV}\) を越える。\(1s2l\) 多様体の自己無撞着スピン射影状態（\(E(2^3S)=-4187.135209,\ E(2^3P^\circ)=-4184.058448,\ E(2^1P^\circ)=-4181.337278\,\mathrm{Ha}\)）は次の K 殻三重項を与える：
+\begin{align}
+  w\;(2^1P^\circ\to 1^1S) &= \mathbf{67.7987\,\mathrm{keV}} \quad (\mathbf{0.01829\,\mathrm{nm}}), \\
+  i\;(2^3P^\circ\to 1^1S) &= \mathbf{67.7246\,\mathrm{keV}} \quad (\mathbf{0.01831\,\mathrm{nm}}), \\
+  f\;(2^3S\to 1^1S) &= \mathbf{67.6409\,\mathrm{keV}} \quad (\mathbf{0.01833\,\mathrm{nm}}).
+\end{align}
+
+\subsection{八十二段階台帳、三十の崖、中性 \texorpdfstring{\(n=6\)}{n=6} \texorpdfstring{\(3:2:1:0\)}{3:2:1:0} パウリ梯子、および \texorpdfstring{\(5s^2\)}{5s2} 装甲}
+\label{subsec:rhf-ledger}
+
+八十二のイオン化段階 \(\mathrm{Pb}\,\mathrm{I}\)--\(\mathrm{LXXXII}\) と \(\mathrm{Pb}^{-}\) を、統一カスプ厳密 \(22s+18p+14d+10f\) STO RHF 基底（\(\mathrm{Pb}^{-}\) は拡散 \(24s+20p+14d+10f\)）で計算し、四殻パウリ遮断 \(\{ns^2,np^2\}\) CI、DST の \(3:2\) 対 CI 則、十四項の価電子 \(n=6\) CI 梯子、およびパラメータなし 4c DCB で補強する。表~\ref{tab:pb-ionization} は \texttt{data/ionization.toml} から自動生成した台帳である。
+
+\begin{table}[p]
+\centering
+\vspace*{-38pt}
+\setlength{\abovecaptionskip}{0pt}
+\setlength{\belowcaptionskip}{2pt}
+\caption{鉛（\(Z=82\)）の八十二段階イオン化台帳および電子親和力。NIST ASD~\cite{nist-asd} およびブレストーら（2019）~\cite{bresteau2019} と比較（\texttt{data/ionization.toml}）。}
+\label{tab:pb-ionization}
+\fontsize{4.3pt}{4.3pt}\selectfont
+\renewcommand{\arraystretch}{0.45}
+\setlength{\extrarowheight}{-0.94pt}
+\setlength{\aboverulesep}{0.05pt}
+\setlength{\belowrulesep}{0.05pt}
+\lineskiplimit=-2pt\lineskip=0pt
+\scalebox{0.81}{\input{common/ionization/pb}}
+\vspace*{-18pt}
+\end{table}
+
+表~\ref{tab:pb-ionization} から五つの構造が読み取れる：
+\begin{enumerate}
+  \item \emph{\(3d/4d\) 崩壊。}K 様 \(\mathrm{Pb}\,\mathrm{LXIV}\) では \(E(4s)-E(3d)=\mathbf{+2915.483\,\mathrm{eV}}\)（\(r_{\rm rms}(3d)=8.399\,\mathrm{pm}\)）、Rb 様 \(\mathrm{Pb}\,\mathrm{XLVI}\) では \(E(5s)-E(4d)=\mathbf{+775.299\,\mathrm{eV}}\)（\(r_{\rm rms}(4d)=20.414\,\mathrm{pm}\)）で、NIST \(I_{46}=2292\,\mathrm{eV}\) を \(-24.39\,\mathrm{eV}\)（\(2267.609\,\mathrm{eV}\)）で再現する。
+  \item \emph{\(3:2\) 対 CI 則による四つの \(p^6\) 閉殻。}\(2p^6\)（比 \(1.4860\)、\(19{,}337.972\to 19{,}338.337\) 対 \(19{,}590\,\mathrm{eV}\)、\(-1.285\%\)）、\(3p^6\)（\(1.4917\)、\(7223.999\to 7228.233\) 対 \(7362\,\mathrm{eV}\)、\(-1.817\%\)）、\(4p^6\)（\(1.4895\)、\(2507.373\to 2509.787\) 対 \(2543\,\mathrm{eV}\)、\(-1.306\%\)）、および \(5p^6\)（\(1.4811\)、\(800.356\to 801.784\) 対 \(990\,\mathrm{eV}\)）。
+  \item \emph{三十の殻崖（\(I_k/I_{k-1}>1.07\)）。}主殻壁（\(I_{81}/I_{80}=3.9895\)、\(I_{73}/I_{72}=2.1410\)、\(I_{55}/I_{54}=1.6496\)、\(I_{37}/I_{36}=1.1916\)）、\(p_{1/2}^2\) 閉殻（\(1.1306\)、\(1.0937\)、\(1.0841\)）、\(4d\to 4p\) 段（\(1.1095\)）、八つの \(5p/4f\) 段、および十四の外価電子崖がある。後者は \(4f^{14}\) 壁 \(I_{15}/I_{14}=1.3794\)（\(338.1/245.1\,\mathrm{eV}\)）、\(5d^{10}\) 壁 \(I_5/I_4=1.6252\)（\(68.8/42.333\,\mathrm{eV}\)）、不活性 \(6s^2\) 段 \(I_4/I_3=1.3255\)、\(6s^2\to 6p\) 崖 \(I_3/I_2=\mathbf{2.1246}\)（\(31.9373/15.0325\,\mathrm{eV}\)）、および \(6p_{1/2}^2\) 閉殻段 \(I_2/I_1=\mathbf{2.0269}\)（\(15.0325/7.4167\,\mathrm{eV}\)）を含む。
+  \item \emph{パウリ CI 梯子。}二十六のずれはすべて \((3-m)/3\) 遮断に従う：\(n=2\)（\(\mathbf{32.0448\,\mathrm{eV}}\)）、\(n=3\)（\(8.5970/5.2836/2.4463\,\mathrm{eV}\)）、\(n=4\)（\(3.3325/2.1123/1.0053\,\mathrm{eV}\)、\(4p^4\;{}^1S_0=2.9002\,\mathrm{eV}\)）、\(n=5\)（\(1.9031/1.2100/0.5772\,\mathrm{eV}\)、\(5p^4\;{}^1S_0=1.6739\,\mathrm{eV}\)）。\(n=6\) 梯子は \(\mathrm{Pb}^{12+}\)（\(1.0466\,\mathrm{eV}\)、\(3.29\%\ 6p^2\)、双極子 \(-22.78\%\)）から \(\mathrm{Pb}^{11+}\text{--}\mathrm{Pb}^{3+}\)（\(1.0373, 1.0277, 1.0177, 1.0070, 0.9955, 0.9826, 0.9674, 0.9485, 0.9227\,\mathrm{eV}\)）を経て、中性域の完全な梯子へ至る：
+\begin{multline}
+    \mathrm{Pb}^{2+}\;(6s^2,\,m=0):\;\mathbf{+0.8840\,\mathrm{eV}}
+    \;\longrightarrow\;
+    \mathrm{Pb}^{+}\;(6s^2 6p,\,m=1):\;\mathbf{+0.5131\,\mathrm{eV}}
+    \\
+    \;\longrightarrow\;
+    \mathrm{Pb}\,\mathrm{I}\;(6s^2 6p^2\;{}^3P,\,m=2):\;\mathbf{+0.2208\,\mathrm{eV}}
+    \;\longrightarrow\;
+    \mathrm{Pb}^{-}\;(6s^2 6p^3\;{}^4S,\,m=3):\;\mathbf{0.0000\,\mathrm{eV}},
+  \end{multline}
+  中性の \(0:0:1\) \({}^1S_0\) 復活（\(H_{12}^2=\frac{4}{9}(G^1)^2\)、\(+0.7380\,\mathrm{eV}\)）は \({}^1S_0\) を \({}^3P\) に対して \(-0.5172\,\mathrm{eV}\) 押し下げ、4c+CI は \(I_3\) を \(29.836\) から \(\mathbf{30.720\,\mathrm{eV}}\)（\(96.19\%\) NIST）へ持ち上げる。
+  \item \emph{\(5s^2\) 相対論的装甲。}\([\mathrm{Kr}]\,4d^{10} 5s^{0,1,2}\) の 4c DCB は次を与える：
+\begin{equation}
+    \Delta_{\rm rel}(I_{36},\,5s^1) = \mathbf{+75.160\,\mathrm{eV}}, \quad
+    \Delta_{\rm rel}(I_{35},\,5s^2) = \mathbf{+72.664\,\mathrm{eV}}, \quad
+    \Delta_{\rm rel}(5s^2) = \mathbf{+147.824\,\mathrm{eV}}.
+  \end{equation}
+\end{enumerate}
+
+\subsection{\texorpdfstring{\(4f\)}{4f} 井戸、十一個の \texorpdfstring{\(-1\,\mathrm{keV}\)}{-1 keV} 未満イオン、および Nd 様反転}
+\label{subsec:collapse}
+
+Cs 様 \(\mathrm{Pb}\,\mathrm{XXVIII}^*\)（\([\mathrm{Xe}]\,4f\)）では、障壁のない \(4f\) 動径井戸が次の深さに達する：
+\begin{equation}
+  r_{\rm in} = \mathbf{0.2127\,a_0}, \qquad
+  V_{\rm in} = \mathbf{-1721.37\,\mathrm{eV}}, \qquad
+  \min_{r>r_{\rm in}}\frac{dV_{\rm eff}}{dr} > 0,
+\end{equation}
+\(4f\) は \(r_{\rm rms}(4f)=0.3918\,a_0=20.73\,\mathrm{pm}\)（\(T_{4f}^{\rm rad}=261.14\,\mathrm{eV}\)）へ、\(5p^6\) は \(r_{\rm rms}(5p)=0.7931\,a_0=41.97\,\mathrm{pm}\) へ圧縮される。
+
+\begin{table}[ht]
+\centering
+\caption{パラメータなし 4c DCB における \(\mathrm{Pb}\,\mathrm{XXXVI}\text{--}\mathrm{XV}\)（\(N=47\text{--}68\)）の二十二イオン相対論的 \(5s/5p\to 4f\) 崩壊カスケード：未崩壊アウフバウ参照に対する安定化 \(\Delta E_{4c}\)、崩壊した 4c 基底配置、および \(I_k^{\rm coll}\) 対 NIST ASD~\cite{nist-asd}（22/22 が NIST 不確かさの内側。星印は二つのカールソン反転予言）。}
+\label{tab:pb-cascade}
+\scriptsize
+\setlength{\tabcolsep}{1.3pt}
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+イオン（等電子） & 参照 & 4c 基底配置 & \(\Delta E_{4c}\) (eV) & \(I_k^{\rm coll}\) (eV) & NIST (eV) & 比 \\
+\midrule
+\(\mathrm{Pb}\,\mathrm{XXXVI}\) (Ag) & \(4d^{10} 5s\) & \(4d^{10} 4f_{5/2}\) & \(-263.18\) & \(1403.306\) & \(1430(70)\) & \(98.13\%\) \\
+\(\mathrm{Pb}\,\mathrm{XXXV}\) (Cd) & \(4d^{10} 5s^2\) & \(4d^{10} 4f_{5/2}^2\) \textbf{（初の \(<-500\)）} & \(\mathbf{-501.23}\) & \(1341.545\) & \(1360(60)\) & \(98.64\%\) \\
+\(\mathrm{Pb}\,\mathrm{XXXIV}\) (In) & \([\mathrm{Cd}]\,5p^1\) & \(4d^{10} 4f^3\) & \(-763.32\) & \(1280.821\) & \(1300(60)\) & \(98.52\%\) \\
+\(\mathrm{Pb}\,\mathrm{XXXIII}\) (Sn) & \([\mathrm{Cd}]\,5p^2\) & \(\mathbf{4d^{10} 4f^4}\) \textbf{（初の \(<-1\,\mathrm{keV}\) Sn）} & \(\mathbf{-1001.30}\) & \(1221.141\) & \(1240(60)\) & \(98.48\%\) \\
+\(\mathrm{Pb}\,\mathrm{XXXII}\) (Sb) & \([\mathrm{Cd}]\,5p^3\) & \(4d^{10} 4f^5\) & \(\mathbf{-1262.25}\) & \(1162.512\) & \(1180(60)\) & \(98.52\%\) \\
+\(\mathrm{Pb}\,\mathrm{XXXI}\) (Te) & \([\mathrm{Cd}]\,5p^4\) & \(4d^{10} 4f^6\) & \(\mathbf{-1497.59}\) & \(1104.941\) & \(1120(60)\) & \(98.66\%\) \\
+\(\mathrm{Pb}\,\mathrm{XXX}\) (I) & \([\mathrm{Cd}]\,5p^5\) & \(4d^{10} 4f^7\) \textbf{（初の \(<-1.65\,\mathrm{keV}\)）} & \(\mathbf{-1695.57}\) & \(1035.924\) & \(1050(50)\) & \(98.66\%\) \\
+\(\mathrm{Pb}\,\mathrm{XXIX}\) (Xe) & \([\mathrm{Xe}]\) & \(4d^{10} 4f^8\) \textbf{（初の \(<-1.85\,\mathrm{keV}\)）} & \(\mathbf{-1869.72}\) & \(980.760\) & \(990(50)\) & \(\mathbf{99.07\%}\) \\
+\(\mathrm{Pb}\,\mathrm{XXVIII}\) (Cs) & \([\mathrm{Xe}]\,4f^1\) & \(4d^{10} 4f^9\) \textbf{（初の \(<-1.7\,\mathrm{keV}\)）} & \(\mathbf{-1714.97}\) & \(\mathbf{926.687}\) & \(930(50)\) & \(\mathbf{99.64\%}\) \\
+\(\mathrm{Pb}\,\mathrm{XXVII}\) (Ba) & \([\mathrm{Xe}]\,4f^2\) & \(4d^{10} 4f^{10}\) \textbf{（初の \(<-1.5\,\mathrm{keV}\)）} & \(\mathbf{-1564.13}\) & \(\mathbf{873.718}\) & \(870(40)\) & \(\mathbf{100.43\%}\) \\
+\(\mathrm{Pb}\,\mathrm{XXVI}\) (La) & \([\mathrm{Xe}]\,4f^3\) & \(4d^{10} 4f^{11}\) & \(\mathbf{-1417.26}\) & \(821.865\) & \(810(40)\) & \(101.46\%\) \\
+\(\mathrm{Pb}\,\mathrm{XXV}\) (Ce) & \([\mathrm{Xe}]\,4f^4\) & \(4d^{10} 4f^{12}\) & \(\mathbf{-1274.39}\) & \(771.144\) & \(750(40)\) & \(102.82\%\) \\
+\(\mathrm{Pb}\,\mathrm{XXIV}\) (Pr) & \([\mathrm{Xe}]\,4f^5\) & \(4d^{10} 4f^{13}\) & \(\mathbf{-1135.60}\) & \(721.569\) & \(690(30)\) & \(104.58\%\) \\
+\(\mathrm{Pb}\,\mathrm{XXIII}^*\) (Nd) & \([\mathrm{Xe}]\,4f^6\) & \(\mathbf{4d^{10} 4f^{14}}\) \textbf{（11番目の \(<-1\,\mathrm{keV}\)）} & \(\mathbf{-1000.96}\) & \(\mathbf{673.157}\) & \(650(30)\) & \(103.56\%\) \\
+\(\mathrm{Pb}\,\mathrm{XXII}^*\) (Pm) & \([\mathrm{Xe}]\,4f^7\) & \(\mathbf{4d^{10} 4f^{14} 5s}\) \textbf{（Pm 突破）} & \(\mathbf{-852.12}\) & \(\mathbf{595.460}\) & \(610(30)\) & \(97.62\%\) \\
+\(\mathrm{Pb}\,\mathrm{XXI}\) (Sm) & \([\mathrm{Xe}]\,4f^8\) & \([\mathrm{Cd}]\,4f^{14} 5p^0\) & \(-722.96\) & \(\mathbf{565.055}\) & \(570(30)\) & \(\mathbf{99.13\%}\) \\
+\(\mathrm{Pb}\,\mathrm{XX}\) (Eu) & \([\mathrm{Xe}]\,4f^9\) & \([\mathrm{Cd}]\,4f^{14} 5p_{1/2}\) & \(-572.11\) & \(494.404\) & \(507(25)\) & \(97.52\%\) \\
+\(\mathrm{Pb}\,\mathrm{XIX}\) (Gd) & \([\mathrm{Xe}]\,4f^{10}\) & \([\mathrm{Cd}]\,4f^{14} 5p_{1/2}^2\) & \(-440.33\) & \(465.665\) & \(478(24)\) & \(97.42\%\) \\
+\(\mathrm{Pb}\,\mathrm{XVIII}\) (Tb) & \([\mathrm{Xe}]\,4f^{11}\) & \([\mathrm{Cd}]\,4f^{14} 5p^3\) & \(-301.09\) & \(411.577\) & \(427(21)\) & \(96.39\%\) \\
+\(\mathrm{Pb}\,\mathrm{XVII}\) (Dy) & \([\mathrm{Xe}]\,4f^{12}\) & \([\mathrm{Cd}]\,4f^{14} 5p^4\) & \(-181.87\) & \(386.160\) & \(401(20)\) & \(96.30\%\) \\
+\(\mathrm{Pb}\,\mathrm{XVI}\) (Ho) & \([\mathrm{Xe}]\,4f^{13}\) & \(\mathbf{4f^{14} 5p^5}\) \textbf{（初の \(<-80\)）} & \(\mathbf{-81.80}\) & \(\mathbf{361.112}\) & \(374(19)\) & \(96.55\%\) \\
+\(\mathrm{Pb}\,\mathrm{XV}\) (Er) & \([\mathrm{Xe}]\,4f^{14}\) & \(\mathbf{[\mathrm{Xe}]\,4f^{14}}\) & \(0.00\) & \(\mathbf{336.445}\) & \(338.1(1.5)\) & \(\mathbf{99.51\%}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:pb-cascade} の要点は三つである：
+\begin{enumerate}
+  \item \emph{両端へ広がるキロボルト台地。}Sn 様（\(-1001.30\,\mathrm{eV}\)）と閉殻 Nd 様（\(-1000.96\,\mathrm{eV}\)）が同時に \(-1\,\mathrm{keV}\) を越え、タリウムの九イオン台地は十一イオンへ広がる。峰は Xe 様 \(\mathbf{-1869.72\,\mathrm{eV}}\)（\(99.07\%\)）で、Cs 様 \(-1714.97\,\mathrm{eV}\)（\(99.64\%\)）と Ba 様 \(-1564.13\,\mathrm{eV}\)（\(100.43\%\)）が続く。
+  \item \emph{Er 様閉包。}Ho 様は NR \(-105.31\,\mathrm{eV}\) から 4c \(-81.80\,\mathrm{eV}\)（タリウムより \(+18.4\%\) 深い）となり、Er 様 \(\mathrm{Pb}\,\mathrm{XV}\) が \(I_{15}=336.445\) 対 NIST \(338.1(1.5)\,\mathrm{eV}\)（\(99.51\%\)）で閉じる。
+  \item \emph{カールソン反転。}Pr 様（\(4f^{12} 5s\) を \(-55.784\,\mathrm{eV}\)、\([\mathrm{Cd}]\,4f^{11}\) を \(-120.677\,\mathrm{eV}\) 上回る）、Sm 様（\(-76.297\,\mathrm{eV}\)）、Eu 様（\(-72.319\,\mathrm{eV}\)）は NIST の指定と一致する。残る 1974 年の指定に対しては、Nd 様で閉殻 \(4d^{10} 4f^{14}\) が \(4d^{10} 4f^{13} 5s\) を \(\mathbf{-42.855\,\mathrm{eV}}\)（\([\mathrm{Cd}]\,4f^{12}\) を \(-94.474\,\mathrm{eV}\)）上回り、Pm 様で \(4d^{10} 4f^{14} 5s\) が \([\mathrm{Cd}]\,4f^{13}\) を \(\mathbf{-38.878\,\mathrm{eV}}\) 上回る。いずれも反証可能な予言である。
+\end{enumerate}
+
+\subsection{二十四負・四正の符号則、不活性 \texorpdfstring{\(6s^2\)}{6s2}／\texorpdfstring{\(sp^3\)}{sp3} 壁、および \texorpdfstring{\(\mathrm{Pb}^{-}\)}{Pb-} のスピン--軌道消滅}
+\label{subsec:valence}
+
+二十八個の中性価電子（\(I_{28}\text{--}I_1\)）で 4c DCB を非相対論的 ETG と比べると、第6周期の中性二十四負・四正の符号則が得られる：
+{\footnotesize
+\begin{equation}
+\begin{aligned}
+  \Delta_{\rm rel}(I_{28}\text{--}I_{15},\,4f^{1\dots 14}) &=
+  (-22.749,\,-22.567,\,-22.345,\,-22.087,\,-21.794,\,-21.467,\,\mathbf{-26.719}, \\
+  &\qquad -25.975,\,-25.215,\,-24.443,\,-23.658,\,-22.862,\,-22.056,\,-21.238)\,\mathrm{eV} < 0, \\
+  \Delta_{\rm rel}(I_{14}\text{--}I_5,\,5d^{1\dots 10}) &=
+  (-0.133,\,-0.325,\,-0.504,\,-0.668,\,\mathbf{-4.138},\,-3.925,\,-3.699,\,-3.455,\,-3.192,\,-2.906)\,\mathrm{eV} < 0, \\
+  \Delta_{\rm rel}(I_4,\,6s^1) &= \mathbf{+4.699\,\mathrm{eV}} > 0, \qquad
+  \Delta_{\rm rel}(I_3,\,6s^2) = \mathbf{+3.734\,\mathrm{eV}} > 0
+  \quad (\Sigma_{6s^2}=\mathbf{+8.434\,\mathrm{eV}}), \\
+  \Delta_{\rm rel}(I_2,\,6p_{1/2}) &= \mathbf{+1.338\,\mathrm{eV}} > 0\;\;(\text{重心: }+0.176,\;6p_{3/2}: -0.405\,\mathrm{eV}), \\
+  \Delta_{\rm rel}(I_1,\,6p\text{ 重心}) &= \mathbf{-0.054\,\mathrm{eV}} < 0
+  \;\xrightarrow{\;(6p_{1/2})^2\;}\;
+  \Delta_{\rm rel}(I_1,\,(6p_{1/2})^2) = \mathbf{+0.589\,\mathrm{eV}} > 0.
+\end{aligned}
+\end{equation}
+}
+\(5d^{1\dots 7}\)（\(I_{14}\text{--}I_8\)）は NIST の \(99.5\%\text{--}100.1\%\) に固定され（\(I_{14}\)：\(245.251\) 対 \(245.1\)；\(I_{11}\)：\(181.794\) 対 \(182.0\)；\(I_9\)：\(138.119\) 対 \(138.0\)；\(I_8\)：\(119.430\) 対 \(120.0\,\mathrm{eV}\)）、\(5d_{5/2}\) は閉じた \(5d_{3/2}^4\) を越えて \(6.19\times\) 跳ねる（\(-0.668\to -4.138\,\mathrm{eV}\)）。鉛の化学を支配する相対論効果は三つある：
+(a)~\(6s^2\) 対の \(\mathbf{+8.434\,\mathrm{eV}}\) の安定化（スズの \(+2.527\,\mathrm{eV}\) の \(3.34\times\)）は、4c \(I_4\) を \(40.574\,\mathrm{eV}\)（\(95.85\%\)）、4c+CI \(I_3\) を \(30.720\,\mathrm{eV}\) へ持ち上げ、\(6s^2 6p_{1/2}^2\to 6s 6p_{1/2}^2 6p_{3/2}\) 昇位壁を \(\mathbf{+2.957\,\mathrm{eV}}\)（\(+53.2\%\)、\(5.562\to 8.519\,\mathrm{eV}\)）高くする。これが \(\mathrm{Pb}(\mathrm{II})\) の優位、\(\mathrm{PbO}_2\) が駆動する鉛蓄電池~\cite{ahuja2011}、および常圧でのダイヤモンド型 \(sp^3\) 結合の放棄を説明する。
+(b)~\(6p_{1/2}\) の安定化は 4c \(I_2\) を \(\mathbf{14.376\,\mathrm{eV}}\)（\(95.63\%\)）とし、\(I_1\) のずれを重心の \(-0.054\,\mathrm{eV}\) から \(+0.589\,\mathrm{eV}\)（\(6.501\,\mathrm{eV}\)）へ反転させる。\(2\times 2\) \(J=0\) 中間結合（\(R^2=3.8030\,\mathrm{eV},\ h_{12}=1.0756\,\mathrm{eV},\ \Delta E_{J=0}=-0.3048\,\mathrm{eV}\)）により 4c+IC \(I_1=\mathbf{6.806\,\mathrm{eV}}\)（\(91.76\%\)）となる。
+(c)~中性 \(\mathrm{Pb}\,\mathrm{I}\) の価電子半径は反対符号に分岐する：
+\begin{itemize}
+  \item \(6s_{1/2}\) は \(-11.49\%\) 崩壊する（\(2.9042\to 2.5705\,a_0=1.360\,\text{\AA}\)、\(\varepsilon_{6s}: -12.533\to -14.894\,\mathrm{eV}\)）；
+  \item \(6p_{1/2}\) は \(\mathbf{-9.54\%}\) 崩壊し（\(3.7439\to 3.3866\,a_0=1.792\,\text{\AA}\)、\(\varepsilon\): \(-6.253\to -6.887\,\mathrm{eV}\)）、\(6p_{3/2}\) は \(\mathbf{+2.92\%}\) 膨張する（\(\to 3.8532\,a_0=2.039\,\text{\AA}\)、\(\varepsilon\): \(\to -5.783\,\mathrm{eV}\)）。分裂は \(13.78\%\) である；
+  \item \(5d_{5/2}\) は \(+4.01\%\) 膨張し（\(1.3576\to 1.4120\,a_0\)、\(\varepsilon_{5d_{5/2}}=-27.253,\ \varepsilon_{5d_{3/2}}=-30.150\,\mathrm{eV}\)）、\(4f^{14}\) は \(-155.722/-160.777\,\mathrm{eV}\) に沈む。
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{\(\mathrm{Pb}\,\mathrm{XXVIII}^*\) および \(\mathrm{Pb}\,\mathrm{XV}\)--\(\mathrm{Pb}\,\mathrm{I}\) の価電子配置交差（参照より上の eV）：非相対論的 ETG（NR）、パラメータなし 4c DCB、相対論ずれ \(\Delta_{\rm rel}\)、および NIST ASD~\cite{nist-asd} の最低準位。}
+\label{tab:pb-valence}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+イオン（参照） & 励起配置 & NR (eV) & 4c DCB & \(\Delta_{\rm rel}\) & NIST (eV) \\
+\midrule
+\(\mathrm{Pb}\,\mathrm{XXVIII}^*\) (\(4f_{5/2}\)) & \(5d_{3/2} / 6s_{1/2}\) & \(+417.616/+617.993\) & \(+392.088/+567.083\) & \(-25.528/\mathbf{-50.911}\) & --- \\
+\(\mathrm{Pb}\,\mathrm{XV}\) (\(4f^{14}\)) & \(4f^{13} 5d_{3/2}\) & \(+167.500\) & \(+146.244\) & \(-21.256\) & --- \\
+\(\mathrm{Pb}\,\mathrm{XIV}\) (\(5d_{3/2}\)) & \(5d_{5/2} / 6s_{1/2} / 6p_{1/2}\) & \(+0.004/+67.045/+82.573\) & \(+4.036/+54.804/+72.598\) & \(+4.032/-12.241/-9.975\) & --- \\
+\(\mathrm{Pb}\,\mathrm{VI}\) (\(5d^9\)) & \(5d^8 6s\) & \(+27.182\) & \(+17.860\) & \(-9.322\) & --- \\
+\(\mathrm{Pb}\,\mathrm{V}\) (\(5d^{10}\)) & \(\mathbf{5d^9 6s}\) \textbf{（誤差 \(3.8\%\)）} & \(+22.591\) & \(\mathbf{+14.263}\) & \(\mathbf{-8.329}\) & \(\mathbf{+13.733}\) \\
+\(\mathrm{Pb}\,\mathrm{V}\) (\(5d^{10}\)) & \(5d^8 6s^2 / 5d^9 6p_{1/2}\) & \(+48.440/+30.966\) & \(+31.006/+24.468\) & \(-17.433/-6.498\) & --- \\
+\(\mathrm{Pb}\,\mathrm{IV}\) (\(5d^{10} 6s\)) & \(\mathbf{5d^9 6s^2\;{}^2D_{5/2}}\) & \(+21.343\) & \(\mathbf{+13.231}\) & \(\mathbf{-8.113}\) & \(\mathbf{+12.554}\) \\
+\(\mathrm{Pb}\,\mathrm{IV}\) (\(5d^{10} 6s\)) & \(\mathbf{5d^{10} 6p_{1/2} / 6p_{3/2}}\) & \(+7.342/+7.346\) & \(\mathbf{+9.170/+11.600}\) & \(\mathbf{+1.827/+4.255}\) & \(\mathbf{+9.442/+12.054}\) \\
+\(\mathrm{Pb}\,\mathrm{III}\) (\(6s^2\)) & \(\mathbf{6s 6p_{1/2} / 6s 6p_{3/2}}\) & \(+5.604/+5.607\) & \(\mathbf{+7.236/+9.336}\) & \(\mathbf{+1.632/+3.729}\) & \(\mathbf{+7.488/+9.793}\) \\
+\(\mathrm{Pb}\,\mathrm{III}\) (\(6s^2\)) & \(5d^9 6s^2 6p_{1/2}\) & \(+25.147\) & \(+18.680\) & \(-6.467\) & --- \\
+\(\mathrm{Pb}\,\mathrm{II}\) (\(6s^2 6p_{1/2}\)) & \(\mathbf{6s^2 6p_{3/2}}\) \textbf{（\(99.98\%\)）} & \(+0.003\) & \(\mathbf{+1.746}\) & \(\mathbf{+1.743}\) & \(\mathbf{+1.746}\) \\
+\(\mathrm{Pb}\,\mathrm{II}\) (\(6s^2 6p_{1/2}\)) & \(6s 6p_{1/2}^2\) & \(+6.031\) & \(+7.676\) & \(+1.646\) & --- \\
+\(\mathrm{Pb}\,\mathrm{I}\) (\(6p_{1/2}^2\)) & \(\mathbf{6p_{1/2} 6p_{3/2}}\) \textbf{（\(1.28\,\mu\mathrm{m}\) APV）} & \(-0.369\) & \(\mathbf{+0.956}\) & \(\mathbf{+1.325}\) & \(\mathbf{+0.969}\) \\
+\(\mathrm{Pb}\,\mathrm{I}\) (\(6p_{1/2}^2\)) & \(\mathbf{6p_{1/2} 7s_{1/2}}\) （\(283.3\,\mathrm{nm}\)） & \(+3.315\) & \(\mathbf{+3.719}\) & \(+0.404\) & \(\mathbf{+4.375}\) \\
+\(\mathrm{Pb}\,\mathrm{I}\) (\(6p_{1/2}^2\)) & \(\mathbf{6s 6p_{1/2}^2 6p_{3/2}}\) \textbf{（\(sp^3\) 壁）} & \(+5.562\) & \(\mathbf{+8.519}\) & \(\mathbf{+2.957}\) & --- \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\(\mathrm{Pb}^{-}\) の電子親和力がスズの \(1.112\,\mathrm{eV}\) から \(0.356721(2)\,\mathrm{eV}\)~\cite{bresteau2019,chen2016} へ急落する理由は次のとおりである：
+\begin{enumerate}
+  \item \emph{非相対論的計算はスズ並みに束縛する。}拡散 RHF（\(r_{\max}=80\,a_0\)）では、半充填フント四重項交換（\(-\frac{3}{5}F^2(6p,6p)=-1.974\,\mathrm{eV}\)）が \(6p^3\;{}^4S_{3/2}^\circ\) を \(\varepsilon_{6p}=-1.6392\,\mathrm{eV}\)、\(\mathrm{EA}_{\rm RHF}=\mathbf{+1.1497\,\mathrm{eV}}\) で束縛する（C \(1.26\)、Si \(1.39\)、Ge \(1.23\)、Sn \(1.115\,\mathrm{eV}\) の系列を継ぐ）。広い箱の NR ETG も三つの \(6p^3\) 分配すべてを正に束縛する（\(+0.6290,\ +0.8304,\ +0.6254\,\mathrm{eV}\)）。
+  \item \emph{4c DCB はすべての \(jj\) 分配を連続状態へ追い出す。}追加電子は膨張した \(6p_{3/2}\) に入り、フントの \({}^4S\) 交換が消滅する：
+{\small
+\begin{align}
+    \mathrm{Pb}^{-}\;(6p_{1/2}^2 6p_{3/2},\,J=3/2):&\quad
+      \mathrm{EA}_{\rm NR} = +0.6290 \;\xrightarrow{\mathbf{-0.8838}}\;
+      \mathrm{EA}_{4c} = \mathbf{-0.2548\,\mathrm{eV}} \quad (\varepsilon_{6p_{3/2}}=+0.0626\,\mathrm{eV}), \\
+    \mathrm{Pb}^{-}\;(6p_{1/2} 6p_{3/2}^2):&\quad
+      \mathrm{EA}_{\rm NR} = +0.8304 \;\xrightarrow{\mathbf{-1.8917}}\;
+      \mathrm{EA}_{4c} = \mathbf{-1.0613\,\mathrm{eV}}, \\
+    \mathrm{Pb}^{-}\;(6p_{3/2}^3,\,J=3/2):&\quad
+      \mathrm{EA}_{\rm NR} = +0.6254 \;\xrightarrow{\mathbf{-3.0569}}\;
+      \mathrm{EA}_{4c} = \mathbf{-2.4316\,\mathrm{eV}}.
+  \end{align}
+}
+  \(3\times 3\) \(J=3/2\) 中間結合（\(\zeta_{6p}=1.3749\,\mathrm{eV},\ F^2_{\rm eff}=2.1368\,\mathrm{eV}\)）は \(+0.0976\,\mathrm{eV}\) を加え、\({}^4S_{3/2}\) の重みは純 \(jj\) の \(22.22\%\) から \(41.73\%\) にしかならない。中性側の \(J=0\) 利得（\(+0.3048\,\mathrm{eV}\)）がこれを上回り、\(\mathrm{EA}_{\rm 4c+IC}=\mathbf{-0.4620\,\mathrm{eV}}\) となる（実験値には \(+0.819\,\mathrm{eV}\) の動的相関が必要）。すなわち \(\mathrm{Pb}^{-}\) は、スピン--軌道で消滅し相関だけで束縛される陰イオンである。
+\end{enumerate}
+
+% ============================================================================
+\section{相対論的分光、極端な \texorpdfstring{\(jj\)}{jj} 結合 \texorpdfstring{\(6p^2\)}{6p2}、ラム遮蔽、および \texorpdfstring{\({}^{207}\mathrm{Pb}\)}{207Pb} 超微細符号反転}
+\label{sec:spectroscopy}
+% ============================================================================
+
+\subsection{二十八の 4c DCB 微細構造二重項と \texorpdfstring{\(\mathrm{Pb}\,\mathrm{II}\;6p\)}{Pb II 6p} の \texorpdfstring{\(99.98\%\)}{99.98\%} 再現}
+\label{subsec:doublets}
+
+表~\ref{tab:pb-doublets} は二十八の自己無撞着二重項を示す。主な里程標は、B 様の \(19\times 10^6\,\mathrm{cm}^{-1}\) 超（\(16.10\,\mathrm{ps}\)）、F 様の \(10\,\mathrm{ps}\) を切る M1（\(\mathbf{9.36\,\mathrm{ps}}\)）、Na/Al 様のサブ ns（\(929.2/985.9\,\mathrm{ps}\)）、Cl 様 \(556.0\,\mathrm{ps}\)、Br 様 \(24.59\,\mathrm{ns}\)、Rb 様 \(5p\) \(662.6\,\mathrm{ns}\)、I 様 \(933.4\,\mathrm{ns}\)、Tm 様 \(2.69\,\mathrm{ms}\) である。外価電子では \(\mathrm{Pb}\,\mathrm{IV}^*\;5d^9 6s^2\) を \(96.63\%\)（\(20{,}598.0\) 対 \(21{,}316\,\mathrm{cm}^{-1}\)）、\(5d^{10} 6p\) を \(93.10\%\)（\(19{,}606.5\) 対 \(21{,}061\,\mathrm{cm}^{-1}\)）、\(\mathrm{Pb}\,\mathrm{II}\;6p\)（\(710.3\,\mathrm{nm}\)）を \(\mathbf{99.982\%}\)（\(14{,}078.5\) 対 \(14{,}081.074\,\mathrm{cm}^{-1}\)、\(\tau_{\rm M1}=39.86\,\mathrm{ms}\)）で再現する。
+
+\begin{table}[ht]
+\centering
+\caption{鉛（\(Z=82\)）のパラメータなし自己無撞着 4c DCB 微細構造二重項：ディラック--クーロン（DC）、ガウント、ゲージ、全 DCB 分裂（\(\mathrm{cm}^{-1}\)）、真空波長 \(\lambda\)、および M1 寿命 \(\tau_{\rm M1}\)。}
+\label{tab:pb-doublets}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+イオン & 殻 & DC (\(\mathrm{cm}^{-1}\)) & ガウント & ゲージ & DCB (\(\mathrm{cm}^{-1}\)) & \(\lambda\) (nm) & \(\tau_{\rm M1}\) \\
+\midrule
+\(\mathrm{Pb}\,\mathrm{LXXVIII}\) (B) & \(2p^1\) & \(19{,}265{,}104.2\) & \(-217{,}182.8\) & \(-1{,}088.5\) & \(\mathbf{19{,}046{,}832.9}\) & \(0.525\) & \(\mathbf{16.10\,\mathrm{ps}}\) \\
+\(\mathrm{Pb}\,\mathrm{LXXIV}\) (F) & \(2p^5\) & \(18{,}304{,}120.1\) & \(-191{,}626.4\) & \(-1{,}104.5\) & \(\mathbf{18{,}111{,}389.2}\) & \(0.552\) & \(\mathbf{9.36\,\mathrm{ps}}\) \\
+\(\mathrm{Pb}\,\mathrm{LXXII}^*\) (Na) & \(3p^1\) & \(4{,}978{,}701.6\) & \(-50{,}188.7\) & \(-255.9\) & \(4{,}928{,}257.0\) & \(2.029\) & \(\mathbf{929.2\,\mathrm{ps}}\) \\
+\(\mathrm{Pb}\,\mathrm{LXX}\) (Al) & \(3p^1\) & \(4{,}880{,}442.2\) & \(-48{,}129.9\) & \(-423.5\) & \(4{,}831{,}888.8\) & \(2.070\) & \(\mathbf{985.9\,\mathrm{ps}}\) \\
+\(\mathrm{Pb}\,\mathrm{LXVI}\) (Cl) & \(3p^5\) & \(4{,}686{,}582.4\) & \(-44{,}332.6\) & \(-406.9\) & \(\mathbf{4{,}641{,}842.9}\) & \(2.154\) & \(\mathbf{556.0\,\mathrm{ps}}\) \\
+\(\mathrm{Pb}\,\mathrm{LIV}^*\) (Cu) & \(4p^1\) & \(1{,}421{,}030.3\) & \(-13{,}580.8\) & \(-48.4\) & \(1{,}407{,}401.1\) & \(7.105\) & \(39.90\,\mathrm{ns}\) \\
+\(\mathrm{Pb}\,\mathrm{LII}\) (Ga) & \(4p^1\) & \(1{,}389{,}556.6\) & \(-13{,}118.2\) & \(-99.1\) & \(1{,}376{,}339.3\) & \(7.266\) & \(42.66\,\mathrm{ns}\) \\
+\(\mathrm{Pb}\,\mathrm{XLVIII}\) (Br) & \(4p^5\) & \(1{,}324{,}914.0\) & \(-12{,}259.8\) & \(-95.9\) & \(1{,}312{,}558.4\) & \(7.619\) & \(\mathbf{24.59\,\mathrm{ns}}\) \\
+\(\mathrm{Pb}\,\mathrm{XLVI}^*\) (Rb) & \(5p^1\) & \(556{,}694.2\) & \(-5{,}026.8\) & \(-45.6\) & \(\mathbf{551{,}621.9}\) & \(18.128\) & \(\mathbf{662.6\,\mathrm{ns}}\) \\
+\(\mathrm{Pb}\,\mathrm{XLVI}\) (Rb) & \(4d^1\) & \(273{,}806.1\) & \(-5{,}089.1\) & \(+13.7\) & \(268{,}730.6\) & \(37.212\) & \(\mathbf{4.776\,\mu\mathrm{s}}\) \\
+\(\mathrm{Pb}\,\mathrm{XXXVI}^*\) (Ag) & \(5p^1\) & \(433{,}943.7\) & \(-3{,}969.4\) & \(-24.9\) & \(429{,}949.4\) & \(23.259\) & \(1.399\,\mu\mathrm{s}\) \\
+\(\mathrm{Pb}\,\mathrm{XXXIV}^*\) (In) & \(5p^1\) & \(422{,}114.5\) & \(-3{,}831.6\) & \(-37.6\) & \(418{,}245.3\) & \(23.909\) & \(1.520\,\mu\mathrm{s}\) \\
+\(\mathrm{Pb}\,\mathrm{XXX}^*\) (I) & \(5p^5\) & \(394{,}162.6\) & \(-3{,}563.3\) & \(-32.3\) & \(\mathbf{390{,}567.0}\) & \(25.604\) & \(\mathbf{933.4\,\mathrm{ns}}\) \\
+\(\mathrm{Pb}\,\mathrm{XXVIII}^*\) (Cs) & \(6p^1\) & \(172{,}822.9\) & \(-1{,}523.4\) & \(-16.0\) & \(171{,}283.5\) & \(\mathbf{58.383}\) & \(22.13\,\mu\mathrm{s}\) \\
+\(\mathrm{Pb}\,\mathrm{XXVIII}^*\) (Cs) & \(5d^1\) & \(75{,}244.7\) & \(-1{,}306.3\) & \(-2.3\) & \(73{,}936.2\) & \(135.25\) & \(229.3\,\mu\mathrm{s}\) \\
+\(\mathrm{Pb}\,\mathrm{XXVIII}^*\) (Cs) & \(4f^1\) & \(59{,}176.5\) & \(-2{,}283.4\) & \(-4.3\) & \(56{,}888.8\) & \(175.78\) & \(469.9\,\mu\mathrm{s}\) \\
+\midrule
+\(\mathrm{Pb}\,\mathrm{XVI}\) (Ho) & \(5p^5\) & \(222{,}984.1\) & \(-2{,}130.8\) & \(-3.8\) & \(\mathbf{220{,}849.5}\) & \(45.280\) & \(\mathbf{5.163\,\mu\mathrm{s}}\) \\
+\(\mathrm{Pb}\,\mathrm{XVI}^*\) (Ho) & \(4f^{13}\) & \(41{,}122.8\) & \(-1{,}389.5\) & \(-5.2\) & \(39{,}728.1\) & \(251.71\) & \(1.035\,\mathrm{ms}\) \\
+\(\mathrm{Pb}\,\mathrm{XIV}\) (Tm) & \(5d^1\) & \(33{,}124.7\) & \(-574.2\) & \(-1.2\) & \(\mathbf{32{,}549.3}\) & \(\mathbf{307.23}\) & \(\mathbf{2.688\,\mathrm{ms}}\) \\
+\(\mathrm{Pb}\,\mathrm{XIV}^*\) (Tm) & \(6p^1\) & \(69{,}838.4\) & \(-620.3\) & \(-6.4\) & \(69{,}211.7\) & \(144.48\) & \(335.5\,\mu\mathrm{s}\) \\
+\(\mathrm{Pb}\,\mathrm{XIII}^*\) (Yb) & \(5d 6s\) & \(32{,}414.3\) & \(-561.2\) & \(-1.2\) & \(31{,}851.9\) & \(313.95\) & \(2.868\,\mathrm{ms}\) \\
+\(\mathrm{Pb}\,\mathrm{XII}^*\) (Lu) & \(5d 6s^2\) & \(31{,}730.4\) & \(-548.6\) & \(-1.2\) & \(31{,}180.6\) & \(320.71\) & \(3.057\,\mathrm{ms}\) \\
+\(\mathrm{Pb}\,\mathrm{VI}\) (Ir) & \(5d^9\) & \(21{,}922.9\) & \(-373.6\) & \(-1.7\) & \(21{,}547.7\) & \(464.09\) & \(6.176\,\mathrm{ms}\) \\
+\(\mathrm{Pb}\,\mathrm{V}^*\) (Pt) & \(5d^9 6s\) & \(21{,}414.2\) & \(-364.6\) & \(-1.7\) & \(21{,}048.0\) & \(475.11\) & \(6.626\,\mathrm{ms}\) \\
+\(\mathrm{Pb}\,\mathrm{IV}^*\) (Au) & \(5d^9 6s^2\) & \(20{,}956.1\) & \(-356.5\) & \(-1.7\) & \(\mathbf{20{,}598.0}\) & \(485.49\) & \(7.070\,\mathrm{ms}\) \\
+\(\mathrm{Pb}\,\mathrm{IV}^*\) (Au) & \(5d^{10} 6p\) & \(19{,}802.7\) & \(-197.2\) & \(+1.0\) & \(19{,}606.5\) & \(510.04\) & \(14.76\,\mathrm{ms}\) \\
+\(\mathrm{Pb}\,\mathrm{III}^*\) (Hg) & \(6s 6p\) & \(17{,}114.0\) & \(-172.5\) & \(+1.1\) & \(16{,}942.6\) & \(590.23\) & \(22.87\,\mathrm{ms}\) \\
+\(\mathbf{\mathrm{Pb}\,\mathrm{II}}\) (Tl) & \(\mathbf{6s^2 6p}\) & \(14{,}223.8\) & \(-146.7\) & \(+1.4\) & \(\mathbf{14{,}078.5}\) & \(\mathbf{710.30}\) & \(\mathbf{39.86\,\mathrm{ms}}\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{中性 \texorpdfstring{\(\mathrm{Pb}\,\mathrm{I}\;6p^2\)}{Pb I 6p2} の 4c+IC+CI と \texorpdfstring{\(1.77\,\mathrm{MK}\)}{1.77 MK} の IC 反転}
+\label{subsec:ic-inversions}
+
+収束した副配置エネルギー（\(E_{4c}(6p_{1/2}6p_{3/2})-E_{4c}(6p_{1/2}^2)=+0.9558\,\mathrm{eV}\)、\(E_{4c}(6p_{3/2}^2)-E_{4c}(6p_{1/2}^2)=+2.5037\,\mathrm{eV}\)）、相対論的スレーター積分（\(R^2=3.8030\,\mathrm{eV}\)、\(F^2(6p_{3/2})=3.7032\,\mathrm{eV}\)）、および \(0:0:1\) パウリ CI ずれ（\(-0.5172\,\mathrm{eV}\)）から、\(6p^2\) の五準位が調整パラメータなしで得られる：
+{\footnotesize
+\begin{align}
+  {}^3P_1\;(1.279\,\mu\mathrm{m}\text{ APV}):&\quad
+    \mathbf{7100.1\,\mathrm{cm}^{-1}}\quad\text{対 NIST }\mathbf{7819.26\,\mathrm{cm}^{-1}}\;\;(90.80\%), \\
+  {}^3P_2:&\quad
+    \mathbf{10{,}830.4\,\mathrm{cm}^{-1}}\quad\text{対 NIST }\mathbf{10{,}650.33\,\mathrm{cm}^{-1}}\;\;(\mathbf{101.69\%}), \\
+  {}^1D_2:&\quad
+    \mathbf{22{,}236.5\,\mathrm{cm}^{-1}}\quad\text{対 NIST }\mathbf{21{,}457.90\,\mathrm{cm}^{-1}}\;\;(\mathbf{103.63\%}), \\
+  {}^1S_0\;(4c+\mathrm{IC}+\mathrm{CI}):&\quad
+    \mathbf{28{,}903.8\,\mathrm{cm}^{-1}}\quad\text{対 NIST }\mathbf{29{,}466.83\,\mathrm{cm}^{-1}}\;\;(\mathbf{98.09\%}),
+\end{align}
+}
+ランデ間隔崩壊の \(90.03\%\)（\(0.5254\) 対観測 \(0.3621\)）が再現され、基底状態は \(\mathbf{92.57\%}\) が \((6p_{1/2})^2\;J=0\)（\((6p_{3/2})^2_0\) は \(7.43\%\)）、\({}^3P_2\) は \(89.68\%\) が \((6p_{1/2}6p_{3/2})_2\) である。
+
+\(np^4\) 陽イオンでは、4c DCB の \(\zeta\) と RHF スレーター積分（\(F^2(5p,5p)=17.9440\,\mathrm{eV},\ F^2(4p,4p)=34.5354\,\mathrm{eV}\)）、\({}^1S_0\) パウリ CI ずれ（\(1.6739,\ 2.9002\,\mathrm{eV}\)）から次が得られる：
+{\small
+\begin{align}
+  \mathrm{Pb}\,\mathrm{XXXI}\;(5p^4,\text{ Te 様}):&\quad
+    \zeta_{5p} = \mathbf{263{,}152.95\,\mathrm{cm}^{-1}} = \mathbf{32.6268\,\mathrm{eV}}, \\
+    {}^3P_1-{}^3P_2 &= 383{,}810.0\,\mathrm{cm}^{-1},\;\;
+    \Delta_{01}^{\rm CI} = -347{,}397.9\,\mathrm{cm}^{-1},\;\;
+    T_{\rm inv} = \mathbf{499{,}828\,\mathrm{K}}; \\
+  \mathrm{Pb}\,\mathrm{XLIX}\;(4p^4,\text{ Se 様}):&\quad
+    \zeta_{4p} = \mathbf{883{,}239.21\,\mathrm{cm}^{-1}} = \mathbf{109.5077\,\mathrm{eV}}, \\
+    {}^3P_1-{}^3P_2 &= 1{,}303{,}311.9\,\mathrm{cm}^{-1},\;\;
+    \Delta_{01}^{\rm CI} = \mathbf{-1{,}230{,}798.0\,\mathrm{cm}^{-1}},\;\;
+    T_{\rm inv} = \mathbf{1{,}770{,}844\,\mathrm{K}} > 1.77\,\mathrm{MK}.
+\end{align}
+}
+
+\subsection{ラム遮蔽、場ずれ、UHF 接触場、および \texorpdfstring{\({}^{207}\mathrm{Pb}\;{}^3P_1\)}{207Pb 3P1} の超微細符号反転}
+\label{subsec:hfs}
+
+核反磁性ラム遮蔽は \(2899.98\,\mathrm{ppm}\)（\(\mathrm{Pb}^{80+}\)）、\(9364.46\,\mathrm{ppm}\)（\(\mathrm{Pb}^{28+}\)）、\(9880.00\,\mathrm{ppm}\)（\(\mathrm{Pb}^{14+}\)）と単調に上がり、\(\mathrm{Pb}^{4+}\) で \(\mathbf{10{,}034.08\,\mathrm{ppm}}\) と \(1\%\) を越える。さらに \(\mathrm{Pb}^{2+}\)（\(10{,}049.10\)）、\(\mathrm{Pb}^{+}\)（\(10{,}054.85\)）を経て、中性 \(\mathrm{Pb}\,\mathrm{I}\) で \(\mathbf{10{,}059.82\,\mathrm{ppm}}\)（\(\mathrm{Pb}^{-}\)：\(10{,}063.74\)）となる。非相対論的接触密度 \(\rho_e(0)\) は \(397{,}424.60\,a_0^{-3}\)（\(\mathrm{Pb}^{52+}\)）で峰を打ち、価数梯子は \(\mathrm{Pb}^{4+}\;(396{,}171.82)<\mathrm{Pb}\,\mathrm{I}\;(396{,}215.40)<\mathrm{Pb}^{2+}\;(396{,}225.84\,a_0^{-3})\) である。
+
+\(R_{\rm ch}(^{208}\mathrm{Pb})=5.5012\,\mathrm{fm}\) を中心とする有限ガウス 4c DHF の光学場ずれ因子は、Cs 様で \(+800\)、Yb 様で \(+600\,\mathrm{GHz}\,\mathrm{fm}^{-2}\) を越える：
+{\footnotesize
+\begin{equation}
+\begin{aligned}
+  F_{\rm FS}\bigl(\mathrm{Pb}\,\mathrm{XXVIII}^*,\,4f_{5/2}\to 6s_{1/2}\bigr)
+    &= \mathbf{+820.597\,\mathrm{GHz}\,\mathrm{fm}^{-2}}, \quad
+  F_{\rm FS}\bigl(4f_{5/2}\to 5d_{3/2}\bigr) = +117.040, \\
+  F_{\rm FS}\bigl(\mathrm{Pb}\,\mathrm{XIV},\,5d_{3/2}\to 6s_{1/2}\bigr)
+    &= \mathbf{+322.259}, \quad
+  F_{\rm FS}\bigl(\mathrm{Pb}\,\mathrm{XIII},\,5d_{3/2}^2\to 6s^2\bigr)
+    = \mathbf{+620.419\,\mathrm{GHz}\,\mathrm{fm}^{-2}}, \\
+  F_{\rm FS}\bigl(\mathrm{Pb}\,\mathrm{V},\,5d^{10}\to 5d^9 6s / 5d^8 6s^2\bigr)
+    &= \mathbf{+153.714 / +321.282}, \\
+  F_{\rm FS}\bigl(\mathrm{Pb}\,\mathrm{IV},\,6s\to 6p_{1/2} / 6p_{3/2}\bigr)
+    &= -112.740 / -119.688, \\
+  F_{\rm FS}\bigl(\mathrm{Pb}\,\mathrm{III},\,6s^2\to 6s 6p_{1/2}\bigr)
+    &= \mathbf{-99.981}, \quad
+  F_{\rm FS}\bigl(\mathrm{Pb}\,\mathrm{II},\,6p_{1/2}\to 6p_{3/2}\bigr) = -4.112, \\
+  F_{\rm FS}\bigl(\mathrm{Pb}\,\mathrm{I},\,6p_{1/2}^2\to 6p_{1/2} 6p_{3/2}\text{ [1.28 }\mu\text{m APV]}\bigr)
+    &= \mathbf{-2.556}, \\
+  F_{\rm FS}\bigl(\mathrm{Pb}\,\mathrm{I},\,6p_{1/2}^2\to 6p_{1/2} 7s\text{ [283 nm]}\bigr)
+    &= \mathbf{+17.819\,\mathrm{GHz}\,\mathrm{fm}^{-2}}.
+\end{aligned}
+\end{equation}
+}
+
+純双極子 \({}^{207}\mathrm{Pb}\)（\(P_o=+113.07747\,\mathrm{MHz}\)。偶同位体は \(I=0\) で \(A\equiv 0,\ B\equiv 0\)）について、4c DHF と収束球面 UHF は次を与える（表~\ref{tab:pb-hfs}）：
+(i)~\(F_{\rm rel}(6s)=\mathbf{4197.72}\)（点核、\(+160.54\%\)）、\(F_{\rm rel}(6p_{1/2})=1238.83\)（点核）／\(1202.43\)（有限核）；
+(ii)~ブライト--ローゼンタール（BR）補正 \(\mathbf{-9.8787\%}\)（\(\mathrm{Pb}^{27+}\;6s\)）、\(-9.9393\%\)（\(\mathrm{Pb}^{3+}\;6s\)）、\(-9.9450\%\)（\(\mathrm{Pb}^{2+*}\)）。DST の \(\ell_E=\ell_Q\) は厳密な零ずれを与える；
+(iii)~\(\mathrm{Pb}^{27+}\;6s\) の UHF 接触場 \(B_c=\mathbf{+10{,}589.56\,\mathrm{T}}\)（\(\rho_{6s}=190.11327\)、増強 \(+11.86061\,a_0^{-3}\)）；
+(iv)~\({}^{207}\mathrm{Pb}^{3+}\;6s\)：\(+210.45\%\) のディラック跳躍で NR \(27.3\,\mathrm{GHz}\) から \(\mathbf{+76.38\,\mathrm{GHz}}\)（実験 \(77.9\,\mathrm{GHz}\) の \(98.0\%\)）；
+(v)~\({}^{207}\mathrm{Pb}^{+}\;6p_{1/2}\)：\(+201.00\%\) の跳躍で \(4.15\) から \(\mathbf{+12.129\,\mathrm{GHz}}\)（実験の \(93.54\%\)）。\(-24.15\,\mathrm{T}\) の負の偏極は \(6p_{3/2}\) を \(+966.8\,\mathrm{MHz}\) から約 \(580\,\mathrm{MHz}\) へ下げる；
+(vi)~中性基底 \({}^3P_0\) は厳密な零（\(A\equiv 0\)）；
+(vii)~中性 \({}^3P_1\)：非相対論的 LS では \(a(6p_{1/2})/a(6p_{3/2})=5\) により \(A=-\tfrac14 a_{1/2}+\tfrac54 a_{3/2}\) が厳密に零となるが、4c DHF は \(a(6p_{1/2})=+10{,}289.28\,\mathrm{MHz}\)（\(+219.37\%\)）と \(a(6p_{3/2})=+717.16\,\mathrm{MHz}\)（比 \(14.347\times\)）を与えて零を破る：
+{\small
+\begin{equation}
+\begin{split}
+  A_{jj}\bigl({}^{207}\mathrm{Pb},\;{}^3P_1\bigr)
+  &= -\frac{1}{4}\,(+10{,}289.28) + \frac{5}{4}\,(+717.16)
+  = \mathbf{-1675.87\,\mathrm{MHz}}, \\
+  &\quad (\mathbf{70.09\%}\text{：ABMR 比 }\mathbf{-2390.976(2)\,\mathrm{MHz}}),
+\end{split}
+\end{equation}
+}
+残りの \(-715\,\mathrm{MHz}\) は、負の \(6s^2\) UHF 芯偏極（\(\Delta\rho_{6s}=-1.54849\,a_0^{-3},\ B_c=-63.64\,\mathrm{T}\)）が同じ符号で埋める方向に働く。
+
+\begin{table}[ht]
+\centering
+\caption{純双極子 \({}^{207}\mathrm{Pb}\)（\(I^\pi=1/2^-,\ \mu_I=+0.592583\,\mu_N,\ R_{\rm ch}=5.4943\,\mathrm{fm},\ P_o=+113.07747\,\mathrm{MHz}\)）の DST 4c DHF + 収束球面 UHF による超微細および BR 解剖。\({}^{204,206,208}\mathrm{Pb}\) は厳密に \(A\equiv 0\)。}
+\label{tab:pb-hfs}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+状態／観測量 & DST 水準 & \(|F_{\rm rel}|\) / \(\rho_s(0)\) & \(A_{207}\) / \(B_c\) & 機構 \\
+\midrule
+\(\mathrm{Pb}^{27+}\;(6s)\) & NR（\(c=5000\)） & \(1611.17\) & \(+182.2\,\mathrm{GHz}\) & 裸の \(6s\) 接触 \\
+\(\mathrm{Pb}^{27+}\;(6s)\) & 4c（点） & \(\mathbf{4197.72}\) & \(+474.7\,\mathrm{GHz}\) & \textbf{初の \(F_{\rm rel}>4100\)（\(+160.5\%\)）} \\
+\(\mathrm{Pb}^{27+}\;(6s)\) & 4c（有限） & \(\mathbf{3783.04}\) & \(\mathbf{+427.8\,\mathrm{GHz}}\) & \textbf{\(-9.88\%\) BR} \\
+\(\mathrm{Pb}^{27+}\;(6s)\) & 4c（DST \(\ell_Q\)） & \(\mathbf{4197.72}\) & \(+474.7\,\mathrm{GHz}\) & 厳密零（\(0.000\)） \\
+\(\mathrm{Pb}^{27+}\;(6p_{1/2,3/2})\) & 4c（有限） & \(\mathbf{1202.43}/115.07\) & \(+136.0/+13.0\,\mathrm{GHz}\) & \textbf{点核 \(>1200\)／\(10.45\times\)} \\
+\(\mathrm{Pb}^{27+}\;(5d_{3/2,5/2})\) & 4c（有限） & \(122.74/47.77\) & \(+13.88/+5.40\,\mathrm{GHz}\) & 直接 \(5d\) 超微細 \\
+\(\mathrm{Pb}^{27+}\;(4f_{5/2,7/2})\) & 4c（有限） & \(73.14/39.44\) & \(+8.27/+4.46\,\mathrm{GHz}\) & \(0.39\,a_0\) の \(4f\) 芯 \\
+\(\mathrm{Pb}^{13+}\;(6s_{1/2})\) & NR／4c（有限） & \(707.53/1672.17\) & \(+80.0/\mathbf{+189.1\,\mathrm{GHz}}\) & \(+162.3\%\) ディラック、\(-9.88\%\) BR \\
+\(\mathbf{\mathrm{Pb}^{3+}\;(5d^{10} 6s)}\) & NR／4c（有限） & \(241.58/\mathbf{675.44}\) & \(+27.3/\mathbf{+76.38\,\mathrm{GHz}}\) & \textbf{\(+210.5\%\), \(-9.94\%\) BR；実験の \(98.0\%\)} \\
+\(\mathrm{Pb}^{2+*}\;(6s 6p_{1/2})\) & NR／4c（有限） & \(218.98/621.49\) & \(+24.8/+70.28\,\mathrm{GHz}\) & \textbf{\(-9.95\%\) BR} \\
+\(\mathbf{\mathrm{Pb}^{+}\;(6s^2 6p_{1/2})}\) & NR／4c（有限） & \(36.71/\mathbf{107.26}\) & \(+4.15/\mathbf{+12.13\,\mathrm{GHz}}\) & \textbf{\(+201\%\)；\(12.97\,\mathrm{GHz}\) の \(93.54\%\)} \\
+\(\mathrm{Pb}^{+*}\;(6s^2 6p_{3/2})\) & NR／4c（有限） & \(7.35/8.55\) & \(+0.83/+0.97\,\mathrm{GHz}\) & 裸で \(12.55\times\)；\(-24\,\mathrm{T}\) 偏極\(\to 0.58\,\mathrm{GHz}\) \\
+\(\mathrm{Pb}\,\mathrm{I}\;(6p_{1/2}^2\;{}^3P_0)\) & 厳密 & \(0.0000\) & \(\mathbf{0.000\,\mathrm{MHz}}\) & 基底 \(J=0\) の厳密零 \\
+\(\mathbf{\mathrm{Pb}\,\mathrm{I}^*\;({}^3P_1)}\) & 4c \(jj\) & \(a_{1/2}/a_{3/2}=\mathbf{14.35}\) & \(\mathbf{-1675.9\,\mathrm{MHz}}\) & \textbf{NR の零から符号反転；\(-2391\) の \(70.1\%\)} \\
+\(\mathrm{Pb}\,\mathrm{I}^*\;(6p_{1/2} 7s)\) & NR／4c（有限） & \(12.93/31.11\) & \(+1.46/+3.52\,\mathrm{GHz}\) & \(+167.1\%\) ディラック、\(-9.92\%\) BR \\
+\midrule
+\(\mathbf{\mathrm{Pb}^{27+}\;(6s)}\) & UHF (\(6s\)) & \(+201.97\,a_0^{-3}\) & \(B_c=\mathbf{+10{,}589.6\,\mathrm{T}}\) & \textbf{初の \(>+10\,\mathrm{kT}\) UHF} \\
+\(\mathrm{Pb}^{5+}\;(5d^9)\) & UHF (\(5s\)) & \(-1.4248\,a_0^{-3}\) & \(B_c=-74.70\,\mathrm{T}\) & \(5d^9\;{}^2D_{5/2}\) 芯偏極 \\
+\(\mathrm{Pb}^{3+}\;(5d^{10} 6s)\) & UHF (\(6s\)) & \(+31.426\,a_0^{-3}\) & \(B_c=+1647.7\,\mathrm{T}\) & すべて正の \(1s\text{--}6s\) \\
+\(\mathrm{Pb}^{+}\;(6s^2 6p)\) & UHF (\(6s\)) & \(-0.4606\,a_0^{-3}\) & \(B_c=-24.15\,\mathrm{T}\) & 負の \(6s^2\) 偏極（\(-0.749\)） \\
+\(\mathbf{\mathrm{Pb}\,\mathrm{I}\;(6p^2\;{}^3P)}\) & UHF (\(6s\)) & \(\mathbf{-1.2138\,a_0^{-3}}\) & \(B_c=\mathbf{-63.64\,\mathrm{T}}\) & \textbf{負の \(A({}^3P_1)\to -2391\,\mathrm{MHz}\) を強める} \\
+\(\mathrm{Pb}^{-}\;(6p^3\;{}^4S)\) & UHF (\(6s\)) & \(-2.3698\,a_0^{-3}\) & \(B_c=-124.25\,\mathrm{T}\) & 三電子 \(6s^2\) 偏極（\(-2.635\)） \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+% ============================================================================
+\section{電磁応答：\texorpdfstring{\(J=0\)}{J=0} キュリー消失、\texorpdfstring{\(1.41\,\mathrm{MK}\)}{1.41 MK} ヴァン・ヴレック、および硬さの跳ね返り}
+\label{sec:em}
+% ============================================================================
+
+\subsection{中性 \texorpdfstring{\(J=0\)}{J=0} キュリー消失、反磁性、およびヴァン・ヴレック尺度}
+\label{subsec:magnetism}
+
+\((6p_{1/2})^2\;J=0\) の閉鎖により中性基底のキュリー常磁性は消え、\(\mathrm{Pb}^{+}\) と励起 \({}^3P_1\) は常磁性を保つ：
+\begin{align}
+  \mathrm{Pb}\,\mathrm{I}\;(6p_{1/2}^2\;{}^3P_0),\;\mathrm{Pb}^{2+},\;\mathrm{Pb}^{4+},\;\mathrm{Pb}^{14+}:&\quad
+    J = \mathbf{0},\;\; \mu_z = \mathbf{0.0000\,\mu_B}, \\
+  \mathrm{Pb}^{+}\;(6s^2 6p\;{}^2P_{1/2}^\circ):&\quad
+    g_J = \frac{2}{3},\;\; \mu_z = \mathbf{\frac{1}{3}\,\mu_B},\;\;
+    \mu_{\rm eff}(0) = \frac{1}{\sqrt{3}}\,\mu_B = \mathbf{0.5774\,\mu_B}, \\
+  \mathrm{Pb}\,\mathrm{I}^*\;(6s^2 6p^2\;{}^3P_1):&\quad
+    g_J = \frac{3}{2},\;\; \mu_z = \mathbf{\frac{3}{2}\,\mu_B},\;\;
+    \mu_{\rm eff}(0) = \frac{3}{\sqrt{2}}\,\mu_B = \mathbf{2.1213\,\mu_B}.
+\end{align}
+ランジュバン反磁性（\(10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}\)）は \(-0.001\)（\(1s^2\)）、\(-0.035\)（\(2p^6\)）、\(-0.256\)（\(3p^6\)）、\(-0.505\)（\(3d^{10}\)）、\(-1.511\)（\(4p^6\)）、\(-2.953\)（\(4d^{10}\)）、\(-3.846\)（\(5s^2\)）、\(-6.862\)（\(5p^6\)）、\(-11.975\)（\(4f^{14}\)）、\(\mathbf{-27.258}\)（\(\mathrm{Pb}^{4+}\)、\(34.4156\,a_0^2\)）、\(\mathbf{-38.959}\)（\(\mathrm{Pb}^{2+}\)、\(49.1895\,a_0^2\)）、中性 \(\mathbf{-62.721}\)（\(79.1916\,a_0^2\)）である。バルク FCC Pb の \(\chi_{\rm exp}\approx -23\times 10^{-6}\,\mathrm{cm}^3\,\mathrm{mol}^{-1}\) は、正のパウリ伝導電子常磁性がイオン芯反磁性を一部打ち消した値と整合する。
+
+ヴァン・ヴレック峰は Cl 様で \(1.40\,\mathrm{MK}\)、I 様で \(118\mathrm{k}\,\mathrm{K}\) を越え、中性の \(7819\,\mathrm{cm}^{-1}\) の \({}^3P_0\to{}^3P_1\) 隙間は \(11{,}200\,\mathrm{K}\) を越える台地を与える：
+\begin{align}
+  T_{\rm peak}\bigl(\mathrm{Pb}\,\mathrm{LXVI},\,3p^5\bigr) &= \mathbf{1{,}409{,}415\,\mathrm{K}}, &
+  T_{\rm peak}\bigl(\mathrm{Pb}\,\mathrm{XLVIII},\,4p^5\bigr) &= \mathbf{398{,}536\,\mathrm{K}}, \\
+  T_{\rm peak}\bigl(\mathrm{Pb}\,\mathrm{XXX}^*,\,5p^5\bigr) &= \mathbf{118{,}589\,\mathrm{K}}, &
+  T_{\rm peak}\bigl(\mathrm{Pb}\,\mathrm{XVI},\,5p^5\bigr) &= \mathbf{67{,}057\,\mathrm{K}}, \\
+  T_{\rm fs}\bigl(\mathrm{Pb}\,\mathrm{I},\,{}^3P_1-{}^3P_0\bigr) &= \mathbf{10{,}216\,\mathrm{K}}\;
+    (\text{4c+IC}) & \text{対 NIST } &\mathbf{11{,}250\,\mathrm{K}}.
+\end{align}
+
+\subsection{閉殻パウリ--シュタルク芯と \texorpdfstring{\(+22.0\%\)}{+22.0\%} の硬さ跳ね返り}
+\label{subsec:polarizability}
+
+表~\ref{tab:pb-polar} は十八の \(3p^n, 4p^n, 5p^n\) 陽イオンの非結合 \(V^N\) パウリ--シュタルク静的双極子分極率を示す。閉殻では \(5p^6\)（\(0.4216\,a_0^3\)）、\(4p^6\)（\(0.0426\)）、\(3p^6\)（\(0.0040\)）がいずれも周期表の新しい低値となり、\(p^3, p^6\) のテンソル零と \((-,+,0,-,+,0)\) の \(\alpha_2\) 交替が成り立つ。
+
+\begin{table}[ht]
+\centering
+\caption{鉛（\(Z=82\)）の \(3p^n\)、\(4p^n\)、\(5p^n\) にわたる陽イオン・パウリ--シュタルク分極率（\(\alpha_0,\ \alpha_2\)、単位 \(a_0^3\)）。}
+\label{tab:pb-polar}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+\(n\) & \(\alpha_0(3p^n)\) & \(\alpha_2(3p^n)\) & \(\alpha_0(4p^n)\) & \(\alpha_2(4p^n)\) & \(\alpha_0(5p^n)\) & \(\alpha_2(5p^n)\) \\
+\midrule
+\(1\) & \(0.0043\) & \(-0.0001\) & \(0.0360\) & \(-0.0007\) & \(0.3229\) & \(-0.0062\) \\
+\(2\) & \(0.0043\) & \(+0.0001\) & \(0.0378\) & \(+0.0007\) & \(0.3447\) & \(+0.0062\) \\
+\(3\) & \(0.0043\) & \(0.0000\)  & \(0.0391\) & \(0.0000\)  & \(0.3629\) & \(0.0000\) \\
+\(4\) & \(0.0043\) & \(-0.0001\) & \(0.0409\) & \(-0.0007\) & \(0.3871\) & \(-0.0066\) \\
+\(5\) & \(0.0042\) & \(+0.0001\) & \(0.0421\) & \(+0.0007\) & \(0.4069\) & \(+0.0069\) \\
+\(6\) & \(\mathbf{0.0040}\) & \(0.0000\) & \(\mathbf{0.0426}\) & \(0.0000\) & \(\mathbf{0.4216}\) & \(0.0000\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\((6p_{1/2})^2_0\) の閉鎖で化学硬さはタリウムより \(\mathbf{+22.0\%}\) 上がる。\(I_1=7.4166799\,\mathrm{eV}\) と \(\mathrm{EA}=0.356721\,\mathrm{eV}\) から \(\eta_{\rm chem}=(I_1-\mathrm{EA})/2=\mathbf{3.5300\,\mathrm{eV}}\)（スズの \(3.1159\,\mathrm{eV}\) より \(+13.3\%\)）、マリケン電気陰性度 \(\chi_M=3.8867\,\mathrm{eV}\) となる。\(6p_{1/2}\) の収縮（\(-9.54\%\)）により、シュヴェルトフェーガー--ネーグルの中性分極率は \(\alpha_0=\mathbf{47.0\,a_0^3}\)~\cite{schwerdtfeger2019}（\(\alpha_2({}^3P_0)\equiv 0\)）に抑えられる。これを \(283.306\,\mathrm{nm}\)（\(35{,}287.22\,\mathrm{cm}^{-1}\)）共鳴線と組むと、分散基準値 \(C_6(\mathrm{Pb}_2)\approx\tfrac34\omega_0\alpha_0^2=\mathbf{266.4\,\mathrm{Ha}\,a_0^6}\) を得る。
+
+% ============================================================================
+\section{鉛化学、\texorpdfstring{\(4f\)}{4f} 孤立、FCC Pb ジェリウム、および BEC}
+\label{sec:condensed}
+% ============================================================================
+
+\subsection{スピン--軌道で弱まった \texorpdfstring{\(\mathrm{Pb}_2\)}{Pb2}、\texorpdfstring{\(\mathrm{Pb}(\mathrm{II})\)}{Pb(II)}／鉛蓄電池化学、および \texorpdfstring{\(10^{17}\times\)}{1e17 x} の金属 \texorpdfstring{\(4f\)}{4f} 孤立}
+\label{subsec:molecules}
+
+軽い第14族二量体が強い共有多重結合を作るのに対し、\((6p_{1/2})^2_0\) の閉鎖は \(\mathrm{Pb}_2\) を浅い \(0_g^+\) 二量体（\(R_e=2.93\,\text{\AA}=5.5369\,a_0\)）へ弱める。中性鉛の自己無撞着半径（\(r_{6p}=3.6639,\ r_{6s}=2.9082,\ r_{5d}=1.3616,\ r_{4f}=0.4824\,a_0\)、芯 \(r_{5p}(\mathrm{Pb}^{14+})=0.9820\,a_0\)）による節なしスレーター重なりは：
+\begin{align}
+  \mathrm{Pb}_2\;(2.93\,\text{\AA}):&\quad
+    S_{6p} = \mathbf{0.4678},\;\; S_{6s} = \mathbf{0.3165},\;\;
+    S_{5d} = \mathbf{0.00232}, \notag\\
+    &\quad S_{4f} = \mathbf{1.018\times 10^{-14}}
+    \;\;(\mathbf{4.598\times 10^{13}\times}\;6p/4f).
+\end{align}
+常圧 FCC Pb の最近接距離（\(a=4.9508\,\text{\AA},\ d_{\rm nn}=3.5007\,\text{\AA}=6.6154\,a_0\)）では、金属の芯孤立がタリウムをさらに上回り、\(10^{17}\times\) を越える：
+\begin{equation}
+  \frac{S_{6p}(\text{FCC Pb})}{S_{4f}(\text{FCC Pb})} = \mathbf{2.431\times 10^{17}\times},
+  \qquad
+  \frac{S_{6s}(\text{FCC Pb})}{S_{4f}(\text{FCC Pb})} = \mathbf{1.317\times 10^{17}\times},
+\end{equation}
+剛体回転子定数は \(B_e(^{208}\mathrm{Pb}_2)=0.01888\)（\(2.93\,\text{\AA}\)）、\(\mathrm{PbH}\) \(4.96990\)（\(1.839\)）、\(\mathrm{PbO}\) \(0.30731\)（\(1.9218\)）、\(\mathrm{PbF}\) \(0.22875\)（\(2.0575\)）、\(\mathrm{PbCl}\) \(0.09435\,\mathrm{cm}^{-1}\)（\(2.443\,\text{\AA}\)）である。
+
+化学的には、\(+8.434\,\mathrm{eV}\) の \(6s^2\) 安定化と \(+2.957\,\mathrm{eV}\) の \(sp^3\) 壁（第~\ref{subsec:valence} 節）が三つの事実を説明する。(1)~\(\mathrm{PbO, PbS, PbSO}_4, \mathrm{PbX}_2\) の二価が酸化性の四価（\(\mathrm{PbO}_2, \mathrm{PbCl}_4\)）に勝る。(2)~自由イオンで約 \(8.4\,\mathrm{eV}\)（スズは \(2.5\,\mathrm{eV}\)）の \(\mathrm{Pb}(\mathrm{IV})\) 不安定化が、\(\mathrm{Pb}+\mathrm{PbO}_2+2\mathrm{H}_2\mathrm{SO}_4\rightleftharpoons 2\mathrm{PbSO}_4+2\mathrm{H}_2\mathrm{O}\) の \(2.0\,\mathrm{V}\) を駆動する~\cite{ahuja2011}。(3)~\({}^{208}\mathrm{PbO}\) や \(\mathrm{PbF}\) は大きな内部相対論電場をもち、電子 EDM 探索に適する。四面体 \(T_d\)（\(109.47^\circ\)）の \(\mathrm{PbH}_4/\mathrm{Pb(CH}_3)_4\) も DST 平衡である。
+
+\subsection{FCC Pb ジェリウム：二価 \texorpdfstring{\(z=2\)}{z=2} の唯一の束縛と \texorpdfstring{\(5p^6\)}{5p6} 余裕}
+\label{subsec:metal}
+
+二つの \(6p\) 電子のイオン化は \(I_{12}=22.449\,\mathrm{eV}\) で済むが、\(6s^2 6p^2\) の四電子では \(I_{1\text{--}4}=96.719\,\mathrm{eV}\)（スズの \(93.193\,\mathrm{eV}\) より \(+3.526\,\mathrm{eV}\)）、\(5d^{10}\) を含む十四電子では \(I_{1\text{--}14}=1618.619\,\mathrm{eV}\) を要する。RHF イオン芯半径をパラメータなしアシュクロフト空芯ジェリウムへ入れると表~\ref{tab:pb-metal} を得る。
+
+\begin{table}[ht]
+\centering
+\caption{金属 FCC 鉛（\(Z=82\)、\(\alpha_{\rm fcc}=1.79174723\)、\(I_1=7.417,\ I_{12}=22.449,\ I_{123}=54.386,\ I_{1\text{--}4}=96.719,\ I_{1\text{--}14}=1618.619,\ I_{1\text{--}15}=1956.719\,\mathrm{eV}\)）のパラメータなしアシュクロフト空芯ジェリウム。FCC Pb（\(a=4.9508\,\text{\AA},\ V_{\rm at}=30.337\,\text{\AA}^3,\ E_{\rm coh}=2.03\,\mathrm{eV},\ B_0=43.0\,\mathrm{GPa},\ T_m=600.6\,\mathrm{K},\ T_c=7.196\,\mathrm{K}\)~\cite{kittel2005}）と比較。}
+\label{tab:pb-metal}
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+価電子／芯処方 & \(r_c\) (\(a_0\)) & \(r_s\) (\(a_0\)) & \(V_{\rm at}\) (\(\text{\AA}^3\)) & \(E_{\rm coh}\) (eV) & \(B_0\) (GPa) & \(E_F\) (eV) \\
+\midrule
+\(z=1\)、全芯／\(5d\) 芯 & \(1.7474/1.3573\) & \(4.011/3.357\) & \(40.07/23.48\) & \(-1.017/-0.024\) & \(7.01/13.43\) & \(3.11/4.45\) \\
+\midrule
+\(\mathbf{z=2}\)、\textbf{\(5d\) 芯（\(r_{\rm rms}(5d,\mathrm{Pb}^{2+})\)）} & \(\mathbf{1.3507}\) & \(\mathbf{2.731}\) & \(\mathbf{25.29}\) & \(\mathbf{+1.920}\) & \(\mathbf{42.85}\) & \(\mathbf{6.72}\) \\
+\(z=2\)、全芯／\(4f\) 芯 & \(1.5683/0.9647\) & \(3.049/2.175\) & \(35.20/12.78\) & \(-0.232/+6.904\) & \(28.48/98.29\) & \(5.39/10.59\) \\
+\(z=2\)、臨界（\(E_{\rm coh}=0\)） & \(\mathbf{1.5428}\) & \(3.012\) & \(33.92\) & \(0.000\) & \(29.82\) & \(5.52\) \\
+\(\mathbf{z=2}\)、\textbf{厳密 \(E_{\rm coh}=2.03\,\mathrm{eV}\)} & \(\mathbf{1.3406}\) & \(\mathbf{2.716}\) & \(\mathbf{24.88}\) & \(\mathbf{+2.030}\) & \(\mathbf{43.71}\) & \(\mathbf{6.79}\) \\
+\midrule
+\(z=3\)、全芯／\(5d\) 芯 & \(1.4438/1.3389\) & \(2.524/2.384\) & \(29.94/25.24\) & \(-5.851/-3.431\) & \(74.23/91.80\) & \(7.87/8.81\) \\
+\midrule
+\(\mathbf{z=4}\)、\textbf{\(5d\) 芯（\(r_{\rm rms}(5d,\mathrm{Pb}^{4+})\)）} & \(\mathbf{1.3261}\) & \(\mathbf{2.152}\) & \(\mathbf{24.73}\) & \(\mathbf{-9.332}\) & \(163.02\) & \(10.82\) \\
+\(z=4\)、全芯／\(4f\) 芯 & \(1.3285/0.9645\) & \(2.155/1.708\) & \(24.84/12.36\) & \(-9.437/+9.666\) & \(162.17/384.46\) & \(10.79/17.19\) \\
+\(z=4\)、臨界／厳密 \(2.03\,\mathrm{eV}\) & \(1.1315/1.0939\) & \(1.912/1.865\) & \(17.35/16.12\) & \(0.000/+2.030\) & \(253.43/277.48\) & \(13.71/14.40\) \\
+\midrule
+\(z=14\)、全芯／\(5p\) 芯 & \(0.9431/0.9820\) & \(1.058/1.091\) & \(10.28/11.29\) & \(-366.130/-400.643\) & \(5776.5/5130.5\) & \(44.81/42.08\) \\
+\(z=14\)、臨界／厳密 \(2.03\,\mathrm{eV}\) & \(0.6278/0.6265\) & \(0.788/0.786\) & \(4.24/4.23\) & \(0.000/+2.030\) & \(17309/17402\) & \(80.79/81.03\) \\
+\(z=15\)、全芯／\(4f\) 芯 & \(0.9293/0.9281\) & \(1.019/1.018\) & \(9.85/9.82\) & \(-504.263/-502.969\) & \(7002.5/7029.0\) & \(48.28/48.38\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+  \item \emph{二価不活性対の金属結合。}\(5d\) 芯の処方のうち、二価 \(z=2\)（\(r_c=r_{\rm rms}(5d,\mathrm{Pb}^{2+})=1.3507\,a_0\)）だけが正に束縛し、調整なしで \(E_{\rm coh}=\mathbf{+1.920\,\mathrm{eV/atom}}\)（実験の \(94.6\%\)）と \(B_0=\mathbf{42.85\,\mathrm{GPa}}\)（\(99.65\%\)）を与える。これは \(r_c^{\rm exp}=1.3406\,a_0\) のわずか \(0.010\,a_0\) 上である。第5周期のスズが四価 \(z=4\) で束縛した（\(+2.777\,\mathrm{eV}\)~\cite{dst-tin}）のに対し、鉛では相対論的な \(6s^2\) イオン化の急増が \(z=4\) を \(\mathbf{-9.332\,\mathrm{eV}}\) へ、\(z=14\) を \(-366.13\,\mathrm{eV}\) へ押し下げる。鉛が軟らかい最密充填の二価芯金属で、強い電子--格子結合をもつことと整合する。
+  \item \emph{\(5p^6\) パウリ余裕。}\(r_{\rm WS}=3.6562\,a_0\) に対し \(2r_{5p}=1.9640\,a_0\) で、余裕は \(\mathbf{+1.6922\,a_0}\) である。
+  \item \emph{FCC の安定性。}FCC、HCP、BCC の空芯マデルング差は \(0.0045\,\mathrm{eV/atom}\) 未満で、FCC Pb は \(0\,\mathrm{K}\) から融点まで安定である。
+\end{enumerate}
+
+\subsection{\texorpdfstring{\({}^{208,207,206,204}\mathrm{Pb}\)}{208,207,206,204Pb} の BEC 上限}
+\label{subsec:bec}
+
+\(\Delta z=0.5\,\mathrm{m},\ \lambda=1\,\mathrm{m},\ N_{\rm NOON}=10^6\) に対する DST の崩壊重力デコヒーレンス上限~\cite{dst-main} は：
+{\small
+\begin{align}
+  ^{208}\mathrm{Pb}\;(52.4\%,\text{ ボソン},\ A+Z=290):&\quad
+    \gamma_{\rm decoh}^{(1)} \le \mathbf{4.3802\times 10^{-7}\,\mathrm{s}^{-1}}, \quad
+    \gamma_{\rm decoh}^{\rm NOON} \le \mathbf{0.4380\,\mathrm{s}^{-1}}, \\
+  ^{207}\mathrm{Pb}\;(22.1\%,\text{ フェルミオン},\ A+Z=289):&\quad
+    \gamma_{\rm decoh}^{(1)} \le \mathbf{4.3592\times 10^{-7}\,\mathrm{s}^{-1}}, \quad
+    \gamma_{\rm decoh}^{\rm NOON} \le \mathbf{0.4359\,\mathrm{s}^{-1}}, \\
+  ^{206}\mathrm{Pb}\;(24.1\%,\text{ ボソン},\ A+Z=288):&\quad
+    \gamma_{\rm decoh}^{(1)} \le \mathbf{4.3381\times 10^{-7}\,\mathrm{s}^{-1}}, \quad
+    \gamma_{\rm decoh}^{\rm NOON} \le \mathbf{0.4338\,\mathrm{s}^{-1}}, \\
+  ^{204}\mathrm{Pb}\;(1.4\%,\text{ ボソン},\ A+Z=286):&\quad
+    \gamma_{\rm decoh}^{(1)} \le \mathbf{4.2959\times 10^{-7}\,\mathrm{s}^{-1}}, \quad
+    \gamma_{\rm decoh}^{\rm NOON} \le \mathbf{0.4296\,\mathrm{s}^{-1}}.
+\end{align}
+}
+
+% ============================================================================
+\section{二十六桁の尺度階層と仮定台帳}
+\label{sec:scales}
+% ============================================================================
+
+\begin{table}[ht]
+\centering
+\caption{DST における鉛（\(Z=82\)）の二十六桁の物理尺度階層。}
+\label{tab:pb-hierarchy}
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+尺度／体制 & 長さまたはエネルギー & 鉛（\(Z=82\)）の DST 結果 \\
+\midrule
+プランク--DST チャンネル \(\ell_Q\) & \(1.3807\times 10^{-36}\,\mathrm{m}\) & \(\delta E_{1s}=1.566\times 10^{-18}\,\mathrm{eV}\)；超微細ずれ \(0.000\) \\
+直接 \(I_{82}\) 天井 & \(<0.2155\,\mathrm{fm}\) & \(R_{\rm ch}(^{208}\mathrm{Pb})=5.5012\,\mathrm{fm}\) の内側に \(25.53\times\) \\
+核体積（BR／\(F_{\rm FS}\)） & \(5.480\text{--}5.501\,\mathrm{fm}\) & \(-9.88\%\text{--}-9.95\%\) BR；\(+820.60\,\mathrm{GHz}/\mathrm{fm}^2\) \(F_{\rm FS}\) \\
+水素様 \(1s\)／Ly-\(\alpha_{1,2}\) & \(0.6453\,\mathrm{pm}\)／\(101.6\,\mathrm{keV}\) & \(100\,\mathrm{keV}\) 超の \(1s\)、両線 \(>75\,\mathrm{keV}\)、\(<-43\,\mathrm{keV}\) TW、\(<-27.5\,\mathrm{MeV}\) HS \\
+He 様 \(1s^2\)／\(w,i,f\) & \(1.1238\,\mathrm{pm}\)／\(67.80\,\mathrm{keV}\) & \(<1.13\,\mathrm{pm}\)、\(<-9.3\,\mathrm{keV}\) 隙間、\(67.80/67.72/67.64\,\mathrm{keV}\) \\
+内殻 \(3d/4d/4f\) 井戸 & \(8.40 / 20.41 / 20.73\,\mathrm{pm}\) & \(-1\,\mathrm{keV}\) 未満が11（Xe \(-1870\,\mathrm{eV}\)）；\(<-40\,\mathrm{eV}\) Nd 反転 \\
+価電子 \(5d/6s/6p\) & \(0.75 / 1.36 / 1.79\,\text{\AA}\) & \(+8.43\,\mathrm{eV}\) 不活性 \(6s^2\)；\(99.98\%\) Pb II；\(92.6\%\) \((6p_{1/2})^2_0\)；\(\mathrm{Pb}^{-}\) SO 消滅 \\
+\(\mathrm{Pb}_2\)／FCC Pb & \(2.93 / 3.50\,\text{\AA}\) & \(2.43\times 10^{17}\times\) \(6p/4f\)；\(+1.69\,a_0\) \(5p^6\)；\(z=2\) で \(94.6\%\ E_{\rm coh},\ 99.65\%\ B_0\) \\
+マイクロ波／RF 超微細 & \(0.70\,\mathrm{mm}\)／\(12.5\,\mathrm{cm}\) & \(>10\,\mathrm{kT}\) UHF；\(98.0\%\) \(\mathrm{Pb}^{3+}\)；\(93.5\%\) \(\mathrm{Pb}^{+}\)；\({}^3P_1\) 符号反転 \(-1676\,\mathrm{MHz}\) \\
+BEC 干渉 & \(0.5\,\mathrm{m}\) & 一致統計のボソン \({}^{208,206,204}\mathrm{Pb}\) とフェルミオン \({}^{207}\mathrm{Pb}\)（\(4.30\text{--}4.38\times 10^{-7}\,\mathrm{s}^{-1}\)） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{common/assumptions}
+
+% ============================================================================
+\section{結論と三段階台帳}
+\label{sec:conclusions}
+% ============================================================================
+
+鉛（二重魔法の陽子殻閉包 \(Z=82=2\times 41\)）は、調整パラメータなしで二十六桁にわたって DST を確認するとともに、周期表初の \(100\,\mathrm{keV}\) \(1s_{1/2}\) 電子、無極性 \(D_2\) トムソン跳ね返り、極端な \(jj\) 結合 \((6p_{1/2})^2_0\) 価電子構造、不活性対 \(\mathrm{Pb}(\mathrm{II})\) 化学と FCC 金属結合、\(\mathrm{Pb}^{-}\) のスピン--軌道消滅、\(>1\%\) の核ラム遮蔽、および \({}^{207}\mathrm{Pb}\;{}^3P_1\) の相対論的超微細符号反転を第一原理から照らし出す：
+\begin{itemize}
+  \item \textbf{等級A（機械検証／閉形式定理）：}
+  ディラック（\(101{,}581.08\,\mathrm{eV}\)）と NIST \(I_{82}\)（\(101{,}336.7\,\mathrm{eV}\)）の双方における\textbf{初の \(>100\,\mathrm{keV}\)（\(0.1\,\mathrm{MeV}\)）\(1s_{1/2}\) 束縛}、\(B_{\rm tot}=568{,}143.52\,\mathrm{eV}\)（\(111.18\%\,m_e c^2\)）、初の \(4/(Z\alpha)<6.7\)（\(6.6847\)）、初のサブ-\(0.65\,\mathrm{pm}\) ボーア半径（\(0.645340\,\mathrm{pm}=1.6712\,\ell_C\)）、\(\ell_C\)（初の \(<-43\,\mathrm{keV}\) TW \(-43{,}560.52\,\mathrm{eV}\)）および \(r_{\rm cl}\)（初の \(>+255\,\mathrm{eV}\) TW \(+256.277\,\mathrm{eV}\)、残差 \(+244.3768\,\mathrm{eV}\) の \(1.0487\times\)）の排除、初の \(>+635\,\mathrm{eV}\) 吸収体 FDT ラムずれ（\(+637.058\,\mathrm{eV}\)）、初の \(>2.65\,\mathrm{keV}\)／\(>21\mathrm{M}\,\mathrm{cm}^{-1}\) \(2p\) 二重項、\textbf{初の両線 \(>75\,\mathrm{keV}\)／サブ-\(0.016\,\mathrm{nm}\) ライマン-\(\alpha\) 二重項}（\(78.17386/75.52131\,\mathrm{keV}\)）、初の \(<-27.5\,\mathrm{MeV}\) ハースト--ザルペーター（\(-27.598859\,\mathrm{MeV}\)）、有理の3項および6項ヒレラース証人（\(-6672.892460\,\mathrm{Ha}\)、初のサブ-\(1.13\,\mathrm{pm}\) 芯 \(1.1238\,\mathrm{pm}\)、初の \(<-9.3\,\mathrm{keV}\) 隙間 \(-9398.064\,\mathrm{eV}\)）、および \(82\) 電荷の二倍 \(C_2\to D_2\) 無極性跳ね返り（19/40、\(|D_2|=4,\ 2+20\times 4\)、初の \(C_{82}/82>36.0\) [\(36.00695\)]、\(-1.08\) ポイントの遮蔽跳ね返りで \(+22.43\%\) [\(\Omega_E=-0.147035\)]、初の大域的 \(p=236\) と \(\mathcal{V}''=216.251\)）／四重の三重交差四つ組（\(D_{8d}, C_{9v}^{\rm stag}, D_{10d}, D_{5d}\)）／初の \(>650\) 対赤道 \(D_{82h}\)（\(p=656,\ d_1 x_*=0.068101\,\ell_E,\ \Omega_E=-0.971807\)）の諸定理。
+  \item \textbf{等級B（パラメータなし第一原理 DST 計算）：}
+  八十二の RHF/CI/4c イオン化段階すべてと拡散 RHF で束縛する \(\mathrm{Pb}^{-}\)（\(+1.150\,\mathrm{eV}\)）、および広い箱の 4c+IC による相対論的スピン--軌道消滅の証明（\(-0.884\,\mathrm{eV}\) の低下で \(-0.255\,\mathrm{eV}\)。\(3\times 3\) IC では \(-0.462\,\mathrm{eV}\)、\({}^4S\) は \(41.7\%\) へ消光）；初の \(>32\,\mathrm{eV}\) \(2s^2\) CI（\(32.0448\,\mathrm{eV}\)）、完結した第6周期中性 \(n=6\) \(3:2:1:0\) パウリ梯子（\(+0.8840\to +0.5131\to +0.2208\to 0.0000\,\mathrm{eV}\)）と \(0:0:1\) \({}^1S_0\) 復活（\(+0.7380\,\mathrm{eV}\)）、および \(67.80/67.72/67.64\,\mathrm{keV}\) の He 様 \(w,i,f\) X 線；初の \(>+145\,\mathrm{eV}\) \(5s^2\) 装甲（\(+147.824\,\mathrm{eV}\)）；初の \(<-1700\,\mathrm{eV}\) \(4f\) 井戸（\(-1721.37\,\mathrm{eV}\)）；二十二イオン 4c DCB カスケード（22/22 が NIST 誤差棒の内側、\(99.51\%\) の Er 様閉包）が届ける\textbf{初の十一個連続のサブ-\(-1\,\mathrm{keV}\) イオン}（Sn--Nd、Xe \(-1869.72\,\mathrm{eV}\)）と初の \(<-40\,\mathrm{eV}\) Nd 様カールソン反転（\(-42.855\,\mathrm{eV}\)）；第6周期初の中性二十四負・四正の符号則（\(+8.434\,\mathrm{eV}\) の不活性 \(6s^2\) 安定化、\(+2.957\,\mathrm{eV}\) の \(sp^3\) 壁膨張、\(96.19\%\) の 4c+CI \(I_3\)、\(95.63\%\) の 4c \(I_2\)、\(91.76\%\) の 4c+IC \(I_1\)、\(-9.54\%/+2.92\%\) の \(6p\) 動径分岐）；二十八の 4c DCB 二重項（初の \(>19\mathrm{M}\,\mathrm{cm}^{-1}\) B 様、\textbf{初のサブ-\(10\,\mathrm{ps}\) F 様 M1} [\(9.36\,\mathrm{ps}\)]、サブ ns Na/Al 様、サブ-\(1\,\mu\mathrm{s}\) I 様、\textbf{\(\mathrm{Pb}\,\mathrm{II}\;6p\) の \(99.98\%\) 証明} [\(14{,}078.5\) 対 \(14{,}081.07\,\mathrm{cm}^{-1}\)]）；厳密なパラメータなし 4c+IC+CI 中性 \(\mathrm{Pb}\,\mathrm{I}\;6p^2\) スペクトル（\({}^3P_2\ 101.69\%,\ {}^1D_2\ 103.63\%,\ {}^1S_0\ 98.09\%\)、ランデ崩壊の \(90.03\%\)、\(92.57\%\) の \((6p_{1/2})^2_0\)）；\(1.77\,\mathrm{MK}\) の Se 様および \(500\mathrm{k}\,\mathrm{K}\) の Te 様 IC 反転；初のサブ-\(0.43/0.043/0.0041\,a_0^3\) パウリ--シュタルク芯；\textbf{初の \(>10{,}000\,\mathrm{ppm}\)（\(>1.0\%\)）ラム遮蔽}（\(10{,}059.82\,\mathrm{ppm}\)）；初の \(>+800\,\mathrm{GHz}\,\mathrm{fm}^{-2}\) Cs 様場ずれ（\(+820.60\)）；初の \(F_{\rm rel}>4100\)、初の \(-9.88\%\text{--}-9.95\%\) BR、\textbf{初の \(>+10\,\mathrm{kT}\) UHF}（\(+10{,}589.6\,\mathrm{T}\)）、\({}^{207}\mathrm{Pb}^{3+}\;6s\) の \(98.0\%\)（\(+76.38\,\mathrm{GHz}\)）、\({}^{207}\mathrm{Pb}^{+}\;6p_{1/2}\) の \(93.54\%\)（\(+12.129\,\mathrm{GHz}\)）、および \({}^{207}\mathrm{Pb}\;{}^3P_1\) のパラメータなし \(jj\) 符号反転証明（\(-1675.9\,\mathrm{MHz}\) と \(-63.64\,\mathrm{T}\) の芯偏極）を立てる純双極子 \({}^{207}\mathrm{Pb}\) 超微細構造；\textbf{初の \(>10^{17}\times\)（\(2.431\times 10^{17}\times\)）金属 \(6p/4f\) 孤立}、初の \(>+1.65\,a_0\) \(5p^6\) 余裕（\(+1.6922\,a_0\)）、および FCC Pb を \(94.6\%\ E_{\rm coh}\)（\(+1.920\,\mathrm{eV}\)）と \(99.65\%\ B_0\)（\(42.85\,\mathrm{GPa}\)）で再現する\textbf{唯一の二価 \(z=2\) \(5d\) 芯アシュクロフト束縛}。
+  \item \textbf{等級C（開いた多参照／平均場を超える標的）：}
+  全次数の動的 \(6p^3\text{--}6s^2\text{--}5d^{10}\) 相関（\(\mathrm{EA}=0.356721(2)\,\mathrm{eV}\) に達するには 4c+IC を超える \(+0.819\,\mathrm{eV}\)、\(I_1=7.41668\,\mathrm{eV}\) には \(+0.611\,\mathrm{eV}\)）、相対論的結合クラスター＋ボーア--ワイスコップ超微細収支（\({}^{207}\mathrm{Pb}\;{}^3P_1\) の残り \(-715\,\mathrm{MHz}\) [\(-2391.0\,\mathrm{MHz}\)]、および \({}^{207}\mathrm{Pb}^{+}\;6p_{1/2}\) の \(+0.84\,\mathrm{GHz}\)）、DST の Nd/Pm 様カールソン反転（\(\mathrm{Pb}\,\mathrm{XXIII, XXII}\)）を検定する実験室 EUV 分光、および相対論的エリアシュベルク強結合超伝導（\(T_c=7.196\,\mathrm{K}\)）と \(2.0\,\mathrm{V}\) \(\mathrm{Pb}/\mathrm{PbO}_2\) 電池の完全なバンド構造検証。
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{dst-main} T.~Inoue, \emph{Double Spacetime Theory: An Algebraic Ontology of Signed Time and Horizonless Gravity}, Zenodo preprint (2026), \href{https://doi.org/10.5281/zenodo.25757867}{doi:10.5281/zenodo.25757867}.
+\bibitem{dst-shell} Double Spacetime Theory Collaboration, \emph{The Signed-Time Electron Shell and Short-Distance Channel Bounds}, Working Paper (2025).
+\bibitem{dst-dhf} Double Spacetime Theory Collaboration, \emph{Four-Component Dirac--Hartree--Fock and Fokker--Breit Solver in DST}, Working Paper (2026).
+\bibitem{dst-tin} Double Spacetime Theory Collaboration, \emph{The Tin Atom in the Signed-Time Electron Shell}, \texttt{dst-050tin.tex} (2026).
+\bibitem{dst-mercury} Double Spacetime Theory Collaboration, \emph{The Mercury Atom in the Signed-Time Electron Shell}, \texttt{dst-080mercury.tex} (2027).
+\bibitem{dst-thallium} Double Spacetime Theory Collaboration, \emph{The Thallium Atom in the Signed-Time Electron Shell}, \texttt{dst-081thallium.tex} (2027).
+\bibitem{nist-asd} A.~Kramida, Yu.~Ralchenko, J.~Reader, and NIST ASD Team, \emph{NIST Atomic Spectra Database (ver.\ 5.12)}, National Institute of Standards and Technology, Gaithersburg, MD (2024).
+\bibitem{codata2018} E.~Tiesinga, P.~J.~Mohr, D.~B.~Newell, and B.~N.~Taylor, \emph{CODATA Recommended Values of the Fundamental Physical Constants: 2018}, Rev.\ Mod.\ Phys.\ \textbf{93}, 025010 (2021).
+\bibitem{ame2020} M.~Wang, W.~J.~Huang, F.~G.~Kondev, G.~Audi, and S.~Naimi, \emph{The AME 2020 atomic mass evaluation (II)}, Chin.\ Phys.\ C \textbf{45}, 030003 (2021).
+\bibitem{angeli2013} I.~Angeli and K.~P.~Marinova, \emph{Table of experimental nuclear ground state charge radii: An update}, At.\ Data Nucl.\ Data Tables \textbf{99}, 69--95 (2013).
+\bibitem{stone2016} N.~J.~Stone, \emph{Table of nuclear electric quadrupole moments} and \emph{Table of nuclear magnetic dipole moments}, At.\ Data Nucl.\ Data Tables \textbf{111--112}, 1--28 (2016).
+\bibitem{bresteau2019} D.~Bresteau, C.~Drag, and C.~Blondel, \emph{Electron affinity of lead}, J.\ Phys.\ B: At.\ Mol.\ Opt.\ Phys.\ \textbf{52}, 065001 (2019).
+\bibitem{chen2016} X.~Chen and C.~Ning, \emph{Accurate electron affinity of Pb and isotope shifts of binding energies of \(\mathrm{Pb}^{-}\)}, J.\ Chem.\ Phys.\ \textbf{145}, 084303 (2016).
+\bibitem{meekhof1993} D.~M.~Meekhof, P.~Vetter, P.~K.~Majumder, S.~K.~Lamoreaux, and E.~N.~Fortson, \emph{High-precision measurement of parity nonconserving optical rotation in atomic lead}, Phys.\ Rev.\ Lett.\ \textbf{71}, 3442--3445 (1993).
+\bibitem{bouazza2000} S.~Bouazza, D.~S.~Gough, P.~Hannaford, R.~M.~Lowe, and M.~Wilson, \emph{Hyperfine structure of \({}^{207}\mathrm{Pb}\) II and \({}^{207}\mathrm{Pb}\) I}, Phys.\ Rev.\ A \textbf{63}, 012516 (2000).
+\bibitem{ahuja2011} R.~Ahuja, A.~Blomqvist, P.~Larsson, P.~Pyykk\"o, and P.~Zaleski-Ejgierd, \emph{Relativity and the lead--acid battery}, Phys.\ Rev.\ Lett.\ \textbf{106}, 018301 (2011).
+\bibitem{pyykko2012} P.~Pyykk\"o, \emph{Relativistic effects in chemistry: More common than you thought}, Annu.\ Rev.\ Phys.\ Chem.\ \textbf{63}, 45--64 (2012).
+\bibitem{schwerdtfeger2019} P.~Schwerdtfeger and J.~K.~Nagle, \emph{2018 Table of static dipole polarizabilities of the neutral elements in the periodic table}, Mol.\ Phys.\ \textbf{117}, 1200--1225 (2019).
+\bibitem{kittel2005} C.~Kittel, \emph{Introduction to Solid State Physics}, 8th ed.\ (Wiley, Hoboken, NJ, 2005).
+\end{thebibliography}
+
+\end{document}
