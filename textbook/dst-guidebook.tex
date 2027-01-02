@@ -47,7 +47,7 @@
 \begin{tcolorbox}[colback=bgblue, colframe=primary, title={本ガイドブックについて}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 本ガイドブックは、\textbf{二重時空理論（Double Spacetime Theory, DST）}の数学的な基本構造を、三角関数と微分積分学（テイラー展開・合成関数の微分）および解析力学の基礎知識で理解できるようにまとめた入門書です。
 
-曲がった時空多様体を用いずに、平坦な空間上の「二つの枠の角度差 $\beta$」から引力・斥力の反転や、重力・核力・静電力・銀河力学・宇宙論の統一的な記述を導く仕組みを丁寧に解説します。第1章では、その記帳の土台となる特殊相対性理論の数学的構造、ラピディティ、オイラーの公式とその双曲線版、およびクリフォード代数の基本的なアイデアを復習します。第2章では、枠角が符号付き時間因子 $\Omega = \cos\beta$ として読まれるまでの計算（静止場ベルソルの共役ノルム）を追い、続く第3章では理論の要である双曲構成則の定数を3つの手法で検証する検算演習を行います。第5章から第9章では各物理現象を1章ずつ掘り下げ、巻末の第10章には理解を深めるための応用問題と解説を収録しています。
+曲がった時空多様体を用いずに、平坦な空間上の「二つの枠の角度差 $\beta$」から引力・斥力の反転や、重力・核力・静電力・銀河力学・宇宙論の統一的な記述を導く仕組みを丁寧に解説します。第1章では、その記帳の土台となる特殊相対性理論の数学的構造、ラピディティ、オイラーの公式とその双曲線版、およびクリフォード代数の基本的なアイデアを復習し、章末に復習問題と解答を付けています。第2章では、枠角が符号付き時間因子 $\Omega = \cos\beta$ として読まれるまでの計算（静止場ベルソルの共役ノルム）を追い、続く第3章では理論の要である双曲構成則の定数を3つの手法で検証する検算演習を行います。第5章から第9章では各物理現象を1章ずつ掘り下げ、巻末の第10章には理解を深めるための応用問題と解説を収録しています。
 
 \par\vspace{0.5em}{\color{primary!30}\hrule}\vspace{0.5em}
 {\small\color{subtext}
@@ -326,6 +326,163 @@ DSTの代数的な土台は、前節で見た16次元のクリフォード代数
 \end{tcolorbox}
 
 周囲に質量や電荷などの源が存在すると、この2つの枠の間に角度差が生じます。この角度差を\textbf{枠角（frame angle）$\beta$}と呼びます\footnote{ギリシア文字 $\beta$ を選んだのは、特殊相対論で速度比を $\beta = v/c$ と書く慣例に合わせるためです。本書では枠角を $\beta$、速度比を $v/c$ と書き分けます。弱場では、枠角 $\beta$ がこの特殊相対論の $v/c$ に一致します。前節の $v/c = \tanh u$ と、第2章のグーデルマン対応 $\tanh u = \sin\beta$ より $v/c = \sin\beta$ であり、$\beta \ll 1$ では $\sin\beta \approx \beta$ となります。}。DSTでは、重力の正体を「この枠角 $\beta$ が引き起こす時間の進み方の変化」として捉え直します。重力も核力も静電力も、このたった一つの量 $\beta$ の空間的な変化から統一的に導かれます。
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{第1章の復習問題}}{第1章の復習問題}}
+
+本章で復習した特殊相対論、ラピディティ、オイラーの公式、クリフォード代数を、自分の手で確かめる問題です。まずは\textcolor{warmaccent}{\textbf{問題（橙枠）}}をご自身で解き、その後に\textcolor{tealaccent}{\textbf{答えと解説（青緑枠）}}を確認してみてください。使う公式は、すべて本章で導入したものです。
+
+% 問題＝オレンジ（warmaccent / bgwarm）
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題1：固有時とローレンツ因子を求める}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+粒子が速さ $v = \dfrac{3}{5}c$ で $x$ 方向へ動きます。座標時間の間隔を $dt$ とし、$dx = \dfrac{3}{5}c\,dt$、$dy = dz = 0$ とします。
+\begin{enumerate}
+  \item ローレンツ因子 $\gamma$ と固有時 $d\tau$ を求めてください。
+  \item ミンコフスキー間隔 $ds^2$ を計算し、$c^2\,d\tau^2 = -ds^2$ が成り立つことを確かめてください。
+\end{enumerate}
+\end{tcolorbox}
+
+% 答えと解説＝ティール（tealaccent / bgteal）
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説1：固有時とローレンツ因子}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\textbf{【答え】}\quad
+(1) $\gamma = \dfrac{5}{4}$、$d\tau = \dfrac{4}{5}\,dt$ \qquad
+(2) $ds^2 = -\dfrac{16}{25}c^2\,dt^2$
+
+\par\vspace{0.5em}{\color{tealaccent!40}\hrule}\vspace{0.6em}
+
+\textbf{【解説】}\\
+(1) $v/c = 3/5$ なので
+\begin{equation}
+  \gamma = \frac{1}{\sqrt{1 - (3/5)^2}} = \frac{1}{\sqrt{1 - 9/25}} = \frac{1}{\sqrt{16/25}} = \frac{5}{4}
+\end{equation}
+です。固有時は $d\tau = dt/\gamma$ なので、$d\tau = (4/5)\,dt$ となります。動いている時計の固有時は、座標時間よりゆっくり進みます。
+
+(2) ミンコフスキー間隔は
+\begin{equation}
+  ds^2 = -c^2\,dt^2 + dx^2 = -c^2\,dt^2 + \left(\frac{3}{5}c\,dt\right)^2 = -c^2\,dt^2 + \frac{9}{25}c^2\,dt^2 = -\frac{16}{25}c^2\,dt^2
+\end{equation}
+です。一方、$d\tau = (4/5)\,dt$ より
+\begin{equation}
+  c^2\,d\tau^2 = c^2\left(\frac{4}{5}dt\right)^2 = \frac{16}{25}c^2\,dt^2 = -ds^2
+\end{equation}
+となり、本章の定義どおりです。
+\end{tcolorbox}
+
+% 問題＝オレンジ（warmaccent / bgwarm）
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題2：ラピディティの足し算でブーストを合成する}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+同じ向きのブーストを2回重ねます。それぞれのラピディティを $u_1 = u_2 = \ln 2$ とします。
+\begin{enumerate}
+  \item 各ブーストの速度比 $v_1/c$、$v_2/c$ を求めてください。
+  \item 合成ラピディティ $u$ と合成速度比 $v/c$ を求めてください。
+  \item 合成後のローレンツ因子 $\gamma$ と、固有時の比 $d\tau/dt$ を求めてください。
+\end{enumerate}
+\end{tcolorbox}
+
+% 答えと解説＝ティール（tealaccent / bgteal）
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説2：ラピディティの足し算}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\textbf{【答え】}\quad
+(1) $v_1/c = v_2/c = \dfrac{3}{5}$ \qquad
+(2) $u = \ln 4$、$v/c = \dfrac{15}{17}$ \qquad
+(3) $\gamma = \dfrac{17}{8}$、$d\tau/dt = \dfrac{8}{17}$
+
+\par\vspace{0.5em}{\color{tealaccent!40}\hrule}\vspace{0.6em}
+
+\textbf{【解説】}\\
+(1) $e^{\ln 2} = 2$、$e^{-\ln 2} = 1/2$ なので
+\begin{equation}
+  \cosh(\ln 2) = \frac{2 + 1/2}{2} = \frac{5}{4}, \qquad
+  \sinh(\ln 2) = \frac{2 - 1/2}{2} = \frac{3}{4}
+\end{equation}
+です。したがって
+\begin{equation}
+  \frac{v_1}{c} = \tanh(\ln 2) = \frac{\sinh(\ln 2)}{\cosh(\ln 2)} = \frac{3/4}{5/4} = \frac{3}{5}
+\end{equation}
+となります。$u_2$ も同じなので $v_2/c = 3/5$ です。
+
+(2) 同じ向きのブーストではラピディティが足し算になるので、$u = u_1 + u_2 = 2\ln 2 = \ln 4$ です。$e^{\ln 4} = 4$、$e^{-\ln 4} = 1/4$ より
+\begin{equation}
+  \cosh(\ln 4) = \frac{4 + 1/4}{2} = \frac{17}{8}, \qquad
+  \sinh(\ln 4) = \frac{4 - 1/4}{2} = \frac{15}{8}
+\end{equation}
+なので
+\begin{equation}
+  \frac{v}{c} = \tanh(\ln 4) = \frac{15/8}{17/8} = \frac{15}{17}
+\end{equation}
+です。速度の合成公式でも同じ値が得られます。
+\begin{equation}
+  \frac{v}{c} = \frac{3/5 + 3/5}{1 + (3/5)(3/5)} = \frac{6/5}{1 + 9/25} = \frac{6/5}{34/25} = \frac{15}{17}
+\end{equation}
+
+(3) $\gamma = \cosh u = 17/8$ です。固有時は $d\tau = dt/\cosh u$ なので、$d\tau/dt = 8/17$ となります。
+\end{tcolorbox}
+
+% 問題＝オレンジ（warmaccent / bgwarm）
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題3：双曲線版オイラーの公式の大きさと加法公式}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+平方が $+1$ の単位 $j$（$j^2 = +1$）を使い、双曲線版オイラーの公式 $e^{ju} = \cosh u + j\sinh u$ を考えます。
+\begin{enumerate}
+  \item 共役 $e^{-ju} = \cosh u - j\sinh u$ との積を計算し、大きさが $1$ になることを示してください。
+  \item 指数法則 $e^{j(u_1 + u_2)} = e^{ju_1}e^{ju_2}$ の右辺を展開し、$\cosh(u_1 + u_2)$ と $\sinh(u_1 + u_2)$ の加法公式を導いてください。
+\end{enumerate}
+\end{tcolorbox}
+
+% 答えと解説＝ティール（tealaccent / bgteal）
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説3：双曲線版オイラーの公式}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\textbf{【答え】}\quad
+(1) $\bigl(\cosh u + j\sinh u\bigr)\bigl(\cosh u - j\sinh u\bigr) = 1$ \\
+(2) $\cosh(u_1 + u_2) = \cosh u_1\cosh u_2 + \sinh u_1\sinh u_2$、\\
+$\sinh(u_1 + u_2) = \sinh u_1\cosh u_2 + \cosh u_1\sinh u_2$
+
+\par\vspace{0.5em}{\color{tealaccent!40}\hrule}\vspace{0.6em}
+
+\textbf{【解説】}\\
+(1) $j^2 = +1$ を使うと
+\begin{equation}
+  \bigl(\cosh u + j\sinh u\bigr)\bigl(\cosh u - j\sinh u\bigr)
+  = \cosh^2 u - j^2\sinh^2 u
+  = \cosh^2 u - \sinh^2 u
+  = 1
+\end{equation}
+となります。最後の等号は、本章で見た双曲線関数の恒等式です。
+
+(2) 右辺を展開すると
+\begin{align}
+  e^{ju_1}e^{ju_2}
+  &= \bigl(\cosh u_1 + j\sinh u_1\bigr)\bigl(\cosh u_2 + j\sinh u_2\bigr) \\
+  &= \cosh u_1\cosh u_2 + j\cosh u_1\sinh u_2 + j\sinh u_1\cosh u_2 + j^2\sinh u_1\sinh u_2 \\
+  &= \bigl(\cosh u_1\cosh u_2 + \sinh u_1\sinh u_2\bigr)
+     + j\bigl(\sinh u_1\cosh u_2 + \cosh u_1\sinh u_2\bigr)
+\end{align}
+です。左辺は $e^{j(u_1 + u_2)} = \cosh(u_1 + u_2) + j\sinh(u_1 + u_2)$ なので、実数部分と $j$ の係数を比べると加法公式が得られます。ラピディティの足し算 $u = u_1 + u_2$ は、この指数法則の言い換えです。
+\end{tcolorbox}
+
+% 問題＝オレンジ（warmaccent / bgwarm）
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題4：バイベクトルの平方を反可換性から求める}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+ミンコフスキー符号に合わせ、$e_0^2 = -1$、$e_1^2 = e_2^2 = +1$ とし、異なる方向の積は反可換であるとします。
+\begin{enumerate}
+  \item 空間のバイベクトル $e_1 e_2$ について、$(e_1 e_2)^2 = -1$ を示してください。
+  \item 時間と空間のバイベクトル $\hat{p} = e_0 e_1$ について、$\hat{p}^2 = +1$ を示してください。
+\end{enumerate}
+\end{tcolorbox}
+
+% 答えと解説＝ティール（tealaccent / bgteal）
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説4：バイベクトルの平方}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\textbf{【答え】}\quad
+(1) $(e_1 e_2)^2 = -1$ \qquad
+(2) $\hat{p}^2 = +1$
+
+\par\vspace{0.5em}{\color{tealaccent!40}\hrule}\vspace{0.6em}
+
+\textbf{【解説】}\\
+(1) 反可換 $e_2 e_1 = -e_1 e_2$ を使うと、
+\begin{equation}
+  (e_1 e_2)^2 = e_1 e_2 e_1 e_2 = e_1(-e_1 e_2)e_2 = -e_1^2 e_2^2 = -(+1)(+1) = -1
+\end{equation}
+です。平方が $-1$ なので、$e_1 e_2$ は虚数単位 $i$ と同じ役割を果たし、その平面内の回転をオイラーの公式で書けます。
+
+(2) 同様に $e_1 e_0 = -e_0 e_1$ より
+\begin{equation}
+  \hat{p}^2 = e_0 e_1 e_0 e_1 = e_0(-e_0 e_1)e_1 = -e_0^2 e_1^2 = -(-1)(+1) = +1
+\end{equation}
+です。平方が $+1$ なので、$\hat{p}$ は単位 $j$ と同じ役割を果たし、この平面の中で時間と空間を混ぜるローレンツ・ブーストを双曲線版オイラーの公式で書けます。
+\end{tcolorbox}
 
 では、角度のずれ $\beta$ が生じたとき、時間の進み方は具体的にどう変わるのでしょうか。次章では、この問いを代数の短い計算から追い、符号付き時間因子 $\Omega = \cos\beta$ が現れるところまで導きます。
 
@@ -662,6 +819,8 @@ $r \to 0$ に向かって無次元ポテンシャル $U = \ell_G / r$ は限り�
 \end{equation}
 最も外側の障壁（$n = 0$）は、第3章の検算と同じ数値で $r_{G,0}^{\mathrm{null}} \approx 0.5458\,\ell_G \approx 0.2729\,r_s$ に位置します。
 
+ただし、この無限に重なる玉ねぎ状の層は、点質量のポテンシャルを中心まで形式的に延長したときの描像です。実際の多体問題では、有限の大きさをもつ物質が自己重力で密集するため、内部はカオス様相になり、無限の多層にはなりません。
+
 \subsection{\texorpdfstring{\textcolor{tealaccent}{なぜ事象の地平線も特異点も生じないのか}}{なぜ事象の地平線も特異点も生じないのか}}
 
 % 重要ポイント＝オレンジ（warmaccent / bgwarm）
@@ -676,7 +835,7 @@ $r \to 0$ に向かって無次元ポテンシャル $U = \ell_G / r$ は限り�
 
 % 結論・まとめ＝ティール（tealaccent / bgteal）
 \begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={第5章のまとめ：多層ねじれ星と観測可能な特徴}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
-DSTの強場天体は、ブラックホールの代わりに事象の地平線も特異点も持たない\textbf{多層ねじれ星（multilayer torsion star）}となります。天体の外部には光が周回できる\textbf{外部光子球} $r_{\mathrm{ph}} \approx 1.083\,r_s$ が形成され、その臨界衝突径数（影の見かけの半径に対応）は $b_{\mathrm{crit}} \approx 5.593\,GM/c^2$ と、シュワルツシルト解の値（$3\sqrt{3}\,GM/c^2 \approx 5.196\,GM/c^2$）より約 $7.6\%$ 大きくなるという具体的な違いが現れます。また、内部へ捕獲された光線も、内部の斥力層で転回して有限時間内に再び外へ戻ってくることができます。
+DSTの強場天体は、ブラックホールの代わりに事象の地平線も特異点も持たない\textbf{多層ねじれ星（multilayer torsion star）}となります。ただし実際の多体問題では内部はカオス様相になり、無限の多層にはなりません。天体の外部には光が周回できる\textbf{外部光子球} $r_{\mathrm{ph}} \approx 1.083\,r_s$ が形成され、その臨界衝突径数（影の見かけの半径に対応）は $b_{\mathrm{crit}} \approx 5.593\,GM/c^2$ と、シュワルツシルト解の値（$3\sqrt{3}\,GM/c^2 \approx 5.196\,GM/c^2$）より約 $7.6\%$ 大きくなるという具体的な違いが現れます。また、内部へ捕獲された光線も、内部の斥力層で転回して有限時間内に再び外へ戻ってくることができます。
 \end{tcolorbox}
 
 % ============================================================
