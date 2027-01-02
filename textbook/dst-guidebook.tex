@@ -47,7 +47,7 @@
 \begin{tcolorbox}[colback=bgblue, colframe=primary, title={本ガイドブックについて}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 本ガイドブックは、\textbf{二重時空理論（Double Spacetime Theory, DST）}の数学的な基本構造を、三角関数と微分積分学（テイラー展開・合成関数の微分）および解析力学の基礎知識で理解できるようにまとめた入門書です。
 
-曲がった時空多様体を用いずに、平坦な空間上の「二つの枠の角度差 $\beta$」から引力・斥力の反転や、重力・核力・静電力・銀河力学・宇宙論の統一的な記述を導く仕組みを丁寧に解説します。第2章では、その角度差が符号付き時間因子 $\Omega = \cos\beta$ として読まれるまでの計算（静止場ベルソルの共役ノルム）を追い、続く第3章では理論の要である双曲構成則の定数を3つの手法で検証する検算演習を行います。第5章から第9章では各物理現象を1章ずつ掘り下げ、巻末の第10章には理解を深めるための応用問題と解説を収録しています。
+曲がった時空多様体を用いずに、平坦な空間上の「二つの枠の角度差 $\beta$」から引力・斥力の反転や、重力・核力・静電力・銀河力学・宇宙論の統一的な記述を導く仕組みを丁寧に解説します。第1章では、その記帳の土台となる特殊相対性理論の数学的構造、ラピディティ、オイラーの公式とその双曲線版、およびクリフォード代数の基本的なアイデアを復習します。第2章では、枠角が符号付き時間因子 $\Omega = \cos\beta$ として読まれるまでの計算（静止場ベルソルの共役ノルム）を追い、続く第3章では理論の要である双曲構成則の定数を3つの手法で検証する検算演習を行います。第5章から第9章では各物理現象を1章ずつ掘り下げ、巻末の第10章には理解を深めるための応用問題と解説を収録しています。
 
 \par\vspace{0.5em}{\color{primary!30}\hrule}\vspace{0.5em}
 {\small\color{subtext}
@@ -65,7 +65,257 @@
 
 アインシュタインの一般相対性理論では、重力は「時空の曲がり（リーマン幾何学）」として記述されます。これに対し、二重時空理論（DST）では、物質から独立した曲がった背景時空多様体を仮定しません。代わりに、すべての現象を私たちが普段親しんでいる\textbf{平坦な通常図（ユークリッド／ミンコフスキー空間）}の上で直接記帳します。
 
-DSTの代数的な土台は、16次元の双四元数代数（実クリフォード代数 $\mathrm{Cl}(3,1) \cong \mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}$）です。各質量粒子はこの代数の内部に、性質の異なる2つの枠（フレーム）の対を持っています。
+この記帳の土台は、特殊相対性理論の数学です。第2章ではミンコフスキー計量、ローレンツ・ブースト、ラピディティ、平方が $+1$ になる単位、およびクリフォード代数が最初から現れます。本章ではまずその構造、オイラーの公式の双曲線版、クリフォード代数の基本を復習し、そのあとで DST の2つの枠と枠角 $\beta$ を導入します。
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{特殊相対性理論の数学的構造}}{特殊相対性理論の数学的構造}}
+
+特殊相対性理論は、互いに等速直線運動する慣性系のあいだで、真空中の光速 $c$ が同じ値をとる、という要請から出発します。この要請を満たす座標変換が\textbf{ローレンツ変換}です。
+
+2つの出来事のあいだの時間差を $dt$、空間差を $(dx, dy, dz)$ とすると、慣性系を取り替えても値が変わらない量が\textbf{ミンコフスキー間隔}です。本書では第2章の代数に合わせて、符号を $(-,+,+,+)$ に取ります。
+\begin{equation}
+  ds^2 = -c^2\,dt^2 + dx^2 + dy^2 + dz^2
+\end{equation}
+光の世界線では $ds^2 = 0$ です。質量を持つ粒子の世界線では $ds^2 < 0$ となり、粒子に載った時計が刻む\textbf{固有時} $d\tau$ は
+\begin{equation}
+  c^2\,d\tau^2 = -ds^2 = c^2\,dt^2 - dx^2 - dy^2 - dz^2
+\end{equation}
+で定まります。速さ $v = |d\mathbf{x}/dt|$ で動く時計では
+\begin{equation}
+  d\tau = dt\sqrt{1 - \frac{v^2}{c^2}} = \frac{dt}{\gamma}, \qquad
+  \gamma = \frac{1}{\sqrt{1 - v^2/c^2}}
+\end{equation}
+となります。$\gamma$ を\textbf{ローレンツ因子}と呼びます。静止していれば $v = 0$、$\gamma = 1$ で $d\tau = dt$ です。速さが増えると $\gamma$ は大きくなり、動いている時計の固有時は座標時間よりゆっくり進みます。
+
+$x$ 方向へ速さ $v$ で動く慣性系へのローレンツ・ブーストは、
+\begin{align}
+  ct' &= \gamma\left(ct - \frac{v}{c}\,x\right), \\
+  x' &= \gamma\left(x - \frac{v}{c}\,ct\right), \\
+  y' &= y, \qquad z' = z
+\end{align}
+です。時間と空間が混ざり合う変換であり、この混合がミンコフスキー間隔 $ds^2$ を保ちます。
+
+質量 $m$、運動量 $\mathbf{p}$ の粒子のエネルギーは、質量殻の関係
+\begin{equation}
+  E = \sqrt{c^2 p^2 + m^2 c^4}, \qquad p = |\mathbf{p}|
+\end{equation}
+を満たします。静止していれば $E = mc^2$ です。第2章のハミルトニアンは、この式に符号付き時間因子 $\Omega$ を載せた形です。
+
+% 基本定義＝ネイビー（primary / bgblue）
+\begin{tcolorbox}[colback=bgblue, colframe=primary, title={基本定義：ミンコフスキー間隔・固有時・ローレンツ因子}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{itemize}
+  \item \textbf{ミンコフスキー間隔} $ds^2 = -c^2\,dt^2 + dx^2 + dy^2 + dz^2$：慣性系を取り替えても値が変わらない、時空の間隔です。
+  \item \textbf{固有時} $d\tau$：粒子に載った時計が刻む時間。質量を持つ粒子では $c\,d\tau = \sqrt{-ds^2}$ です。
+  \item \textbf{ローレンツ因子} $\gamma = 1/\sqrt{1 - v^2/c^2}$：速さ $v$ で動く時計の遅れを測る因子。静止では $\gamma = 1$ です。
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{ラピディティ}}{ラピディティ}}
+
+同じ向きのブーストを重ねると、合成速度は次の分数の形になります。速さ $v_1$ のあとに速さ $v_2$ を重ねると、
+\begin{equation}
+  v = \frac{v_1 + v_2}{1 + v_1 v_2/c^2}
+\end{equation}
+であり、光速 $c$ が上限として保たれます。この合成を足し算に直す量が\textbf{ラピディティ} $u$ です。
+\begin{equation}
+  \frac{v}{c} = \tanh u, \qquad u = \tanh^{-1}\left(\frac{v}{c}\right)
+\end{equation}
+$u$ は実数全体を動き、$|v| < c$ と一対一に対応します。$v \ll c$ では $\tanh u \approx u$ なので、$u \approx v/c$ です。
+
+双曲線関数は
+\begin{equation}
+  \cosh u = \frac{e^u + e^{-u}}{2}, \qquad
+  \sinh u = \frac{e^u - e^{-u}}{2}, \qquad
+  \tanh u = \frac{\sinh u}{\cosh u}
+\end{equation}
+で定義され、三角関数の $\cos^2\theta + \sin^2\theta = 1$ に対応する恒等式
+\begin{equation}
+  \cosh^2 u - \sinh^2 u = 1
+\end{equation}
+を満たします。差の形が、ミンコフスキー間隔の符号の取り方そのものです。ローレンツ因子と速度は
+\begin{equation}
+  \gamma = \cosh u, \qquad \gamma\frac{v}{c} = \sinh u
+\end{equation}
+と書けます。実際、$1 - \tanh^2 u = 1/\cosh^2 u$ より
+\begin{equation}
+  \gamma = \frac{1}{\sqrt{1 - \tanh^2 u}} = \cosh u
+\end{equation}
+が従います。固有時も $d\tau = dt/\cosh u$ と、双曲線関数だけで書けます。
+
+ラピディティを使うと、$x$ 方向のブーストは
+\begin{align}
+  ct' &= ct\cosh u - x\sinh u, \\
+  x' &= -ct\sinh u + x\cosh u
+\end{align}
+となります。同じ向きのブーストを2回重ねると、双曲線関数の加法公式
+\begin{equation}
+  \tanh(u_1 + u_2) = \frac{\tanh u_1 + \tanh u_2}{1 + \tanh u_1\tanh u_2}
+\end{equation}
+より、ラピディティが足し算になります。
+\begin{equation}
+  u = u_1 + u_2
+\end{equation}
+速度の合成公式は、この加法を $\tanh$ で速度比へ戻したものです。
+
+% 結論・まとめ＝ティール（tealaccent / bgteal）
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={まとめ：ラピディティ}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{itemize}
+  \item ラピディティ $u$ は、速度比を $v/c = \tanh u$ と書く量です。$|v| < c$ と実数全体の $u$ が一対一に対応し、低速では $u \approx v/c$ です。
+  \item ローレンツ因子と固有時は $\gamma = \cosh u$、$d\tau = dt/\cosh u$ と書けます。恒等式 $\cosh^2 u - \sinh^2 u = 1$ が、ミンコフスキー間隔の符号と対応します。
+  \item 同じ向きのブーストを重ねると、ラピディティは $u = u_1 + u_2$ と足し算になります。速度の合成公式は、この加法を $\tanh$ で速度比へ戻したものです。
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{オイラーの公式と双曲線版オイラーの公式}}{オイラーの公式と双曲線版オイラーの公式}}
+
+回転を指数関数で書く公式が、\textbf{オイラーの公式}です。虚数単位 $i$ は $i^2 = -1$ を満たし、実数 $\theta$ に対して
+\begin{equation}
+  e^{i\theta} = \cos\theta + i\sin\theta
+\end{equation}
+が成り立ちます。この式は、指数関数のテイラー展開
+\begin{equation}
+  e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \cdots
+\end{equation}
+に $x = i\theta$ を代入すると見えます。$i$ のべきは
+\begin{equation}
+  i^0 = 1,\quad i^1 = i,\quad i^2 = -1,\quad i^3 = -i,\quad i^4 = 1,\quad \ldots
+\end{equation}
+と4つごとに戻るので、実数の項が余弦の級数、虚数単位の係数が正弦の級数になります。
+\begin{align}
+  \cos\theta &= 1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots, \\
+  \sin\theta &= \theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots.
+\end{align}
+単位円上の点 $(\cos\theta, \sin\theta)$ は、角度 $\theta$ だけ回った位置です。$e^{i\theta}$ の大きさは
+\begin{equation}
+  \bigl(\cos\theta + i\sin\theta\bigr)\bigl(\cos\theta - i\sin\theta\bigr) = \cos^2\theta + \sin^2\theta = 1
+\end{equation}
+です。
+
+同じテイラー展開は、二乗して $+1$ になる単位でも使えます。実数 $1$ とは別に、
+\begin{equation}
+  j^2 = +1
+\end{equation}
+を満たす単位 $j$ を置きます。$j$ のべきは
+\begin{equation}
+  j^0 = 1,\quad j^1 = j,\quad j^2 = +1,\quad j^3 = j,\quad j^4 = +1,\quad \ldots
+\end{equation}
+と、偶数乗はすべて $+1$、奇数乗はすべて $j$ です。したがって $e^{ju}$ の展開では、符号の交代が起きず、前節で定義した双曲線関数が係数になります。
+\begin{align}
+  \cosh u &= 1 + \frac{u^2}{2!} + \frac{u^4}{4!} + \cdots, \\
+  \sinh u &= u + \frac{u^3}{3!} + \frac{u^5}{5!} + \cdots.
+\end{align}
+こうして得られる式が、\textbf{双曲線版オイラーの公式}です。
+\begin{equation}
+  e^{ju} = \cosh u + j\sinh u
+\end{equation}
+共役を $e^{-ju} = \cosh u - j\sinh u$ と置くと、大きさは
+\begin{equation}
+  \bigl(\cosh u + j\sinh u\bigr)\bigl(\cosh u - j\sinh u\bigr) = \cosh^2 u - j^2\sinh^2 u = \cosh^2 u - \sinh^2 u = 1
+\end{equation}
+となり、前節の恒等式がそのまま現れます。点 $(\cosh u, \sinh u)$ は単位双曲線 $x^2 - y^2 = 1$ の上を動きます。
+
+指数法則 $e^{j(u_1 + u_2)} = e^{ju_1} e^{ju_2}$ を右辺で展開すると、双曲線関数の加法公式
+\begin{align}
+  \cosh(u_1 + u_2) &= \cosh u_1\cosh u_2 + \sinh u_1\sinh u_2, \\
+  \sinh(u_1 + u_2) &= \sinh u_1\cosh u_2 + \cosh u_1\sinh u_2
+\end{align}
+が得られます。前節で見たラピディティの足し算 $u = u_1 + u_2$ は、この指数法則の言い換えです。
+
+% 基本定義＝ネイビー（primary / bgblue）
+\begin{tcolorbox}[colback=bgblue, colframe=primary, title={基本定義：オイラーの公式と双曲線版}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{itemize}
+  \item \textbf{オイラーの公式} $e^{i\theta} = \cos\theta + i\sin\theta$：虚数単位 $i$（$i^2 = -1$）による回転の指数関数です。
+  \item \textbf{平方が $+1$ の単位} $j$：$j^2 = +1$ を満たす単位。偶数乗は $+1$、奇数乗は $j$ です。
+  \item \textbf{双曲線版オイラーの公式} $e^{ju} = \cosh u + j\sinh u$：同じテイラー展開を $j$ に適用した式です。大きさは $\cosh^2 u - \sinh^2 u = 1$ です。
+\end{itemize}
+\end{tcolorbox}
+
+% 結論・まとめ＝ティール（tealaccent / bgteal）
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={まとめ：オイラーの公式と双曲線版}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{itemize}
+  \item $i^2 = -1$ のとき、指数関数のテイラー展開は $e^{i\theta} = \cos\theta + i\sin\theta$ になります。
+  \item $j^2 = +1$ のとき、同じ展開は $e^{ju} = \cosh u + j\sinh u$ になります。係数は双曲線関数 $\cosh u$ と $\sinh u$ です。
+  \item どちらの公式も大きさが $1$ で、指数法則が角度またはラピディティの足し算に対応します。
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{クリフォード代数の基本的なアイデア}}{クリフォード代数の基本的なアイデア}}
+
+ベクトルには、長さと向きがあります。ふつうの内積 $\mathbf{a}\cdot\mathbf{b}$ は2本のベクトルから数を作り、外積は面積や向き付きの平面を作ります。\textbf{クリフォード代数}の基本的なアイデアは、この2つを一つの積、\textbf{幾何積}にまとめることです。ベクトル $a$ と $b$ の幾何積を $ab$ と書くと、
+\begin{equation}
+  ab = a\cdot b + a\wedge b
+\end{equation}
+と分解できます。$a\cdot b$ は内積で、結果は実数です。$a\wedge b$ は外積で、結果は $a$ と $b$ が張る向き付き平面を表す\textbf{バイベクトル}です。
+
+幾何積の出発点は、ベクトルの平方がその長さの2乗になる、という規則です。ミンコフスキー計量に合わせると、時空ベクトル
+\begin{equation}
+  X = ct\, e_0 + x\, e_1 + y\, e_2 + z\, e_3
+\end{equation}
+の平方は
+\begin{equation}
+  X^2 = -c^2 t^2 + x^2 + y^2 + z^2
+\end{equation}
+です。ここで $e_0$ は時間方向、$e_1, e_2, e_3$ は互いに直交する空間方向の単位ベクトルです。第1.1節のミンコフスキー間隔と同じ符号 $(-,+,+,+)$ を使うので、
+\begin{equation}
+  e_0^2 = -1, \qquad e_1^2 = e_2^2 = e_3^2 = +1
+\end{equation}
+となります。
+
+直交する2本の単位ベクトルでは、内積が $0$ なので幾何積は外積だけが残ります。たとえば $e_1$ と $e_2$ について
+\begin{equation}
+  (e_1 + e_2)^2 = e_1^2 + e_1 e_2 + e_2 e_1 + e_2^2
+\end{equation}
+です。左辺は長さの2乗 $2$、右辺の $e_1^2 + e_2^2$ も $2$ なので、
+\begin{equation}
+  e_1 e_2 + e_2 e_1 = 0, \qquad e_1 e_2 = -e_2 e_1
+\end{equation}
+が従います。異なる方向の積は、順番を入れ替えると符号が反転します。これを\textbf{反可換}と呼びます。
+
+この反可換性から、バイベクトルの平方が決まります。空間の2方向が張る平面では
+\begin{equation}
+  (e_1 e_2)^2 = e_1 e_2 e_1 e_2 = e_1(-e_1 e_2)e_2 = -e_1^2 e_2^2 = -(+1)(+1) = -1
+\end{equation}
+です。平方が $-1$ なので、$e_1 e_2$ は前節の虚数単位 $i$ と同じ役割を果たし、その平面内の回転をオイラーの公式で書けます。
+
+時間と空間が張る平面では、符号が変わります。
+\begin{equation}
+  \hat{p} = e_0 e_1, \qquad
+  \hat{p}^2 = e_0 e_1 e_0 e_1 = e_0(-e_0 e_1)e_1 = -e_0^2 e_1^2 = -(-1)(+1) = +1
+\end{equation}
+$\hat{p}$ は前節の単位 $j$ と同じく、平方が $+1$ です。したがって双曲線版オイラーの公式
+\begin{equation}
+  e^{\hat{p} u} = \cosh u + \hat{p}\sinh u
+\end{equation}
+が使え、この平面の中で時間と空間を混ぜるローレンツ・ブーストを指数関数で書けます。
+
+4本の基底 $e_0, e_1, e_2, e_3$ から作れる独立な積は、実数 $1$、ベクトル4本、バイベクトル6本、3本の積4本、4本全部の積1本で、合わせて
+\begin{equation}
+  1 + 4 + 6 + 4 + 1 = 16
+\end{equation}
+次元です。この16次元の代数を $\mathrm{Cl}(3,1)$ と書きます。DSTの計算は、この代数の上で行います。
+
+% 基本定義＝ネイビー（primary / bgblue）
+\begin{tcolorbox}[colback=bgblue, colframe=primary, title={基本定義：幾何積・反可換・バイベクトル}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{itemize}
+  \item \textbf{幾何積} $ab = a\cdot b + a\wedge b$：内積と外積を一つの積にまとめたものです。
+  \item \textbf{反可換}：直交する単位ベクトルでは $e_\mu e_\nu = -e_\nu e_\mu$（$\mu \neq \nu$）です。
+  \item \textbf{バイベクトル}：2本のベクトルが張る向き付き平面。空間平面の $e_1 e_2$ は平方が $-1$、時間と空間の平面の $\hat{p} = e_0 e_1$ は平方が $+1$ です。
+  \item \textbf{$\mathrm{Cl}(3,1)$}：ミンコフスキー符号 $(-,+,+,+)$ の4本の基底から作る16次元のクリフォード代数です。
+\end{itemize}
+\end{tcolorbox}
+
+% 結論・まとめ＝ティール（tealaccent / bgteal）
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={まとめ：クリフォード代数の基本}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{itemize}
+  \item クリフォード代数では、ベクトルの積（幾何積）の中に内積と外積が同時に入ります。
+  \item ベクトルの平方は長さの2乗で、直交する方向の積は反可換です。
+  \item バイベクトルの平方は、空間どうしの平面では $-1$、時間と空間の平面では $+1$ です。前者は回転、後者はブーストの生成子になります。
+  \item 時空のクリフォード代数 $\mathrm{Cl}(3,1)$ は16次元です。
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{粒子が内部に持つ2つの枠と枠角}}{粒子が内部に持つ2つの枠と枠角}}
+
+DSTの代数的な土台は、前節で見た16次元のクリフォード代数 $\mathrm{Cl}(3,1)$（双四元数代数 $\mathbb{H} \otimes_{\mathbb{R}} \mathbb{H}$ と同型）です。各質量粒子はこの代数の内部に、性質の異なる2つの枠（フレーム）の対を持っています。
 
 % 基本定義＝ネイビー（primary / bgblue）
 \begin{tcolorbox}[colback=bgblue, colframe=primary, title={基本定義：粒子が内部に持つ2つの枠（フレーム）}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
@@ -75,7 +325,7 @@ DSTの代数的な土台は、16次元の双四元数代数（実クリフォー
 \end{itemize}
 \end{tcolorbox}
 
-周囲に質量や電荷などの源が存在すると、この2つの枠の間に角度差が生じます。この角度差を\textbf{枠角（frame angle）$\beta$}と呼びます\footnote{ギリシア文字 $\beta$ を選んだのは、特殊相対論で速度比を $\beta = v/c$ と書く慣例に合わせるためです。弱場では、枠角 $\beta$ がこの特殊相対論の $v/c$ に一致します。第2章のグーデルマン対応 $\tanh u = \sin\beta$ と、特殊相対論の $v/c = \tanh u$ より $v/c = \sin\beta$ であり、$\beta \ll 1$ では $\sin\beta \approx \beta$ となります。}。DSTでは、重力の正体を「この枠角 $\beta$ が引き起こす時間の進み方の変化」として捉え直します。重力も核力も静電力も、このたった一つの量 $\beta$ の空間的な変化から統一的に導かれます。
+周囲に質量や電荷などの源が存在すると、この2つの枠の間に角度差が生じます。この角度差を\textbf{枠角（frame angle）$\beta$}と呼びます\footnote{ギリシア文字 $\beta$ を選んだのは、特殊相対論で速度比を $\beta = v/c$ と書く慣例に合わせるためです。本書では枠角を $\beta$、速度比を $v/c$ と書き分けます。弱場では、枠角 $\beta$ がこの特殊相対論の $v/c$ に一致します。前節の $v/c = \tanh u$ と、第2章のグーデルマン対応 $\tanh u = \sin\beta$ より $v/c = \sin\beta$ であり、$\beta \ll 1$ では $\sin\beta \approx \beta$ となります。}。DSTでは、重力の正体を「この枠角 $\beta$ が引き起こす時間の進み方の変化」として捉え直します。重力も核力も静電力も、このたった一つの量 $\beta$ の空間的な変化から統一的に導かれます。
 
 では、角度のずれ $\beta$ が生じたとき、時間の進み方は具体的にどう変わるのでしょうか。次章では、この問いを代数の短い計算から追い、符号付き時間因子 $\Omega = \cos\beta$ が現れるところまで導きます。
 
@@ -83,19 +333,18 @@ DSTの代数的な土台は、16次元の双四元数代数（実クリフォー
 
 \subsection{\texorpdfstring{\textcolor{tealaccent}{枠角から共役ノルム $\Omega = \cos\beta$ を導く}}{枠角から共役ノルムを導く}}
 
-第1章で触れた16次元双四元数代数 $\mathrm{Cl}(3,1)$ では、時空の向きを4本の直交する単位ベクトルで表します。$e_0$ は時間方向、$e_1, e_2, e_3$ は互いに直交する3本の空間方向です。特殊相対論のミンコフスキー計量に合わせて平方は $e_0^2 = -1$、$e_1^2 = e_2^2 = e_3^2 = +1$ となり、異なる方向の積は順番を入れ替えると符号が反転します（たとえば $e_0 e_1 = -e_1 e_0$）。
+第1章で導入した16次元クリフォード代数 $\mathrm{Cl}(3,1)$ では、時空の向きを4本の直交する単位ベクトルで表します。$e_0$ は時間方向、$e_1, e_2, e_3$ は互いに直交する3本の空間方向です。平方は $e_0^2 = -1$、$e_1^2 = e_2^2 = e_3^2 = +1$ で、異なる方向の積は反可換です。
 
-時間軸 $e_0$ と空間軸 $e_1$ をこの順に掛けた積 $\hat{p} = e_0 e_1$ は、2本の軸が張る平面を表す\textbf{単位バイベクトル}です。物理的には、この平面の中で時間と空間を混ぜ合わせるローレンツ・ブーストの生成子にあたります。反可換性と平方の符号から
+時間軸 $e_0$ と空間軸 $e_1$ をこの順に掛けた積 $\hat{p} = e_0 e_1$ は、第1章で見たとおり平方が $+1$ の単位バイベクトルです。物理的には、この平面の中で時間と空間を混ぜ合わせるローレンツ・ブーストの生成子にあたります。
 \begin{equation}
   \hat{p}^2 = e_0 e_1 e_0 e_1 = -e_0^2 e_1^2 = -(-1)(+1) = +1
 \end{equation}
-が直ちに従います。虚数単位 $i$ が $i^2 = -1$ を満たすのとは対照的に、$\hat{p}$ は平方が $+1$ になる双曲的な単位です。
 
 この言葉で、静止した場の中での時間の進み方の変化は\textbf{静止場ベルソル}
 \begin{equation}
   R_{\mathrm{field}}(\beta) = \cos\left(\frac{\beta}{2}\right) - \hat{p}\sin\left(\frac{\beta}{2}\right)
 \end{equation}
-として書けます。ベルソルとは、ベクトルへ「両側から掛けて向きを変える」代数の元です。ここでは枠角 $\beta$ だけを持ち、粒子の速さ（ラピディティ）は含みません。
+として書けます。ベルソルとは、ベクトルへ「両側から掛けて向きを変える」代数の元です。ここでは枠角 $\beta$ だけを持ちます。粒子の速さは、第1章のラピディティ $u$ として別に扱います。
 
 このベルソルに反転共役 $R_{\mathrm{field}}(\beta)^\dagger$ を掛けて「大きさ」を測った量が\textbf{共役ノルム}です。$R = s + b\hat{p}$ の形では、反転共役は $R^\dagger = s - b\hat{p}$ となり、積は
 \begin{equation}
@@ -133,7 +382,7 @@ DSTの代数的な土台は、16次元の双四元数代数（実クリフォー
   クリフォード代数 $\mathrm{Cl}(3,1)$ において、反転共役との積 $N(R) = R R^\dagger$ が実スカラーになる元の集合は\textbf{偶クリフォード群}と呼ばれ、$N(R)$ は\textbf{スピノル・ノルム}として二次形式論で深く研究されてきました。標準定理により、スピノル・ノルムの符号（$+$ か $-$ か）が、誘導されるローレンツ変換が時間の向きを保つか、時間反転を含むかを判別します。DSTで $\cos\beta < 0$ になると固有時の向きが反転するのは、この古典定理の現れです。
 
   \item \textbf{グーデルマン関数による円と双曲の架け橋}\\
-  静止場ベルソルが正時間領域（$|\beta| < \pi/2$）で誘導するローレンツ・ブーストのラピディティ $u$ と枠角 $\beta$ のあいだには、19世紀の数学者グーデルマンに由来する古典的な対応（\textbf{グーデルマン関数} $\beta = \operatorname{gd}(u)$）が成り立ちます。
+  静止場ベルソルが正時間領域（$|\beta| < \pi/2$）で誘導するローレンツ・ブーストのラピディティ $u$（第1章）と枠角 $\beta$ のあいだには、19世紀の数学者グーデルマンに由来する古典的な対応（\textbf{グーデルマン関数} $\beta = \operatorname{gd}(u)$）が成り立ちます。
   \begin{equation}
     \cosh u = \sec\beta, \qquad
     \sinh u = \tan\beta, \qquad
@@ -156,7 +405,7 @@ DSTの代数的な土台は、16次元の双四元数代数（実クリフォー
 
 % 重要ポイント＝オレンジ（warmaccent / bgwarm）
 \begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={ポイント：標準的なローターと DST の静止場ベルソル}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
-標準的なローレンツ・ブーストのローターは、双曲生成子 $\hat{p}$ の指数写像 $\exp(\frac{\phi}{2}\hat{p}) = \cosh\frac{\phi}{2} + \hat{p}\sinh\frac{\phi}{2}$ として作られ、ノルムは常に $+1$ です。DST の $R_{\mathrm{field}}(\beta)$ は、楕円的な双対回転の係数（$\cos, \sin$）を双曲的なブースト軸 $\hat{p}$ へ載せ替えたハイブリッド元です。2つのベルソルを掛け合わせると
+標準的なローレンツ・ブーストのローターは、双曲生成子 $\hat{p}$ の指数写像 $\exp(\frac{\phi}{2}\hat{p}) = \cosh\frac{\phi}{2} + \hat{p}\sinh\frac{\phi}{2}$ として作られます。これは第1章の双曲線版オイラーの公式そのものであり、ノルムは常に $+1$ です。DST の $R_{\mathrm{field}}(\beta)$ は、楕円的な双対回転の係数（$\cos, \sin$）を双曲的なブースト軸 $\hat{p}$ へ載せ替えたハイブリッド元です。2つのベルソルを掛け合わせると
 \begin{equation}
   R_{\mathrm{field}}(\beta_1)\,R_{\mathrm{field}}(\beta_2)
   = \cos\left(\frac{\beta_1 - \beta_2}{2}\right) - \hat{p}\sin\left(\frac{\beta_1 + \beta_2}{2}\right)
