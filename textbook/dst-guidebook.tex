@@ -38,16 +38,16 @@
 % パンフレット風タイトルヘッダー
 \begin{tcolorbox}[colback=primary, colframe=primary, arc=3mm, boxrule=1pt, top=6mm, bottom=6mm, left=6mm, right=6mm]
   {\color{white}\Large\textbf{二重時空理論（DST）入門ガイドブック}}\\[6pt]
-  {\color{bgblue}\normalsize 大学1年生のための数理基礎とテイラー展開による検算演習}\\[8pt]
+  {\color{bgblue}\normalsize 数理基礎とテイラー展開による検算演習}\\[8pt]
   {\color{bgteal}\small 二重時空理論 学習ノート}
 \end{tcolorbox}
 
 \vspace{0.5em}
 
 \begin{tcolorbox}[colback=bgblue, colframe=primary, title={本ガイドブックについて}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
-本ガイドブックは、\textbf{二重時空理論（Double Spacetime Theory, DST）}の数学的な基本構造を、大学1年生で学ぶ微分積分学（テイラー展開・合成関数の微分）と解析力学の基礎知識だけで理解できるようにまとめた入門書です。
+本ガイドブックは、\textbf{二重時空理論（Double Spacetime Theory, DST）}の数学的な基本構造を、三角関数と微分積分学（テイラー展開・合成関数の微分）および解析力学の基礎知識で理解できるようにまとめた入門書です。
 
-曲がった時空多様体を用いずに、平坦な空間上の「二つの枠の角度差 $\beta$」から引力・斥力の反転や、重力・核力・静電力・銀河力学・宇宙論の統一的な記述を導く仕組みを丁寧に解説します。第3章では理論の要である双曲構成則の定数を3つの手法で検証する検算演習を行い、第5章から第9章では各物理現象を1章ずつ掘り下げます。巻末の第10章には、理解を深めるための応用問題と解説を収録しています。
+曲がった時空多様体を用いずに、平坦な空間上の「二つの枠の角度差 $\beta$」から引力・斥力の反転や、重力・核力・静電力・銀河力学・宇宙論の統一的な記述を導く仕組みを丁寧に解説します。第2章では、その角度差が符号付き時間因子 $\Omega = \cos\beta$ として読まれるまでの計算（静止場ベルソルの共役ノルム）を追い、続く第3章では理論の要である双曲構成則の定数を3つの手法で検証する検算演習を行います。第5章から第9章では各物理現象を1章ずつ掘り下げ、巻末の第10章には理解を深めるための応用問題と解説を収録しています。
 
 \par\vspace{0.5em}{\color{primary!30}\hrule}\vspace{0.5em}
 {\small\color{subtext}
@@ -75,25 +75,98 @@ DSTの代数的な土台は、16次元の双四元数代数（実クリフォー
 \end{itemize}
 \end{tcolorbox}
 
-周囲に質量や電荷などの源が存在すると、この2つの枠の間に角度差が生じます。この角度差を\textbf{枠角（frame angle）$\beta$}と呼びます。DSTでは、重力も核力も静電力も、このたった一つの量 $\beta$ の空間的な変化から統一的に導かれます。
+周囲に質量や電荷などの源が存在すると、この2つの枠の間に角度差が生じます。この角度差を\textbf{枠角（frame angle）$\beta$}と呼びます。DSTでは、重力の正体を「この枠角 $\beta$ が引き起こす時間の進み方の変化」として捉え直します。重力も核力も静電力も、このたった一つの量 $\beta$ の空間的な変化から統一的に導かれます。
 
-\section{\texorpdfstring{\textcolor{primary}{核心メカニズム：符号付き時間因子と負時間}}{核心メカニズム：符号付き時間因子と負時間}}
+では、角度のずれ $\beta$ が生じたとき、時間の進み方は具体的にどう変わるのでしょうか。次章では、この問いを代数の短い計算から追い、符号付き時間因子 $\Omega = \cos\beta$ が現れるところまで導きます。
 
-\subsection{\texorpdfstring{\textcolor{tealaccent}{符号付き時間因子 $\Omega = \cos\beta$}}{符号付き時間因子}}
+\section{\texorpdfstring{\textcolor{primary}{核心メカニズム：共役ノルム・符号付き時間因子と負時間}}{核心メカニズム：共役ノルム・符号付き時間因子と負時間}}
 
-枠角 $\beta$ が定まると、DSTにおける最も重要な物理量である\textbf{符号付き時間因子（signed time factor）}が定義されます。
+\subsection{\texorpdfstring{\textcolor{tealaccent}{枠角から共役ノルム $\Omega = \cos\beta$ を導く}}{枠角から共役ノルムを導く}}
+
+第1章で触れた16次元双四元数代数 $\mathrm{Cl}(3,1)$ では、時空の向きを4本の直交する単位ベクトルで表します。$e_0$ は時間方向、$e_1, e_2, e_3$ は互いに直交する3本の空間方向です。特殊相対論のミンコフスキー計量に合わせて平方は $e_0^2 = -1$、$e_1^2 = e_2^2 = e_3^2 = +1$ となり、異なる方向の積は順番を入れ替えると符号が反転します（たとえば $e_0 e_1 = -e_1 e_0$）。
+
+時間軸 $e_0$ と空間軸 $e_1$ をこの順に掛けた積 $\hat{p} = e_0 e_1$ は、2本の軸が張る平面を表す\textbf{単位バイベクトル}です。物理的には、この平面の中で時間と空間を混ぜ合わせるローレンツ・ブーストの生成子にあたります。反可換性と平方の符号から
+\begin{equation}
+  \hat{p}^2 = e_0 e_1 e_0 e_1 = -e_0^2 e_1^2 = -(-1)(+1) = +1
+\end{equation}
+が直ちに従います。虚数単位 $i$ が $i^2 = -1$ を満たすのとは対照的に、$\hat{p}$ は平方が $+1$ になる双曲的な単位です。
+
+この言葉で、静止した場の中での時間の進み方の変化は\textbf{静止場ベルソル}
+\begin{equation}
+  R_{\mathrm{field}}(\beta) = \cos\left(\frac{\beta}{2}\right) - \hat{p}\sin\left(\frac{\beta}{2}\right)
+\end{equation}
+として書けます。ベルソルとは、ベクトルへ「両側から掛けて向きを変える」代数の元です。ここでは枠角 $\beta$ だけを持ち、粒子の速さ（ラピディティ）は含みません。
+
+このベルソルに反転共役 $R_{\mathrm{field}}(\beta)^\dagger$ を掛けて「大きさ」を測った量が\textbf{共役ノルム}です。$R = s + b\hat{p}$ の形では、反転共役は $R^\dagger = s - b\hat{p}$ となり、積は
+\begin{equation}
+  R R^\dagger = (s + b\hat{p})(s - b\hat{p}) = s^2 - b^2\hat{p}^2 = s^2 - b^2
+\end{equation}
+です。$s = \cos(\beta/2)$、$b = -\sin(\beta/2)$ を代入すると、高校数学でおなじみの $\cos^2 + \sin^2 = 1$ ではなく、引き算が現れます。
+\begin{equation}
+  R_{\mathrm{field}}(\beta)\,R_{\mathrm{field}}(\beta)^\dagger
+  = \cos^2\left(\frac{\beta}{2}\right) - \sin^2\left(\frac{\beta}{2}\right)
+  = \cos\beta
+\end{equation}
+最後の等号は、余弦の倍角公式 $\cos\beta = \cos^2(\beta/2) - \sin^2(\beta/2)$ そのものです。こうして得られた符号付きの量を
 \begin{equation}
   \Omega = \cos\beta \in [-1, 1]
 \end{equation}
-ここで決定的なのは、$\Omega$ に対して絶対値 $|\cos\beta|$ を取らず、\textbf{マイナス符号をそのまま残す}という公理です。静止した時計が刻む固有時 $d\tau$ は、通常図の座標時間 $dt$ を用いて次のように表されます。
+と書きます。空虚（源のない平坦な極限）では $\beta = 0$ なので $\Omega = 1$ となり、特殊相対論の時計に戻ります。
+
+% 基本定義＝ネイビー（primary / bgblue）
+\begin{tcolorbox}[colback=bgblue, colframe=primary, title={基本定義：静止場ベルソルと共役ノルム}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{itemize}
+  \item \textbf{静止場ベルソル} $R_{\mathrm{field}}(\beta)$：枠角 $\beta$ だけを運ぶ代数の元。円関数 $\cos(\beta/2), \sin(\beta/2)$ を、双曲的な生成子 $\hat{p}$ の係数として載せています。
+  \item \textbf{共役ノルム} $R_{\mathrm{field}} R_{\mathrm{field}}^\dagger = \cos\beta$：ベルソルの「符号付きの大きさ」。DSTではこの値を、絶対値を取らずに時間因子 $\Omega$ として読みます。
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{この計算を支える古典数学の3つの土台}}{この計算を支える古典数学の3つの土台}}
+
+初めて $\cos\beta$ が現れる計算を目にすると、DST独自の計算規則のように感じるかもしれません。実際には、式を支える部品は19〜20世紀から研究されてきた標準数学の側にあります。組み合わせ方と物理量としての読み方に、DSTの特徴が現れます。
+
+\begin{enumerate}
+  \item \textbf{分解型複素数（双曲数）の幾何学}\\
+  実数 $1$ と $\hat{p}$（$\hat{p}^2 = +1$）が張る2次元空間は、数学では\textbf{分解型複素数}と呼ばれます。一般の元 $s + b\hat{p}$ の共役ノルムは $s^2 - b^2$（ミンコフスキー計量）です。ユークリッド単位円上の点 $(s, b) = (\cos(\beta/2), -\sin(\beta/2))$ を代入する操作は、幾何学的には\textbf{真円 $s^2 + b^2 = 1$ と双曲線族 $s^2 - b^2 =$ 一定の交点}をたどることにあたります。角度 $\beta$ が $\pi/2$ や $3\pi/2$ を迎えると、点はちょうど斜め $45^\circ$ の光円錐（$s = \pm b$、分解型複素数の零因子）に触れ、ノルム $\cos\beta$ が $0$ になります。
+
+  \item \textbf{クリフォード群のスピノル・ノルムと時間反転の判別}\\
+  クリフォード代数 $\mathrm{Cl}(3,1)$ において、反転共役との積 $N(R) = R R^\dagger$ が実スカラーになる元の集合は\textbf{偶クリフォード群}と呼ばれ、$N(R)$ は\textbf{スピノル・ノルム}として二次形式論で深く研究されてきました。標準定理により、スピノル・ノルムの符号（$+$ か $-$ か）が、誘導されるローレンツ変換が時間の向きを保つか、時間反転を含むかを判別します。DSTで $\cos\beta < 0$ になると固有時の向きが反転するのは、この古典定理の現れです。
+
+  \item \textbf{グーデルマン関数による円と双曲の架け橋}\\
+  静止場ベルソルが正時間領域（$|\beta| < \pi/2$）で誘導するローレンツ・ブーストのラピディティ $u$ と枠角 $\beta$ のあいだには、19世紀の数学者グーデルマンに由来する古典的な対応（\textbf{グーデルマン関数} $\beta = \operatorname{gd}(u)$）が成り立ちます。
+  \begin{equation}
+    \cosh u = \sec\beta, \qquad
+    \sinh u = \tan\beta, \qquad
+    \tanh u = \sin\beta.
+  \end{equation}
+  これは球面幾何と双曲幾何を結ぶ古典的な翻訳辞書であり、DSTの $\cos\beta$ が相対論の幾何学と深くつながっていることを示しています。
+\end{enumerate}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{符号付き時間因子 $\Omega = \cos\beta$ と負時間}}{符号付き時間因子と負時間}}
+
+共役ノルムとして得られた $\Omega = \cos\beta$ が、DSTにおける最も重要な物理量である\textbf{符号付き時間因子（signed time factor）}です。ここで決定的なのは、$\Omega$ に対して絶対値 $|\cos\beta|$ を取らず、\textbf{マイナス符号をそのまま残す}という読み方です。
+
+通常の扱いでは、ベルソルをノルム $+1$ に規格化するか、計量の側へ $\cos^2\beta$ として吸収します。サンドイッチ積を計量（2乗）に落とすと符号の情報は2乗の陰に消えます。DSTはその読み替えを退け、符号付きの1乗 $\Omega = \cos\beta$ を静止時計と力の法則へ直結させます。
+
+静止した時計が刻む固有時 $d\tau$ は、通常図の座標時間 $dt$ を用いて次のように表されます。
 \begin{equation}
   d\tau = \Omega\,dt = \cos\beta\,dt
 \end{equation}
-場が弱いとき（$\beta \approx 0$）は $\Omega \approx 1$ であり、時間は通常どおり進みます。しかし、場が非常に強くなり枠角が $\beta > \pi/2$ に達すると、$\Omega < 0$ となり、固有時の進行方向が反転します（$d\tau/dt < 0$）。この領域を\textbf{負時間（negative time）}領域と呼びます。
+場が弱いとき（$\beta \approx 0$）は $\Omega \approx 1$ であり、時間は通常どおり進みます。しかし、場が非常に強くなり枠角が $\beta > \pi/2$ に達すると、$\Omega < 0$ となり、固有時の進行方向が反転します（$d\tau/dt < 0$）。この領域を\textbf{負時間（negative time）}領域と呼びます。最初の負時間の窓は $\pi/2 < \beta < 3\pi/2$ です。
+
+% 重要ポイント＝オレンジ（warmaccent / bgwarm）
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={ポイント：標準的なローターと DST の静止場ベルソル}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+標準的なローレンツ・ブーストのローターは、双曲生成子 $\hat{p}$ の指数写像 $\exp(\frac{\phi}{2}\hat{p}) = \cosh\frac{\phi}{2} + \hat{p}\sinh\frac{\phi}{2}$ として作られ、ノルムは常に $+1$ です。DST の $R_{\mathrm{field}}(\beta)$ は、楕円的な双対回転の係数（$\cos, \sin$）を双曲的なブースト軸 $\hat{p}$ へ載せ替えたハイブリッド元です。2つのベルソルを掛け合わせると
+\begin{equation}
+  R_{\mathrm{field}}(\beta_1)\,R_{\mathrm{field}}(\beta_2)
+  = \cos\left(\frac{\beta_1 - \beta_2}{2}\right) - \hat{p}\sin\left(\frac{\beta_1 + \beta_2}{2}\right)
+\end{equation}
+となり、枠角 $\beta$ 自体は単純な足し算になりません。共役ノルムだけは $\cos\beta_1\cos\beta_2$ と乗法的に閉じます。第9章で複数の源を重ね合わせるとき、$\beta$ を直接足さずポテンシャル $U$ の側で重ね合わせる設計は、この代数的性質と噛み合っています。
+\end{tcolorbox}
 
 \subsection{\texorpdfstring{\textcolor{tealaccent}{ハミルトニアンから導く3つの基本則}}{ハミルトニアンから導く3つの基本則}}
 
-平坦な通常図上を運動する質量 $m$、運動量 $\mathbf{p}$ の粒子のエネルギー（質量殻ハミルトニアン）は、次式で与えられます。
+符号付き時間因子 $\Omega = \cos\beta$ が定まったので、これを運動の法則へ載せます。平坦な通常図上を運動する質量 $m$、運動量 $\mathbf{p}$ の粒子のエネルギー（質量殻ハミルトニアン）は、次式で与えられます。
 \begin{equation}
   H(\mathbf{x}, \mathbf{p}) = \Omega \sqrt{\Omega^2 c^2 p^2 + m^2 c^4}
 \end{equation}
@@ -136,14 +209,45 @@ DSTの代数的な土台は、16次元の双四元数代数（実クリフォー
 加速度式 $a_i = -\Omega^3 c^2 \partial_i \Omega$ に現れる\textbf{奇数乗因子 $\Omega^3$} に注目してみましょう。
 \begin{itemize}
   \item \textbf{正時間領域（$0 < \beta < \pi/2$）}：$\Omega > 0$ かつ $\Omega^3 > 0$ であり、粒子は場が強い方（$\Omega$ が小さい方）へ引かれます（\textbf{引力}）。
-  \item \textbf{負時間領域（$\pi/2 < \beta < \pi$）}：$\Omega < 0$ となり、$\Omega^3 < 0$ に符号が逆転します。その結果、同じ相互作用場であっても加速度の向きが反転し、\textbf{斥力}として働きます。
+  \item \textbf{負時間領域（$\pi/2 < \beta < 3\pi/2$）}：$\Omega < 0$ となり、$\Omega^3 < 0$ に符号が逆転します。その結果、同じ相互作用場であっても加速度の向きが反転し、\textbf{斥力}として働きます。
 \end{itemize}
-この切り替わりが生じる $\beta = \pi/2$（$\Omega = 0$）の境界面を\textbf{時間反転障壁}と呼びます。
+この切り替わりが生じる $\beta = \pi/2$（$\Omega = 0$）の境界面を\textbf{時間反転障壁}と呼びます。共役ノルムの計算では、この点が分解型複素数の零因子（$s = \pm b$）に対応します。
+\end{tcolorbox}
+
+\clearpage
+\subsection{\texorpdfstring{\textcolor{tealaccent}{枠角 $\beta$ が増えるときの地図}}{枠角が増えるときの地図}}
+
+ここまでの量を、枠角 $\beta$ の増加に沿って一覧にまとめます。続く第3章以降で数式を追うときの地図として使ってください。
+
+\begin{table}[htbp]
+  \centering
+  \caption{枠角 $\beta$ と符号付き時間因子・力の向き}
+  \label{tab:beta-map}
+  \renewcommand{\arraystretch}{1.35}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    \rowcolor{primary}
+    \color{white}\textbf{枠角 $\beta$} & \color{white}\textbf{$\Omega = \cos\beta$} & \color{white}\textbf{局所光速上限} & \color{white}\textbf{物理的意味と力の向き} \\
+    \midrule
+    \rowcolor{bgblue}
+    $\beta = 0$（真空） & $\Omega = +1$ & $c$（最大） & 平坦な特殊相対論の極限。源のない境界値です。 \\
+    $0 < \beta < \pi/2$ & $0 < \Omega < 1$ & $0 < c\Omega^2 < c$ & 正時間・引力層。弱場では一般相対論の1PN検証と一致します。 \\
+    \rowcolor{bgblue}
+    $\beta = \pi/2$（障壁） & $\Omega = 0$（連続体） & 離散下限 $c\sin^2\delta_N$ & 時間反転障壁。第5章の離散格子 $4 \nmid N$ により、厳密な $0$ を踏まずに通過します。 \\
+    $\pi/2 < \beta < 3\pi/2$ & $-1 \le \Omega < 0$ & $0 < c\Omega^2 \le c$ & 負時間・斥力層。$\Omega^3 < 0$ により力が反転し、崩壊を食い止めます。 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% 結論・まとめ＝ティール（tealaccent / bgteal）
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={第2章のまとめ：古典の土台と、符号を残す読み方}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+共役ノルム $\Omega = \cos\beta$ は、分解型複素数・スピノル・ノルム・グーデルマン対応という古典数学の土台の上に立っています。DSTの特徴は、ノルムを $+1$ に規格化する慣例を外し、スピノル・ノルムの符号反転そのものを力学（引力と斥力の切り替え）の駆動源に据えた点にあります。次章では、この $\Omega$ と無次元ポテンシャル $U$ を結ぶ双曲構成則の定数を、テイラー展開で検算します。
 \end{tcolorbox}
 
 \section{\texorpdfstring{\textcolor{primary}{実践演習：テイラー展開で双曲構成則の定数を検算しましょう}}{実践演習：テイラー展開で双曲構成則の定数を検算しましょう}}
 
-枠角 $\beta$ と無次元ポテンシャル $U = \ell / r$（$\ell$ は各相互作用の特性長）を結びつける式を\textbf{双曲構成則}と呼びます。ここでは、文献を読み違えたり記憶が曖昧になったりしたときに、\textbf{ご自身の計算だけで正しい式を見抜く検算テクニック}を実践してみましょう。
+枠角 $\beta$ と無次元ポテンシャル $U = \ell / r$（$\ell$ は各相互作用の特性長）を結びつける式を\textbf{双曲構成則}と呼びます。第2章で得た符号付き時間因子 $\Omega = \cos\beta$ は、この構成則を通じて距離 $r$ の関数になります。ここでは、文献を読み違えたり記憶が曖昧になったりしたときに、\textbf{ご自身の計算だけで正しい式を見抜く検算テクニック}を実践してみましょう。
 
 % 問い・課題＝オレンジ（warmaccent / bgwarm）
 \begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={検算テーマ：分母 $k$ は $2$ か、それとも $\sqrt{2}$ か？}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
@@ -313,8 +417,9 @@ $r \to 0$ に向かって無次元ポテンシャル $U = \ell_G / r$ は限り�
 
 % 重要ポイント＝オレンジ（warmaccent / bgwarm）
 \begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={ポイント：離散双対格子が「地平線」と「特異点」を防ぐ仕組み}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
-連続的な実数として $\beta$ を見ると、時間反転障壁 $\beta = \pi/2$ で $\Omega = \cos\beta = 0$ となり、座標光速 $c\Omega^2$ がゼロに張り付くように見えます。しかし、DSTでは内部の双対空間が\textbf{離散双対格子} $\beta \in \frac{2\pi}{N}\mathbb{Z}\ (N > 4)$ の構造を持っており、ちょうど $\cos\beta = 0$ となる格子点が除外されます。
+連続的な実数として $\beta$ を見ると、時間反転障壁 $\beta = \pi/2$ で $\Omega = \cos\beta = 0$ となり、座標光速 $c\Omega^2$ がゼロに張り付くように見えます。第2章の共役ノルムの言葉では、この点は逆元を持たない\textbf{零因子}であり、標準的な数学では正の領域と負の領域を分断する壁として定義域から除外されます。DSTはこの壁を時間反転障壁という物理概念に据えたうえで、コンパクトな双対角を\textbf{離散双対格子} $\beta \in \frac{2\pi}{N}\mathbb{Z}$ へ離散化し、整除条件 $4 \nmid N$（$N$ は4の倍数でない）を課します。
 \begin{itemize}
+  \item \textbf{ヌル点の数論的除外}：格子点がヌル角 $\beta = (2m+1)\pi/2$ を踏むのは $4k = N(2m+1)$ のときです。$2m+1$ は奇数なので、この等式が成り立つのは $4$ が $N$ を割り切るときに限られます。$4 \nmid N$ であれば、$\cos\beta = 0$ となる格子点だけが自動的に外れます。
   \item \textbf{事象の地平線の不在}：最小の離散角のずれを $\delta_N$ とすると、常に $|\Omega| \ge \sin\delta_N > 0$ が保たれ、座標光速 $|d\mathbf{x}/dt| = c\Omega^2 \ge c\sin^2\delta_N > 0$ が完全にゼロになりません。そのため、粒子や光は正時間層と負時間層の間を跳躍して行き来でき、一方通行の「事象の地平線」は形成されません。
   \item \textbf{特異点の不在}：有効ポテンシャルは $\Phi_{\mathrm{eff}} \ge -c^2/4$ と有界であり、しかも障壁の内側では負時間による斥力が働くため、物質が密度無限大の一点（特異点）へ崩壊することが防がれます。
 \end{itemize}
@@ -470,7 +575,7 @@ DSTの大きな特徴は、核力に対しても重力と\textbf{まったく同
 
 % 基本定義＝ネイビー（primary / bgblue）
 \begin{tcolorbox}[colback=bgblue, colframe=primary, title={構造の整理：関数 $x\coth x$ がつなぐ2つの領域}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
-$x\coth x$ は、常に $1$ 以上となる滑らかな増加関数であり、銀河の内側と外側を継ぎ目なくつなぎます（詳しい極限計算は第10章の問題3で実践します）。
+$x\coth x$ は、常に $1$ 以上となる滑らかな増加関数であり、銀河の内側と外側を継ぎ目なくつなぎます（詳しい極限計算は第10章の問題4で実践します）。
 \begin{itemize}
   \item \textbf{銀河の中心付近（$r \ll R$、すなわち $x \ll 1$）}：$x\coth x \approx 1 + \frac{x^2}{3} \approx 1$ となり、太陽系や銀河中心部での通常のニュートン重力（ケプラー回転 $v^2 \approx v_{\mathrm{bar}}^2$）に一致します。
   \item \textbf{銀河の遠方（$r \gtrsim 3R$、すなわち $x \gg 1$）}：$\coth x \to 1$ より $x\coth x \approx x = r/R$ となり、分母の $r$ と分子の $r$ が相殺されて回転速度が一定値に収束します。
@@ -526,7 +631,7 @@ DSTでは、銀河の平坦な回転曲線は「見えない未知の物質（�
 
 \subsection{\texorpdfstring{\textcolor{tealaccent}{場の方程式の重ね合わせと有効宇宙定数 $\Lambda_{\mathrm{eff}}$}}{場の方程式の重ね合わせと有効宇宙定数}}
 
-局所的な天体の重力と宇宙全体の大域的な背景を1つの式で扱うとき、枠角 $\beta$ を素朴に足し算（$\beta = \beta_{\mathrm{loc}} + \beta_{\mathrm{global}}$）すると、太陽系や銀河の軌道に観測と矛盾する余計な交差項が漏れ出してしまいます。そこでDSTでは、双曲構成則の右辺のポテンシャル変数で重ね合わせを行います。
+局所的な天体の重力と宇宙全体の大域的な背景を1つの式で扱うとき、枠角 $\beta$ を素朴に足し算（$\beta = \beta_{\mathrm{loc}} + \beta_{\mathrm{global}}$）すると、太陽系や銀河の軌道に観測と矛盾する余計な交差項が漏れ出してしまいます。第2章で見たとおり、静止場ベルソルの積は枠角の単純な和にはならず、共役ノルムだけが乗法的に閉じます。そこでDSTでは、双曲構成則の右辺のポテンシャル変数で重ね合わせを行います。
 \begin{equation}
   \sinh^2\left(\frac{\beta}{\sqrt{2}}\right) = U_{\mathrm{loc}} + U_{\mathrm{global}}
 \end{equation}
@@ -553,8 +658,12 @@ DSTでは、銀河の平坦な回転曲線は「見えない未知の物質（�
 一般相対性理論の宇宙定数 $\Lambda$ による斥力は距離 $r$ に比例してどこまでも大きくなり続けますが、DSTでは $\Omega = \cos\beta$ が有界であるため、超遠方で非常に特徴的な非線形効果が現れます。
 \begin{enumerate}
   \item \textbf{有限な極大値}：距離が増して $\beta$ が大きくなると $\cos^3\beta$ が減少し始めるため、外向きの斥力は $r_{\mathrm{max}} \approx 2.6\,\mathrm{Gpc}$ 付近で有限な最大値に達した後、しだいに弱まります。
-  \item \textbf{宇宙論的時間反転境界}：さらに距離が伸びて $\beta = \pi/2$ に達する位置では、$U_{\mathrm{global}} = \frac{(r_0^{\mathrm{null}})^2}{2L_U^2} = \sinh^2\left(\frac{\pi}{2\sqrt{2}}\right) \approx 1.832$ となります。ここから見積もると $r_0^{\mathrm{null}} \approx 1.91\,L_U \approx 9.8\,\mathrm{Gpc}$（一般の宇宙モデル条件を含め約 $8\text{--}10\,\mathrm{Gpc}$）の位置に\textbf{宇宙論的時間反転境界}が現れ、外向き斥力が滑らかにゼロになります。
-  \item \textbf{超遠方での引力への反転}：この境界を越えて $\pi/2 < \beta < \pi$（負時間領域）に入ると、$\cos^3\beta < 0$ に符号が逆転するため、$a_r < 0$ となり、加速膨張を引き起こしていた外向き斥力が\textbf{内向きの復元力（引力）}へと転じます。
+  \item \textbf{宇宙論的時間反転境界}：さらに距離が伸びて $\beta = \pi/2$ に達する位置では、
+  \[
+    U_{\mathrm{global}} = \frac{(r_0^{\mathrm{null}})^2}{2L_U^2} = \sinh^2\left(\frac{\pi}{2\sqrt{2}}\right) \approx 1.832
+  \]
+  となります。ここから見積もると $r_0^{\mathrm{null}} \approx 1.91\,L_U \approx 9.8\,\mathrm{Gpc}$（一般の宇宙モデル条件を含め約 $8\text{--}10\,\mathrm{Gpc}$）の位置に\textbf{宇宙論的時間反転境界}が現れ、外向き斥力が滑らかにゼロになります。
+  \item \textbf{超遠方での引力への反転}：この境界を越えて $\pi/2 < \beta < 3\pi/2$（負時間領域）に入ると、$\cos^3\beta < 0$ に符号が逆転するため、$a_r < 0$ となり、加速膨張を引き起こしていた外向き斥力が\textbf{内向きの復元力（引力）}へと転じます。
 \end{enumerate}
 
 なお、このギガパーセク規模の境界は「宇宙の特定の中心」のまわりに固定された絶対的な壁ではなく、どの観測者から見ても二点間の関係的距離として現れる非加法的な構造です。
@@ -569,12 +678,46 @@ DSTの宇宙論では、正時間領域における緩やかな大域枠角勾�
 % ============================================================
 \section{\texorpdfstring{\textcolor{primary}{理解を深める応用トピック演習}}{理解を深める応用トピック演習}}
 
-最後に、本ガイドブックで学んだ微積分の手法を使って、DSTにおける3つの重要な数理的性質を確かめる演習に挑戦してみましょう。まずは\textcolor{warmaccent}{\textbf{問題（橙枠）}}をご自身で解き、その後に\textcolor{tealaccent}{\textbf{答えと解説（青緑枠）}}を確認してみてください。
+最後に、本ガイドブックで学んだ微積分と代数の手法を使って、DSTにおける4つの重要な数理的性質を確かめる演習に挑戦してみましょう。まずは\textcolor{warmaccent}{\textbf{問題（橙枠）}}をご自身で解き、その後に\textcolor{tealaccent}{\textbf{答えと解説（青緑枠）}}を確認してみてください。
 
-\subsection{\texorpdfstring{\textcolor{tealaccent}{トピック1：静電力の変調因子の弱場極限}}{トピック1：静電力の変調因子の弱場極限}}
+\subsection{\texorpdfstring{\textcolor{tealaccent}{トピック1：静止場ベルソルの共役ノルム}}{トピック1：静止場ベルソルの共役ノルム}}
 
 % 問題＝オレンジ（warmaccent / bgwarm）
-\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題1：弱場極限でクーロンの法則が回復することを確かめる}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題1：共役ノルムが $\cos\beta$ になることを確かめる}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+第2章で導入した静止場ベルソルは
+\[
+  R_{\mathrm{field}}(\beta) = \cos\left(\frac{\beta}{2}\right) - \hat{p}\sin\left(\frac{\beta}{2}\right), \qquad \hat{p}^2 = +1
+\]
+です。反転共役を $R_{\mathrm{field}}(\beta)^\dagger = \cos(\beta/2) + \hat{p}\sin(\beta/2)$ とします。
+\begin{enumerate}
+  \item 積 $R_{\mathrm{field}}(\beta)\,R_{\mathrm{field}}(\beta)^\dagger$ を展開し、倍角公式を用いて $\cos\beta$ になることを示してください。
+  \item $\beta = \pi/2$ のとき、この共役ノルムの値と、点 $\bigl(\cos(\beta/2), -\sin(\beta/2)\bigr)$ が光円錐 $s = \pm b$ の上にあることを確かめてください。
+\end{enumerate}
+\end{tcolorbox}
+
+% 答えと解説＝ティール（tealaccent / bgteal）
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説1：静止場ベルソルの共役ノルム}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\textbf{【答え】}\quad
+(1) $R_{\mathrm{field}} R_{\mathrm{field}}^\dagger = \cos\beta$ \qquad
+(2) 共役ノルムは $0$。点は $\bigl(\sqrt{2}/2,\, -\sqrt{2}/2\bigr)$ であり、$s = -b$ を満たします。
+
+\par\vspace{0.5em}{\color{tealaccent!40}\hrule}\vspace{0.6em}
+
+\textbf{【解説】}\\
+(1) $\hat{p}^2 = +1$ を使うと、交差項は打ち消し合い、
+\begin{equation}
+  R_{\mathrm{field}} R_{\mathrm{field}}^\dagger
+  = \cos^2\left(\frac{\beta}{2}\right) - \sin^2\left(\frac{\beta}{2}\right)
+\end{equation}
+となります。余弦の倍角公式 $\cos\beta = \cos^2(\beta/2) - \sin^2(\beta/2)$ より、右辺は $\cos\beta$ です。円の恒等式 $\cos^2 + \sin^2 = 1$ ではなく、ミンコフスキー型の差 $s^2 - b^2$ が現れる点が要点です。
+
+(2) $\beta = \pi/2$ では $\cos(\pi/2) = 0$ です。また $\cos(\pi/4) = \sin(\pi/4) = \sqrt{2}/2$ なので、点は $\bigl(\sqrt{2}/2,\, -\sqrt{2}/2\bigr)$ となり、$s = -b$ すなわち光円錐の上に乗ります。共役ノルム $s^2 - b^2$ はここで $0$ になり、時間反転障壁に対応します。
+\end{tcolorbox}
+
+\subsection{\texorpdfstring{\textcolor{tealaccent}{トピック2：静電力の変調因子の弱場極限}}{トピック2：静電力の変調因子の弱場極限}}
+
+% 問題＝オレンジ（warmaccent / bgwarm）
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題2：弱場極限でクーロンの法則が回復することを確かめる}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 第7章で導いた電荷チャンネルの静電力に現れる変調因子は、次式で与えられます。
 \[
   \kappa(\beta) = \cos^2\beta\,\frac{\sin(2\beta)}{\sqrt{2}\sinh(\sqrt{2}\beta)}
@@ -586,7 +729,7 @@ DSTの宇宙論では、正時間領域における緩やかな大域枠角勾�
 \end{tcolorbox}
 
 % 答えと解説＝ティール（tealaccent / bgteal）
-\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説1：静電力の変調因子の弱場極限}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説2：静電力の変調因子の弱場極限}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 \textbf{【答え】}\quad
 (1) $\displaystyle\lim_{\beta \to 0} \kappa(\beta) = 1$ \qquad
 (2) $\displaystyle\lim_{\beta \to 0} \tilde{\kappa}(\beta) = \frac{1}{2}$
@@ -611,10 +754,10 @@ DSTの宇宙論では、正時間領域における緩やかな大域枠角勾�
 となり、クーロンの法則のちょうど半分にずれてしまいます。このことからも、分母の $\sqrt{2}$ が不可欠であることがわかります。
 \end{tcolorbox}
 
-\subsection{\texorpdfstring{\textcolor{tealaccent}{トピック2：有効ポテンシャルの極小値と時間反転障壁}}{トピック2：有効ポテンシャルの極小値と時間反転障壁}}
+\subsection{\texorpdfstring{\textcolor{tealaccent}{トピック3：有効ポテンシャルの極小値と時間反転障壁}}{トピック3：有効ポテンシャルの極小値と時間反転障壁}}
 
 % 問題＝オレンジ（warmaccent / bgwarm）
-\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題2：有効ポテンシャルが極小となる位置と値を求める}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題3：有効ポテンシャルが極小となる位置と値を求める}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 DSTの有効ポテンシャル
 \[
   \Phi_{\mathrm{eff}}(\beta) = -\frac{c^2}{4}\left(1 - \cos^4\beta\right)
@@ -623,7 +766,7 @@ DSTの有効ポテンシャル
 \end{tcolorbox}
 
 % 答えと解説＝ティール（tealaccent / bgteal）
-\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説2：有効ポテンシャルの極小値と時間反転障壁}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説3：有効ポテンシャルの極小値と時間反転障壁}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 \textbf{【答え】}\quad
 枠角 $\beta = \dfrac{\pi}{2} + n\pi$（$n$ は整数）のとき、極小値 $\Phi_{\mathrm{eff}} = -\dfrac{c^2}{4}$ をとります（時間反転障壁の位置）。
 
@@ -647,10 +790,10 @@ $\Phi_{\mathrm{eff}}(\beta)$ を $\beta$ で微分すると、合成関数の微
 となります。これはちょうど「時間反転障壁」の位置にあたります。障壁の内側で引力が斥力へ反転するため、ポテンシャルが無限に落ち込むことなく、滑らかな底（極小値）を形成するのです。
 \end{tcolorbox}
 
-\subsection{\texorpdfstring{\textcolor{tealaccent}{トピック3：銀河回転曲線の漸近挙動}}{トピック3：銀河回転曲線の漸近挙動}}
+\subsection{\texorpdfstring{\textcolor{tealaccent}{トピック4：銀河回転曲線の漸近挙動}}{トピック4：銀河回転曲線の漸近挙動}}
 
 % 問題＝オレンジ（warmaccent / bgwarm）
-\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題3：銀河の中心付近と遠方での回転速度を調べる}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{tcolorbox}[colback=bgwarm, colframe=warmaccent, title={問題4：銀河の中心付近と遠方での回転速度を調べる}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 第8章で導入したDSTの銀河回転曲線は、次式で表されます。
 \[
   v^2(r) = \frac{GM}{r}\, x\coth x \qquad \left(x = \frac{r}{R},\quad R = \sqrt{\frac{GM}{a_0}}\right)
@@ -663,7 +806,7 @@ $\Phi_{\mathrm{eff}}(\beta)$ を $\beta$ で微分すると、合成関数の微
 \end{tcolorbox}
 
 % 答えと解説＝ティール（tealaccent / bgteal）
-\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説3：銀河回転曲線の漸近挙動}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
+\begin{tcolorbox}[colback=bgteal, colframe=tealaccent, title={答えと解説4：銀河回転曲線の漸近挙動}, fonttitle=\bfseries, arc=2mm, boxrule=0.8pt]
 \textbf{【答え】}\quad
 (1) 中心付近：$v^2(r) \approx \dfrac{GM}{r}$（ケプラー回転） \qquad
 (2) 遠方：$v_\infty = (GMa_0)^{1/4}$（距離によらない一定値）
